@@ -1521,5 +1521,40 @@ const DAILY_CURIOSITIES = [
       "prompt": "How did old wooden accounting records cause the 1834 fire at Westminster?",
       "reveal": "Obsolete Exchequer tally sticks were burned in the heating furnaces below the House of Lords. A chimney fire smouldered under the floor and then spread through the old palace."
     }
+  },
+  {
+    "id": "manuscript-gold",
+    "category": "Arts & Culture",
+    "title": "Gold that sparkles as pages turn",
+    "question": "How can gold in medieval manuscripts {look thick yet be tissue-thin?}",
+    "tease": "Gold on a medieval page can look thick. It may be a tissue-thin sheet of hammered metal, laid over layers of red earth.",
+    "hook": "Illumination, from the Latin for “to light up,” describes the glow of colors on a manuscript page, especially gold and silver. That gold reached the page in two different forms.",
+    "core": [
+      "The first was shell gold: powdered metal mixed with glue and applied like paint. Mussel and oyster shells often served as containers for the mixture, which gave it its name. The second was gold leaf, metal hammered into tissue-thin sheets and laid onto the page.",
+      "Leaf could be stuck straight onto bare parchment with an adhesive such as egg glair. More often, the illuminator first laid down a ground of Armenian bole, a red earth usually mixed with gypsum. It gave the thin leaf a firm base, and several layers of it could make the gold look thick."
+    ],
+    "deep": [
+      "The Getty Museum describes the order of work. The artist first made an outline drawing with leadpoint or quill and ink. Next, the areas meant for gold were painted with a sticky substance, such as bole, which the Getty calls a refined red clay, or gum ammoniac, a sap.",
+      "The gold leaf was then laid down and burnished, or rubbed, to make a shiny surface that sparkles as the pages are turned. Finally, the illuminator applied the paints. Their pigments were usually mixed with egg white to form a kind of paint called tempera.",
+      "The finish could differ too. One Fitzwilliam Museum example has ornament in a frame’s corners painted with shell gold, creating a matt effect. Gold leaf, by contrast, was often polished to a brilliant shine, and its surface could be enhanced further with incised or punched patterns."
+    ],
+    "sources": [
+      {
+        "label": "The Fitzwilliam Museum, Cambridge — ILLUMINATED: Painting with metals",
+        "url": "https://www.fitzmuseum.cam.ac.uk/illuminated/lab/overview-of-artists-techniques/painting-with-metals/type/technique"
+      },
+      {
+        "label": "The Fitzwilliam Museum — COLOUR: Painting in gold and silver",
+        "url": "https://colour-illuminated.fitzmuseum.cam.ac.uk/explore/painting-in-gold-and-silver"
+      },
+      {
+        "label": "J. Paul Getty Museum — The Making of a Medieval Book",
+        "url": "https://getty.edu/art/exhibitions/making"
+      }
+    ],
+    "recall": {
+      "prompt": "What could several layers of bole under gold leaf do?",
+      "reveal": "Bole, a red earth usually mixed with gypsum, gave the thin gold leaf a firm ground. Applying several layers of it could make the gold look thick."
+    }
   }
 ];

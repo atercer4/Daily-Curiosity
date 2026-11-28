@@ -146,3 +146,9 @@ Exactly one optional prompt and response per card. Responses synthesize the exis
 - ID: `exchequer-tallies`
 - Prompt: How did old wooden accounting records cause the 1834 fire at Westminster?
 - Response: Obsolete Exchequer tally sticks were burned in the heating furnaces below the House of Lords. A chimney fire smouldered under the floor and then spread through the old palace.
+
+## Gold that sparkles as pages turn
+
+- ID: `manuscript-gold`
+- Prompt: What could several layers of bole under gold leaf do?
+- Response: Bole, a red earth usually mixed with gypsum, gave the thin gold leaf a firm ground. Applying several layers of it could make the gold look thick.

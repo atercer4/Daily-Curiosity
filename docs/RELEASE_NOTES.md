@@ -10,7 +10,7 @@ This is the stable, public baseline that Phase 2 content work builds on. Authori
 - **Today's Curiosity:** a card chosen by date from a fixed permutation in `SRC/daily.js`, starting at the 2026-10-22 epoch. The same date always shows the same card.
 - **Explore More:** five native category buttons (four categories plus Surprise Me). Categories cycle their cards without an immediate repeat. Explore is independent of Today.
 - **Card interaction:** Hook → Core Insight → Deep Dive & Sources → optional recall, all native `details` disclosures that start closed.
-- **Library:** 24 cards: the original 20 (five per category) plus four Phase 2 cards, one in each category (issues #17 and #19), with 52 source links and six explanatory visuals (Venus bars, woodcut mirror, since issue #27 the GPS orbit plate with its numbers strip and cover drawing, since issue #79 the bicycle-gears chain-drive plate, since issue #83 the heat-pump refrigerant-loop plate, and since issue #84 the suspension-bridge load-path plate). Registers: [CONTENT.md](CONTENT.md) for content and sources, [RECALL.md](RECALL.md) for recall prompts and responses.
+- **Library:** 25 cards: the original 20 (five per category) plus five Phase 2 cards (issues #17, #19 and #86), with 55 source links and six explanatory visuals (Venus bars, woodcut mirror, since issue #27 the GPS orbit plate with its numbers strip and cover drawing, since issue #79 the bicycle-gears chain-drive plate, since issue #83 the heat-pump refrigerant-loop plate, and since issue #84 the suspension-bridge load-path plate). Registers: [CONTENT.md](CONTENT.md) for content and sources, [RECALL.md](RECALL.md) for recall prompts and responses.
 - **Safeguards:** CI runs syntax checks, the regression suite and a secret guard on every pull request. `tests/baseline/` pins the original fields of all 20 cards and `SRC/daily.js`.
 
 ## Changes since the git import
@@ -51,13 +51,14 @@ The v7 baseline was imported from Dropbox on 10 November 2026, with the old `sna
 | #81 | #79 | Library visual: `bicycle-gears` replaced with its dual-approved register draft (v2), adding a chain-drive plate in Look closer (higher gear vs. a larger rear sprocket, drawn in proportion), dropping an unsourced tease clause, ending the core with “but they cannot create energy”, rewording the first two Deep Dive sentences to Exploratorium's count-the-teeth method and relabelling source 1. Sources unchanged (52). Screenshots: [1280](design/qa/dc-79-1280.jpg), [390](design/qa/dc-79-390.jpg). |
 | #90 | #83 | Library visual: `heat-pump` replaced with its dual-approved register draft (v6), adding a refrigerant-loop plate in Look closer (heating mode: outdoor coil, compressor, indoor coil and expansion device; simplified, not to scale) and ending the core with “The amount depends greatly on operating conditions, especially the outdoor and indoor temperatures.” Sources unchanged (52). Screenshots: [1280](design/qa/dc-83-1280.jpg), [390](design/qa/dc-83-390.jpg). |
 | #90 | #84 | Library visual: `suspension-bridge` replaced with its dual-approved register draft (v5), adding a load-path plate in Look closer (deck → suspender ropes → main cable → towers and anchorages, with tension and compression labels; simplified, not to scale), new cover question and hook, a core that puts only the main cables in tension, a Deep Dive that follows the load to the anchorages and foundations in bedrock, and PBS Building Big in place of the Golden Gate “Bridge towers” page. Sources unchanged in number (52). Screenshots: [1280](design/qa/dc-84-1280.jpg), [390](design/qa/dc-84-390.jpg). |
+| (this PR) | #86 | Phase 2 card: `manuscript-gold` (shell gold, gold leaf and bole in medieval illumination), dual-approved register draft v1, text only (visual deferred while cards come first). Sources 52 → 55. |
 
 Original card text has changed only through approved fixes: the recall wording fix in issue #5 and the 13 register-approved cards above.
 
 ## Known limitations
 
 - The daily card follows the local date when the tab is shown again (issue #66), but not while the page stays on screen past midnight; timezone or system-clock changes can repeat or skip a card.
-- The library repeats every 24 days. This length grows as Phase 2 adds cards: since issue #13 the rotation length equals the library size, and new cards are appended after the original 20.
+- The library repeats every 25 days. This length grows as Phase 2 adds cards: since issue #13 the rotation length equals the library size, and new cards are appended after the original 20.
 - Recall is ephemeral and unevaluated by design; nothing is recorded.
 - Source links are external and can break; existing link issues are noted in CONTENT.md.
 

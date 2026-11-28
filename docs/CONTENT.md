@@ -86,6 +86,7 @@ A visual must explain something the prose cannot do as well (rule 1). Reuse a pl
 | 22 | Arts & Culture | Painting before the wall dries | Painting technique / materials | Deadline set by the material; chemistry and visible traces |
 | 23 | Science & Nature | The smell waiting on the ground | Soil chemistry / fluid physics | Sensory observation; hidden ingredients and the launch mechanism |
 | 24 | History & Society | The receipts that burned Parliament | Public finance / institutions | Obsolete record system as cause; follow the disposal |
+| 25 | Arts & Culture | Gold that sparkles as pages turn | Manuscript illumination / materials | Appearance versus material; two forms of gold and the ground beneath |
 
 ## Source register and per-card visual decisions
 
@@ -304,9 +305,23 @@ Researched and written by the build agent (Claude); the Drive research inbox had
 - [Science Museum Group — Medieval Exchequer tally sticks](https://collection.sciencemuseumgroup.org.uk/objects/co60506/medieval-exchequer-tally-sticks): used by the Exchequer from the 12th to the 19th centuries; notches show the amount; sticks split into halves whose match showed they "tallied"; abolished in 1826; the left-behind sticks were burned.
 - Register-approved v3 (Draft Hash `87d392ef399a991bf936cb58eb5fedfea4e0d2e5250df216516ead51010cd49a`; Claude and ChatGPT both PASS, 15 November 2026), coded in issue #56. The Wikipedia article and the UK Parliament Living Heritage page (bot-checked) were dropped as sources, and the details that rested only on them (Treasury officials, Weobley, firewood, Cross and Furlong, the two furnaces, the tourists, Westminster Hall, paper records) were removed.
 
+### Phase 2 additions (issue #86, November 2026)
+
+Topic from the Gemini research inbox (Topic Candidates 2026-11-25, candidate 3); drafted by the build agent (Claude) and approved by both reviewers in the Editorial Review Register before coding. The ID is appended to `DAILY_CARD_IDS` after `exchequer-tallies` (History → Arts → wrap to `venus-clocks`, Science), so no two consecutive cards share a category. Category counts are now 6 / 6 / 7 / 6.
+
+### 25. Gold that sparkles as pages turn
+
+- ID: `manuscript-gold`; category: Arts & Culture.
+- Subject: Manuscript illumination / materials. Artistic process: gold reached the page as shell gold (powder in glue, applied like paint) or as tissue-thin leaf, often laid over layers of bole that make it look thick.
+- Visual: Deferred (cards first, owner decision 25 November 2026): a cultural or artistic process cross-section (parchment → bole/gypsum ground → adhesive → burnished gold leaf) may be added later as its own register-approved draft version.
+- [The Fitzwilliam Museum, Cambridge — ILLUMINATED: Painting with metals](https://www.fitzmuseum.cam.ac.uk/illuminated/lab/overview-of-artists-techniques/painting-with-metals/type/technique): gold and silver "employed in two main forms"; shell gold, powdered metal mixed with glue and applied like paint, named for the mussel and oyster shells used as containers; leaf hammered into tissue-thin sheets laid onto the page; leaf applied directly to bare parchment with egg glair, or more often over a ground of Armenian bole, a red earth usually mixed with gypsum that gave a firm ground; several layers of bole to create the illusion of thick gold; leaf generally polished and enhanced by incised or punched patterns. Owner-saved copy for reviewers: `Fitzwilliam — ILLUMINATED — Painting with metals (owner copy).pdf` in Drive `04_Fact_Check_Sources`, converted from the owner's `.mht`.
+- [The Fitzwilliam Museum — COLOUR: Painting in gold and silver](https://colour-illuminated.fitzmuseum.cam.ac.uk/explore/painting-in-gold-and-silver): ornament in a frame's corners painted with shell gold, creating a matt effect; leaf polished to a brilliant shine.
+- [J. Paul Getty Museum — The Making of a Medieval Book](https://getty.edu/art/exhibitions/making): illumination from the Latin illuminare, "to light up or illuminate", the glow of the colors, especially gold and silver; the order of work (outline drawing with leadpoint or quill and ink; areas for gold painted with bole, "a refined red clay", or gum ammoniac, "sap"; leaf laid down and burnished so it "sparkles as the pages are turned"; then paints, pigments usually mixed with egg white to form tempera).
+- Register-approved v1 (Draft Hash `8312fcddb9e47b9c59410274642bee7be9399f3cf2b1dfd02a8d3c37c6541d10`; Claude PASS 25 November and ChatGPT PASS 26 November 2026), coded in issue #86.
+
 ## Visual scope
 
-Two retained local HTML/CSS explanatory visuals, both inside the optional Deep Dive: Venus duration bars (117, 225, 243 Earth days on one zero-based scale) and woodcut reversal (reversed block R, normal paper R). Both retain relationship-based text alternatives and captions. Since issue #27, `gps-relativity` adds a third: a register-approved orbit plate in The idea, with a numbers strip and a cover drawing. Since issue #79, `bicycle-gears` adds a fourth: a register-approved chain-drive plate in Look closer. Since issue #83, `heat-pump` adds a fifth: a register-approved refrigerant-loop plate in Look closer (not to scale). Since issue #84, `suspension-bridge` adds a sixth: a register-approved load-path plate in Look closer (not to scale). No new visual assets, stock images, AI images, decorative diagrams, or external image requests. The other 18 cards intentionally omit visuals for the reasons above.
+Two retained local HTML/CSS explanatory visuals, both inside the optional Deep Dive: Venus duration bars (117, 225, 243 Earth days on one zero-based scale) and woodcut reversal (reversed block R, normal paper R). Both retain relationship-based text alternatives and captions. Since issue #27, `gps-relativity` adds a third: a register-approved orbit plate in The idea, with a numbers strip and a cover drawing. Since issue #79, `bicycle-gears` adds a fourth: a register-approved chain-drive plate in Look closer. Since issue #83, `heat-pump` adds a fifth: a register-approved refrigerant-loop plate in Look closer (not to scale). Since issue #84, `suspension-bridge` adds a sixth: a register-approved load-path plate in Look closer (not to scale). No new visual assets, stock images, AI images, decorative diagrams, or external image requests. The other 19 cards intentionally omit visuals for the reasons above.
 
 ## Source-read limitations and independent checks
 
