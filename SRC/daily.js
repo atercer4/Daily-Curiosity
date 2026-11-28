@@ -26,7 +26,8 @@ const DAILY_CARD_IDS = Object.freeze([
   "gps-relativity",
   "true-fresco",
   "petrichor",
-  "exchequer-tallies"
+  "exchequer-tallies",
+  "manuscript-gold"
 ]);
 const DAILY_EPOCH = Date.UTC(2026, 9, 22);
 
