@@ -1,0 +1,191 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"Playfair Display";font-weight:400;font-style:normal;src:url(node_modules/@fontsource/playfair-display/files/playfair-display-latin-400-normal.woff2)}
+@font-face{font-family:"Playfair Display";font-weight:400;font-style:italic;src:url(node_modules/@fontsource/playfair-display/files/playfair-display-latin-400-italic.woff2)}
+@font-face{font-family:"Playfair Display";font-weight:700;font-style:normal;src:url(node_modules/@fontsource/playfair-display/files/playfair-display-latin-700-normal.woff2)}
+@font-face{font-family:"Playfair Display";font-weight:700;font-style:italic;src:url(node_modules/@fontsource/playfair-display/files/playfair-display-latin-700-italic.woff2)}
+@font-face{font-family:"Source Sans 3";font-weight:400;src:url(node_modules/@fontsource/source-sans-3/files/source-sans-3-latin-400-normal.woff2)}
+@font-face{font-family:"Source Sans 3";font-weight:600;src:url(node_modules/@fontsource/source-sans-3/files/source-sans-3-latin-600-normal.woff2)}
+:root{--ivory:#F9F5E8;--ink:#1F1E1A;--plum:#2B1D2E;--plum2:#3A2840;--gold:#B8893D;--cgold:#E2B867;--wood:#E9DABA;--accent:#6E4A73}
+html,body{margin:0;width:540px;height:960px;overflow:hidden;background:var(--ivory)}
+#stage{position:relative;width:540px;height:960px;overflow:hidden;font-family:"Source Sans 3",sans-serif;color:var(--ink)}
+.layer{position:absolute;inset:0}
+#cover{background:radial-gradient(120% 80% at 50% 35%,var(--plum2),var(--plum));color:var(--ivory)}
+#cover .kicker{position:absolute;left:48px;top:300px;font:600 15px "Source Sans 3";letter-spacing:.18em;color:var(--cgold)}
+#cover .q{position:absolute;left:48px;right:48px;top:340px;font:italic 400 44px/1.18 "Playfair Display"}
+#cover .q span{display:inline-block}
+#cover .brand{position:absolute;left:48px;bottom:90px;font:700 18px "Playfair Display";letter-spacing:.04em;color:var(--ivory);opacity:.85}
+#page{background:var(--ivory)}
+.mast{position:absolute;left:36px;right:36px;top:58px;display:flex;justify-content:space-between;font:600 13px "Source Sans 3";letter-spacing:.16em;color:var(--accent);border-bottom:1px solid #1F1E1A33;padding-bottom:10px}
+.figtitle{position:absolute;left:36px;top:110px;font:italic 400 30px "Playfair Display"}
+.lbl{position:absolute;font-family:"Playfair Display";font-style:italic;white-space:nowrap;color:var(--ink)}
+.lbl b{font-family:"Source Sans 3";font-style:normal;font-weight:600;letter-spacing:.12em;color:var(--accent)}
+#cap{position:absolute;left:32px;right:32px;bottom:120px;text-align:center;font:600 27px/1.25 "Source Sans 3";padding:16px 18px;border-radius:6px}
+#cap.onpage{background:#1F1E1AE6;color:var(--ivory)}
+#cap.oncover{background:#00000055;color:var(--ivory)}
+#tag{position:absolute;right:14px;top:14px;font:600 12px "Source Sans 3";letter-spacing:.08em;background:#C8362B;color:#fff;padding:5px 9px;border-radius:3px;z-index:9}
+#foot{position:absolute;left:0;right:0;bottom:22px;text-align:center;font:400 11px "Source Sans 3";letter-spacing:.08em;opacity:.55;z-index:9}
+#grain{position:absolute;inset:0;pointer-events:none;z-index:8;mix-blend-mode:multiply}
+</style></head>
+<body><div id="stage">
+  <div id="page" class="layer">
+    <div class="mast"><span>DAILY CURIOSITY</span><span>FIELD NOTES · HISTORY</span></div>
+    <div class="figtitle" id="figtitle">Fig. 1 — The Exchequer tally</div>
+    <svg id="svg" class="layer" viewBox="0 0 540 960" width="540" height="960"></svg>
+    <div class="lbl" id="lNotch"></div>
+    <div class="lbl" id="lStock"></div>
+    <div class="lbl" id="lFoil"></div>
+  </div>
+  <div id="cover" class="layer">
+    <div class="kicker" id="kicker">HISTORY &amp; SOCIETY</div>
+    <div class="q" id="q"></div>
+    <svg class="layer" viewBox="0 0 540 960"><path id="qline" d="M48 600 L300 600" stroke="#E2B867" stroke-width="3" fill="none" pathLength="1"/></svg>
+    <div class="brand">Daily Curiosity</div>
+  </div>
+  <div id="cap"></div>
+  <svg id="grain" viewBox="0 0 540 960"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .45  0 0 0 0 .38  0 0 0 0 .28  0 0 0 .55 0"/></filter><rect width="540" height="960" filter="url(#n)"/></svg>
+  <div id="tag"></div>
+  <div id="foot">STYLE TEST · captions are placeholder copy, not fact-checked</div>
+</div>
+<script>
+const V = new URLSearchParams(location.search).get('v') || 'C';
+const CFG = {
+  A:{sw:1.6, notchSw:1.4, lbl:15, lblCaps:10, caps:false, draw:false, grain:false, tag:'A · CURRENT SITE STYLE'},
+  B:{sw:4,   notchSw:3.2, lbl:24, lblCaps:14, caps:true,  draw:false, grain:false, tag:'B · BOLDER FOR PHONES'},
+  C:{sw:4,   notchSw:3.2, lbl:24, lblCaps:14, caps:true,  draw:true,  grain:true,  tag:'C · BOLD + INK DRAW-ON'}
+}[V];
+document.getElementById('tag').textContent = 'STYLE TEST ' + CFG.tag;
+document.getElementById('grain').style.opacity = CFG.grain ? .22 : 0;
+if(!CFG.caps){ document.getElementById('figtitle').style.fontSize='22px'; }
+
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const P=(t,a,b)=>clamp((t-a)/(b-a));
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const NS='http://www.w3.org/2000/svg';
+const svg=document.getElementById('svg');
+function el(tag,attrs,parent=svg){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent.appendChild(e);return e;}
+
+// --- geometry ---
+const Y0=420,Y1=490,YM=455,X0=50,XH=135,X1=490;
+const g=el('g',{});
+const gStock=el('g',{},g), gFoil=el('g',{},g);
+const ink='#1F1E1A';
+// fills (wood)
+const stockFill=el('path',{d:`M${X0+8},${Y0} L${X1},${Y0} L${X1},${YM} L${XH},${YM} L${XH},${Y1} L${X0+8},${Y1} Q${X0-6},${(Y0+Y1)/2} ${X0+8},${Y0} Z`,fill:'#E9DABA',stroke:'none'},gStock);
+const foilFill=el('path',{d:`M${XH},${YM} L${X1},${YM} L${X1},${Y1} L${XH},${Y1} Z`,fill:'#E9DABA',stroke:'none'},gFoil);
+// grain lines
+const grains=[];
+[[X0+20,435,X1-10,432],[XH+10,447,X1-30,449],[XH+20,470,X1-15,468],[XH+5,482,X1-60,484],[X0+18,474,XH-5,476]].forEach(([a,b,c,d],i)=>{
+  grains.push(el('path',{d:`M${a},${b} C${a+120},${b-3} ${c-140},${d+3} ${c},${d}`,stroke:'#8A6A3A',"stroke-width":CFG.sw*0.35,fill:'none',"stroke-linecap":'round',pathLength:1,opacity:.6},i===4||i===0?gStock:(i<2?gStock:gFoil)));
+});
+// outline of whole stick
+const outline=el('path',{d:`M${X0+8},${Y0} L${X1},${Y0} L${X1},${Y1} L${X0+8},${Y1} Q${X0-6},${(Y0+Y1)/2} ${X0+8},${Y0} Z`,fill:'none',stroke:ink,"stroke-width":CFG.sw,"stroke-linejoin":'round',pathLength:1});
+// piece outlines (used after split)
+const stockOut=el('path',{d:stockFill.getAttribute('d'),fill:'none',stroke:ink,"stroke-width":CFG.sw,"stroke-linejoin":'round'},gStock);
+const foilOut=el('path',{d:foilFill.getAttribute('d'),fill:'none',stroke:ink,"stroke-width":CFG.sw,"stroke-linejoin":'round'},gFoil);
+// cut line
+const cut=el('path',{d:`M${X1},${YM} L${XH},${YM} L${XH},${Y1}`,fill:'none',stroke:ink,"stroke-width":CFG.sw,"stroke-dasharray":'1 0',pathLength:1},g);
+// notches: [x, width]
+const N=[[190,38],[245,38],[292,22],[325,12],[350,12],[375,12],[402,6],[420,6],[438,6]];
+const notches=N.map(([x,w])=>{
+  const d=Math.max(9,w*.55);
+  const top=el('path',{d:`M${x-w/2},${Y0} L${x},${Y0+d} L${x+w/2},${Y0} Z`,fill:'#F9F5E8',stroke:ink,"stroke-width":CFG.notchSw,"stroke-linejoin":'round'},gStock);
+  const bot=el('path',{d:`M${x-w/2},${Y1} L${x},${Y1-d} L${x+w/2},${Y1} Z`,fill:'#F9F5E8',stroke:ink,"stroke-width":CFG.notchSw,"stroke-linejoin":'round'},gFoil);
+  return {top,bot,x,w,d};
+});
+// leader lines
+const leadN=el('path',{d:`M190,${Y0-8} L190,${Y0-58} L210,${Y0-78}`,fill:'none',stroke:ink,"stroke-width":CFG.sw*.5,pathLength:1});
+const leadS=el('path',{d:`M276,${Y0-50} L276,${Y0-120}`,fill:'none',stroke:ink,"stroke-width":CFG.sw*.5,pathLength:1});
+const leadF=el('path',{d:`M276,${Y1+70} L276,${Y1+140}`,fill:'none',stroke:ink,"stroke-width":CFG.sw*.5,pathLength:1});
+
+// labels
+const L={n:document.getElementById('lNotch'),s:document.getElementById('lStock'),f:document.getElementById('lFoil')};
+L.n.innerHTML=`<b style="font-size:${CFG.lblCaps}px">NOTCHES</b><br><span style="font-size:${CFG.lbl}px">bigger cut = bigger sum</span>`;
+L.s.innerHTML=`<b style="font-size:${CFG.lblCaps}px">THE STOCK</b><br><span style="font-size:${CFG.lbl}px">kept by the payer</span>`;
+L.f.innerHTML=`<b style="font-size:${CFG.lblCaps}px">THE FOIL</b><br><span style="font-size:${CFG.lbl}px">kept by the Exchequer</span>`;
+Object.assign(L.n.style,{left:'215px',top:(Y0-128)+'px'});
+Object.assign(L.s.style,{left:'288px',top:(Y0-175)+'px'});
+Object.assign(L.f.style,{left:'288px',top:(Y1+92)+'px'});
+
+// cover question
+const Qwords='How did a pile of old wooden sticks burn down Parliament?'.split(' ');
+const qEl=document.getElementById('q');
+qEl.innerHTML=Qwords.map(w=>`<span>${w}</span>`).join(' ');
+const qSpans=[...qEl.querySelectorAll('span')];
+
+const CAPS=[
+  [0.4,3.2,'How did a pile of old wooden sticks burn down Parliament?','oncover'],
+  [3.9,6.4,'For centuries, England’s Exchequer kept its accounts on sticks.','onpage'],
+  [6.4,9.0,'Notches cut across the stick recorded the sum.','onpage'],
+  [9.0,12.0,'Then it was split in two. Each side kept a half.','onpage'],
+];
+
+function reveal(elm,p){ // handwriting-ish reveal or fade
+  if(CFG.draw){ elm.style.clipPath=`inset(-20px ${100-p*100}% -20px -20px)`; elm.style.opacity=p>0?1:0; }
+  else { elm.style.opacity=p; elm.style.clipPath='none'; }
+}
+function stroke(path,p){ // draw-on or fade
+  if(CFG.draw){ path.setAttribute('stroke-dasharray','1 1'); path.setAttribute('stroke-dashoffset',1-p); path.style.opacity=p>0?1:0; }
+  else { path.removeAttribute('stroke-dasharray'); path.style.opacity=p; }
+}
+
+window.render=function(t){
+  // cover
+  const cover=document.getElementById('cover');
+  const out=P(t,3.0,3.7);
+  if(CFG.draw){ // page-turn wipe: cover slides off to the left
+    cover.style.transform=`translateX(${-ease(out)*540}px)`; cover.style.opacity=1;
+    cover.style.boxShadow=out>0&&out<1?'20px 0 40px #0006':'none';
+  } else { cover.style.opacity=1-ease(out); cover.style.transform='none'; }
+  document.getElementById('kicker').style.opacity=P(t,0.1,0.6);
+  qSpans.forEach((s,i)=>{
+    const p = CFG.draw ? ease(P(t,0.35+i*0.12,0.65+i*0.12)) : ease(P(t,0.3,1.0));
+    s.style.opacity=p; s.style.transform=CFG.draw?`translateY(${(1-p)*14}px)`:'none';
+  });
+  const ql=document.getElementById('qline');
+  if(CFG.draw){ql.setAttribute('stroke-dasharray','1 1');ql.setAttribute('stroke-dashoffset',1-ease(P(t,1.8,2.6)));}
+  else {ql.style.opacity=P(t,1.0,1.5);}
+
+  // page
+  reveal(document.getElementById('figtitle'), ease(P(t,3.6,4.3)));
+  const pOut=ease(P(t,3.9,5.4));
+  // fills appear once outline mostly drawn
+  const fillP=CFG.draw?P(t,5.0,5.6):pOut;
+  stockFill.style.opacity=fillP; foilFill.style.opacity=fillP;
+  grains.forEach((gr,i)=>stroke(gr, ease(P(t,5.2+i*.12,5.9+i*.12))));
+  const splitP=ease(P(t,9.9,10.9));
+  stroke(outline,pOut); outline.style.display=splitP>0?'none':'';
+  stockOut.style.opacity=splitP>0?1:0; foilOut.style.opacity=splitP>0?1:0;
+  // notches
+  notches.forEach((n,i)=>{
+    const p=ease(P(t,6.5+i*.18,6.8+i*.18));
+    if(CFG.draw){ // carve: grows from the edge
+      n.top.setAttribute('transform',`translate(${n.x},${Y0}) scale(${p},${p}) translate(${-n.x},${-Y0})`);
+      n.bot.setAttribute('transform',`translate(${n.x},${Y1}) scale(${p},${p}) translate(${-n.x},${-Y1})`);
+      n.top.style.opacity=n.bot.style.opacity=p>0?1:0;
+    } else { n.top.style.opacity=n.bot.style.opacity=p; }
+  });
+  stroke(leadN, ease(P(t,7.6,8.0))); reveal(L.n, ease(P(t,7.9,8.6)));
+  // cut line (the saw/knife) then split
+  stroke(cut, ease(P(t,9.1,9.9))); cut.style.display=splitP>0?'none':'';
+  gStock.setAttribute('transform',`translate(0,${-splitP*40})`);
+  gFoil.setAttribute('transform',`translate(0,${splitP*60})`);
+  stroke(leadS, ease(P(t,10.9,11.2))); reveal(L.s, ease(P(t,11.0,11.6)));
+  stroke(leadF, ease(P(t,11.1,11.4))); reveal(L.f, ease(P(t,11.2,11.8)));
+  const nOut=1-P(t,9.4,9.9); L.n.style.opacity=Math.min(parseFloat(L.n.style.opacity||1),nOut); leadN.style.opacity=Math.min(parseFloat(leadN.style.opacity||1),nOut);
+  // captions
+  const cap=document.getElementById('cap');
+  if(!CFG.caps){cap.style.display='none';}
+  else{
+    const c=CAPS.find(([a,b])=>t>=a&&t<b);
+    if(c && !(c[3]==='oncover' && false)){
+      cap.style.display='';
+      cap.textContent=c[2]; cap.className=c[3];
+      cap.style.opacity=Math.min(P(t,c[0],c[0]+.2), 1-P(t,c[1]-.15,c[1]));
+      if(c[3]==='oncover') cap.style.opacity = 0; // the question itself is on screen; no duplicate caption
+    } else cap.style.display='none';
+  }
+};
+window.render(0);
+</script></body></html>
