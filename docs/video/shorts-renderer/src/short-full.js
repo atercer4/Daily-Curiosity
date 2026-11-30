@@ -410,12 +410,55 @@ var SHORT = (function () {
     label(ctx, 300, 562, 'IN PERFORMANCE', 'reveals the skills', EP(t, b10.a + 2.6, b10.a + 3.4), 200);
   }
 
+
+  // The card's page on the site, on the end card. Shorts descriptions can't hold tappable links,
+  // so the address on screen is how a viewer finds this exact card.
+  var SITE = 'atercer4.github.io/Daily-Curiosity';
+  function cardLink(id) { return { host: SITE, path: '/cards/' + id }; }
+  function endLink(ctx, t, t0, id, C) {
+    if (t < t0) return;
+    var k = cardLink(id), X = 48, MAXW = 444;
+    var fk = { font: '600 15px "Source Sans 3"', ls: 2.7 };
+    var fit = function (size) {
+      var f;
+      for (var s = size; s >= 16; s -= 1) {
+        f = { font: '600 ' + s + 'px "Source Sans 3"', ls: 0 };
+        ctx.font = f.font; ctx.letterSpacing = '0px';
+        if (ctx.measureText(k.host).width <= MAXW && ctx.measureText(k.path).width <= MAXW) break;
+      }
+      return f;
+    };
+    var fh = fit(25), fp = { font: fh.font.replace(/(\d+)px/, function (m, n) { return Math.round(n * 1.2) + 'px'; }), ls: 0 };
+    ctx.font = fp.font; if (ctx.measureText(k.path).width > MAXW) fp = fh;
+    var put = function (f, text, y, p, col) {
+      if (p <= 0) return;
+      ctx.font = f.font; ctx.letterSpacing = f.ls + 'px';
+      var w = ctx.measureText(text).width;
+      ctx.save(); ctx.beginPath(); ctx.rect(X - 20, y - 60, (w + 20) * p + 20, 84); ctx.clip();
+      ctx.fillStyle = col; ctx.fillText(text, X, y); ctx.restore();
+      return w;
+    };
+    // gold hairline draws on, kicker fades in, host then path write in, gold underline carves under the path
+    var r = EP(t, t0, t0 + 0.4);
+    ctx.save(); ctx.globalAlpha = 0.55; ctx.strokeStyle = C.cgold; ctx.lineWidth = 1.4; ctx.lineCap = 'butt';
+    ctx.beginPath(); ctx.moveTo(X, 650); ctx.lineTo(X + MAXW * r, 650); ctx.stroke(); ctx.restore();
+    var a = P(t, t0 + 0.05, t0 + 0.4);
+    if (a > 0) { ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = C.cgold; ctx.font = fk.font; ctx.letterSpacing = fk.ls + 'px'; ctx.fillText('READ THE FULL CARD', X, 688); ctx.restore(); }
+    ctx.save(); ctx.globalAlpha = 0.8; put(fh, k.host, 730, EP(t, t0 + 0.1, t0 + 0.55), C.ivory); ctx.restore();
+    var wp = put(fp, k.path, 772, EP(t, t0 + 0.25, t0 + 0.75), C.ivory);
+    if (wp) {
+      var u = EP(t, t0 + 0.7, t0 + 1.1);
+      if (u > 0) { ctx.save(); ctx.strokeStyle = C.cgold; ctx.lineWidth = 3; ctx.lineCap = 'butt'; ctx.beginPath(); ctx.moveTo(X, 784); ctx.lineTo(X + wp * u, 784); ctx.stroke(); ctx.restore(); }
+    }
+    ctx.letterSpacing = '0px';
+  }
   function endCard(ctx, S, t) {
     ST(ctx, S);
     ctx.save(); ctx.translate(270, 336); ctx.scale(1, 768 / 648);
     var g = ctx.createRadialGradient(0, 0, 0, 0, 0, 648); g.addColorStop(0, C.cov1); g.addColorStop(1, C.cov2);
     ctx.fillStyle = g; ctx.fillRect(-1200, -1200, 2400, 2400); ctx.restore();
     var t0 = TL.turns.end + 0.5;
+    endLink(ctx, t, t0, CARD.id, C);
     var a = P(t, t0, t0 + 0.4);
     if (a > 0) { ctx.globalAlpha = a; ctx.fillStyle = C.cgold; use(ctx, F.kicker); ctx.fillText('SOURCES', 48, 300); }
     ctx.globalAlpha = 1;
