@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daily Curiosity Shorts renderer</title>
+<style>
+/* VOICE: a quiet studio tool for making one episode's silent animatic, calm and exact.
+   IDEA: the light table: pick an approved card, choose the sentences, watch the Short, save the file.
+   PICTURE: the live 9:16 Short, drawn by the same code that makes the file.
+   COLOUR and TYPE: dark walnut ground, ivory text, one gold accent; Playfair Display + Source Sans 3.
+   LAYOUT: preview left (sticky), controls right; stacked below 860px. */
+@font-face{font-family:"Playfair Display";font-weight:400;font-style:italic;src:url(data:font/woff2;base64,__PF400I__) format("woff2")}
+@font-face{font-family:"Playfair Display";font-weight:700;font-style:normal;src:url(data:font/woff2;base64,__PF700__) format("woff2")}
+@font-face{font-family:"Source Sans 3";font-weight:400;font-style:normal;src:url(data:font/woff2;base64,__SS400__) format("woff2")}
+@font-face{font-family:"Source Sans 3";font-weight:600;font-style:normal;src:url(data:font/woff2;base64,__SS600__) format("woff2")}
+:root{color-scheme:dark;--bg:#1A1513;--panel:#28201C;--line:#46372F;--ink:#F6F0E2;--muted:#CBBDB5;--gold:#E2B867;--bad:#F08A7E;--warn:#F0C27E}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(90% 70% at 30% 20%,#32241E,var(--bg));background-attachment:fixed;color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(20px,4vw,48px) max(4vw,16px)}
+h1{font:700 clamp(30px,4.2vw,44px)/1.05 "Playfair Display",Georgia,serif;margin:0 0 6px;text-wrap:balance}
+h2,legend.h{font:700 20px/1.2 "Playfair Display",Georgia,serif;margin:0 0 10px;padding:0;color:var(--ink)}
+.sub{color:var(--muted);margin:0 0 28px;max-width:72ch}
+.grid{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:clamp(20px,4vw,44px);align-items:start}
+.left{position:sticky;top:20px}
+.stage{position:relative;height:min(78vh,760px);aspect-ratio:9/16;border-radius:14px;overflow:hidden;box-shadow:0 30px 60px #0008,0 0 0 1px #ffffff14}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.under{margin-top:12px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+.panel+.panel{margin-top:18px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+button{font:600 16px "Source Sans 3",system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:#3A2D26;color:var(--ink);cursor:pointer}
+button.primary{background:var(--gold);border-color:var(--gold);color:#2B1A16}
+button.small{min-height:40px;padding:0 14px;font-size:15px}
+button:disabled{opacity:.45;cursor:default}
+:is(button,input,select,textarea,summary):focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+label{color:var(--muted);font-size:15px}
+select,input[type=text],textarea{font:16px "Source Sans 3",system-ui,sans-serif;color:var(--ink);background:#1F1916;border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;min-height:44px}
+textarea{min-height:140px;font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;resize:vertical}
+input[type=range]{width:100%;accent-color:var(--gold);min-height:44px}
+.time{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--muted)}
+.bar{height:8px;border-radius:4px;background:#ffffff14;overflow:hidden;margin:14px 0 8px}
+.bar i{display:block;height:100%;width:0;background:var(--gold)}
+#status{margin:0;min-height:1.55em}
+.bad{color:var(--bad)!important}.warn{color:var(--warn)!important}.ok{color:#BFD8A8!important}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;margin:18px 0 0}
+dt{color:var(--muted)}dd{margin:0;font-variant-numeric:tabular-nums;text-align:right;overflow-wrap:anywhere}
+video{display:block;width:100%;max-width:240px;aspect-ratio:9/16;border-radius:10px;background:#000;margin-top:16px}
+.note{color:var(--muted);font-size:15px;margin:12px 0 0}
+hr{border:0;border-top:1px solid var(--line);margin:20px 0}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+ol.script{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+ol.script li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:10px;font-size:15px}
+ol.script .t{color:var(--gold);font-variant-numeric:tabular-nums;white-space:nowrap}
+[hidden]{display:none!important}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+.opts{display:grid;gap:10px}
+label.opt{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:10px;cursor:pointer;color:var(--muted);min-height:44px}
+label.opt b{color:var(--ink);font-weight:600}
+label.opt:has(input:checked){border-color:var(--gold);background:#3A2D26}
+label.opt input{accent-color:var(--gold);width:20px;height:20px;margin:2px 0 0;flex:none}
+label.opt:has(input:focus-visible){outline:3px solid var(--gold);outline-offset:2px}
+.sec{margin:16px 0 0}
+.sec h3{font:600 13px "Source Sans 3",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:0 0 6px}
+label.sent{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:start;padding:8px 0;border-top:1px solid #ffffff0d;color:var(--ink);cursor:pointer}
+label.sent input{accent-color:var(--gold);width:18px;height:18px;margin:3px 0 0}
+label.sent .w{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+label.sent:has(input:not(:checked)) span:not(.w){color:var(--muted);text-decoration:line-through;text-decoration-color:#ffffff40}
+.fig{display:grid;gap:8px;padding:14px 0;border-top:1px solid #ffffff0d}
+.fig:first-child{border-top:0;padding-top:0}
+.fig .hd{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.fig .hd b{font-weight:600}
+ul.flags{margin:8px 0 0;padding-left:20px;display:grid;gap:6px}
+.tag{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);border:1px solid #E2B86755;border-radius:999px;padding:1px 10px}
+#cardStatus{margin:10px 0 0}
+.snd{margin:16px 0 0;padding:16px 0 0;border-top:1px solid #ffffff0d}
+.sl{display:block;color:var(--ink);font-weight:600;font-size:16px;margin:0 0 6px;padding:0}
+input[type=file]{font:15px "Source Sans 3",system-ui,sans-serif;color:var(--muted);min-height:44px;max-width:100%}
+input[type=file]::file-selector-button{font:600 15px "Source Sans 3",system-ui,sans-serif;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:#3A2D26;color:var(--ink);cursor:pointer;margin-right:12px}
+input.num{width:7em;min-height:40px;padding:6px 10px}
+label.chk{display:flex;gap:10px;align-items:center;margin-top:16px;color:var(--ink);min-height:44px;cursor:pointer}
+label.chk input{accent-color:var(--gold);width:20px;height:20px}
+.tm{display:grid;grid-template-columns:2em minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid #ffffff0d;font-size:15px}
+.tm .n{color:var(--gold);font-variant-numeric:tabular-nums}
+.tm .tx{color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tm .tx small{display:block;color:var(--muted);font-size:13px;white-space:normal}
+.tm .ct{display:flex;gap:6px;align-items:center}
+ol.renders{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px}
+ol.renders li{border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:8px}
+ol.renders li.on{border-color:var(--gold)}
+ol.renders .nm{font-weight:600;overflow-wrap:anywhere}
+ol.renders .meta{color:var(--muted);font-size:15px;font-variant-numeric:tabular-nums}
+ol.renders .msg{color:var(--muted);font-size:15px;margin:0}
+ol.renders .msg:empty{display:none}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.left{position:static}.stage{height:auto;width:min(100%,380px);margin:0 auto}}
+</style></head><body>
+<div class="wrap">
+  <h1>Daily Curiosity Shorts renderer</h1>
+  <p class="sub">Pick an approved card and this page builds its Style C Short: a silent animatic at 1080×1920, 30 fps, H.264 mp4, rendered frame by frame in this browser. Every caption is a whole sentence from the card, word for word. Anything else on screen that isn’t the card’s approved text is listed under “Needs your two-reviewer check”.</p>
+  <div class="grid">
+    <div class="left">
+      <div class="stage"><canvas id="cv" width="1080" height="1920" aria-label="Preview of the Short"></canvas></div>
+      <div class="under">
+        <div class="row" style="justify-content:space-between">
+          <button id="play" class="small ctl" type="button">Pause preview</button>
+          <span class="time" id="tlabel">0.0 s</span>
+        </div>
+        <label for="scrub" style="display:block;margin-top:6px">Scrub the preview</label>
+        <input id="scrub" class="ctl" type="range" min="0" max="74" step="0.05" value="0">
+      </div>
+    </div>
+    <div>
+      <div class="panel">
+        <h2><label for="pick" style="color:inherit;font:inherit">1. Card</label></h2>
+        <select id="pick" class="ctl"></select>
+        <p id="cardStatus" class="note" role="status"></p>
+        <details id="pasteBox" style="margin-top:8px">
+          <summary>Load a card that isn’t in the list</summary>
+          <p class="note" style="margin-top:0">For a card approved after this page was made. Paste the card’s JSON file and its Draft Hash from the Card Pipeline tab. The card loads only if its hash matches, so the text is exactly the approved version. Use it only for a card that is APPROVED with both reviewer PASSes on that hash; this page can’t read the register itself.</p>
+          <label for="pasteJson">Card JSON</label>
+          <textarea id="pasteJson" class="ctl" spellcheck="false" placeholder='{"id": "…", "category": "…", …}'></textarea>
+          <label for="pasteHash" style="display:block;margin-top:10px">Draft Hash from the register</label>
+          <input id="pasteHash" class="ctl" type="text" spellcheck="false" autocomplete="off" placeholder="64 characters">
+          <div class="row" style="margin-top:12px"><button id="pasteGo" class="small ctl" type="button">Check and load</button></div>
+          <p id="pasteNote" class="note" role="status"></p>
+        </details>
+        <fieldset id="modeBox" hidden style="margin-top:16px">
+          <legend class="h" style="font-size:17px">Figures for this card</legend>
+          <div class="opts">
+            <label class="opt"><input class="ctl" type="radio" name="mode" value="bespoke" checked> <span><b>Hand-drawn puppet scenes</b><br>The scenes drawn for this card earlier, with fixed scripts</span></label>
+            <label class="opt"><input class="ctl" type="radio" name="mode" value="tpl"> <span><b>Reusable templates</b><br>The same figures any card gets, with sentences you choose</span></label>
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="panel">
+        <fieldset>
+          <legend class="h">2. Length</legend>
+          <div class="opts">
+            <label class="opt"><input class="ctl" type="radio" name="cut" value="long" checked> <span><b id="lLong">Long cut</b><br><span id="lLongD">60 to 75 seconds, the full card</span></span></label>
+            <label class="opt"><input class="ctl" type="radio" name="cut" value="short"> <span><b id="lShort">Short cut</b><br><span id="lShortD">30 to 45 seconds, the hook and core</span></span></label>
+          </div>
+        </fieldset>
+        <details id="sentBox" style="margin-top:14px">
+          <summary>Choose the sentences</summary>
+          <p class="note" id="estLine" style="margin-top:0"></p>
+          <div id="sents"></div>
+          <div class="row" style="margin-top:12px"><button id="resetSel" class="small ctl" type="button">Back to the default for this length</button></div>
+        </details>
+        <details id="figBox" style="margin-top:6px">
+          <summary>Figures and their titles</summary>
+          <p class="note" style="margin-top:0">One figure per paragraph. Where a card has drawn scenes, its figures start on them; you can switch any figure back to a template. A typed title is new framing text, so it joins the check list below.</p>
+          <div id="figs"></div>
+        </details>
+        <details id="timeBox" style="margin-top:6px">
+          <summary>Time the captions to a voiceover</summary>
+          <p class="note" style="margin-top:0">Play the preview with your voiceover, pause where a sentence starts, then press Now on that caption. You can also type a start in seconds. Captions you don’t set follow on at reading speed, and each caption stays up until the next one starts.</p>
+          <div id="times"></div>
+          <p class="note warn" id="timeWarn" hidden></p>
+          <div class="row" style="margin-top:12px"><button id="clearTimes" class="small ctl" type="button">Clear all caption times</button></div>
+        </details>
+        <p class="note" id="bespokeNote" hidden>These scenes keep the script and timing they were drawn for, so the sentences, figure titles and caption times can’t be changed here. Sound still works. Switch to reusable templates to choose sentences or time captions to a voiceover.</p>
+      </div>
+
+      <div class="panel" id="soundPanel">
+        <h2>3. Sound</h2>
+        <p class="note" style="margin-top:0">Optional. With no voiceover and no music the Short is silent, as before. Files you choose stay in this browser; nothing is uploaded.</p>
+        <div class="snd">
+          <label for="vFile" class="sl">Voiceover file (mp3, wav or m4a)</label>
+          <input id="vFile" class="ctl" type="file" accept="audio/*,.mp3,.wav,.m4a">
+          <p class="note" id="vInfo">No voiceover.</p>
+          <div id="vCtl" hidden>
+            <label for="vVol" class="sl">Voice volume: <span id="vVolL">100%</span></label>
+            <input id="vVol" class="ctl" type="range" min="0" max="150" step="5" value="100">
+            <div class="row"><label for="vStart" class="sl" style="margin:0">Voice starts at</label><input id="vStart" class="ctl num" type="number" min="0" max="600" step="0.1" value="0"><span class="note" style="margin:0">seconds</span></div>
+            <div class="row" style="margin-top:10px"><button id="vClear" class="small ctl" type="button">Remove the voiceover</button></div>
+          </div>
+        </div>
+        <fieldset class="snd">
+          <legend class="sl">Music</legend>
+          <div class="opts">
+            <label class="opt"><input class="ctl" type="radio" name="music" value="none" checked> <span><b>No music</b></span></label>
+            <label class="opt"><input class="ctl" type="radio" name="music" value="gen"> <span><b>Generated ambient</b><br>Soft pads that change at each page turn, made in this page</span></label>
+            <label class="opt"><input class="ctl" type="radio" name="music" value="file"> <span><b>My music file</b><br>Played from the start, trimmed and faded out at the end</span></label>
+          </div>
+          <div id="mFileBox" hidden style="margin-top:12px">
+            <label for="mFile" class="sl">Music file (mp3, wav or m4a)</label>
+            <input id="mFile" class="ctl" type="file" accept="audio/*,.mp3,.wav,.m4a">
+            <p class="note" id="mInfo">No music file chosen.</p>
+          </div>
+          <div id="mVolBox" hidden style="margin-top:12px">
+            <label for="mVol" class="sl">Music volume: <span id="mVolL">35%</span></label>
+            <input id="mVol" class="ctl" type="range" min="0" max="100" step="5" value="35">
+          </div>
+        </fieldset>
+        <label class="chk"><input id="pSound" class="ctl" type="checkbox" checked> Play the sound with the preview</label>
+        <p class="note" id="sndSum"></p>
+      </div>
+
+      <div class="panel">
+        <h2>4. Render and save</h2>
+        <div class="row">
+          <button id="render" class="primary ctl" type="button" disabled>Render the Short</button>
+          <button id="stills" class="ctl" type="button" disabled>Make the stills zip</button>
+        </div>
+        <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+        <p id="status" role="status" aria-live="polite">Loading fonts…</p>
+        <p class="note" id="stillNote"></p>
+        <p class="note">This page doesn’t touch Drive or the register. Move the saved files into your Drive folder yourself.</p>
+      </div>
+
+      <div class="panel">
+        <h2>Renders</h2>
+        <p class="note" style="margin-top:0">Every Short you render stays in this list while the page is open, even when you change the card or the settings. The list clears when you reload or close the page, so save each one you want to keep. Each file is held in memory, so remove ones you’ve saved if the page gets slow.</p>
+        <p class="note" id="rEmpty">Nothing rendered yet.</p>
+        <ol class="renders" id="renders"></ol>
+        <video id="vid" controls muted playsinline hidden></video>
+        <p class="note" id="vidNote" hidden></p>
+      </div>
+
+      <div class="panel">
+        <h2>Needs your two-reviewer check</h2>
+        <p class="note" style="margin-top:0">Captions, the cover question and the sources are the card’s approved text. These aren’t:</p>
+        <ul class="flags" id="flags"></ul>
+      </div>
+
+      <div class="panel">
+        <details>
+          <summary>Script and timing</summary>
+          <p class="note" id="scriptMeta"></p>
+          <ol class="script" id="script"></ol>
+        </details>
+      </div>
+    </div>
+  </div>
+</div>
+<script type="application/json" id="lib">__LIB__</script>
+<script>
+__MUXER__
+</script>
+<script>
+__SCENE__
+</script>
+<script>
+__AUDIO__
+</script>
+<script>
+{
+  const $ = (id) => document.getElementById(id);
+  const W = 1080, H = 1920, FPS = 30, S = 2;
+  const E = DCENGINE;
+  const NOENC = 'This browser can’t encode H.264 video with WebCodecs, so it can’t make the mp4. The stills still work. Open this page in a current Chrome or Edge on a computer to render.';
+  const RANGE = { long: [60, 75], short: [30, 45] };
+  const CATS = ['Science & Nature', 'Engineering & Technology', 'History & Society', 'Arts & Culture'];
+  const BESPOKE = { 'shadow-puppetry': { long: SHORT_LONG, short: SHORT_SHORT } };
+  const LIB = JSON.parse($('lib').textContent);
+  const cv = $('cv'), ctx = cv.getContext('2d', { alpha: false });
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let entries = LIB.map((x) => ({ card: x.card, hash: x.hash, from: 'list', checked: null }));
+  let cur = null, mode = 'tpl', cut = 'long', M = null, DUR = 0, N = 0, NAME = '';
+  const sel = new Map(), figs = new Map(), titles = new Map();
+  let ready = false, grain = null, playing = !reduce, t = 0, last = 0, busy = false;
+  let cfg = null, downloads = null, stillsZip = null, STILLS = [];
+  const renders = []; let shown = null, rseq = 0;
+  const pins = new Map();               // card|cut -> { beatId: start seconds }
+  const AU = { voice: null, vGain: 1, vStart: 0, music: 'none', mfile: null, mGain: 0.35 };
+  const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+  let mixCache = { key: null, p: null }, ambCache = { key: null, p: null };
+  let actx = null, src = null, sndT0 = 0, sndOff = 0, sndTok = 0;
+
+  const status = (s, cls) => { $('status').textContent = s; $('status').className = cls || ''; };
+  const show = () => { if (!M) return; M.draw(ctx, t, S, grain); $('tlabel').textContent = t.toFixed(1) + ' s / ' + DUR.toFixed(1) + ' s'; $('scrub').value = t.toFixed(2); };
+  const setPlay = (p) => { playing = p; $('play').textContent = p ? 'Pause preview' : 'Play preview'; last = 0; if (p) startSound(); else stopSound(); };
+  const mmss = (s) => Math.floor(s / 60) + ':' + (s % 60).toFixed(1).padStart(4, '0');
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+  const key = () => cur.card.id + '|' + cut;
+
+  async function sha256(s) {
+    if (!(window.crypto && crypto.subtle)) return null;
+    const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+    return Array.from(new Uint8Array(d)).map((b) => b.toString(16).padStart(2, '0')).join('');
+  }
+  const cardHash = (card) => sha256(E.canonical(card));
+
+  // ---- card list ---------------------------------------------------------------
+  function fillPick() {
+    const p = $('pick'); p.replaceChildren();
+    const groups = {};
+    entries.forEach((en, i) => { const c = en.card.category || 'Other'; (groups[c] = groups[c] || []).push(i); });
+    const order = CATS.filter((c) => groups[c]).concat(Object.keys(groups).filter((c) => CATS.indexOf(c) < 0));
+    order.forEach((c) => {
+      const g = document.createElement('optgroup'); g.label = c;
+      groups[c].sort((a, b) => String(entries[a].card.title).localeCompare(String(entries[b].card.title)));
+      groups[c].forEach((i) => { const o = el('option', '', (entries[i].from === 'paste' ? 'Pasted: ' : '') + entries[i].card.title + ' · ' + entries[i].card.id); o.value = i; g.append(o); });
+      p.append(g);
+    });
+  }
+
+  async function chooseCard(i) {
+    cur = entries[i];
+    const bes = BESPOKE[cur.card.id];
+    $('modeBox').hidden = !bes;
+    mode = bes ? (document.querySelector('input[name=mode]:checked') || { value: 'bespoke' }).value : 'tpl';
+    $('cardStatus').className = 'note'; $('cardStatus').textContent = 'Checking the card text against its register hash…';
+    rebuild(true);
+    if (cur.checked === null) {
+      const h = await cardHash(cur.card).catch(() => null);
+      cur.checked = h === null ? 'unknown' : (h === cur.hash ? 'ok' : 'bad');
+    }
+    if (entries[i] !== cur) return;
+    const short = cur.hash.slice(0, 12);
+    const src = cur.from === 'paste' ? 'pasted on this page' : 'APPROVED with both reviewer PASSes in the register on 29 Nov 2026';
+    if (cur.checked === 'ok') { $('cardStatus').className = 'note ok'; $('cardStatus').textContent = cur.card.category + '. ' + src.charAt(0).toUpperCase() + src.slice(1) + '. The text matches Draft Hash ' + short + '…'; }
+    else if (cur.checked === 'bad') { $('cardStatus').className = 'note bad'; $('cardStatus').textContent = 'This card’s text doesn’t match its register hash ' + short + '…, so it won’t render. Reload the page.'; }
+    else { $('cardStatus').className = 'note warn'; $('cardStatus').textContent = 'This browser couldn’t check the card’s hash (' + short + '…). It was checked when the page was made.'; }
+    updateButtons();
+  }
+
+  async function pasteLoad() {
+    const n = $('pasteNote'); n.className = 'note'; n.textContent = '';
+    let card;
+    try { card = JSON.parse($('pasteJson').value); } catch (e) { n.className = 'note bad'; n.textContent = 'That isn’t valid JSON: ' + e.message; return; }
+    if (!card || typeof card !== 'object' || Array.isArray(card) || !card.id || !card.question || !card.hook) { n.className = 'note bad'; n.textContent = 'That doesn’t look like a card file. It needs at least an id, a question and a hook.'; return; }
+    const want = $('pasteHash').value.trim().toLowerCase();
+    if (!/^[0-9a-f]{64}$/.test(want)) { n.className = 'note bad'; n.textContent = 'The Draft Hash should be 64 letters and digits, copied from the Card Pipeline tab.'; return; }
+    const got = await cardHash(card).catch(() => null);
+    if (got === null) { n.className = 'note bad'; n.textContent = 'This browser can’t compute the hash, so the card can’t be checked here.'; return; }
+    if (got !== want) { n.className = 'note bad'; n.textContent = 'Not loaded. This text hashes to ' + got.slice(0, 12) + '…, not ' + want.slice(0, 12) + '…, so it isn’t the approved version. Check you copied the whole file and the hash from the same row.'; return; }
+    const existing = entries.findIndex((en) => en.card.id === card.id && en.hash === got);
+    let i = existing;
+    if (i < 0) { entries.push({ card, hash: got, from: 'paste', checked: 'ok' }); i = entries.length - 1; fillPick(); }
+    $('pick').value = String(i);
+    n.className = 'note ok'; n.textContent = 'Hash matches. Loaded “' + card.title + '”.';
+    await chooseCard(i);
+  }
+
+  // ---- build the Short from the current choices ---------------------------------
+  function rebuild(resetT) {
+    if (!cur) return;
+    const bes = BESPOKE[cur.card.id];
+    if (mode === 'bespoke' && bes) M = bes[cut];
+    else {
+      const k = key();
+      if (!sel.has(k)) sel.set(k, E.defaults(cur.card, cut));
+      M = E.build(cur.card, { cut, select: sel.get(k), figs: figs.get(cur.card.id) || {}, titles: titles.get(cur.card.id) || {}, starts: pins.get(k) || {}, minDuration: voiceEnd() });
+    }
+    M.layout(ctx);
+    DUR = M.TL.duration; N = Math.round(DUR * FPS);
+    NAME = M.CARD.id + '-short-' + Math.round(DUR) + 's' + (mode === 'bespoke' && bes ? '-puppets' : '') + '.mp4';
+    const bt = M.TL.beats;
+    if (mode === 'bespoke' && bes) {
+      STILLS = cut === 'long'
+        ? [2.9, bt[2].b - 0.5, bt[4].b - 0.5, bt[6].b - 0.5, bt[10].b - 0.5, DUR - 0.5]
+        : [2.9, bt[1].a + 1.0, bt[2].b - 0.5, bt[3].b - 0.5, bt[4].b - 0.5, DUR - 0.5];
+    } else {
+      let pg = M.pages.map((p) => p.b - 0.5);
+      if (pg.length > 4) pg = [0, 1, 2, 3].map((j) => pg[Math.round(j * (pg.length - 1) / 3)]);
+      STILLS = [2.9].concat(pg, [DUR - 0.5]);
+    }
+    if (resetT) t = 0;
+    t = Math.min(t, DUR - 0.05);
+    stillsZip = null;
+    $('stillNote').textContent = '';
+    $('stills').textContent = 'Make the stills zip (' + STILLS.length + ')'; $('bar').style.width = '0';
+    $('render').textContent = 'Render the ' + Math.round(DUR) + '-second Short';
+    $('scrub').max = Math.max(0, DUR - 0.05).toFixed(2);
+    drawLengths(); drawSentences(); drawFigs(); drawTimes(); drawFlags(); drawScript(); drawSound();
+    stopSound(); if (playing) startSound();
+    updateButtons();
+    if (ready) show();
+  }
+
+  function drawLengths() {
+    const bes = BESPOKE[cur.card.id];
+    ['long', 'short'].forEach((c) => {
+      let d;
+      if (mode === 'bespoke' && bes) d = bes[c].TL.duration;
+      else { const k = cur.card.id + '|' + c; const s = sel.get(k) || E.defaults(cur.card, c); d = E.build(cur.card, { cut: c, select: s, starts: pins.get(k) || {}, minDuration: voiceEnd() }).TL.duration; }
+      $(c === 'long' ? 'lLong' : 'lShort').textContent = (c === 'long' ? 'Long cut, ' : 'Short cut, ') + Math.round(d) + ' seconds';
+      $(c === 'long' ? 'lLongD' : 'lShortD').textContent = mode === 'bespoke' && bes
+        ? (c === 'long' ? 'Three puppet figures: the screen, the boundary, the craft' : 'The hook and the first puppet figure only')
+        : 'Aims for ' + RANGE[c][0] + ' to ' + RANGE[c][1] + ' seconds, ' + (c === 'long' ? 'reading the card from the hook on' : 'the hook and core paragraphs');
+    });
+  }
+
+  function drawSentences() {
+    const bes = BESPOKE[cur.card.id] && mode === 'bespoke';
+    $('sentBox').hidden = bes; $('figBox').hidden = bes; $('timeBox').hidden = bes; $('bespokeNote').hidden = !bes;
+    if (bes) return;
+    const U = E.units(cur.card), s = sel.get(key()), box = $('sents');
+    box.replaceChildren();
+    let sec = null, wrap = null;
+    U.list.forEach((u) => {
+      if (u.sec !== sec) { sec = u.sec; wrap = el('div', 'sec'); wrap.append(el('h3', '', u.label)); box.append(wrap); }
+      const lab = el('label', 'sent');
+      const cb = el('input', 'ctl'); cb.type = 'checkbox'; cb.checked = s.indexOf(u.id) >= 0; cb.dataset.id = u.id;
+      cb.addEventListener('change', () => {
+        const cur2 = sel.get(key()).filter((x) => x !== u.id);
+        if (cb.checked) cur2.push(u.id);
+        sel.set(key(), U.list.map((x) => x.id).filter((x) => cur2.indexOf(x) >= 0));
+        rebuild(false);
+      });
+      lab.append(cb, el('span', '', u.text), el('span', 'w', u.words + ' w'));
+      wrap.append(lab);
+    });
+    const r = RANGE[cut], d = M.TL.duration, e = $('estLine');
+    e.textContent = M.TL.beats.length + ' sentences, ' + M.TL.words + ' words, about ' + d.toFixed(1) + ' s at rough timing (target ' + r[0] + ' to ' + r[1] + ' s).' +
+      (!M.TL.beats.length ? ' Pick at least one sentence.' : d > r[1] ? ' That’s over the target; untick a sentence or switch length.' : d < r[0] ? ' That’s under the target; tick another sentence if one fits.' : '');
+    e.className = 'note' + (!M.TL.beats.length || d > r[1] || d < r[0] ? ' warn' : '');
+    if (U.problems.length) e.textContent += ' ' + U.problems.join('. ') + '.';
+  }
+
+  function drawFigs() {
+    if (BESPOKE[cur.card.id] && mode === 'bespoke') return;
+    const box = $('figs'); box.replaceChildren();
+    const vk = M.visualKind;
+    M.pages.forEach((pg, i) => {
+      const d = el('div', 'fig');
+      const hd = el('div', 'hd'); hd.append(el('b', '', 'Figure ' + (i + 1)), el('span', 'time', mmss(pg.a) + ' to ' + mmss(pg.b)));
+      const sl = document.createElement('select'); sl.className = 'ctl'; sl.setAttribute('aria-label', 'Drawing for figure ' + (i + 1));
+      const opts = (pg.hasDrawn ? [['drawn', 'Drawn scene for this card']] : []).concat(vk ? [['visual', 'The card’s own ' + vk + ' visual']] : [], [['emblem', 'Category motif (decorative)'], ['phrase', 'The question’s key phrase']]);
+      opts.forEach(([v, l]) => { const o = el('option', '', l); o.value = v; sl.append(o); });
+      sl.value = pg.tpl;
+      sl.addEventListener('change', () => { const f = figs.get(cur.card.id) || {}; f[pg.key] = sl.value; figs.set(cur.card.id, f); rebuild(false); });
+      const ti = el('input', 'ctl'); ti.type = 'text'; ti.value = pg.title; ti.setAttribute('aria-label', 'Title for figure ' + (i + 1));
+      ti.addEventListener('change', () => {
+        const tt = titles.get(cur.card.id) || {};
+        const v = ti.value.trim();
+        if (!v || v === pg.defTitle) delete tt[pg.key]; else tt[pg.key] = v;
+        titles.set(cur.card.id, tt); rebuild(false);
+      });
+      d.append(hd, sl, ti);
+      box.append(d);
+    });
+  }
+
+  function drawFlags() {
+    const ul = $('flags'); ul.replaceChildren();
+    let list;
+    if (BESPOKE[cur.card.id] && mode === 'bespoke') {
+      list = ['Figure titles “Fig. 1 — An illuminated screen”, “Fig. 2 — A boundary” and “Fig. 3 — One part of the craft”, written for the puppet scenes.',
+        'Puppet labels such as “THE SCREEN · illuminated” and “RODS · moved by performers”, written for the puppet scenes.',
+        'The puppet drawings are original simplified line art, not copied from a source.'];
+    } else list = M.flags.slice();
+    list.push('Masthead “DAILY CURIOSITY / FIELD NOTES · ' + M.CARD.category + '” and the gold kicker, standard Style C framing.');
+    list.push('Timing is rough reading speed for a silent cut, before any voice.');
+    list.forEach((f) => ul.append(el('li', '', f)));
+  }
+
+  function drawScript() {
+    const bt = M.TL.beats;
+    $('scriptMeta').textContent = bt.length + ' captions, ' + M.TL.words + ' words, ' + DUR.toFixed(1) + ' s. The cover question is on screen from 0:00 and the sources close the Short.';
+    $('script').replaceChildren();
+    bt.forEach((b) => { const li = document.createElement('li'); li.append(el('span', 't', mmss(b.a)), el('span', '', b.text)); $('script').append(li); });
+  }
+
+  function updateButtons(quiet) {
+    const okCard = cur && cur.checked !== 'bad';
+    const has = M && M.TL.beats.length > 0;
+    $('render').disabled = busy || !cfg || !okCard || !has;
+    $('stills').disabled = busy || !ready || !okCard || !has;
+    if (!ready || busy || quiet) return;
+    if (!okCard) status('This card doesn’t match its register hash, so rendering is off.', 'bad');
+    else if (!has) status('Pick at least one sentence to render.', 'warn');
+    else if (cfg) status('Ready. Rendering makes ' + N.toLocaleString() + ' frames and saves ' + NAME + '.');
+    else status(NOENC, 'bad');
+  }
+
+
+  // ---- caption timing ----------------------------------------------------------------
+  function drawTimes() {
+    const box = $('times'); box.replaceChildren(); $('timeWarn').hidden = true;
+    if (BESPOKE[cur.card.id] && mode === 'bespoke') return;
+    const pm = pins.get(key()) || {};
+    let squeezed = 0;
+    M.TL.beats.forEach((b, i) => {
+      const row = el('div', 'tm');
+      const tx = el('div', 'tx'); tx.append(document.createTextNode(b.text));
+      const on = b.b - b.a, tight = on < 0.6 * b.natural;
+      if (tight) squeezed++;
+      tx.append(el('small', tight ? 'warn' : '', (b.pinned ? 'Set at ' : 'Follows on at ') + b.a.toFixed(1) + ' s, on screen ' + on.toFixed(1) + ' s' + (tight ? ', short for its ' + b.natural.toFixed(1) + ' s of reading' : '')));
+      const ct = el('div', 'ct');
+      const inp = el('input', 'ctl num'); inp.type = 'number'; inp.min = '0'; inp.max = '600'; inp.step = '0.1';
+      inp.setAttribute('aria-label', 'Start of caption ' + (i + 1) + ' in seconds');
+      if (b.pinned) inp.value = (+pm[b.id]).toFixed(1); else inp.placeholder = b.a.toFixed(1);
+      inp.addEventListener('change', () => {
+        const m = Object.assign({}, pins.get(key()) || {}), v = parseFloat(inp.value);
+        if (inp.value.trim() === '' || !isFinite(v)) delete m[b.id]; else m[b.id] = Math.max(0, Math.min(600, v));
+        pins.set(key(), m); rebuild(false);
+      });
+      const now = el('button', 'small ctl', 'Now'); now.type = 'button';
+      now.setAttribute('aria-label', 'Start caption ' + (i + 1) + ' at the preview time');
+      now.addEventListener('click', () => { const m = Object.assign({}, pins.get(key()) || {}); m[b.id] = Math.round(t * 100) / 100; pins.set(key(), m); rebuild(false); });
+      ct.append(inp, now);
+      row.append(el('span', 'n', String(i + 1)), tx, ct);
+      box.append(row);
+    });
+    if (squeezed) { $('timeWarn').hidden = false; $('timeWarn').textContent = squeezed + (squeezed === 1 ? ' caption is' : ' captions are') + ' on screen for less than about 60% of its reading time. Check the times above.'; }
+  }
+
+  // ---- sound ---------------------------------------------------------------------------
+  const hasSound = () => !!(AU.voice || AU.music === 'gen' || (AU.music === 'file' && AU.mfile));
+  const voiceEnd = () => (AU.voice ? AU.vStart + AU.voice.dur + 1.5 : undefined);
+  const soundWanted = () => !!(actx && $('pSound').checked && playing && !busy && hasSound() && OAC);
+  function soundLabel() {
+    const p = [];
+    if (AU.voice) p.push('voiceover');
+    if (AU.music === 'gen') p.push('generated ambient music'); else if (AU.music === 'file' && AU.mfile) p.push('music file');
+    return p.join(' + ');
+  }
+  function pageChanges() {
+    const bt = M.TL.beats, out = [];
+    bt.forEach((b, i) => { if (i > 0 && b.scene !== bt[i - 1].scene) out.push(Math.max(0, b.a - 0.9)); });
+    return out.concat([M.TL.end]);
+  }
+  function wake() {
+    if (!actx) { const C = window.AudioContext || window.webkitAudioContext; if (C) { try { actx = new C(); } catch (e) { actx = null; } } }
+    if (actx && actx.state === 'suspended') actx.resume().catch(() => {});
+  }
+  function ambientBuf() {
+    const ch = pageChanges(), k = JSON.stringify([DUR, ch.map((x) => +x.toFixed(2)), cur.card.category, cur.card.id]);
+    if (ambCache.key !== k) ambCache = { key: k, p: DCAUDIO.ambient(OAC, { dur: DUR, category: cur.card.category, seed: cur.card.id, changes: ch }) };
+    return ambCache.p;
+  }
+  function ensureMix() {
+    if (!hasSound() || !OAC) return Promise.resolve(null);
+    const k = JSON.stringify([DUR, cur.card.id, cut, mode, AU.voice && AU.voice.id, AU.vGain, AU.vStart, AU.music, AU.music === 'file' && AU.mfile ? AU.mfile.id : 0, AU.mGain, pageChanges().map((x) => +x.toFixed(2))]);
+    if (mixCache.key !== k) {
+      const p = (async () => {
+        let music = null;
+        if (AU.music === 'gen') music = { buffer: await ambientBuf(), gain: AU.mGain, file: false };
+        else if (AU.music === 'file' && AU.mfile) music = { buffer: AU.mfile.buffer, gain: AU.mGain, file: true };
+        return DCAUDIO.mix(OAC, { dur: DUR, voice: AU.voice ? { buffer: AU.voice.buffer, gain: AU.vGain, start: AU.vStart } : null, music });
+      })();
+      mixCache = { key: k, p };
+      p.catch(() => { if (mixCache.p === p) mixCache = { key: null, p: null }; });
+    }
+    return mixCache.p;
+  }
+  function stopSound() { sndTok++; if (src) { const n = src; src = null; try { n.stop(); } catch (e) {} try { n.disconnect(); } catch (e) {} } }
+  async function startSound() {
+    stopSound();
+    if (!soundWanted()) return;
+    const tok = ++sndTok;
+    let buf = null;
+    try { buf = await ensureMix(); } catch (e) { $('sndSum').textContent = 'The sound couldn’t be mixed: ' + (e && e.message ? e.message : String(e)); return; }
+    if (tok !== sndTok || !buf || !soundWanted()) return;
+    if (actx.state === 'suspended') { try { await actx.resume(); } catch (e) {} }
+    if (tok !== sndTok) return;
+    const n = actx.createBufferSource(); n.buffer = buf; n.connect(actx.destination);
+    const off = Math.max(0, Math.min(t, buf.duration - 0.02));
+    n.start(0, off); src = n; sndT0 = actx.currentTime; sndOff = off;
+    n.onended = () => { if (src === n) src = null; };
+  }
+  let restartT = 0;
+  function restartSoon() { clearTimeout(restartT); restartT = setTimeout(() => { if (playing) startSound(); else stopSound(); }, 250); }
+  async function decodeFile(f) {
+    const ab = await f.arrayBuffer();
+    const c = new OAC({ numberOfChannels: 2, length: 1, sampleRate: DCAUDIO.SR });
+    return await c.decodeAudioData(ab);
+  }
+  let fileSeq = 0;
+  async function pickVoice(f) {
+    if (!f) return;
+    $('vInfo').className = 'note'; $('vInfo').textContent = 'Reading ' + f.name + '…';
+    try {
+      const b = await decodeFile(f);
+      AU.voice = { id: ++fileSeq, name: f.name, buffer: b, dur: b.duration };
+      $('vInfo').textContent = f.name + ', ' + b.duration.toFixed(1) + ' s.';
+    } catch (e) { AU.voice = null; $('vFile').value = ''; $('vInfo').className = 'note bad'; $('vInfo').textContent = 'That file couldn’t be read as audio. Try an mp3, wav or m4a.'; }
+    rebuild(false);
+  }
+  async function pickMusic(f) {
+    if (!f) return;
+    $('mInfo').className = 'note'; $('mInfo').textContent = 'Reading ' + f.name + '…';
+    try {
+      const b = await decodeFile(f);
+      AU.mfile = { id: ++fileSeq, name: f.name, buffer: b, dur: b.duration };
+      $('mInfo').textContent = f.name + ', ' + b.duration.toFixed(1) + ' s.';
+    } catch (e) { AU.mfile = null; $('mFile').value = ''; $('mInfo').className = 'note bad'; $('mInfo').textContent = 'That file couldn’t be read as audio. Try an mp3, wav or m4a.'; }
+    drawSound(); restartSoon();
+  }
+  function drawSound() {
+    if (!OAC) {
+      $('sndSum').className = 'note warn'; $('sndSum').textContent = 'This browser can’t mix sound, so Shorts made here are silent. A current Chrome or Edge on a computer can.';
+      document.querySelectorAll('#soundPanel input').forEach((c) => { c.disabled = true; c.classList.remove('ctl'); });
+      return;
+    }
+    $('vCtl').hidden = !AU.voice;
+    $('mFileBox').hidden = AU.music !== 'file';
+    $('mVolBox').hidden = AU.music === 'none';
+    $('vVolL').textContent = Math.round(AU.vGain * 100) + '%';
+    $('mVolL').textContent = Math.round(AU.mGain * 100) + '%';
+    const bes = BESPOKE[cur.card.id] && mode === 'bespoke';
+    const out = []; let warn = false;
+    if (!hasSound()) out.push('This Short will be silent.');
+    else {
+      out.push('This Short will have ' + soundLabel() + '.');
+      if (AU.voice) {
+        const ve = AU.vStart + AU.voice.dur;
+        out.push('The voiceover runs from ' + AU.vStart.toFixed(1) + ' s to ' + ve.toFixed(1) + ' s.');
+        if (ve > DUR) { warn = true; out.push('The Short is ' + DUR.toFixed(1) + ' s, so the voiceover is cut off there.'); }
+        else if (!bes && voiceEnd() > M.TL.end + 0.7 + 3.3 + 0.05) out.push('The end card holds until ' + DUR.toFixed(1) + ' s so the voiceover can finish.');
+      }
+      if (AU.music === 'file' && AU.mfile && AU.mfile.dur < DUR - 0.05) out.push('Your music file is ' + AU.mfile.dur.toFixed(1) + ' s, so the last ' + (DUR - AU.mfile.dur).toFixed(1) + ' s have no music.');
+    }
+    if (AU.music === 'file' && !AU.mfile) out.push('Choose a music file, or pick another music option.');
+    $('sndSum').className = 'note' + (warn ? ' warn' : '');
+    $('sndSum').textContent = out.join(' ');
+  }
+  async function pickAudioConfig() {
+    if (typeof AudioEncoder === 'undefined' || typeof AudioData === 'undefined') return null;
+    for (const c of [{ codec: 'mp4a.40.2', sampleRate: DCAUDIO.SR, numberOfChannels: 2, bitrate: 160000 }, { codec: 'opus', sampleRate: DCAUDIO.SR, numberOfChannels: 2, bitrate: 128000 }]) {
+      try { const r = await AudioEncoder.isConfigSupported(c); if (r && r.supported) return c; } catch (e) {}
+    }
+    return null;
+  }
+
+  // ---- preview loop and setup ---------------------------------------------------------
+  function loop(now) {
+    if (playing && !busy && ready && M) {
+      if (src && actx) {
+        t = sndOff + (actx.currentTime - sndT0);
+        if (t >= DUR) { t = 0; stopSound(); startSound(); }
+      } else if (last) {
+        const nt = t + Math.min(0.1, (now - last) / 1000);
+        if (nt >= DUR) { t = 0; if (soundWanted()) startSound(); } else t = nt;
+      }
+      last = now; show();
+    }
+    requestAnimationFrame(loop);
+  }
+
+  async function pickConfig() {
+    if (typeof VideoEncoder === 'undefined' || typeof VideoFrame === 'undefined') return null;
+    for (const codec of ['avc1.640028', 'avc1.4d0028', 'avc1.42e028']) {
+      const c = { codec, width: W, height: H, bitrate: 6000000, framerate: FPS, avc: { format: 'avc' } };
+      try { const r = await VideoEncoder.isConfigSupported(c); if (r && r.supported) return c; } catch (e) {}
+    }
+    return null;
+  }
+
+  async function init() {
+    if (typeof Mp4Muxer === 'undefined' || typeof DCENGINE === 'undefined') { status('The page did not load completely. Reload it and try again.', 'bad'); return; }
+    const fonts = ['italic 400 44px "Playfair Display"', '700 18px "Playfair Display"', '600 27px "Source Sans 3"', '400 16px "Source Sans 3"'];
+    try { await Promise.all(fonts.map((f) => document.fonts.load(f, 'Hg'))); } catch (e) {}
+    const missing = fonts.filter((f) => !document.fonts.check(f, 'Hg'));
+    status('Building the paper grain…');
+    await new Promise((r) => setTimeout(r, 30));
+    const g = document.createElement('canvas'); g.width = W; g.height = H;
+    const gx = g.getContext('2d'); const img = gx.createImageData(W, H);
+    img.data.set(DC_GRAIN(W, H, 2)); gx.putImageData(img, 0, 0); grain = g;
+    if (M) M.layout(ctx);
+    ready = true; show();
+    requestAnimationFrame(loop);
+    if (missing.length) { status('The fonts did not load, so the text would not match. Reload the page and try again.', 'bad'); return; }
+    cfg = await pickConfig();
+    updateButtons();
+    if (!cfg) status(NOENC, 'bad');
+  }
+
+  function lockUi(on) { busy = on; document.querySelectorAll('.ctl').forEach((c) => { c.disabled = on; }); if (!on) updateButtons(true); drawRenders(); }
+
+  async function render() {
+    stopSound();
+    lockUi(true);
+    const started = performance.now(), thisDur = DUR, thisSound = hasSound() ? soundLabel() : '';
+    const thisName = uniqueName(NAME), thisTitle = String(cur.card.title || cur.card.id), thisN = N;
+    const thisLen = (cut === 'long' ? 'Long cut' : 'Short cut') + (mode === 'bespoke' && BESPOKE[cur.card.id] ? ', puppet scenes' : '');
+    let fail = null;
+    try {
+      let abuf = null, acfg = null;
+      if (thisSound) {
+        status('Mixing the sound…');
+        abuf = await ensureMix();
+        if (abuf) {
+          acfg = await pickAudioConfig();
+          if (!acfg) throw new Error('this browser can’t encode audio. Turn the voiceover and music off to make a silent Short, or use a current Chrome or Edge on a computer.');
+        }
+      }
+      const target = new Mp4Muxer.ArrayBufferTarget();
+      const mopts = { target, video: { codec: 'avc', width: W, height: H, frameRate: FPS }, fastStart: 'in-memory', firstTimestampBehavior: 'offset' };
+      if (acfg) mopts.audio = { codec: acfg.codec === 'opus' ? 'opus' : 'aac', numberOfChannels: 2, sampleRate: DCAUDIO.SR };
+      const muxer = new Mp4Muxer.Muxer(mopts);
+      if (abuf) {
+        status('Encoding the sound…');
+        let afail = null;
+        const aenc = new AudioEncoder({ output: (chunk, meta) => muxer.addAudioChunk(chunk, meta), error: (e) => { afail = e; } });
+        aenc.configure(acfg);
+        const SR = DCAUDIO.SR, L = abuf.getChannelData(0), R = abuf.numberOfChannels > 1 ? abuf.getChannelData(1) : L;
+        const total = Math.min(abuf.length, Math.round(thisDur * SR)), STEP = 4800;
+        for (let off = 0; off < total; off += STEP) {
+          if (afail) throw afail;
+          const n = Math.min(STEP, total - off), data = new Float32Array(n * 2);
+          data.set(L.subarray(off, off + n), 0); data.set(R.subarray(off, off + n), n);
+          const ad = new AudioData({ format: 'f32-planar', sampleRate: SR, numberOfFrames: n, numberOfChannels: 2, timestamp: Math.round(off * 1e6 / SR), data });
+          aenc.encode(ad); ad.close();
+          while (aenc.encodeQueueSize > 8) await new Promise((r) => setTimeout(r, 2));
+        }
+        await aenc.flush(); aenc.close();
+        if (afail) throw afail;
+      }
+      const enc = new VideoEncoder({ output: (chunk, meta) => muxer.addVideoChunk(chunk, meta), error: (e) => { fail = e; } });
+      enc.configure(cfg);
+      for (let i = 0; i < N; i++) {
+        if (fail) throw fail;
+        t = i / FPS; M.draw(ctx, t, S, grain);
+        const vf = new VideoFrame(cv, { timestamp: Math.round(i * 1e6 / FPS), duration: Math.round(1e6 / FPS) });
+        enc.encode(vf, { keyFrame: i % (FPS * 2) === 0 }); vf.close();
+        while (enc.encodeQueueSize > 4) await new Promise((r) => setTimeout(r, 4));
+        if (i % 3 === 0 || i === N - 1) {
+          $('bar').style.width = ((i + 1) / N * 100) + '%';
+          $('tlabel').textContent = t.toFixed(1) + ' s / ' + DUR.toFixed(1) + ' s';
+          const sp = (performance.now() - started) / 1000, left = sp / (i + 1) * (N - i - 1);
+          status('Encoding frame ' + (i + 1).toLocaleString() + ' of ' + N.toLocaleString() + (i > 30 ? ', about ' + Math.ceil(left) + ' s left' : '') + '…');
+          await new Promise((r) => setTimeout(r, 0));
+        }
+      }
+      status('Finishing the file…');
+      await enc.flush(); enc.close();
+      if (fail) throw fail;
+      muxer.finalize();
+      const blob = new Blob([target.buffer], { type: 'video/mp4' });
+      const secs = (performance.now() - started) / 1000;
+      const rec = { id: ++rseq, name: thisName, title: thisTitle, len: thisLen, frames: thisN, codec: cfg.codec, secs, blob, url: URL.createObjectURL(blob), dur: null, res: null, msg: '', sound: acfg ? thisSound : '', acodec: acfg ? (acfg.codec === 'opus' ? 'Opus' : 'AAC') : '' };
+      const probe = await readBack(rec.url);
+      rec.dur = probe.dur; rec.res = probe.res;
+      renders.unshift(rec);
+      showRender(rec);
+      status('Done. ' + thisName + ' is at the top of Renders. Save it there.', 'ok');
+    } catch (e) {
+      status('Rendering stopped: ' + (e && e.message ? e.message : String(e)), 'bad');
+    } finally {
+      lockUi(false); t = 0; setPlay(!reduce); if (ready) show();
+    }
+  }
+
+  // ---- stills: PNGs of key frames, packed in a plain (stored) zip ---------------
+  const CRC = (() => { const tb = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; tb[n] = c >>> 0; } return (u8) => { let c = 0xFFFFFFFF; for (let i = 0; i < u8.length; i++) c = tb[(c ^ u8[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }; })();
+  function zip(files) {
+    const parts = [], cen = []; let off = 0;
+    const enc = new TextEncoder();
+    files.forEach((f) => {
+      const nm = enc.encode(f.name), crc = CRC(f.data), sz = f.data.length;
+      const h = new DataView(new ArrayBuffer(30));
+      h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint32(14, crc, true); h.setUint32(18, sz, true); h.setUint32(22, sz, true); h.setUint16(26, nm.length, true);
+      parts.push(new Uint8Array(h.buffer), nm, f.data);
+      const c = new DataView(new ArrayBuffer(46));
+      c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint32(16, crc, true); c.setUint32(20, sz, true); c.setUint32(24, sz, true); c.setUint16(28, nm.length, true); c.setUint32(42, off, true);
+      cen.push(new Uint8Array(c.buffer), nm);
+      off += 30 + nm.length + sz;
+    });
+    const cenSize = cen.reduce((s, p) => s + p.length, 0);
+    const e = new DataView(new ArrayBuffer(22));
+    e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, cenSize, true); e.setUint32(16, off, true);
+    return new Blob([...parts, ...cen, new Uint8Array(e.buffer)], { type: 'application/zip' });
+  }
+  const zipName = () => NAME.replace(/\.mp4$/, '-stills.zip');
+  async function stills() {
+    $('stillNote').textContent = '';
+    if (!stillsZip) {
+      lockUi(true);
+      try {
+        const files = [], base = NAME.replace(/\.mp4$/, '');
+        for (const [i, s] of STILLS.entries()) {
+          M.draw(ctx, s, S, grain);
+          const b = await new Promise((r) => cv.toBlob(r, 'image/png'));
+          files.push({ name: base + '-still-' + (i + 1) + '-' + s.toFixed(1) + 's.png', data: new Uint8Array(await b.arrayBuffer()) });
+        }
+        stillsZip = zip(files);
+      } finally { lockUi(false); if (ready) show(); }
+      if (!downloads) { $('stillNote').textContent = 'Stills are made, but saving files isn’t available in this view. Open this page in a desktop browser.'; return; }
+      $('stillNote').textContent = 'Stills are ready. Press the button again to save them.';
+      $('stills').textContent = 'Save the stills zip';
+      return;
+    }
+    if (!downloads) { $('stillNote').textContent = 'Saving files isn’t available in this view. Open this page in a desktop browser.'; return; }
+    try { await downloads.save({ filename: zipName(), data: stillsZip }); $('stillNote').textContent = 'Saved ' + zipName() + '.'; }
+    catch (e) { $('stillNote').textContent = saveErr(e); }
+  }
+
+  function saveErr(e) {
+    const c = e && e.code;
+    return c === 'declined' ? 'Not saved. Press Save again whenever you’re ready.' :
+      c === 'rate_limited' ? 'A save prompt is already open. Finish it, then try again.' :
+      c === 'host_unavailable' ? 'This app can’t save files. Open the page in a browser on a computer.' :
+      'Saving isn’t available here (' + (c || 'unknown') + ').';
+  }
+  // ---- renders list: every finished file stays until reload or Remove ----------------
+  function uniqueName(n) {
+    const taken = new Set(renders.map((r) => r.name));
+    if (!taken.has(n)) return n;
+    for (let k = 2; ; k++) { const m = n.replace(/\.mp4$/, '-' + k + '.mp4'); if (!taken.has(m)) return m; }
+  }
+  function readBack(url) {
+    return new Promise((res) => {
+      const v = document.createElement('video'); v.muted = true; v.preload = 'metadata';
+      const done = (ok) => { res(ok && isFinite(v.duration) ? { dur: v.duration, res: v.videoWidth ? v.videoWidth + ' × ' + v.videoHeight : null } : { dur: null, res: null }); v.removeAttribute('src'); };
+      v.onloadedmetadata = () => done(true); v.onerror = () => done(false); setTimeout(() => done(false), 10000);
+      v.src = url;
+    });
+  }
+  function showRender(rec) {
+    shown = rec;
+    const v = $('vid');
+    if (rec) { v.src = rec.url; v.hidden = false; $('vidNote').hidden = false; $('vidNote').textContent = 'Playing: ' + rec.name; }
+    else { v.pause(); v.removeAttribute('src'); v.load(); v.hidden = true; $('vidNote').hidden = true; }
+    drawRenders();
+  }
+  function drawRenders() {
+    const ol = $('renders'); ol.replaceChildren();
+    $('rEmpty').hidden = renders.length > 0;
+    renders.forEach((r) => {
+      const li = el('li', r === shown ? 'on' : '');
+      const meta = r.title + ' · ' + r.len + ' · ' + (r.acodec ? 'with sound' : 'silent') + ' · ' + (r.dur !== null ? r.dur.toFixed(1) + ' s' : (r.frames / FPS).toFixed(1) + ' s (not read back)') +
+        ' · ' + (r.blob.size / 1048576).toFixed(1) + ' MB · ' + (r.res || W + ' × ' + H) + ', ' + r.frames.toLocaleString() + ' frames, H.264 ' + r.codec + (r.acodec ? ' · sound: ' + r.sound + ' (' + r.acodec + ')' : ' · silent') + ' · rendered in ' + r.secs.toFixed(0) + ' s';
+      const row = el('div', 'row');
+      const sv = el('button', 'small ctl' + (r.saved ? '' : ' primary'), r.saved ? 'Save again' : 'Save'); sv.type = 'button';
+      sv.setAttribute('aria-label', 'Save ' + r.name);
+      sv.addEventListener('click', () => saveRender(r));
+      const pl = el('button', 'small ctl', r === shown ? 'Playing' : 'Watch'); pl.type = 'button';
+      pl.setAttribute('aria-label', 'Watch ' + r.name); pl.disabled = busy || r === shown;
+      pl.addEventListener('click', () => showRender(r));
+      const rm = el('button', 'small ctl', 'Remove'); rm.type = 'button';
+      rm.setAttribute('aria-label', 'Remove ' + r.name);
+      rm.addEventListener('click', () => removeRender(r));
+      row.append(sv, pl, rm);
+      li.append(el('div', 'nm', r.name), el('div', 'meta', meta), row, el('p', 'msg', r.msg));
+      ol.append(li);
+    });
+    if (busy) ol.querySelectorAll('button').forEach((b) => { b.disabled = true; });
+  }
+  async function saveRender(r) {
+    if (!downloads) { r.msg = 'Saving files isn’t available in this view. Open this page in a desktop browser to save it.'; drawRenders(); return; }
+    r.msg = ''; drawRenders();
+    try { await downloads.save({ filename: r.name, data: r.blob }); r.saved = true; r.msg = 'Saved as ' + r.name + '.'; }
+    catch (e) { r.msg = saveErr(e); }
+    drawRenders();
+  }
+  function removeRender(r) {
+    const i = renders.indexOf(r); if (i < 0) return;
+    renders.splice(i, 1);
+    if (shown === r) showRender(renders[0] || null);
+    URL.revokeObjectURL(r.url); r.blob = null;
+    drawRenders();
+  }
+
+  // ---- wiring -------------------------------------------------------------------
+  fillPick();
+  const first = entries.findIndex((en) => en.card.id === 'shadow-puppetry');
+  $('pick').value = String(first >= 0 ? first : 0);
+  $('pick').addEventListener('change', () => { if (!busy) chooseCard(parseInt($('pick').value, 10)); });
+  document.querySelectorAll('input[name=cut]').forEach((r) => r.addEventListener('change', () => { if (r.checked && !busy) { cut = r.value; rebuild(true); } }));
+  document.querySelectorAll('input[name=mode]').forEach((r) => r.addEventListener('change', () => { if (r.checked && !busy) { mode = r.value; rebuild(true); } }));
+  $('resetSel').addEventListener('click', () => { sel.set(key(), E.defaults(cur.card, cut)); rebuild(false); });
+  $('pasteGo').addEventListener('click', () => { pasteLoad().catch((e) => { $('pasteNote').className = 'note bad'; $('pasteNote').textContent = 'Could not load it: ' + (e && e.message ? e.message : String(e)); }); });
+  $('play').addEventListener('click', () => { wake(); setPlay(!playing); });
+  $('clearTimes').addEventListener('click', () => { pins.delete(key()); rebuild(false); });
+  $('vFile').addEventListener('change', (e) => { wake(); pickVoice(e.target.files && e.target.files[0]); });
+  $('vClear').addEventListener('click', () => { AU.voice = null; $('vFile').value = ''; $('vInfo').className = 'note'; $('vInfo').textContent = 'No voiceover.'; rebuild(false); });
+  $('vVol').addEventListener('input', (e) => { AU.vGain = (parseFloat(e.target.value) || 0) / 100; drawSound(); restartSoon(); });
+  $('vStart').addEventListener('change', (e) => { const v = parseFloat(e.target.value); AU.vStart = isFinite(v) ? Math.max(0, Math.min(600, v)) : 0; e.target.value = AU.vStart; rebuild(false); });
+  document.querySelectorAll('input[name=music]').forEach((r) => r.addEventListener('change', () => { if (r.checked) { wake(); AU.music = r.value; drawSound(); restartSoon(); } }));
+  $('mFile').addEventListener('change', (e) => { wake(); pickMusic(e.target.files && e.target.files[0]); });
+  $('mVol').addEventListener('input', (e) => { AU.mGain = (parseFloat(e.target.value) || 0) / 100; drawSound(); restartSoon(); });
+  $('pSound').addEventListener('change', () => { wake(); if (playing) startSound(); else stopSound(); });
+  $('scrub').addEventListener('input', (e) => { setPlay(false); t = parseFloat(e.target.value) || 0; if (ready) show(); });
+  $('render').addEventListener('click', render);
+  $('stills').addEventListener('click', stills);
+  if (reduce) setPlay(false);
+  if (window.claude && typeof window.claude.use === 'function') {
+    window.claude.use('downloads').then((d) => { downloads = d || null; }).catch(() => {});
+  } else {
+    // Plain browser (a local copy or GitHub Pages): save through an ordinary download link.
+    downloads = { save: async ({ filename, data }) => {
+      const blob = data instanceof Blob ? data : new Blob([data]);
+      const url = URL.createObjectURL(blob), a = document.createElement('a');
+      a.href = url; a.download = filename; document.body.append(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+    } };
+  }
+  chooseCard(parseInt($('pick').value, 10)).catch(() => {});
+  init().catch((e) => status('Could not start: ' + (e && e.message ? e.message : String(e)), 'bad'));
+}
+</script>
+</body></html>
