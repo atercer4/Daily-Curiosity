@@ -242,7 +242,7 @@ function firstSentence(text) {
 
 function showCard(index, moveFocus = false) {
   currentIndex = index;
-  renderCard(article, index, 'entry-title', 3, moveFocus);
+  return renderCard(article, index, 'entry-title', 3, moveFocus);
 }
 
 // Surprise Me: the full library, excluding only the Explore card on screen. No browsing history.
@@ -384,11 +384,20 @@ window.addEventListener('afterprint', () => {
   openedForPrint.slice().reverse().forEach(details => { details.open = false; });
   openedForPrint = [];
 });
+// A card page (cards/<id>/, made by scripts/card-pages.cjs) names its card in data-card on the root element: Explore
+// opens on that card with The idea open, and focus moves to it once the page is painted, so a shared link lands on the
+// card. Today is unchanged. On the home page (or an unknown id) Explore opens on a random card as before.
+let linkedIndex = -1;
 // The page under the masthead stays unpainted until this first render (issue #70); finally shows it even if a render throws.
 try {
   renderToday(readLocalCalendarDate());
   renderCabinet();
-  surprise(false);
+  const linkedId = document.documentElement.getAttribute('data-card');
+  linkedIndex = linkedId ? DAILY_CURIOSITIES.findIndex(entry => entry.id === linkedId) : -1;
+  if (linkedIndex === -1) surprise(false);
+  else showCard(linkedIndex)[0].open = true;
 } finally {
   document.documentElement.removeAttribute('data-rendering');
 }
+// Focus waits for data-rendering to go: an element inside a visibility: hidden section cannot take focus.
+if (linkedIndex !== -1) article.focus();

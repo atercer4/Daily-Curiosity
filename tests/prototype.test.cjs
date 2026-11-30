@@ -1,7 +1,7 @@
 // Dependency-free content and application-wiring checks; not browser emulation.
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { readFileSync, existsSync } = require('node:fs');
+const { readFileSync, existsSync, readdirSync } = require('node:fs');
 const { join } = require('node:path');
 const { createHash } = require('node:crypto');
 const vm = require('node:vm');
@@ -22,7 +22,8 @@ const ORIGINAL_DAILY_IDS = ['venus-clocks', 'suspension-bridge', 'woodcut-revers
   'stainless-surface', 'shadow-puppetry', 'ming-banknote', 'basalt-columns', 'heat-pump', 'washoku', 'carnegie-libraries',
   'autumn-pigments', 'qr-recovery', 'gothic-light', 'penny-black', 'tree-ring-calendar', 'bicycle-gears', 'ultramarine', 'roman-amphorae'];
 // extra: synthetic cards appended (in the test only) to content and to the end of the daily order.
-function fixture(initialRandom = 0, date = { year: 2026, month: 10, day: 22 }, extra = []) {
+// card: the data-card id a card page (cards/<id>/) puts on the root element; none on the home page.
+function fixture(initialRandom = 0, date = { year: 2026, month: 10, day: 22 }, extra = [], card = null) {
   const controls = new NodeStub('div'), cabinet = new NodeStub('ul'), cabinetCount = new NodeStub('p'), article = new NodeStub('article'), today = new NodeStub('article'), count = new NodeStub('span');
   const cover = Object.fromEntries(['#today-question', '#today-tease', '#cover-category', '#cover-number', '#today-date', '#today-cover', '.masthead', '#cover-drawing-slot', '#today-numbers'].map(id => [id, new NodeStub({ '#today-date': 'time', '#today-cover': 'section', '.masthead': 'header', '#cover-drawing-slot': 'div', '#today-numbers': 'div' }[id] || 'p')]));
   let random = initialRandom;
@@ -33,6 +34,7 @@ function fixture(initialRandom = 0, date = { year: 2026, month: 10, day: 22 }, e
   // The root element starts with data-rendering, as in index.html; app.js removes it after the first render (issue #70).
   const root = Object.assign(new NodeStub('html'), { removeAttribute(key) { delete this.attributes[key]; } });
   root.setAttribute('data-rendering', '');
+  if (card) root.setAttribute('data-card', card);
   const windowEvents = {};
   const context = vm.createContext({ Math: math, window: { addEventListener: (type, callback) => { windowEvents[type] = callback; } }, document: {
     documentElement: root,
@@ -832,7 +834,9 @@ test('Design 1.0 makes no http(s) requests from CSS or HTML: only card source li
   for (const match of css.matchAll(/url\("([^"]+)"\)/g)) assert.match(match[1], /^(data:|fonts\/)/);
   // The inline SVG site icon (issue #64) is a data: URI too; only its namespace string is exempt.
   const htmlWithoutData = html.replace(/href="data:image\/svg\+xml,[^"]*"/g, m => m.replace("xmlns='http://www.w3.org/2000/svg'", ''));
-  assert.doesNotMatch(htmlWithoutData, /https?:|\/\//);
+  // The link-preview address (og:url) is metadata that names the site; the browser never requests it.
+  const htmlWithoutPreviewUrl = htmlWithoutData.replace('<meta property="og:url" content="https://atercer4.github.io/Daily-Curiosity/">', '');
+  assert.doesNotMatch(htmlWithoutPreviewUrl, /https?:|\/\//);
   assert.doesNotMatch(read('SRC/app.js').replace("const SVG_NS = 'http://www.w3.org/2000/svg';", ''), /https?:\/\//);
   // Card sources are the only absolute URLs, and they are rendered as plain links.
   for (const entry of fixture().entries) for (const source of entry.sources) assert.equal(new URL(source.url).protocol, 'https:');
@@ -1317,7 +1321,8 @@ test('first paint: placeholder copy stays unpainted until the first render, then
   for (const selector of ['.cover-inner', 'today-numbers', 'class="page"', 'explore-surface', '<footer']) assert.ok(html.includes(selector), selector);
   assert.doesNotMatch(css.replace(/\/\*[\s\S]*?\*\//g, '').replace(rule, ''), /data-rendering/, 'one hiding rule only');
   // The attribute is removed in a finally block, so a render that throws can never leave the page hidden.
-  assert.match(app, /\} finally \{\n  document\.documentElement\.removeAttribute\('data-rendering'\);\n\}\n?$/);
+  // Only the card-page focus (shareable card links) follows it, because focus needs the page painted.
+  assert.match(app, /\} finally \{\n  document\.documentElement\.removeAttribute\('data-rendering'\);\n\}\n\/\/ [^\n]*\nif \(linkedIndex !== -1\) article\.focus\(\);\n?$/);
   // One font is preloaded: Source Sans 3 600 sets the cover metadata line, which re-wraps on phones when it swaps in.
   // It must be a self-hosted @font-face file and carry crossorigin, or the browser fetches it twice.
   const preloads = [...html.matchAll(/<link rel="preload"[^>]*>/g)].map(m => m[0]);
@@ -1374,4 +1379,66 @@ test('print stylesheet: ink on white cover, on-screen controls and Explore hidde
   assert.equal((app.match(/addEventListener\('beforeprint'/g) || []).length, 1);
   assert.equal((app.match(/addEventListener\('afterprint'/g) || []).length, 1);
   assert.doesNotMatch(app, /localStorage|sessionStorage|setTimeout|setInterval|fetch\(/);
+});
+
+// Shareable card links: every card has a static page at cards/<id>/ with its own title and link-preview metadata.
+const cardPages = require('../scripts/card-pages.cjs');
+
+test('shareable card links: every card has cards/<id>/index.html, generated from index.html and the card, and no page is left over', () => {
+  const ids = Array.from(fixture().entries, e => e.id).sort();
+  const expected = cardPages.expectedPages();
+  assert.deepEqual(Object.keys(expected).sort(), ids.map(id => `cards/${id}/index.html`));
+  for (const [path, html] of Object.entries(expected))
+    assert.ok(existsSync(join(__dirname, '..', path)) && read(path) === html, path + ' is missing or stale: run node scripts/card-pages.cjs');
+  assert.deepEqual(readdirSync(join(__dirname, '..', 'cards')).sort(), ids, 'a folder in cards/ has no card: run node scripts/card-pages.cjs');
+});
+
+test('card pages: the card\'s own title, description, canonical link and preview tags; local assets resolve from cards/<id>/', () => {
+  const escape = text => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const home = read('index.html');
+  assert.match(home, /<meta property="og:type" content="website">/);
+  assert.match(home, /<meta property="og:url" content="https:\/\/atercer4\.github\.io\/Daily-Curiosity\/">/);
+  assert.match(home, /<meta name="twitter:card" content="summary">/);
+  for (const entry of fixture().entries) {
+    const path = `cards/${entry.id}/index.html`, html = read(path);
+    const head = html.slice(0, html.indexOf('</head>'));
+    const url = 'https://atercer4.github.io/Daily-Curiosity/cards/' + entry.id + '/';
+    const title = (entry.question || entry.title).replace(/[{}]/g, ''), description = entry.tease || entry.hook;
+    assert.ok(html.includes(`<html lang="en" data-rendering data-card="${entry.id}">`), path);
+    assert.ok(head.includes(`<title>${escape(title)} · Daily Curiosity</title>`), path + ' title');
+    const meta = key => [...head.matchAll(new RegExp(`<meta (?:name|property)="${key}" content="([^"]*)">`, 'g'))].map(m => m[1]);
+    assert.deepEqual(meta('description'), [escape(description)], path + ' description');
+    assert.deepEqual(meta('og:title'), [escape(title)], path);
+    assert.deepEqual(meta('og:description'), [escape(description)], path);
+    assert.deepEqual(meta('og:url'), [url], path);
+    assert.deepEqual(meta('og:type'), ['article'], path);
+    assert.deepEqual(meta('twitter:card'), ['summary'], path);
+    assert.deepEqual([...head.matchAll(/<link rel="canonical" href="([^"]+)">/g)].map(m => m[1]), [url], path + ' canonical');
+    // Every local reference resolves from the page's folder; nothing is root-absolute (the site lives under /Daily-Curiosity/).
+    for (const [, ref] of html.matchAll(/\b(?:src|href)="([^"]+)"/g)) {
+      if (ref.startsWith('#') || ref.startsWith('data:') || ref === url) continue;
+      assert.ok(!ref.startsWith('/') && !/^https?:/.test(ref), path + ': ' + ref);
+      assert.ok(existsSync(join(__dirname, '..', 'cards', entry.id, ref)), path + ': missing ' + ref);
+    }
+    assert.ok(html.includes('<a class="skip-link" href="#curiosity">Skip to this curiosity</a>') && html.includes('<article id="curiosity"'), path + ' skip link');
+  }
+});
+
+test('a card page opens its card in the cabinet with The idea open and moves focus to it; Today and the home page are unchanged', () => {
+  const home = fixture(0.99);
+  assert.equal(home.context.document.activeElement, null, 'the home page moves no focus on load');
+  for (const entry of home.entries) {
+    const f = fixture(0.99, undefined, [], entry.id);
+    assert.equal(title(f), entry.title, entry.id);
+    assert.deepEqual(descendants(f.article, 'details').map(d => d.open), [true, false, false, false], entry.id + ': only The idea is open');
+    assert.equal(f.context.document.activeElement, f.article, entry.id + ': focus is on the card');
+    assert.equal(f.root.getAttribute('data-rendering'), undefined);
+    assert.equal(JSON.stringify(f.today), JSON.stringify(home.today), entry.id + ': Today is the same card as on the home page');
+    // Surprise Me still draws from the rest of the library, never the card on screen.
+    surpriseButton(f).events.click();
+    assert.notEqual(title(f), entry.title);
+  }
+  const unknown = fixture(0.99, undefined, [], 'no-such-card');
+  assert.equal(title(unknown), title(home), 'an unknown id falls back to the home page behaviour');
+  assert.equal(unknown.context.document.activeElement, null);
 });
