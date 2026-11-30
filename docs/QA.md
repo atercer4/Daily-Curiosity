@@ -35,6 +35,7 @@ Q: all real-browser items remain pending:
 - [ ] Console, network, storage and offline flow. No missing local resources, app-driven requests or persistent writes; citations require internet.
 - [ ] All 20 responses in both surfaces; screen-reader state and reset behavior, including rapid open/close interactions.
 - [ ] Existing source-link checks in CONTENT.md and existing Today/Explore device checks remain pending.
+- [ ] Shareable card links: on the live site, open a few `cards/<card id>/` links on a phone and a desktop (the page lands on that card with The idea open, focus visible, Today unchanged) and paste one into a messaging app or social post preview to confirm the title and description show. Checked so far with the test suite and a headless DOM (jsdom) load of the home page and two card pages: no script errors, the right card opens and takes focus.
 
 R: fixed in issue #3 (November 10, 2026). Explore’s card title and category prompt are now h3 under “Explore More” (h2), with Core h4, Deep Dive h5 and Sources/Recall h6; Today keeps h1 → h2 → h3 → h4 → h5. A headless-Chromium layout comparison at 375 and 1280 px found no position, size or font differences against the previous version. A real screen-reader heading-navigation check remains pending.
 
