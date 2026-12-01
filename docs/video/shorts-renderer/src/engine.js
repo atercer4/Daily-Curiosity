@@ -649,9 +649,52 @@ var DCENGINE = (function () {
       });
       ctx.globalAlpha = 0.85; ctx.fillStyle = C.ivory; use(ctx, F.brand); ctx.fillText('Daily Curiosity', L.brand.x, L.brand.y); ctx.globalAlpha = 1;
     }
+
+    // The card's page on the site, on the end card. Shorts descriptions can't hold tappable links,
+    // so the address on screen is how a viewer finds this exact card.
+    var SITE = 'atercer4.github.io/Daily-Curiosity';
+    function cardLink(id) { return { host: SITE, path: '/cards/' + id }; }
+    function endLink(ctx, t, t0, id, C) {
+      if (t < t0) return;
+      var k = cardLink(id), X = 48, MAXW = 444;
+      var fk = { font: '600 15px "Source Sans 3"', ls: 2.7 };
+      var fit = function (size) {
+        var f;
+        for (var s = size; s >= 16; s -= 1) {
+          f = { font: '600 ' + s + 'px "Source Sans 3"', ls: 0 };
+          ctx.font = f.font; ctx.letterSpacing = '0px';
+          if (ctx.measureText(k.host).width <= MAXW && ctx.measureText(k.path).width <= MAXW) break;
+        }
+        return f;
+      };
+      var fh = fit(25), fp = { font: fh.font.replace(/(\d+)px/, function (m, n) { return Math.round(n * 1.2) + 'px'; }), ls: 0 };
+      ctx.font = fp.font; if (ctx.measureText(k.path).width > MAXW) fp = fh;
+      var put = function (f, text, y, p, col) {
+        if (p <= 0) return;
+        ctx.font = f.font; ctx.letterSpacing = f.ls + 'px';
+        var w = ctx.measureText(text).width;
+        ctx.save(); ctx.beginPath(); ctx.rect(X - 20, y - 60, (w + 20) * p + 20, 84); ctx.clip();
+        ctx.fillStyle = col; ctx.fillText(text, X, y); ctx.restore();
+        return w;
+      };
+      // gold hairline draws on, kicker fades in, host then path write in, gold underline carves under the path
+      var r = EP(t, t0, t0 + 0.4);
+      ctx.save(); ctx.globalAlpha = 0.55; ctx.strokeStyle = C.cgold; ctx.lineWidth = 1.4; ctx.lineCap = 'butt';
+      ctx.beginPath(); ctx.moveTo(X, 650); ctx.lineTo(X + MAXW * r, 650); ctx.stroke(); ctx.restore();
+      var a = P(t, t0 + 0.05, t0 + 0.4);
+      if (a > 0) { ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = C.cgold; ctx.font = fk.font; ctx.letterSpacing = fk.ls + 'px'; ctx.fillText('READ THE FULL CARD', X, 688); ctx.restore(); }
+      ctx.save(); ctx.globalAlpha = 0.8; put(fh, k.host, 730, EP(t, t0 + 0.1, t0 + 0.55), C.ivory); ctx.restore();
+      var wp = put(fp, k.path, 772, EP(t, t0 + 0.25, t0 + 0.75), C.ivory);
+      if (wp) {
+        var u = EP(t, t0 + 0.7, t0 + 1.1);
+        if (u > 0) { ctx.save(); ctx.strokeStyle = C.cgold; ctx.lineWidth = 3; ctx.lineCap = 'butt'; ctx.beginPath(); ctx.moveTo(X, 784); ctx.lineTo(X + wp * u, 784); ctx.stroke(); ctx.restore(); }
+      }
+      ctx.letterSpacing = '0px';
+    }
     function endCard(ctx, S, t) {
       ST(ctx, S); coverBg(ctx);
       var t0 = TL.end + 0.5, a = P(t, t0, t0 + 0.4);
+      endLink(ctx, t, t0, card.id, C);
       if (a > 0) { ctx.globalAlpha = a; ctx.fillStyle = C.cgold; use(ctx, F.kicker); ctx.fillText('SOURCES', 48, 300); }
       ctx.globalAlpha = 1;
       var y = 360;
@@ -705,6 +748,7 @@ var DCENGINE = (function () {
     }
 
     // What on screen is not the card's approved hook/core/deep text, for the two-reviewer gate.
+    flags.push('End card: “READ THE FULL CARD” and the card’s page address, ' + SITE + '/cards/' + card.id + '. Check the address opens this card before publishing.');
     PAGES.forEach(function (pg, i) {
       flags.push('Figure title ' + (i + 1) + ': “' + pg.title + '”' + (pg.title === pg.defTitle ? (i === 0 ? ' (default, the card’s title)' : i === 1 ? ' (default, from the card’s question)' : ' (default, new framing words)') : ' (typed on this page)') + '.');
       if (pg.tpl === 'drawn') {
