@@ -765,8 +765,10 @@ var DCENGINE = (function () {
     PAGES.forEach(function (pg, i) {
       flags.push('Figure title ' + (i + 1) + ': “' + pg.title + '”' + (pg.title !== pg.defTitle ? ' (typed on this page, new framing words)' : pg.titleSource === 'card' ? ' (the card’s title)' : ' (new framing words)') + '.');
       if (pg.tpl === 'drawn') {
-        var dl = ((DRAWN[card.id][pg.key](HELP, C) || {}).labels || []).map(function (l) { return '“' + (l.note ? String(l.text) : String(l.text).toUpperCase()) + '”'; });
+        var spec_ = DRAWN[card.id][pg.key](HELP, C) || {};
+        var dl = (spec_.labels || []).map(function (l) { return '“' + (l.note ? String(l.text) : String(l.text).toUpperCase()) + '”'; });
         flags.push('Figure ' + (i + 1) + ' is a hand-drawn scene for this card (original simplified line art)' + (dl.length ? '. New label words: ' + dl.join(', ') + '.' : ', with no label words.'));
+        (spec_.words || []).forEach(function (w) { flags.push('Figure ' + (i + 1) + ' also draws ' + w + '.'); });
       }
       if (pg.tpl === 'emblem') flags.push('Figure ' + (i + 1) + ' is a decorative ' + (card.category || '') + ' motif, not a drawing of the topic.');
       if (pg.tpl === 'phrase') flags.push('Figure ' + (i + 1) + (pg.phraseN > 0 ? ' shows the card’s tease and title' : ' shows the cover question and its underlined phrase') + ', no drawing of the topic.');
