@@ -166,7 +166,7 @@ ol.renders .msg:empty{display:none}
           <p class="note warn" id="timeWarn" hidden></p>
           <div class="row" style="margin-top:12px"><button id="clearTimes" class="small ctl" type="button">Clear all caption times</button></div>
         </details>
-        <p class="note" id="bespokeNote" hidden>These scenes keep the script and timing they were drawn for, so the sentences, figure titles and caption times can’t be changed here. Sound still works. Switch to reusable templates to choose sentences or time captions to a voiceover.</p>
+        <p class="note" id="bespokeNote" hidden>These scenes keep the script and timing they were drawn for, so the sentences, figure titles, caption times and caption style can’t be changed here: captions show a few words at a time, and the Short opens on the cover. Sound still works. Switch to reusable templates to choose sentences, the caption style or the opening, or to time captions to a voiceover.</p>
       </div>
 
       <div class="panel" id="soundPanel">
@@ -7051,7 +7051,7 @@ if (false && typeof module !== 'undefined' && module.exports) module.exports = D
 
   function drawSentences() {
     const bes = BESPOKE[cur.card.id] && mode === 'bespoke';
-    $('sentBox').hidden = bes; $('figBox').hidden = bes; $('timeBox').hidden = bes; $('bespokeNote').hidden = !bes;
+    $('sentBox').hidden = bes; $('figBox').hidden = bes; $('timeBox').hidden = bes; $('capBox').hidden = bes; $('bespokeNote').hidden = !bes;
     if (bes) return;
     const U = E.units(cur.card), s = sel.get(key()), box = $('sents');
     box.replaceChildren();
