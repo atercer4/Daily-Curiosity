@@ -38,6 +38,7 @@
     // A recipe is one small sheet inside a larger loop of producing, preparing and eating.
     core0: function (H) {
       return {
+        title: 'A recipe inside a larger loop',
         steps: [
           { sh: H.rect(222, 330, 96, 124), tone: 'ink', fill: 'wood', lw: 3 },
           { sh: lines(236, 356, 68, 5, 18, true), tone: 'muted', lw: 3 },
@@ -62,6 +63,7 @@
     // Choosing, making and gathering around shared food at a family mealtime.
     core1: function (H) {
       return {
+        title: 'Choosing, making, gathering',
         steps: [
           { sh: 'M70 470 L470 470 M70 470 L70 486 L470 486 L470 470 M100 486 L100 560 M440 486 L440 560', tone: 'ink', lw: 4 },
           { sh: [bowl(150, 452, 30), bowl(230, 452, 30), bowl(310, 452, 30), bowl(390, 452, 30)], tone: 'ink', lw: 3.5 },
@@ -80,6 +82,7 @@
     // What a written recipe preserves, beside what taking part teaches.
     deep0: function (H) {
       return {
+        title: 'A written recipe and taking part',
         steps: [
           { sh: 'M270 180 L270 600', tone: 'muted', lw: 1.5, dash: [6, 8] },
           { sh: H.rect(70, 230, 160, 210), tone: 'ink', fill: 'wood', lw: 3 },
@@ -116,6 +119,7 @@
     core0: function (H) {
       var st = stamp(H, 420, 470, 44, 52);
       return {
+        title: 'Charged by distance, then by weight',
         steps: [
           { sh: house(52, 196, 1), tone: 'ink', lw: 3.5 },
           { sh: house(428, 196, 1), tone: 'ink', lw: 3.5 },
@@ -145,6 +149,7 @@
       var mv = function (L) { var k = L.EP(L.t, L.T(0.45), L.T(0.8)); return { x: k * 300, y: -Math.sin(k * Math.PI) * 60 }; };
       var st = stamp(H, 134, 340, 26, 30);
       return {
+        title: 'The sender pays first',
         steps: [
           { sh: house(52, 400, 1.2), tone: 'ink', lw: 3.5 },
           { sh: house(416, 400, 1.2), tone: 'ink', lw: 3.5 },
@@ -166,6 +171,7 @@
     deep0: function (H) {
       var st = stamp(H, 220, 250, 100, 120);
       return {
+        title: 'Who the stamp connects',
         steps: [
           { sh: st.box, tone: 'ink', fill: 'ink', lw: 3 },
           { sh: st.prof, tone: 'ivory', fill: 'ivory', lw: 1.5 },
@@ -198,6 +204,7 @@
       // a string of cash coins on a cord, broken in the middle to show it runs on (1,000 coins can't be drawn)
       var hang = []; for (var k = 0; k < 9; k++) if (k !== 4) hang.push(coin(H, 400, 232 + k * 34, 15));
       return {
+        title: 'A note worth one string of coins',
         steps: [
           { sh: ns.outer, tone: 'ink', fill: 'wood', lw: 4 },
           { sh: ns.inner, tone: 'ink', lw: 2 },
@@ -221,6 +228,7 @@
     core1: function (H) {
       var ns = noteSheet(H, 250, 190, 190, 300);
       return {
+        title: 'Paper money before the Ming',
         steps: [
           { sh: [H.rect(60, 250, 90, 140), H.rect(80, 236, 90, 140), H.rect(100, 222, 90, 140)], tone: 'muted', lw: 2.5, dash: [7, 6] },
           { sh: arrow(200, 310, 236, 310, 10), tone: 'muted', lw: 2.5 },
@@ -246,6 +254,7 @@
       var ns = noteSheet(H, 180, 300, 180, 270), ghosts = [];
       for (var k = 0; k < 7; k++) ghosts.push(coin(H, 162 + k * 36, 210 + Math.sin(k * 0.9) * 6, 13));
       return {
+        title: 'Coins pictured on paper',
         steps: [
           { sh: ns.outer, tone: 'ink', fill: 'wood', lw: 4 },
           { sh: ns.inner, tone: 'ink', lw: 2 },
@@ -285,6 +294,7 @@
       var ink = [];
       for (var i = b0; i < a1; i++) { var xx = xa + stripW(a0, i + 1, k); ink.push('M' + f1(xx) + ' 470 L' + f1(xx) + ' 520'); }
       return {
+        title: 'Matching ring patterns',
         steps: [
           { sh: rings(H, 150, 280, 0, 9, 1.1), tone: 'ink', lw: 2 },
           { sh: H.ell(150, 280, 12 + stripW(0, 9, 1.1), 0.94 * (12 + stripW(0, 9, 1.1))), tone: 'ink', lw: 4 },
@@ -311,6 +321,7 @@
       var a = g(s1, x1, 210), b = g(s2, x2, 330), c = g(s3, x3, 450);
       var ov1 = x1 + 0, ov1w = stripW(30, 44, k), ov2 = x2, ov2w = stripW(14, 28, k);
       return {
+        title: 'Overlapping timbers',
         steps: [
           { sh: a[0], tone: 'ink', fill: 'wood', lw: 3, tf: slide(60, 0, 0, 0.18) },
           { sh: a[1], tone: 'ink', lw: 1.8, tf: slide(60, 0, 0, 0.18) },
@@ -348,6 +359,7 @@
       };
       var aW = pos[14] - pos[0] + 14, xA = 50, xB = xA + pos[9] - pos[0], bW = pos[22] - pos[9] + 14;
       return {
+        title: 'Two pieces that fit',
         steps: [
           { sh: torn(xA, 240, aW, 56, false, true), tone: 'ink', fill: 'wood', lw: 3 },
           { sh: unit(xA + 7, 240, 0, 14), tone: 'accent', lw: 3 },
@@ -385,6 +397,7 @@
     core0: function (H) {
       var P1 = polyp(H, 170, 560, 180, 210);
       return {
+        title: 'Coral and algae as partners',
         steps: [
           { sh: P1.skel, tone: 'ink', fill: 'ivory', lw: 3 },
           { sh: P1.hatch, tone: 'muted', lw: 1.5 },
@@ -418,6 +431,7 @@
     core1: function (H) {
       var A = polyp(H, 140, 440, 150, 170), B = polyp(H, 400, 440, 150, 170);
       return {
+        title: 'Losing the algae',
         steps: [
           { sh: [A.skel, B.skel], tone: 'ink', fill: 'ivory', lw: 3 },
           { sh: [A.body, A.tent], tone: 'ink', fill: 'wood', lw: 3.5 },
@@ -449,6 +463,7 @@
     deep0: function (H) {
       var P1 = polyp(H, 270, 560, 200, 200);
       return {
+        title: 'Two ways to get energy',
         steps: [
           { sh: P1.skel, tone: 'ink', fill: 'ivory', lw: 3 },
           { sh: P1.body, tone: 'ink', fill: 'wood', lw: 4 },
@@ -488,6 +503,7 @@
       var cracks = [];
       for (var x = 96; x <= 444; x += 58) cracks.push({ sh: 'M' + x + ' 440 L' + x + ' 620', tone: 'ink', lw: 3, at: 0.5 + (x - 96) / 58 * 0.02, dur: 3 });
       return {
+        title: 'Cooling lava cracks',
         steps: [
           { sh: hexNet(270, 240, 28, 7, 3, 0), tone: 'ink', lw: 3 },
           { sh: H.rect(66, 440, 408, 180), tone: 'ink', fill: 'wood', lw: 4, at: 0.36 },
@@ -511,6 +527,7 @@
         tops.push({ sh: poly(x, top, r, c[1], c[1] === 6 ? 0 : -Math.PI / 2), tone: c[1] === 5 ? 'accent' : 'ink', fill: c[1] === 5 ? 'wood' : 'ivory', lw: 3, at: 0.3 + i * 0.03 });
       });
       return {
+        title: 'Mostly six-sided columns',
         steps: [{ sh: sides, tone: 'ink', lw: 3 }, { sh: 'M50 610 L490 610', tone: 'ink', lw: 4 }].concat(tops, [
           { sh: poly(150, 230, 40, 6, 0, 1), tone: 'ink', lw: 3, at: 0.6 },
           { sh: poly(390, 232, 40, 5, -Math.PI / 2, 1), tone: 'accent', lw: 3, at: 0.66 }
@@ -528,6 +545,7 @@
       for (var x = 76; x <= 236; x += 32) up += 'M' + x + ' 260 L' + x + ' 560 ';
       for (var y = 280; y <= 540; y += 32) side += 'M300 ' + y + ' L460 ' + y + ' ';
       return {
+        title: 'Columns across the cooling surface',
         steps: [
           { sh: 'M60 260 L252 260', tone: 'accent', lw: 6 },
           { sh: arrow(156, 252, 156, 196, 12), tone: 'accent', lw: 3 },
@@ -566,6 +584,7 @@
     core0: function (H) {
       var lf = leaf(270, 190, 1);
       return {
+        title: 'Green fades, yellow shows',
         steps: [{ sh: lf.out, tone: 'ink', lw: 4, dur: 2 }, { sh: lf.veins, tone: 'ink', lw: 2.5, at: 0.06 }],
         under: null,
         anim: function (ctx, L) {
@@ -584,6 +603,7 @@
     core1: function (H) {
       var lf = leaf(250, 176, 0.92);
       return {
+        title: 'New red pigments',
         steps: [
           { sh: lf.out, tone: 'ink', lw: 4, dur: 2 }, { sh: lf.veins, tone: 'ink', lw: 2.5, at: 0.05 },
           { sh: H.circle(430, 230, 22), tone: 'gold', lw: 3, at: 0.6 },
@@ -607,6 +627,7 @@
     deep0: function (H) {
       var a = leaf(140, 200, 0.78), b = leaf(400, 200, 0.78);
       return {
+        title: 'Two routes to autumn color',
         steps: [{ sh: [a.out, b.out], tone: 'ink', lw: 4, dur: 2 }],
         anim: function (ctx, L) {
           if (L.f < 0.08) return; var on = L.EP(L.t, L.T(0.08), L.T(0.16)), g = 1 - L.EP(L.t, L.T(0.2), L.T(0.5)), r = L.EP(L.t, L.T(0.3), L.T(0.6));
@@ -634,6 +655,7 @@
       var b = steelBlock(H, 70, 360, 400, 220), dots = [], p = seq(4, 28, 0, 1);
       for (var i = 0; i < 14; i++) dots.push(H.circle(f1(90 + p[i] * 360), f1(390 + p[i + 14] * 170), 6));
       return {
+        title: 'A thin protective film',
         steps: [
           { sh: b.box, tone: 'ink', fill: 'ivory', lw: 4 },
           { sh: b.hatch, tone: 'muted', lw: 1.5 },
@@ -655,6 +677,7 @@
       var b = steelBlock(H, 70, 380, 400, 200);
       var heal = function (L) { return {}; };
       return {
+        title: 'A scratch, then a new film',
         steps: [
           { sh: 'M70 380 L240 380 L270 430 L300 380 L470 380 L470 580 L70 580 Z', tone: 'ink', fill: 'ivory', lw: 4 },
           { sh: b.hatch, tone: 'muted', lw: 1.5 },
@@ -674,6 +697,7 @@
     deep0: function (H) {
       var b = steelBlock(H, 130, 300, 280, 200);
       return {
+        title: 'Where metal meets its surroundings',
         steps: [
           { sh: b.box, tone: 'ink', fill: 'ivory', lw: 4 },
           { sh: b.hatch, tone: 'muted', lw: 1.5 },
@@ -722,6 +746,7 @@
     core0: function (H) {
       var g = QR.n * QR.m;
       return {
+        title: 'Message plus recovery data',
         steps: [{ sh: H.rect(QR.x - 12, QR.y - 12, g + 24, g + 24), tone: 'ink', lw: 3 }],
         anim: function (ctx, L) {
           var k = L.EP(L.t, L.T(0.02), L.T(0.3)), sm = L.EP(L.t, L.T(0.4), L.T(0.5)), rec = L.EP(L.t, L.T(0.6), L.T(0.8));
@@ -755,6 +780,7 @@
       });
       steps.push({ sh: arrow(70, 556, 420, 556, 12), tone: 'gold', lw: 3, at: 0.56 });
       return {
+        title: 'Four levels of protection',
         steps: steps,
         labels: [
           { text: 'Four error-correction levels', x: 70, y: 212, at: 0.04 },
@@ -767,6 +793,7 @@
     // Redundancy without a second complete copy: the error-correction data constrains the gap.
     deep0: function (H) {
       return {
+        title: 'Filling the gap',
         steps: [
           { sh: H.rect(60, 250, 300, 50), tone: 'ink', fill: 'ink', fillAlpha: 0.85, lw: 3 },
           { sh: H.rect(360, 250, 110, 50), tone: 'accent', fill: 'accent', fillAlpha: 0.55, lw: 3 },
@@ -797,6 +824,7 @@
     // Lapis lazuli from Afghanistan, by long-distance trade, made into a costly blue pigment.
     core0: function (H) {
       return {
+        title: 'From mineral to pigment',
         steps: [
           { sh: rock(140, 280, 1), tone: 'ink', fill: BLUE, fillAlpha: 0.9, lw: 3.5 },
           { sh: 'M204 332 Q300 420 396 348', tone: 'accent', lw: 3, dash: [10, 9], at: 0.26 },
@@ -824,6 +852,7 @@
       steps.push({ sh: H.rect(90, 374, 360, 16), tone: 'ink', fill: BLUE, fillAlpha: 0.8, lw: 2.5, at: 0.58 });
       steps.push({ sh: arrow(470, 350, 452, 378, 10), tone: 'ink', lw: 3, at: 0.62 });
       return {
+        title: 'A range of blues',
         steps: steps,
         labels: [
           { text: 'A range of blues', x: 70, y: 316, at: 0.3 },
@@ -837,6 +866,7 @@
     // On the panel, colour looks weightless; in the workshop, it was a substance from a mineral source.
     deep0: function (H) {
       return {
+        title: 'Panel and workshop',
         steps: [
           { sh: H.rect(60, 210, 220, 300), tone: 'ink', fill: 'ivory', lw: 4 },
           { sh: H.rect(74, 224, 192, 272), tone: 'ink', lw: 1.5 },
@@ -871,6 +901,7 @@
     core0: function (H) {
       var panes = glassPanes(232, 300, 76, 230, 4).map(function (p, i) { return { sh: p.d, tone: 'ink', fill: p.col, fillAlpha: 0.85, lw: 1.5, at: 0.5 + i * 0.02 }; });
       return {
+        title: 'Arches, vaults and supports',
         steps: [
           { sh: 'M170 600 L170 330 M370 600 L370 330 M150 600 L390 600', tone: 'ink', lw: 4 },
           { sh: 'M170 330 Q176 250 270 210 Q364 250 370 330', tone: 'ink', lw: 4 },
@@ -897,6 +928,7 @@
       });
       steps.push({ sh: 'M80 610 L460 610', tone: 'ink', lw: 3, at: 0.3 });
       return {
+        title: 'Windows of colored light',
         steps: steps,
         anim: function (ctx, L) {
           var k = L.EP(L.t, L.T(0.45), L.T(0.65)); if (k <= 0) return;
@@ -917,6 +949,7 @@
     deep0: function (H) {
       var panes = glassPanes(70, 220, 60, 200, 3).map(function (p) { return { sh: p.d, tone: 'ink', fill: p.col, fillAlpha: 0.85, lw: 1.2, at: 0.1 }; });
       return {
+        title: 'Light inside the space',
         steps: [
           { sh: 'M100 180 L100 600 M100 600 L480 600', tone: 'ink', lw: 4 },
           { sh: lancet(70, 220, 60, 200), tone: 'ink', fill: 'ivory', lw: 3 }
@@ -964,6 +997,7 @@
     core0: function (H) {
       var b = stoneBands(96, 270, [232, 362, 492], ['h', 'd', 'g']);
       return {
+        title: 'One decree, three scripts',
         steps: [
           { sh: 'M80 200 L150 186 L230 196 L300 182 L380 194 L380 590 L80 590 Z', tone: 'ink', fill: 'wood', lw: 4 },
           { sh: 'M80 326 L380 326 M80 456 L380 456', tone: 'muted', lw: 1.5, dash: [6, 6] },
@@ -989,6 +1023,7 @@
     core1: function (H) {
       var g = stoneBands(70, 170, [250], ['g'])[0], h = stoneBands(300, 170, [250], ['h'])[0];
       return {
+        title: 'Reading by comparison',
         steps: [
           { sh: H.rect(56, 210, 196, 110), tone: 'accent', fill: 'wood', lw: 3 },
           { sh: g, tone: 'ink', lw: 2.2, at: 0.06 },
@@ -1010,6 +1045,7 @@
     deep0: function (H) {
       var b = stoneBands(70, 200, [232, 362, 492], ['h', 'd', 'g']);
       return {
+        title: 'Three kinds of writing',
         steps: [
           { sh: 'M56 200 L120 188 L200 198 L284 186 L284 590 L56 590 Z', tone: 'ink', fill: 'wood', lw: 4 },
           { sh: 'M56 326 L284 326 M56 456 L284 456', tone: 'muted', lw: 1.5, dash: [6, 6] },
@@ -1045,6 +1081,7 @@
     // A grant pays for the building; the community supplies a site and commits to supporting it.
     core0: function (H) {
       return {
+        title: 'A grant and a promise',
         steps: [
           { sh: library(200, 214, 150), tone: 'ink', fill: 'ivory', lw: 3.5 },
           { sh: coin(H, 84, 232, 24), tone: 'gold', lw: 4, at: 0.12 },
@@ -1078,6 +1115,7 @@
       });
       steps.push({ sh: 'M206 312 L206 302 L494 302 L494 312', tone: 'accent', lw: 3, at: 0.72 });
       return {
+        title: 'Support after opening day',
         steps: steps,
         labels: [
           { text: 'Donated building', x: 125, y: 422, anchor: 'middle', at: 0.16 },
@@ -1107,6 +1145,7 @@
         steps.push({ sh: coin(H, x, 496, 11), tone: 'gold', lw: 3, at: 0.56 + i * 0.05 });
       });
       return {
+        title: 'A yearly commitment',
         steps: steps,
         labels: [
           { text: 'Local resolution', x: 270, y: 182, anchor: 'middle', at: 0.06 },
@@ -1135,6 +1174,7 @@
     core0: function (H) {
       var A = amph(130, 222, 300, 104), B = amph(270, 258, 264, 150), C = amph(410, 236, 286, 88);
       return {
+        title: 'Shapes and markings',
         steps: amphSteps(A, 0).concat(amphSteps(B, 0.1), amphSteps(C, 0.2), [
           { sh: H.rect(116, 344, 28, 14), tone: 'ink', fill: 'ink', lw: 2, at: 0.42 },
           { sh: 'M394 344 L426 344 M396 360 L424 360 M398 376 L418 376', tone: 'accent', lw: 3.5, at: 0.5 },
@@ -1164,6 +1204,7 @@
         { sh: 'M334 338 L398 330 M330 372 L398 370 M322 406 L398 410', tone: 'muted', lw: 2, at: 0.52 }
       ]);
       return {
+        title: 'Workshops and painted labels',
         steps: steps,
         labels: [
           { text: 'Workshops', x: 122, y: 490, anchor: 'middle', at: 0.12 },
@@ -1180,6 +1221,7 @@
     deep0: function (H) {
       var A = amph(150, 226, 290, 116);
       return {
+        title: 'Clues to compare',
         steps: amphSteps(A, 0).concat([
           { sh: H.rect(130, 336, 40, 16), tone: 'ink', fill: 'ink', lw: 2, at: 0.16 },
           { sh: lines(120, 384, 60, 3, 16, true), tone: 'accent', lw: 3.5, alpha: 0.35, at: 0.24 },
@@ -1218,6 +1260,7 @@
     // A notched stick, split in two so both sides keep a matching record, later matched: it "tallied".
     core0: function (H) {
       return {
+        title: 'A notched stick split in two',
         steps: [
           { sh: tallyWhole(80, 212, 380, 36), tone: 'ink', fill: 'wood', lw: 3 },
           { sh: tallyHalf(80, 336, 380, 18, true), tone: 'ink', fill: 'wood', lw: 3, at: 0.3, tf: slide(0, 18, 0.3, 0.42) },
@@ -1249,6 +1292,7 @@
         }
       }
       return {
+        title: 'Old tallies piled up',
         steps: steps,
         labels: [
           { text: 'Abolished 1826', x: 270, y: 210, anchor: 'middle', at: 0.12 },
@@ -1262,6 +1306,7 @@
       function cart(x) { return 'M' + x + ' 494 L' + (x + 72) + ' 494 L' + (x + 64) + ' 524 L' + (x + 8) + ' 524 Z'; }
       var loads = function (x) { return [stick(x + 22, 486, 40, 8, 0.05), stick(x + 50, 486, 40, 8, -0.04), stick(x + 36, 476, 44, 8, 0.03), stick(x + 30, 467, 36, 8, -0.06), stick(x + 46, 468, 30, 8, 0.08)]; };
       return {
+        title: 'The furnaces below the Lords',
         steps: [
           { sh: 'M70 340 L70 214 L470 214 L470 340', tone: 'ink', lw: 3.5 },
           { sh: 'M110 310 L220 310 M320 310 L430 310', tone: 'muted', lw: 4, at: 0.06 },
@@ -1307,6 +1352,7 @@
       var gs = seq(23, 14, -1, 1), dots = [];
       for (var j = 0; j < 7; j++) dots.push(H.circle(370 + gs[j] * 22, 300 + gs[j + 7] * 18, 5));
       return {
+        title: 'Where the smell comes from',
         steps: [
           { sh: drop(170, 262, 22), tone: 'ink', fill: 'gold', lw: 3, at: 0.1 },
           { sh: 'M262 300 L282 300 M272 290 L272 310', tone: 'ink', lw: 4, at: 0.2 },
@@ -1342,6 +1388,7 @@
       var b = seq(57, 20, 0, 1), bugs = [];
       for (var i = 0; i < 9; i++) bugs.push(H.ell(70 + b[i] * 330, 500 + b[i + 10] * 64, 11, 4.5));
       return {
+        title: 'Geosmin reaches our noses',
         steps: [
           { sh: H.rect(40, 476, 460, 116), tone: 'ink', fill: 'wood', lw: 3 },
           { sh: bugs, tone: 'accent', fill: 'accent', lw: 1.5, at: 0.08 },
@@ -1381,6 +1428,7 @@
       for (var i = 0; i < 18; i++) pores.push(H.circle(96 + ps[i] * 370, 500 + ps[i + 20] * 66, 3 + ps[i + 10] * 3));
       var bub = [[262, 462, 5], [290, 456, 4], [318, 462, 5], [344, 458, 4], [276, 474, 3.5], [330, 476, 3.5]].map(function (c) { return H.circle(c[0], c[1], c[2]); });
       return {
+        title: 'A raindrop on soil',
         steps: [
           { sh: [H.rect(56, 196, 84, 56), H.circle(98, 224, 17), H.rect(70, 186, 22, 10)], tone: 'ink', lw: 3 },
           { sh: H.rect(80, 470, 400, 116), tone: 'ink', fill: 'wood', lw: 3, at: 0.06 },
@@ -1410,6 +1458,7 @@
     core0: function (H) {
       var bricks = 'M60 470 L480 470 M60 500 L480 500 M60 530 L480 530 M130 440 L130 470 M250 440 L250 470 M370 440 L370 470 M190 470 L190 500 M310 470 L310 500 M430 470 L430 500 M130 500 L130 530 M250 500 L250 530 M370 500 L370 530 M190 530 L190 560 M310 530 L310 560 M430 530 L430 560';
       return {
+        title: 'Paint on wet plaster',
         steps: [
           { sh: H.rect(60, 440, 420, 120), tone: 'ink', fill: STONE, lw: 3.5 },
           { sh: bricks, tone: 'muted', lw: 2, at: 0.04 },
@@ -1445,6 +1494,7 @@
         labels.push({ text: 'day ' + (i + 1), x: p.c[0], y: p.c[1], anchor: 'middle', note: true, tone: 'ink', at: a + 0.02 });
       });
       return {
+        title: 'One day’s plaster',
         steps: steps,
         labels: labels.concat([
           { text: 'Giornata', x: 270, y: 560, anchor: 'middle', at: 0.3 },
@@ -1456,6 +1506,7 @@
     // Beneath the final layer: the arriccio, with the outline of the design drawn on it.
     deep0: function (H) {
       return {
+        title: 'The layer beneath',
         steps: [
           { sh: H.rect(60, 200, 420, 290), tone: 'ink', fill: '#D8CDB8', lw: 3.5 },
           { sh: person(250, 330, 2.6), tone: SIN, lw: 3.5, at: 0.14 },
@@ -1482,6 +1533,7 @@
     // Shell gold, powdered gold with glue kept in a shell; and gold leaf, hammered tissue-thin and laid on.
     core0: function (H) {
       return {
+        title: 'Shell gold and gold leaf',
         steps: [
           { sh: 'M58 300 Q104 226 206 254 Q218 296 156 328 Q96 344 58 300 Z', tone: 'ink', fill: '#C9C6BE', lw: 3.5 },
           { sh: 'M84 296 Q118 258 186 268 Q190 294 148 312 Q106 320 84 296 Z', tone: 'ink', fill: 'cgold', lw: 2, at: 0.08 },
@@ -1507,6 +1559,7 @@
     // Leaf straight on parchment with egg glair, or more often on a ground of bole, built up to look thick.
     core1: function (H) {
       return {
+        title: 'Raised gold on bole',
         steps: [
           { sh: H.rect(50, 440, 190, 40), tone: 'ink', fill: PARCH, lw: 3 },
           { sh: 'M54 436 L236 436', tone: 'muted', lw: 3, at: 0.08 },
@@ -1536,6 +1589,7 @@
       function band(x, y) { return [H.rect(x + 30, y + 30, 140, 16), H.rect(x + 30, y + 154, 140, 16), H.rect(x + 30, y + 46, 16, 108), H.rect(x + 154, y + 46, 16, 108), H.circle(x + 100, y + 100, 28)]; }
       var A = page(50, 232), B = page(290, 232);
       return {
+        title: 'The order of work',
         steps: [
           { sh: A.pg, tone: 'ink', fill: PARCH, lw: 3 },
           { sh: A.out, tone: 'muted', lw: 2, at: 0.08 },
@@ -1558,4 +1612,12 @@
       };
     }
   });
+
+  // ---- titles for page 1 of the cards that show their own coded visual there
+  R('heat-pump', { titles: { core0: 'A heat pump in heating mode' } });
+  R('venus-clocks', { titles: { core0: 'Three lengths of time' } });
+  R('suspension-bridge', { titles: { core0: 'Cables, towers and anchorages' } });
+  R('bicycle-gears', { titles: { core0: 'Two chain drives' } });
+  R('gps-relativity', { titles: { core0: 'A satellite clock and a ground clock' } });
+  R('woodcut-reversal', { titles: { core0: 'Block face and paper print' } });
 })();

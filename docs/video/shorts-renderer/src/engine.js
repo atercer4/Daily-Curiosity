@@ -231,9 +231,16 @@ var DCENGINE = (function () {
       if (!last || last.key !== key) PAGES.push({ key: key, units: [] });
       PAGES[PAGES.length - 1].units.push(u);
     });
+    function sceneTitleFor(key, tp) {
+      var reg = DRAWN[card.id];
+      if (!reg) return '';
+      if (tp === 'drawn') { var sp = reg[key](HELP, C) || {}; return typeof sp.title === 'string' ? sp.title : ''; }
+      if (tp === 'visual' && reg.titles && typeof reg.titles[key] === 'string') return reg.titles[key];
+      return '';
+    }
     var phraseN = 0, LATER = ['A closer look', 'Looking again', 'One more detail', 'Another angle', 'In practice'];
     PAGES.forEach(function (pg, i) {
-      var hasDrawn = !!(DRAWN[card.id] && DRAWN[card.id][pg.key]);
+      var hasDrawn = typeof sceneFn(card.id, pg.key) === 'function';
       var tplDefault = hasDrawn ? 'drawn' : vk ? (i === 0 ? 'visual' : (i % 2 ? 'emblem' : 'phrase')) : (i % 2 ? 'emblem' : 'phrase');
       var tp = (opts.figs && opts.figs[pg.key]) || tplDefault;
       if (tp === 'visual' && !vk) tp = 'phrase';
@@ -241,7 +248,13 @@ var DCENGINE = (function () {
       pg.hasDrawn = hasDrawn;
       pg.tpl = tp;
       pg.phraseN = tp === 'phrase' ? phraseN++ : -1;
-      var defTitle = 'Fig. ' + (i + 1) + ' — ' + (i === 0 ? String(card.title || '') : i === 1 ? (Q.key ? Q.key.charAt(0).toUpperCase() + Q.key.slice(1) : String(card.title || '')) : LATER[(i - 2) % LATER.length]);
+      // Each figure's title names what that figure shows. Titles are written next to each scene in drawings.js
+      // (spec.title for a drawn page, the card's 'titles' entry for a page that shows the card's own visual).
+      // A page with neither (a new card, or an extra page) falls back to the card's title on page 1 and to
+      // plain framing words after that, never to a cut-down piece of the question.
+      var sceneTitle = sceneTitleFor(pg.key, tp);
+      pg.titleSource = sceneTitle ? 'scene' : i === 0 ? 'card' : 'framing';
+      var defTitle = 'Fig. ' + (i + 1) + ' — ' + (sceneTitle || (i === 0 ? String(card.title || '') : LATER[(i - 1) % LATER.length]));
       pg.title = (opts.titles && typeof opts.titles[pg.key] === 'string') ? opts.titles[pg.key] : defTitle;
       pg.defTitle = defTitle;
     });
@@ -750,7 +763,7 @@ var DCENGINE = (function () {
     // What on screen is not the card's approved hook/core/deep text, for the two-reviewer gate.
     flags.push('End card: “READ THE FULL CARD” and the card’s page address, ' + SITE + '/cards/' + card.id + '. Check the address opens this card before publishing.');
     PAGES.forEach(function (pg, i) {
-      flags.push('Figure title ' + (i + 1) + ': “' + pg.title + '”' + (pg.title === pg.defTitle ? (i === 0 ? ' (default, the card’s title)' : i === 1 ? ' (default, from the card’s question)' : ' (default, new framing words)') : ' (typed on this page)') + '.');
+      flags.push('Figure title ' + (i + 1) + ': “' + pg.title + '”' + (pg.title !== pg.defTitle ? ' (typed on this page, new framing words)' : pg.titleSource === 'card' ? ' (the card’s title)' : ' (new framing words)') + '.');
       if (pg.tpl === 'drawn') {
         var dl = ((DRAWN[card.id][pg.key](HELP, C) || {}).labels || []).map(function (l) { return '“' + (l.note ? String(l.text) : String(l.text).toUpperCase()) + '”'; });
         flags.push('Figure ' + (i + 1) + ' is a hand-drawn scene for this card (original simplified line art)' + (dl.length ? '. New label words: ' + dl.join(', ') + '.' : ', with no label words.'));
@@ -760,7 +773,7 @@ var DCENGINE = (function () {
       if (pg.tpl === 'visual') flags.push('Figure ' + (i + 1) + ' redraws the card’s approved ' + vk + ' visual and its labels for video (labels shown in capitals; layout rescaled).');
     });
 
-    return { C: C, CARD: CARD, TL: TL, F: F, layout: layout, draw: draw, pages: PAGES, flags: flags, visualKind: vk, drawnKeys: Object.keys(DRAWN[card.id] || {}) };
+    return { C: C, CARD: CARD, TL: TL, F: F, layout: layout, draw: draw, pages: PAGES, flags: flags, visualKind: vk, drawnKeys: Object.keys(DRAWN[card.id] || {}).filter(function (k) { return sceneFn(card.id, k); }) };
   }
 
   // geometry helpers handed to drawings.js scene functions
@@ -768,6 +781,7 @@ var DCENGINE = (function () {
   function merge() { var o = { subs: [], len: 0 }; for (var i = 0; i < arguments.length; i++) { var s = arguments[i]; if (typeof s === 'string') s = shape(s); o.subs = o.subs.concat(s.subs); o.len += s.len; } return o; }
   var HELP = { shape: shape, circle: circle, rect: rectS, line: lineS, poly: polyS, ell: ell, merge: merge, strokeOn: strokeOn, fillWipe: fillWipe, trace: trace, carve: carve, clamp: clamp, ease: ease, EP: EP, P: P };
   function register(id, pages) { DRAWN[id] = pages; }
+  function sceneFn(id, key) { var r = DRAWN[id]; return r && key !== 'titles' && typeof r[key] === 'function' ? r[key] : null; }
   function drawnFor(id) { return DRAWN[id] || null; }
   return { build: build, register: register, drawnFor: drawnFor, HELP: HELP, units: units, defaults: defaults, estDuration: estDuration, canonical: canonical, visualKind: visualKind, parseQuestion: parseQuestion, CAT: CAT, sentences: sentences };
 })();
