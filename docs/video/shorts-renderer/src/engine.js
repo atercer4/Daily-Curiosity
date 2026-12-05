@@ -324,11 +324,29 @@ var DCENGINE = (function () {
       });
       PAGES.forEach(function (pg) { var bs = TL.beats.filter(function (b) { return b.scene === PAGES.indexOf(pg); }); pg.b = bs.length ? bs[bs.length - 1].b : pg.a; });
       TL.end = TL.beats.length ? TL.beats[TL.beats.length - 1].b : CAP0;
-      // phrase timing inside each caption: by characters, spread over the caption's time on screen
+      // phrase timing inside each caption: by characters, spread over the time the sentence is spoken.
+      // Without a voiceover that is the caption's whole time on screen. With pinned starts, a caption also
+      // spans the pause before the next sentence, so its speaking time is estimated from the voiceover itself:
+      // a straight-line fit of gap = pause + pace x characters over pinned captions followed by another
+      // pinned one on the same page. The last phrase then stays up through the pause. c.e is when the
+      // phrase's last word is spoken (the gold highlight follows it).
+      var px = [], py = [];
+      TL.beats.forEach(function (b, k) { var n = TL.beats[k + 1]; if (b.pinned && n && n.pinned && n.scene === b.scene) { px.push(b.text.length + 3); py.push(n.a - b.a); } });
+      var spc = 0;
+      if (px.length >= 3) {
+        var mx = 0, my = 0, sxx = 0, sxy = 0;
+        px.forEach(function (x, k) { mx += x / px.length; my += py[k] / px.length; });
+        px.forEach(function (x, k) { sxx += (x - mx) * (x - mx); sxy += (x - mx) * (py[k] - my); });
+        var slope = sxx > 0 ? sxy / sxx : 0, icpt = my - slope * mx;
+        // fall back to no pause when the fit is unusable (too few distinct lengths, negative pace or pause)
+        spc = slope > 0 && icpt >= 0 ? slope : my / mx;
+      }
       TL.beats.forEach(function (b) {
         var ps = MODE === 'phrases' ? chunks(b.text) : [b.text], tot = 0, acc = 0;
         ps.forEach(function (x) { tot += x.length + 3; });
-        b.chunks = ps.map(function (x) { var c = { text: x, a: b.a + (b.b - b.a) * acc / tot }; acc += x.length + 3; c.b = b.a + (b.b - b.a) * acc / tot; return c; });
+        var speak = b.pinned && spc ? Math.min(b.b - b.a, Math.max(tot * spc, 0.4)) : b.b - b.a;
+        b.chunks = ps.map(function (x) { var c = { text: x, a: b.a + speak * acc / tot }; acc += x.length + 3; c.b = c.e = b.a + speak * acc / tot; return c; });
+        b.chunks[b.chunks.length - 1].b = b.b;
       });
       // the question sits in page 1's title slot until the first caption after the hook
       var firstCore = TL.beats.filter(function (b) { return b.scene === 0 && !/^hook/.test(b.id); })[0];
@@ -449,7 +467,7 @@ var DCENGINE = (function () {
       L.caps = TL.beats.map(function (b) {
         return b.chunks.map(function (c) {
           var f = cf, lh = clh, lines = wrapWords(ctx, f, c.text.split(' '), 400 - 36), m2 = cm;
-          if (lines.length > 3) { f = fontAt(cf, csz - 3); lh = (csz - 3) * 1.22; lines = wrapWords(ctx, f, c.text.split(' '), 400 - 36); m2 = met(ctx, f); }
+          if (lines.length > (MODE === 'sentences' ? 3 : 2)) { f = fontAt(cf, csz - 3); lh = (csz - 3) * 1.22; lines = wrapWords(ctx, f, c.text.split(' '), 400 - 36); m2 = met(ctx, f); }
           // balance the lines (no one-word last line where a narrower wrap gives the same line count)
           if (lines.length > 1) for (var bw = 400 - 44; bw > 160; bw -= 8) { var tryL = wrapWords(ctx, f, c.text.split(' '), bw); if (tryL.length > lines.length) break; lines = tryL; }
           var h = lines.length * lh + 2 * L.capBox.pad;
@@ -470,8 +488,8 @@ var DCENGINE = (function () {
       if (pg.tpl === 'emblem') return { emblem: emblemShapes(card.category) };
       return layoutPhrase(ctx, pg);
     }
-    // Labels are drawn at full size over the scaled figure: capitals 18px bold, notes 24px italic, stepping
-    // down together (not below 15px capitals) only when two labels would touch.
+    // Labels are drawn at full size over the scaled figure: capitals 18px bold, notes 20px italic, stepping
+    // down together (not below 14px capitals) only when two labels would touch.
     var LADDER = [[18, 20], [18, 19], [17, 19], [17, 18], [16, 18], [16, 17], [15, 17], [15, 16], [14, 16]];
     // Labels take the largest size on the ladder at which none collide. At each size a label that sits just
     // under another (a caps label with its note below it) is first moved down a little to clear it, and a label
@@ -996,7 +1014,7 @@ var DCENGINE = (function () {
         ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(bx.x, c.top, bx.w, c.h, 6); else ctx.rect(bx.x, c.top, bx.w, c.h); ctx.fill();
         use(ctx, c.f);
         var nW = 0, tot = 0; c.lines.forEach(function (l) { l.words.forEach(function (w) { tot += w.s.length + 1; }); });
-        var acc = 0, span = ch.b - ch.a;
+        var acc = 0, span = ch.e - ch.a;
         c.lines.forEach(function (l, li) {
           var x0 = bx.cx - l.w / 2, y = c.base0 + li * c.lh;
           l.words.forEach(function (w) {
