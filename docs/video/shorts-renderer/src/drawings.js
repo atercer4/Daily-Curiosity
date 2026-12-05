@@ -38,6 +38,7 @@
     // A recipe is one small sheet inside a larger loop of producing, preparing and eating.
     core0: function (H) {
       return {
+        title: 'A recipe inside a larger loop',
         steps: [
           { sh: H.rect(222, 330, 96, 124), tone: 'ink', fill: 'wood', lw: 3 },
           { sh: lines(236, 356, 68, 5, 18, true), tone: 'muted', lw: 3 },
@@ -62,6 +63,7 @@
     // Choosing, making and gathering around shared food at a family mealtime.
     core1: function (H) {
       return {
+        title: 'Choosing, making, gathering',
         steps: [
           { sh: 'M70 470 L470 470 M70 470 L70 486 L470 486 L470 470 M100 486 L100 560 M440 486 L440 560', tone: 'ink', lw: 4 },
           { sh: [bowl(150, 452, 30), bowl(230, 452, 30), bowl(310, 452, 30), bowl(390, 452, 30)], tone: 'ink', lw: 3.5 },
@@ -80,6 +82,7 @@
     // What a written recipe preserves, beside what taking part teaches.
     deep0: function (H) {
       return {
+        title: 'A written recipe and taking part',
         steps: [
           { sh: 'M270 180 L270 600', tone: 'muted', lw: 1.5, dash: [6, 8] },
           { sh: H.rect(70, 230, 160, 210), tone: 'ink', fill: 'wood', lw: 3 },
@@ -116,6 +119,7 @@
     core0: function (H) {
       var st = stamp(H, 420, 470, 44, 52);
       return {
+        title: 'Charged by distance, then by weight',
         steps: [
           { sh: house(52, 196, 1), tone: 'ink', lw: 3.5 },
           { sh: house(428, 196, 1), tone: 'ink', lw: 3.5 },
@@ -145,6 +149,7 @@
       var mv = function (L) { var k = L.EP(L.t, L.T(0.45), L.T(0.8)); return { x: k * 300, y: -Math.sin(k * Math.PI) * 60 }; };
       var st = stamp(H, 134, 340, 26, 30);
       return {
+        title: 'The sender pays first',
         steps: [
           { sh: house(52, 400, 1.2), tone: 'ink', lw: 3.5 },
           { sh: house(416, 400, 1.2), tone: 'ink', lw: 3.5 },
@@ -166,6 +171,7 @@
     deep0: function (H) {
       var st = stamp(H, 220, 250, 100, 120);
       return {
+        title: 'Who the stamp connects',
         steps: [
           { sh: st.box, tone: 'ink', fill: 'ink', lw: 3 },
           { sh: st.prof, tone: 'ivory', fill: 'ivory', lw: 1.5 },
@@ -198,6 +204,7 @@
       // a string of cash coins on a cord, broken in the middle to show it runs on (1,000 coins can't be drawn)
       var hang = []; for (var k = 0; k < 9; k++) if (k !== 4) hang.push(coin(H, 400, 232 + k * 34, 15));
       return {
+        title: 'A note worth one string of coins',
         steps: [
           { sh: ns.outer, tone: 'ink', fill: 'wood', lw: 4 },
           { sh: ns.inner, tone: 'ink', lw: 2 },
@@ -221,6 +228,7 @@
     core1: function (H) {
       var ns = noteSheet(H, 250, 190, 190, 300);
       return {
+        title: 'Paper money before the Ming',
         steps: [
           { sh: [H.rect(60, 250, 90, 140), H.rect(80, 236, 90, 140), H.rect(100, 222, 90, 140)], tone: 'muted', lw: 2.5, dash: [7, 6] },
           { sh: arrow(200, 310, 236, 310, 10), tone: 'muted', lw: 2.5 },
@@ -246,6 +254,7 @@
       var ns = noteSheet(H, 180, 300, 180, 270), ghosts = [];
       for (var k = 0; k < 7; k++) ghosts.push(coin(H, 162 + k * 36, 210 + Math.sin(k * 0.9) * 6, 13));
       return {
+        title: 'Coins pictured on paper',
         steps: [
           { sh: ns.outer, tone: 'ink', fill: 'wood', lw: 4 },
           { sh: ns.inner, tone: 'ink', lw: 2 },
@@ -285,6 +294,7 @@
       var ink = [];
       for (var i = b0; i < a1; i++) { var xx = xa + stripW(a0, i + 1, k); ink.push('M' + f1(xx) + ' 470 L' + f1(xx) + ' 520'); }
       return {
+        title: 'Matching ring patterns',
         steps: [
           { sh: rings(H, 150, 280, 0, 9, 1.1), tone: 'ink', lw: 2 },
           { sh: H.ell(150, 280, 12 + stripW(0, 9, 1.1), 0.94 * (12 + stripW(0, 9, 1.1))), tone: 'ink', lw: 4 },
@@ -311,6 +321,7 @@
       var a = g(s1, x1, 210), b = g(s2, x2, 330), c = g(s3, x3, 450);
       var ov1 = x1 + 0, ov1w = stripW(30, 44, k), ov2 = x2, ov2w = stripW(14, 28, k);
       return {
+        title: 'Overlapping timbers',
         steps: [
           { sh: a[0], tone: 'ink', fill: 'wood', lw: 3, tf: slide(60, 0, 0, 0.18) },
           { sh: a[1], tone: 'ink', lw: 1.8, tf: slide(60, 0, 0, 0.18) },
@@ -348,6 +359,7 @@
       };
       var aW = pos[14] - pos[0] + 14, xA = 50, xB = xA + pos[9] - pos[0], bW = pos[22] - pos[9] + 14;
       return {
+        title: 'Two pieces that fit',
         steps: [
           { sh: torn(xA, 240, aW, 56, false, true), tone: 'ink', fill: 'wood', lw: 3 },
           { sh: unit(xA + 7, 240, 0, 14), tone: 'accent', lw: 3 },
@@ -385,6 +397,7 @@
     core0: function (H) {
       var P1 = polyp(H, 170, 560, 180, 210);
       return {
+        title: 'Coral and algae as partners',
         steps: [
           { sh: P1.skel, tone: 'ink', fill: 'ivory', lw: 3 },
           { sh: P1.hatch, tone: 'muted', lw: 1.5 },
@@ -418,6 +431,7 @@
     core1: function (H) {
       var A = polyp(H, 140, 440, 150, 170), B = polyp(H, 400, 440, 150, 170);
       return {
+        title: 'Losing the algae',
         steps: [
           { sh: [A.skel, B.skel], tone: 'ink', fill: 'ivory', lw: 3 },
           { sh: [A.body, A.tent], tone: 'ink', fill: 'wood', lw: 3.5 },
@@ -449,6 +463,7 @@
     deep0: function (H) {
       var P1 = polyp(H, 270, 560, 200, 200);
       return {
+        title: 'Two ways to get energy',
         steps: [
           { sh: P1.skel, tone: 'ink', fill: 'ivory', lw: 3 },
           { sh: P1.body, tone: 'ink', fill: 'wood', lw: 4 },
@@ -488,6 +503,7 @@
       var cracks = [];
       for (var x = 96; x <= 444; x += 58) cracks.push({ sh: 'M' + x + ' 440 L' + x + ' 620', tone: 'ink', lw: 3, at: 0.5 + (x - 96) / 58 * 0.02, dur: 3 });
       return {
+        title: 'Cooling lava cracks',
         steps: [
           { sh: hexNet(270, 240, 28, 7, 3, 0), tone: 'ink', lw: 3 },
           { sh: H.rect(66, 440, 408, 180), tone: 'ink', fill: 'wood', lw: 4, at: 0.36 },
@@ -511,6 +527,7 @@
         tops.push({ sh: poly(x, top, r, c[1], c[1] === 6 ? 0 : -Math.PI / 2), tone: c[1] === 5 ? 'accent' : 'ink', fill: c[1] === 5 ? 'wood' : 'ivory', lw: 3, at: 0.3 + i * 0.03 });
       });
       return {
+        title: 'Mostly six-sided columns',
         steps: [{ sh: sides, tone: 'ink', lw: 3 }, { sh: 'M50 610 L490 610', tone: 'ink', lw: 4 }].concat(tops, [
           { sh: poly(150, 230, 40, 6, 0, 1), tone: 'ink', lw: 3, at: 0.6 },
           { sh: poly(390, 232, 40, 5, -Math.PI / 2, 1), tone: 'accent', lw: 3, at: 0.66 }
@@ -528,6 +545,7 @@
       for (var x = 76; x <= 236; x += 32) up += 'M' + x + ' 260 L' + x + ' 560 ';
       for (var y = 280; y <= 540; y += 32) side += 'M300 ' + y + ' L460 ' + y + ' ';
       return {
+        title: 'Columns across the cooling surface',
         steps: [
           { sh: 'M60 260 L252 260', tone: 'accent', lw: 6 },
           { sh: arrow(156, 252, 156, 196, 12), tone: 'accent', lw: 3 },
@@ -566,6 +584,7 @@
     core0: function (H) {
       var lf = leaf(270, 190, 1);
       return {
+        title: 'Green fades, yellow shows',
         steps: [{ sh: lf.out, tone: 'ink', lw: 4, dur: 2 }, { sh: lf.veins, tone: 'ink', lw: 2.5, at: 0.06 }],
         under: null,
         anim: function (ctx, L) {
@@ -584,6 +603,7 @@
     core1: function (H) {
       var lf = leaf(250, 176, 0.92);
       return {
+        title: 'New red pigments',
         steps: [
           { sh: lf.out, tone: 'ink', lw: 4, dur: 2 }, { sh: lf.veins, tone: 'ink', lw: 2.5, at: 0.05 },
           { sh: H.circle(430, 230, 22), tone: 'gold', lw: 3, at: 0.6 },
@@ -607,6 +627,7 @@
     deep0: function (H) {
       var a = leaf(140, 200, 0.78), b = leaf(400, 200, 0.78);
       return {
+        title: 'Two routes to autumn color',
         steps: [{ sh: [a.out, b.out], tone: 'ink', lw: 4, dur: 2 }],
         anim: function (ctx, L) {
           if (L.f < 0.08) return; var on = L.EP(L.t, L.T(0.08), L.T(0.16)), g = 1 - L.EP(L.t, L.T(0.2), L.T(0.5)), r = L.EP(L.t, L.T(0.3), L.T(0.6));
@@ -634,6 +655,7 @@
       var b = steelBlock(H, 70, 360, 400, 220), dots = [], p = seq(4, 28, 0, 1);
       for (var i = 0; i < 14; i++) dots.push(H.circle(f1(90 + p[i] * 360), f1(390 + p[i + 14] * 170), 6));
       return {
+        title: 'A thin protective film',
         steps: [
           { sh: b.box, tone: 'ink', fill: 'ivory', lw: 4 },
           { sh: b.hatch, tone: 'muted', lw: 1.5 },
@@ -642,11 +664,11 @@
           { sh: arrow(470, 290, 420, 342, 12), tone: 'ink', lw: 3, at: 0.44 }
         ],
         labels: [
-          { text: 'Stainless steel', x: 270, y: 620, anchor: 'middle', at: 0.08 },
-          { text: 'Chromium', x: 70, y: 610, at: 0.2 },
+          { text: 'Stainless steel', x: 470, y: 612, anchor: 'end', at: 0.08 },
+          { text: 'Chromium', x: 70, y: 612, at: 0.2 },
           { text: 'Thin protective oxide film', x: 476, y: 280, anchor: 'end', at: 0.42 },
           { text: 'part of the material, not paint', x: 270, y: 230, anchor: 'middle', note: true, at: 0.6 },
-          { text: 'simplified; film drawn far thicker than it is', x: 36, y: 652, note: true, at: 0.76 }
+          { text: 'simplified; film drawn far thicker than it is', x: 36, y: 646, note: true, at: 0.76 }
         ]
       };
     },
@@ -655,6 +677,7 @@
       var b = steelBlock(H, 70, 380, 400, 200);
       var heal = function (L) { return {}; };
       return {
+        title: 'A scratch, then a new film',
         steps: [
           { sh: 'M70 380 L240 380 L270 430 L300 380 L470 380 L470 580 L70 580 Z', tone: 'ink', fill: 'ivory', lw: 4 },
           { sh: b.hatch, tone: 'muted', lw: 1.5 },
@@ -674,6 +697,7 @@
     deep0: function (H) {
       var b = steelBlock(H, 130, 300, 280, 200);
       return {
+        title: 'Where metal meets its surroundings',
         steps: [
           { sh: b.box, tone: 'ink', fill: 'ivory', lw: 4 },
           { sh: b.hatch, tone: 'muted', lw: 1.5 },
@@ -722,6 +746,7 @@
     core0: function (H) {
       var g = QR.n * QR.m;
       return {
+        title: 'Message plus recovery data',
         steps: [{ sh: H.rect(QR.x - 12, QR.y - 12, g + 24, g + 24), tone: 'ink', lw: 3 }],
         anim: function (ctx, L) {
           var k = L.EP(L.t, L.T(0.02), L.T(0.3)), sm = L.EP(L.t, L.T(0.4), L.T(0.5)), rec = L.EP(L.t, L.T(0.6), L.T(0.8));
@@ -755,18 +780,20 @@
       });
       steps.push({ sh: arrow(70, 556, 420, 556, 12), tone: 'gold', lw: 3, at: 0.56 });
       return {
+        title: 'Four levels of protection',
         steps: steps,
         labels: [
           { text: 'Four error-correction levels', x: 70, y: 212, at: 0.04 },
           { text: 'message', x: 155, y: 546, anchor: 'middle', note: true, at: 0.5 },
           { text: 'More protection requires more space', x: 70, y: 592, at: 0.6 },
-          { text: 'proportions illustrative', x: 504, y: 212, anchor: 'end', note: true, at: 0.8 }
+          { text: 'proportions illustrative', x: 504, y: 262, anchor: 'end', note: true, at: 0.8 }
         ]
       };
     },
     // Redundancy without a second complete copy: the error-correction data constrains the gap.
     deep0: function (H) {
       return {
+        title: 'Filling the gap',
         steps: [
           { sh: H.rect(60, 250, 300, 50), tone: 'ink', fill: 'ink', fillAlpha: 0.85, lw: 3 },
           { sh: H.rect(360, 250, 110, 50), tone: 'accent', fill: 'accent', fillAlpha: 0.55, lw: 3 },
@@ -797,6 +824,7 @@
     // Lapis lazuli from Afghanistan, by long-distance trade, made into a costly blue pigment.
     core0: function (H) {
       return {
+        title: 'From mineral to pigment',
         steps: [
           { sh: rock(140, 280, 1), tone: 'ink', fill: BLUE, fillAlpha: 0.9, lw: 3.5 },
           { sh: 'M204 332 Q300 420 396 348', tone: 'accent', lw: 3, dash: [10, 9], at: 0.26 },
@@ -824,6 +852,7 @@
       steps.push({ sh: H.rect(90, 374, 360, 16), tone: 'ink', fill: BLUE, fillAlpha: 0.8, lw: 2.5, at: 0.58 });
       steps.push({ sh: arrow(470, 350, 452, 378, 10), tone: 'ink', lw: 3, at: 0.62 });
       return {
+        title: 'A range of blues',
         steps: steps,
         labels: [
           { text: 'A range of blues', x: 70, y: 316, at: 0.3 },
@@ -837,6 +866,7 @@
     // On the panel, colour looks weightless; in the workshop, it was a substance from a mineral source.
     deep0: function (H) {
       return {
+        title: 'Panel and workshop',
         steps: [
           { sh: H.rect(60, 210, 220, 300), tone: 'ink', fill: 'ivory', lw: 4 },
           { sh: H.rect(74, 224, 192, 272), tone: 'ink', lw: 1.5 },
@@ -871,6 +901,7 @@
     core0: function (H) {
       var panes = glassPanes(232, 300, 76, 230, 4).map(function (p, i) { return { sh: p.d, tone: 'ink', fill: p.col, fillAlpha: 0.85, lw: 1.5, at: 0.5 + i * 0.02 }; });
       return {
+        title: 'Arches, vaults and supports',
         steps: [
           { sh: 'M170 600 L170 330 M370 600 L370 330 M150 600 L390 600', tone: 'ink', lw: 4 },
           { sh: 'M170 330 Q176 250 270 210 Q364 250 370 330', tone: 'ink', lw: 4 },
@@ -897,6 +928,7 @@
       });
       steps.push({ sh: 'M80 610 L460 610', tone: 'ink', lw: 3, at: 0.3 });
       return {
+        title: 'Windows of colored light',
         steps: steps,
         anim: function (ctx, L) {
           var k = L.EP(L.t, L.T(0.45), L.T(0.65)); if (k <= 0) return;
@@ -907,8 +939,8 @@
           ctx.globalAlpha = 1;
         },
         labels: [
-          { text: 'Scenes from the Bible', x: 36, y: 230, at: 0.36 },
-          { text: 'and the lives of saints', x: 36, y: 256, note: true, at: 0.4 },
+          { text: 'Scenes from the Bible', x: 36, y: 178, at: 0.36 },
+          { text: 'and the lives of saints', x: 36, y: 204, note: true, at: 0.4 },
           { text: 'glimmering colored light', x: 270, y: 640, anchor: 'middle', note: true, at: 0.7 }
         ]
       };
@@ -917,6 +949,7 @@
     deep0: function (H) {
       var panes = glassPanes(70, 220, 60, 200, 3).map(function (p) { return { sh: p.d, tone: 'ink', fill: p.col, fillAlpha: 0.85, lw: 1.2, at: 0.1 }; });
       return {
+        title: 'Light inside the space',
         steps: [
           { sh: 'M100 180 L100 600 M100 600 L480 600', tone: 'ink', lw: 4 },
           { sh: lancet(70, 220, 60, 200), tone: 'ink', fill: 'ivory', lw: 3 }
@@ -964,6 +997,7 @@
     core0: function (H) {
       var b = stoneBands(96, 270, [232, 362, 492], ['h', 'd', 'g']);
       return {
+        title: 'One decree, three scripts',
         steps: [
           { sh: 'M80 200 L150 186 L230 196 L300 182 L380 194 L380 590 L80 590 Z', tone: 'ink', fill: 'wood', lw: 4 },
           { sh: 'M80 326 L380 326 M80 456 L380 456', tone: 'muted', lw: 1.5, dash: [6, 6] },
@@ -989,6 +1023,7 @@
     core1: function (H) {
       var g = stoneBands(70, 170, [250], ['g'])[0], h = stoneBands(300, 170, [250], ['h'])[0];
       return {
+        title: 'Reading by comparison',
         steps: [
           { sh: H.rect(56, 210, 196, 110), tone: 'accent', fill: 'wood', lw: 3 },
           { sh: g, tone: 'ink', lw: 2.2, at: 0.06 },
@@ -1010,6 +1045,7 @@
     deep0: function (H) {
       var b = stoneBands(70, 200, [232, 362, 492], ['h', 'd', 'g']);
       return {
+        title: 'Three kinds of writing',
         steps: [
           { sh: 'M56 200 L120 188 L200 198 L284 186 L284 590 L56 590 Z', tone: 'ink', fill: 'wood', lw: 4 },
           { sh: 'M56 326 L284 326 M56 456 L284 456', tone: 'muted', lw: 1.5, dash: [6, 6] },
@@ -1020,7 +1056,8 @@
           { text: 'Hieroglyphs', x: 330, y: 250, at: 0.32 },
           { text: 'a message from priests', x: 330, y: 278, note: true, at: 0.36 },
           { text: 'Demotic', x: 330, y: 380, at: 0.46 },
-          { text: 'everyday Egyptian writing', x: 330, y: 408, note: true, at: 0.5 },
+          { text: 'everyday Egyptian', x: 330, y: 408, note: true, at: 0.5 },
+          { text: 'writing', x: 330, y: 432, note: true, at: 0.52 },
           { text: 'Greek', x: 330, y: 510, at: 0.6 },
           { text: 'the administration', x: 330, y: 538, note: true, at: 0.64 }
         ]
@@ -1045,6 +1082,7 @@
     // A grant pays for the building; the community supplies a site and commits to supporting it.
     core0: function (H) {
       return {
+        title: 'A grant and a promise',
         steps: [
           { sh: library(200, 214, 150), tone: 'ink', fill: 'ivory', lw: 3.5 },
           { sh: coin(H, 84, 232, 24), tone: 'gold', lw: 4, at: 0.12 },
@@ -1078,6 +1116,7 @@
       });
       steps.push({ sh: 'M206 312 L206 302 L494 302 L494 312', tone: 'accent', lw: 3, at: 0.72 });
       return {
+        title: 'Support after opening day',
         steps: steps,
         labels: [
           { text: 'Donated building', x: 125, y: 422, anchor: 'middle', at: 0.16 },
@@ -1107,6 +1146,7 @@
         steps.push({ sh: coin(H, x, 496, 11), tone: 'gold', lw: 3, at: 0.56 + i * 0.05 });
       });
       return {
+        title: 'A yearly commitment',
         steps: steps,
         labels: [
           { text: 'Local resolution', x: 270, y: 182, anchor: 'middle', at: 0.06 },
@@ -1135,6 +1175,7 @@
     core0: function (H) {
       var A = amph(130, 222, 300, 104), B = amph(270, 258, 264, 150), C = amph(410, 236, 286, 88);
       return {
+        title: 'Shapes and markings',
         steps: amphSteps(A, 0).concat(amphSteps(B, 0.1), amphSteps(C, 0.2), [
           { sh: H.rect(116, 344, 28, 14), tone: 'ink', fill: 'ink', lw: 2, at: 0.42 },
           { sh: 'M394 344 L426 344 M396 360 L424 360 M398 376 L418 376', tone: 'accent', lw: 3.5, at: 0.5 },
@@ -1164,6 +1205,7 @@
         { sh: 'M334 338 L398 330 M330 372 L398 370 M322 406 L398 410', tone: 'muted', lw: 2, at: 0.52 }
       ]);
       return {
+        title: 'Workshops and painted labels',
         steps: steps,
         labels: [
           { text: 'Workshops', x: 122, y: 490, anchor: 'middle', at: 0.12 },
@@ -1180,6 +1222,7 @@
     deep0: function (H) {
       var A = amph(150, 226, 290, 116);
       return {
+        title: 'Clues to compare',
         steps: amphSteps(A, 0).concat([
           { sh: H.rect(130, 336, 40, 16), tone: 'ink', fill: 'ink', lw: 2, at: 0.16 },
           { sh: lines(120, 384, 60, 3, 16, true), tone: 'accent', lw: 3.5, alpha: 0.35, at: 0.24 },
@@ -1218,6 +1261,7 @@
     // A notched stick, split in two so both sides keep a matching record, later matched: it "tallied".
     core0: function (H) {
       return {
+        title: 'A notched stick split in two',
         steps: [
           { sh: tallyWhole(80, 212, 380, 36), tone: 'ink', fill: 'wood', lw: 3 },
           { sh: tallyHalf(80, 336, 380, 18, true), tone: 'ink', fill: 'wood', lw: 3, at: 0.3, tf: slide(0, 18, 0.3, 0.42) },
@@ -1249,6 +1293,7 @@
         }
       }
       return {
+        title: 'Old tallies piled up',
         steps: steps,
         labels: [
           { text: 'Abolished 1826', x: 270, y: 210, anchor: 'middle', at: 0.12 },
@@ -1262,6 +1307,7 @@
       function cart(x) { return 'M' + x + ' 494 L' + (x + 72) + ' 494 L' + (x + 64) + ' 524 L' + (x + 8) + ' 524 Z'; }
       var loads = function (x) { return [stick(x + 22, 486, 40, 8, 0.05), stick(x + 50, 486, 40, 8, -0.04), stick(x + 36, 476, 44, 8, 0.03), stick(x + 30, 467, 36, 8, -0.06), stick(x + 46, 468, 30, 8, 0.08)]; };
       return {
+        title: 'The furnaces below the Lords',
         steps: [
           { sh: 'M70 340 L70 214 L470 214 L470 340', tone: 'ink', lw: 3.5 },
           { sh: 'M110 310 L220 310 M320 310 L430 310', tone: 'muted', lw: 4, at: 0.06 },
@@ -1281,7 +1327,7 @@
           { text: '16 October 1834', x: 150, y: 400, anchor: 'middle', note: true, at: 0.56 },
           { text: 'unsupervised', x: 150, y: 428, anchor: 'middle', note: true, at: 0.62 },
           { text: 'Two cartloads of tallies', x: 150, y: 602, anchor: 'middle', at: 0.5 },
-          { text: 'Heating furnaces', x: 377, y: 602, anchor: 'middle', at: 0.3 }
+          { text: 'Heating furnaces', x: 500, y: 628, anchor: 'end', at: 0.3 }
         ],
         anim: function (ctx, L) {
           if (L.f < 0.64) return; var k = L.EP(L.t, L.T(0.64), L.T(0.74));
@@ -1307,6 +1353,7 @@
       var gs = seq(23, 14, -1, 1), dots = [];
       for (var j = 0; j < 7; j++) dots.push(H.circle(370 + gs[j] * 22, 300 + gs[j + 7] * 18, 5));
       return {
+        title: 'Where the smell comes from',
         steps: [
           { sh: drop(170, 262, 22), tone: 'ink', fill: 'gold', lw: 3, at: 0.1 },
           { sh: 'M262 300 L282 300 M272 290 L272 310', tone: 'ink', lw: 4, at: 0.2 },
@@ -1342,6 +1389,7 @@
       var b = seq(57, 20, 0, 1), bugs = [];
       for (var i = 0; i < 9; i++) bugs.push(H.ell(70 + b[i] * 330, 500 + b[i + 10] * 64, 11, 4.5));
       return {
+        title: 'Geosmin reaches our noses',
         steps: [
           { sh: H.rect(40, 476, 460, 116), tone: 'ink', fill: 'wood', lw: 3 },
           { sh: bugs, tone: 'accent', fill: 'accent', lw: 1.5, at: 0.08 },
@@ -1381,6 +1429,7 @@
       for (var i = 0; i < 18; i++) pores.push(H.circle(96 + ps[i] * 370, 500 + ps[i + 20] * 66, 3 + ps[i + 10] * 3));
       var bub = [[262, 462, 5], [290, 456, 4], [318, 462, 5], [344, 458, 4], [276, 474, 3.5], [330, 476, 3.5]].map(function (c) { return H.circle(c[0], c[1], c[2]); });
       return {
+        title: 'A raindrop on soil',
         steps: [
           { sh: [H.rect(56, 196, 84, 56), H.circle(98, 224, 17), H.rect(70, 186, 22, 10)], tone: 'ink', lw: 3 },
           { sh: H.rect(80, 470, 400, 116), tone: 'ink', fill: 'wood', lw: 3, at: 0.06 },
@@ -1410,6 +1459,7 @@
     core0: function (H) {
       var bricks = 'M60 470 L480 470 M60 500 L480 500 M60 530 L480 530 M130 440 L130 470 M250 440 L250 470 M370 440 L370 470 M190 470 L190 500 M310 470 L310 500 M430 470 L430 500 M130 500 L130 530 M250 500 L250 530 M370 500 L370 530 M190 530 L190 560 M310 530 L310 560 M430 530 L430 560';
       return {
+        title: 'Paint on wet plaster',
         steps: [
           { sh: H.rect(60, 440, 420, 120), tone: 'ink', fill: STONE, lw: 3.5 },
           { sh: bricks, tone: 'muted', lw: 2, at: 0.04 },
@@ -1445,6 +1495,7 @@
         labels.push({ text: 'day ' + (i + 1), x: p.c[0], y: p.c[1], anchor: 'middle', note: true, tone: 'ink', at: a + 0.02 });
       });
       return {
+        title: 'One day’s plaster',
         steps: steps,
         labels: labels.concat([
           { text: 'Giornata', x: 270, y: 560, anchor: 'middle', at: 0.3 },
@@ -1456,6 +1507,7 @@
     // Beneath the final layer: the arriccio, with the outline of the design drawn on it.
     deep0: function (H) {
       return {
+        title: 'The layer beneath',
         steps: [
           { sh: H.rect(60, 200, 420, 290), tone: 'ink', fill: '#D8CDB8', lw: 3.5 },
           { sh: person(250, 330, 2.6), tone: SIN, lw: 3.5, at: 0.14 },
@@ -1482,6 +1534,7 @@
     // Shell gold, powdered gold with glue kept in a shell; and gold leaf, hammered tissue-thin and laid on.
     core0: function (H) {
       return {
+        title: 'Shell gold and gold leaf',
         steps: [
           { sh: 'M58 300 Q104 226 206 254 Q218 296 156 328 Q96 344 58 300 Z', tone: 'ink', fill: '#C9C6BE', lw: 3.5 },
           { sh: 'M84 296 Q118 258 186 268 Q190 294 148 312 Q106 320 84 296 Z', tone: 'ink', fill: 'cgold', lw: 2, at: 0.08 },
@@ -1507,6 +1560,7 @@
     // Leaf straight on parchment with egg glair, or more often on a ground of bole, built up to look thick.
     core1: function (H) {
       return {
+        title: 'Raised gold on bole',
         steps: [
           { sh: H.rect(50, 440, 190, 40), tone: 'ink', fill: PARCH, lw: 3 },
           { sh: 'M54 436 L236 436', tone: 'muted', lw: 3, at: 0.08 },
@@ -1536,6 +1590,7 @@
       function band(x, y) { return [H.rect(x + 30, y + 30, 140, 16), H.rect(x + 30, y + 154, 140, 16), H.rect(x + 30, y + 46, 16, 108), H.rect(x + 154, y + 46, 16, 108), H.circle(x + 100, y + 100, 28)]; }
       var A = page(50, 232), B = page(290, 232);
       return {
+        title: 'The order of work',
         steps: [
           { sh: A.pg, tone: 'ink', fill: PARCH, lw: 3 },
           { sh: A.out, tone: 'muted', lw: 2, at: 0.08 },
@@ -1555,6 +1610,630 @@
           { text: 'bole or gum ammoniac', x: 390, y: 548, anchor: 'middle', note: true, at: 0.64 },
           { text: 'simplified page', x: 270, y: 596, anchor: 'middle', note: true, at: 0.86 }
         ]
+      };
+    }
+  });
+
+  // ===================================================================== batch 4
+  // Pages 2 and 3 of the cards whose page 1 redraws their own coded visual, and all three pages of
+  // the shadow-puppetry card's template cut. Same rules: original line art, only what the text says.
+  function therm(x, y, h) {
+    return 'M' + (x - 6) + ' ' + (y + h - 8) + ' L' + (x - 6) + ' ' + (y + 6) + ' A6 6 0 0 1 ' + (x + 6) + ' ' + (y + 6) + ' L' + (x + 6) + ' ' + (y + h - 8) + ' A12 12 0 1 1 ' + (x - 6) + ' ' + (y + h - 8) + ' Z';
+  }
+  function snow(cx, cy, r) {
+    var d = '';
+    for (var k = 0; k < 3; k++) {
+      var a = k * Math.PI / 3, dx = r * Math.cos(a), dy = r * Math.sin(a);
+      d += 'M' + f1(cx - dx) + ' ' + f1(cy - dy) + ' L' + f1(cx + dx) + ' ' + f1(cy + dy) + ' ';
+    }
+    return d;
+  }
+  // points along a quadratic curve between parameters t0 and t1, as a polyline path
+  function qpts(x0, y0, qx, qy, x1, y1, t0, t1, n) {
+    var d = '';
+    for (var i = 0; i <= n; i++) {
+      var t = t0 + (t1 - t0) * i / n, u = 1 - t;
+      d += (i ? ' L' : 'M') + f1(u * u * x0 + 2 * u * t * qx + t * t * x1) + ' ' + f1(u * u * y0 + 2 * u * t * qy + t * t * y1);
+    }
+    return d;
+  }
+  function qy(y0, qy_, y1, t) { var u = 1 - t; return u * u * y0 + 2 * u * t * qy_ + t * t * y1; }
+  // a "one turn" icon: an open circle with an arrowhead, turning clockwise
+  function turnIcon(cx, cy, r) {
+    var ex = f1(cx + r * 0.5), ey = f1(cy - r * 0.866);
+    return 'M' + (cx + r) + ' ' + cy + ' A' + r + ' ' + r + ' 0 1 1 ' + ex + ' ' + ey + ' ' + arrow(f1(ex - 8.7), f1(ey - 5), ex, ey, 9);
+  }
+  function gear(cx, cy, r, n, h) {
+    var d = '';
+    for (var i = 0; i < n; i++) {
+      var a0 = i * 2 * Math.PI / n, w = Math.PI / n;
+      [[a0, r], [a0 + w * 0.2, r + h], [a0 + w * 0.8, r + h], [a0 + w, r], [a0 + 2 * w, r]].forEach(function (p, j) {
+        d += (i === 0 && j === 0 ? 'M' : ' L') + f1(cx + p[1] * Math.cos(p[0])) + ' ' + f1(cy + p[1] * Math.sin(p[0]));
+      });
+    }
+    return d + ' Z';
+  }
+  // transform an absolute M/L/C/Q/Z path by the matrix [a, b, c, d, e, f]
+  function tp(d, m) {
+    var out = [], nums = [];
+    String(d).replace(/([MLCQZ])|(-?\d*\.?\d+(?:e-?\d+)?)/gi, function (all, cmd, num) {
+      if (cmd) { out.push(cmd.toUpperCase()); } else { nums.push(+num); if (nums.length === 2) { out.push(f1(m[0] * nums[0] + m[2] * nums[1] + m[4]) + ' ' + f1(m[1] * nums[0] + m[3] * nums[1] + m[5])); nums = []; } }
+      return all;
+    });
+    return out.join(' ');
+  }
+  function mx(x, y, s, flip, a) { var c = Math.cos(a || 0), sn = Math.sin(a || 0); return [s * flip * c, s * sn, -s * flip * sn, s * c, x, y]; }
+  function mm(m, n) { return [m[0] * n[0] + m[2] * n[1], m[1] * n[0] + m[3] * n[1], m[0] * n[2] + m[2] * n[3], m[1] * n[2] + m[3] * n[3], m[0] * n[4] + m[2] * n[5] + m[4], m[1] * n[4] + m[3] * n[5] + m[5]]; }
+  function ap(m, x, y) { return [m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5]]; }
+  // a jointed flat figure (same family as the bespoke shadow-puppetry cut): body, head and a two-part arm
+  var FIG = {
+    robe: 'M-15 6 C-20 40 -24 80 -26 120 L-40 196 C-14 204 14 204 40 196 L26 120 C24 80 20 40 15 6 Z',
+    head: 'M0 2 C-10 -2 -18 -12 -18 -28 C-18 -44 -6 -54 8 -52 C18 -50 22 -44 22 -38 L32 -30 L22 -26 C24 -20 22 -14 16 -10 L14 -4 C10 0 6 2 0 2 Z',
+    crown: 'M-16 -42 L-22 -70 L-9 -55 L-2 -80 L6 -55 L18 -72 L16 -46',
+    upper: 'M-5 0 L-5 46 C-5 50 5 50 5 46 L5 0 C5 -4 -5 -4 -5 0 Z',
+    lower: 'M-4 0 L-4 42 C-4 46 4 46 4 42 L4 0 C4 -4 -4 -4 -4 0 Z'
+  };
+  function figure(x, y, s, flip, a1, a2) {
+    var b = mx(x, y, s, flip), m1 = mm(b, mx(13, 12, 1, 1, a1)), m2 = mm(m1, mx(0, 46, 1, 1, a2));
+    return { body: tp(FIG.robe, b) + ' ' + tp(FIG.head, b), crown: tp(FIG.crown, b), arm: tp(FIG.upper, m1) + ' ' + tp(FIG.lower, m2), neck: ap(b, 0, 30), hand: ap(m2, 0, 44) };
+  }
+  function figPaint(ctx, H, f, fillCol, lineCol, lw) {
+    ctx.fillStyle = fillCol; ctx.strokeStyle = lineCol; ctx.lineWidth = lw; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    [f.body, f.arm].forEach(function (d) { H.trace(ctx, H.shape(d)); ctx.fill(); ctx.stroke(); });
+    H.trace(ctx, H.shape(f.crown)); ctx.stroke();
+  }
+  function rodHand(x, y) { return 'M' + (x - 12) + ' ' + y + ' C' + (x - 20) + ' ' + (y + 12) + ' ' + (x - 14) + ' ' + (y + 30) + ' ' + x + ' ' + (y + 34) + ' C' + (x + 12) + ' ' + (y + 36) + ' ' + (x + 18) + ' ' + (y + 24) + ' ' + (x + 12) + ' ' + (y + 10) + ' Z'; }
+  function noteGlyph(x, y) { return 'M' + x + ' ' + y + ' L' + x + ' ' + (y - 36) + ' L' + (x + 16) + ' ' + (y - 40) + ' L' + (x + 16) + ' ' + (y - 6); }
+  function dot(ctx, x, y, r, col, a) { ctx.globalAlpha = a === undefined ? 1 : a; ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1; }
+
+  // ---- heat-pump: page 1 shows the card's own visual
+  R('heat-pump', {
+    titles: { core0: 'A heat pump in heating mode' },
+    // It takes work; the electrical input runs it; heat delivered can exceed the electricity supplied.
+    core1: function (H) {
+      return {
+        title: 'Electricity in, more heat out',
+        steps: [
+          { sh: therm(92, 214, 110), tone: 'ink', lw: 3.5, at: 0 },
+          { sh: H.rect(89, 290, 6, 26), tone: 'accent', lw: 2, fill: 'accent', at: 0.02 },
+          { sh: snow(146, 246, 16), tone: 'accent', lw: 3, at: 0.04 },
+          { sh: house(372, 214, 1.7), tone: 'ink', fill: 'wood', lw: 3.5, at: 0.06 },
+          { sh: H.rect(220, 236, 100, 64), tone: 'ink', fill: 'ivory', lw: 3.5, at: 0.12 },
+          { sh: 'M278 246 L258 272 L272 272 L262 292 L286 262 L272 262 Z', tone: 'gold', fill: 'gold', lw: 2, at: 0.18 },
+          { sh: 'M270 300 L270 330 M258 330 L282 330 L282 346 L258 346 Z M264 346 L264 356 M276 346 L276 356', tone: 'ink', lw: 3, at: 0.2 },
+          { sh: [arrow(156, 268, 212, 268, 13), arrow(328, 268, 366, 268, 13)], tone: 'gold', lw: 5, at: 0.26 },
+          { sh: curveArrow(110, 380, 270, 450, 430, 380, 13), tone: 'muted', lw: 3, dash: [10, 8], at: 0.06, dur: 1.2 },
+          { sh: 'M256 404 L284 432 M284 404 L256 432', tone: 'accent', lw: 4, at: 0.1 },
+          { sh: H.rect(60, 512, 110, 22), tone: 'ink', fill: 'accent', lw: 2.5, at: 0.5 },
+          { sh: H.rect(60, 574, 110, 22), tone: 'ink', fill: 'accent', lw: 2.5, at: 0.62 },
+          { sh: H.rect(170, 574, 250, 22), tone: 'ink', fill: 'gold', lw: 2.5, at: 0.68 },
+          { sh: 'M84 240 L100 240 M184 230 L196 236 M180 258 L194 254', tone: 'accent', lw: 3, at: 0.86 }
+        ],
+        labels: [
+          { text: 'Colder outdoors', x: 110, y: 196, anchor: 'middle', at: 0.04 },
+          { text: 'Warmer room', x: 423, y: 196, anchor: 'middle', at: 0.08 },
+          { text: 'not on its own', x: 270, y: 468, anchor: 'middle', note: true, at: 0.12 },
+          { text: 'Electrical input', x: 270, y: 380, anchor: 'middle', at: 0.24 },
+          { text: 'Electrical energy supplied', x: 60, y: 502, at: 0.5 },
+          { text: 'illustrative, not to scale', x: 184, y: 530, note: true, at: 0.56 },
+          { text: 'Heat delivered indoors', x: 60, y: 564, at: 0.62 },
+          { text: 'plus heat moved from outside', x: 420, y: 622, anchor: 'end', note: true, at: 0.72 },
+          { text: 'the amount depends on the temperatures', x: 270, y: 648, anchor: 'middle', note: true, at: 0.86 }
+        ],
+        // heat keeps moving through the machine once the arrows are drawn
+        anim: function (ctx, L) {
+          if (L.t < L.T(0.3)) return;
+          for (var i = 0; i < 3; i++) {
+            var k = ((L.t - L.T(0.3)) * 0.6 + i / 3) % 1;
+            dot(ctx, 156 + 50 * k, 268, 4.5, L.C.gold, Math.sin(k * Math.PI));
+            dot(ctx, 328 + 32 * k, 268, 4.5, L.C.gold, Math.sin(k * Math.PI));
+          }
+        }
+      };
+    },
+    // The two ends of the job: one side absorbs heat, the other releases it; the circuit makes it possible.
+    deep0: function (H) {
+      return {
+        title: 'The two ends of the job',
+        steps: [
+          { sh: H.rect(340, 250, 140, 90), tone: 'ink', fill: 'ivory', lw: 3.5, at: 0 },
+          { sh: 'M360 360 Q372 378 360 396 Q348 414 360 432 M410 360 Q422 378 410 396 Q398 414 410 432 M460 360 Q472 378 460 396 Q448 414 460 432', tone: 'gold', lw: 3, at: 0.02 },
+          { sh: H.rect(60, 250, 140, 90), tone: 'ink', fill: 'ivory', lw: 3.5, at: 0.3 },
+          { sh: ['M76 270 L184 270 L184 284 L76 284 L76 298 L184 298 L184 312 L76 312', 'M356 270 L464 270 L464 284 L356 284 L356 298 L464 298 L464 312 L356 312'], tone: 'accent', lw: 2.5, at: 0.34 },
+          { sh: ['M200 270 L340 270', 'M340 320 L200 320'], tone: 'ink', lw: 4, at: 0.42 },
+          { sh: H.circle(270, 270, 22), tone: 'ink', fill: 'wood', lw: 4, at: 0.48 },
+          { sh: 'M258 262 L282 270 L258 278', tone: 'ink', lw: 3, at: 0.5 },
+          { sh: [arrow(88, 398, 88, 352, 12), arrow(130, 398, 130, 352, 12), arrow(172, 398, 172, 352, 12)], tone: 'gold', lw: 4, at: 0.58 },
+          { sh: arrow(420, 520, 120, 520, 13), tone: 'muted', lw: 3, dash: [10, 8], at: 0.74 },
+          { sh: arrow(120, 584, 420, 584, 14), tone: 'gold', lw: 5, at: 0.82 }
+        ],
+        labels: [
+          { text: 'Indoor unit', x: 410, y: 232, anchor: 'middle', at: 0.02 },
+          { text: 'warm air leaving', x: 410, y: 462, anchor: 'middle', note: true, at: 0.06 },
+          { text: 'One side', x: 130, y: 232, anchor: 'middle', at: 0.32 },
+          { text: 'absorbs heat', x: 130, y: 432, anchor: 'middle', note: true, at: 0.6 },
+          { text: 'the other releases it', x: 410, y: 490, anchor: 'middle', note: true, at: 0.66 },
+          { text: 'Compressor', x: 270, y: 228, anchor: 'middle', at: 0.5 },
+          { text: 'refrigerant circuit', x: 270, y: 372, anchor: 'middle', note: true, at: 0.54 },
+          { text: 'natural flow, hot to cold', x: 270, y: 552, anchor: 'middle', note: true, at: 0.76 },
+          { text: 'the transfer the circuit makes', x: 270, y: 616, anchor: 'middle', note: true, at: 0.84 }
+        ],
+        // refrigerant keeps circulating once the loop is drawn: out along the top, back along the bottom
+        anim: function (ctx, L) {
+          if (L.t < L.T(0.52)) return;
+          for (var i = 0; i < 4; i++) {
+            var k = ((L.t - L.T(0.52)) * 0.25 + i / 4) % 1, x, y;
+            if (k < 0.5) { x = 200 + 280 * k; y = 270; } else { x = 340 - 280 * (k - 0.5); y = 320; }
+            if (Math.abs(x - 270) < 26 && y === 270) continue;
+            dot(ctx, x, y, 4, L.C.accent, 0.9);
+          }
+        }
+      };
+    }
+  });
+
+  // ---- venus-clocks
+  R('venus-clocks', {
+    titles: { core0: 'Three lengths of time' },
+    // "Day" as one rotation against the distant stars, or as sunrise to sunrise.
+    core1: function (H) {
+      var stars = 'M60 214 L72 214 M66 208 L66 220 M104 196 L114 196 M109 191 L109 201 M84 250 L92 250 M88 246 L88 254';
+      return {
+        title: 'Two ways to count a day',
+        steps: [
+          { sh: 'M270 196 L270 560', tone: 'muted', lw: 1.5, dash: [6, 8], at: 0 },
+          { sh: H.circle(150, 380, 42), tone: 'ink', fill: 'wood', lw: 4, at: 0.04 },
+          { sh: stars, tone: 'gold', lw: 3, at: 0.1 },
+          { sh: 'M150 380 L80 222', tone: 'muted', lw: 2, dash: [6, 7], at: 0.14 },
+          { sh: curveArrow(100, 344, 150, 300, 200, 344, 11), tone: 'accent', lw: 3.5, at: 0.18 },
+          { sh: H.circle(390, 380, 42), tone: 'ink', fill: 'wood', lw: 4, at: 0.42 },
+          { sh: H.circle(470, 262, 16), tone: 'gold', fill: 'cgold', lw: 3, at: 0.46 },
+          { sh: 'M470 236 L470 228 M470 288 L470 296 M444 262 L436 262 M496 262 L502 262 M452 244 L446 238 M488 280 L494 286 M488 244 L494 238 M452 280 L446 286', tone: 'gold', lw: 2.5, at: 0.48 },
+          { sh: 'M390 380 L462 270', tone: 'muted', lw: 2, dash: [6, 7], at: 0.5 },
+          { sh: curveArrow(340, 344, 390, 300, 440, 344, 11), tone: 'accent', lw: 3.5, at: 0.52 }
+        ],
+        labels: [
+          { text: 'One rotation', x: 150, y: 470, anchor: 'middle', at: 0.16 },
+          { text: 'against distant stars', x: 150, y: 500, anchor: 'middle', note: true, at: 0.22 },
+          { text: 'about 243 Earth days', x: 150, y: 528, anchor: 'middle', note: true, at: 0.26 },
+          { text: 'Sunrise to sunrise', x: 390, y: 470, anchor: 'middle', at: 0.5 },
+          { text: 'about 117 Earth days', x: 390, y: 500, anchor: 'middle', note: true, at: 0.56 },
+          { text: 'both useful; different questions', x: 270, y: 610, anchor: 'middle', note: true, at: 0.82 }
+        ],
+        // both planets keep turning slowly; a marker on each surface shows the spin
+        anim: function (ctx, L) {
+          if (L.t < L.T(0.2)) return;
+          [[150, 380, 0.2], [390, 380, 0.54]].forEach(function (p) {
+            if (L.t < L.T(p[2])) return;
+            var a = -Math.PI / 2 + (L.t - L.T(p[2])) * 0.5;
+            dot(ctx, p[0] + 30 * Math.cos(a), p[1] + 30 * Math.sin(a), 5, L.C.accent);
+          });
+        }
+      };
+    },
+    // A turning platform moving around a lamp: facing the wall again is not facing the lamp again.
+    deep0: function (H) {
+      var cx = 270, cy = 390, R0 = 140;
+      var move = function (L) {
+        var k = L.EP(L.t, L.T(0.3), L.T(0.66)), th = Math.PI / 2 - k * Math.PI / 2;
+        return { x: cx + R0 * Math.cos(th) - 270, y: cy + R0 * Math.sin(th) - 530, r: k * Math.PI * 2, ox: 270, oy: 530 };
+      };
+      return {
+        title: 'A turning platform around a lamp',
+        steps: [
+          { sh: 'M120 196 L420 196 M136 196 L124 180 M176 196 L164 180 M216 196 L204 180 M256 196 L244 180 M296 196 L284 180 M336 196 L324 180 M376 196 L364 180 M416 196 L404 180', tone: 'ink', lw: 3, at: 0 },
+          { sh: H.circle(cx, cy, R0), tone: 'muted', lw: 2, dash: [8, 9], at: 0.06 },
+          { sh: H.circle(cx, cy, 16), tone: 'gold', fill: 'cgold', lw: 3, at: 0.1 },
+          { sh: 'M270 360 L270 352 M270 420 L270 428 M240 390 L232 390 M300 390 L308 390 M249 369 L243 363 M291 411 L297 417 M291 369 L297 363 M249 411 L243 417', tone: 'gold', lw: 2.5, at: 0.12 },
+          { sh: H.merge(H.circle(270, 530, 24), H.shape(arrow(270, 540, 270, 512, 10))), tone: 'ink', fill: 'wood', lw: 3.5, at: 0.18, tf: move },
+          { sh: arrow(410, 360, 410, 252, 13), tone: 'gold', lw: 4, at: 0.72 },
+          { sh: arrow(382, 390, 300, 390, 13), tone: 'accent', lw: 3.5, dash: [9, 7], at: 0.8 }
+        ],
+        labels: [
+          { text: 'Wall', x: 270, y: 228, anchor: 'middle', at: 0.04 },
+          { text: 'Lamp', x: 270, y: 344, anchor: 'middle', at: 0.14 },
+          { text: 'Turning platform', x: 270, y: 588, anchor: 'middle', at: 0.2 },
+          { text: 'facing the wall again', x: 410, y: 240, anchor: 'middle', note: true, at: 0.74 },
+          { text: 'the lamp in a different direction', x: 270, y: 624, anchor: 'middle', note: true, at: 0.82 }
+        ],
+        anim: function (ctx, L) {
+          if (L.t < L.T(0.14)) return;
+          dot(ctx, cx, cy, 30 + 3 * Math.sin(L.t * 3), L.C.cgold, 0.18);
+        }
+      };
+    }
+  });
+
+  // ---- suspension-bridge
+  function bridge(H, at) {
+    var sus = '';
+    for (var x = 180; x <= 360; x += 30) { var t = (x - 150) / 240; sus += 'M' + x + ' ' + f1(qy(252, 560, 252, t)) + ' L' + x + ' 440 '; }
+    return [
+      { sh: 'M40 520 L500 520', tone: 'muted', lw: 2.5, at: at },
+      { sh: [H.rect(144, 248, 12, 272), H.rect(384, 248, 12, 272)], tone: 'ink', fill: 'wood', lw: 3, at: at + 0.02 },
+      { sh: [H.rect(40, 498, 32, 22), H.rect(468, 498, 32, 22)], tone: 'ink', fill: 'ink', lw: 2, at: at + 0.04 },
+      { sh: H.rect(156, 440, 228, 8), tone: 'ink', fill: 'ivory', lw: 3, at: at + 0.06 },
+      { sh: ['M56 498 Q110 400 150 252', 'M150 252 Q270 560 390 252', 'M390 252 Q430 400 484 498'], tone: 'accent', lw: 4, at: at + 0.08 },
+      { sh: sus, tone: 'accent', lw: 2, at: at + 0.12 }
+    ];
+  }
+  R('suspension-bridge', {
+    titles: { core0: 'Cables, towers and anchorages' },
+    // Main cables in tension, towers in compression: different jobs that connect.
+    core1: function (H) {
+      return {
+        title: 'Tension and compression',
+        steps: bridge(H, 0).concat([
+          { sh: [arrow(250, 396, 196, 368, 12), arrow(290, 396, 344, 368, 12)], tone: 'gold', lw: 4.5, at: 0.2 },
+          { sh: [arrow(150, 184, 150, 232, 12), arrow(126, 510, 126, 454, 12), arrow(390, 184, 390, 232, 12), arrow(414, 510, 414, 454, 12)], tone: 'ink', lw: 4, at: 0.42 },
+          { sh: ['M224 556 L176 512', 'M316 556 L364 512'], tone: 'muted', lw: 1.5, dash: [5, 6], at: 0.46 },
+          { sh: [H.circle(150, 252, 14), H.circle(390, 252, 14)], tone: 'gold', lw: 4, at: 0.72 }
+        ]),
+        labels: [
+          { text: 'Tension', x: 270, y: 262, anchor: 'middle', at: 0.22 },
+          { text: 'cables pulled tight', x: 270, y: 290, anchor: 'middle', note: true, at: 0.26 },
+          { text: 'Compression', x: 270, y: 580, anchor: 'middle', at: 0.44 },
+          { text: 'towers squeezed downward', x: 270, y: 608, anchor: 'middle', note: true, at: 0.48 },
+          { text: 'where the jobs connect', x: 270, y: 198, anchor: 'middle', note: true, at: 0.74 },
+          { text: 'simplified, not to scale', x: 270, y: 642, anchor: 'middle', note: true, at: 0.86 }
+        ],
+        anim: function (ctx, L) {
+          if (L.t < L.T(0.76)) return;
+          var a = 0.25 + 0.25 * Math.sin((L.t - L.T(0.76)) * 3);
+          dot(ctx, 150, 252, 22, L.C.gold, a); dot(ctx, 390, 252, 22, L.C.gold, a);
+        }
+      };
+    },
+    // Follow a parked car's weight: deck, ropes, main cables, tower tops, towers, ground.
+    deep0: function (H) {
+      var y240 = f1(qy(252, 560, 252, 0.375));
+      var path = [[230, 440], [240, 440], [240, y240]];
+      var ptsL = [], ptsR = [];
+      for (var i = 0; i <= 12; i++) { var t = 0.375 - 0.375 * i / 12; ptsL.push([150 + 240 * t, qy(252, 560, 252, t)]); }
+      for (var j = 0; j <= 12; j++) { var u = 0.375 + 0.625 * j / 12; ptsR.push([150 + 240 * u, qy(252, 560, 252, u)]); }
+      var tour = path.concat(ptsL, [[150, 520]]);
+      return {
+        title: 'The weight’s route to the ground',
+        steps: bridge(H, 0).concat([
+          { sh: 'M208 438 L208 424 L218 414 L244 414 L254 424 L254 438 Z', tone: 'ink', fill: 'wood', lw: 3, at: 0.06 },
+          { sh: H.rect(156, 440, 228, 8), tone: 'gold', lw: 4, at: 0.14 },
+          { sh: arrow(240, 440, 240, f1(+y240 + 4), 11), tone: 'gold', lw: 5, at: 0.3 },
+          { sh: [qpts(150, 252, 270, 560, 390, 252, 0.375, 0, 14), qpts(150, 252, 270, 560, 390, 252, 0.375, 1, 20)], tone: 'gold', lw: 5, at: 0.44 },
+          { sh: [H.circle(150, 252, 14), H.circle(390, 252, 14)], tone: 'gold', lw: 4, at: 0.56 },
+          { sh: [arrow(130, 266, 130, 510, 13), arrow(410, 266, 410, 510, 13)], tone: 'gold', lw: 5, at: 0.68 },
+          { sh: 'M120 532 L180 532 M360 532 L420 532 M126 532 L118 544 M146 532 L138 544 M166 532 L158 544 M366 532 L358 544 M386 532 L378 544 M406 532 L398 544', tone: 'accent', lw: 3, at: 0.8 }
+        ]),
+        labels: [
+          { text: 'Road deck', x: 300, y: 478, anchor: 'middle', at: 0.14 },
+          { text: 'Vertical ropes', x: 270, y: 300, anchor: 'middle', at: 0.32 },
+          { text: 'Main cables', x: 44, y: 232, at: 0.46 },
+          { text: 'Tower tops', x: 270, y: 224, anchor: 'middle', at: 0.58 },
+          { text: 'Ground', x: 270, y: 572, anchor: 'middle', at: 0.82 },
+          { text: 'simplified, not to scale', x: 270, y: 640, anchor: 'middle', note: true, at: 0.88 }
+        ],
+        // once the whole route is drawn, a gold dot keeps retracing it
+        anim: function (ctx, L) {
+          if (L.t < L.T(0.9)) return;
+          var segs = [], tot = 0;
+          for (var i = 1; i < tour.length; i++) { var dx = tour[i][0] - tour[i - 1][0], dy = tour[i][1] - tour[i - 1][1], l = Math.sqrt(dx * dx + dy * dy); segs.push(l); tot += l; }
+          var left = ((L.t - L.T(0.9)) * 120) % tot;
+          for (var k = 0; k < segs.length; k++) {
+            if (left <= segs[k]) { var p = left / segs[k]; dot(ctx, tour[k][0] + (tour[k + 1][0] - tour[k][0]) * p, tour[k][1] + (tour[k + 1][1] - tour[k][1]) * p, 6, L.C.gold); break; }
+            left -= segs[k];
+          }
+        }
+      };
+    }
+  });
+
+  // ---- bicycle-gears
+  R('bicycle-gears', {
+    titles: { core0: 'Two chain drives' },
+    // More pedal turns for the same ground in a lower gear; more force per turn in a higher one.
+    core1: function (H) {
+      var rowA = [120, 210, 300, 390], rowB = [165, 345];
+      return {
+        title: 'The same ground, two gears',
+        steps: [
+          { sh: 'M60 318 L480 318 M60 306 L60 330 M480 306 L480 330', tone: 'muted', lw: 2.5, at: 0 },
+          { sh: rowA.map(function (x) { return turnIcon(x, 274, 20); }), tone: 'accent', lw: 3.5, at: 0.04 },
+          { sh: 'M60 474 L480 474 M60 462 L60 486 M480 462 L480 486', tone: 'muted', lw: 2.5, at: 0.3 },
+          { sh: rowB.map(function (x) { return turnIcon(x, 430, 20); }), tone: 'accent', lw: 5.5, at: 0.34 },
+          { sh: rowB.map(function (x) { return arrow(x, 382, x, 404, 9); }), tone: 'ink', lw: 4, at: 0.4 },
+          { sh: 'M60 500 L60 510 L480 510 L480 500', tone: 'muted', lw: 2, at: 0.46 },
+          { sh: 'M258 620 L270 600 L282 620 Z', tone: 'ink', fill: 'ink', lw: 2, at: 0.66 },
+          { sh: H.merge(H.shape('M150 598 L390 598'), H.merge(H.circle(150, 590, 7), H.circle(390, 590, 7))), tone: 'ink', lw: 4, at: 0.68,
+            tf: function (L) { var k = L.EP(L.t, L.T(0.7), L.T(0.8)); return { r: k * 0.08 * Math.sin((L.t - L.T(0.7)) * 1.6), ox: 270, oy: 598 }; } }
+        ],
+        labels: [
+          { text: 'Lower gear', x: 60, y: 226, at: 0.02 },
+          { text: 'more pedal revolutions', x: 480, y: 226, anchor: 'end', note: true, at: 0.1 },
+          { text: 'Higher gear', x: 60, y: 366, at: 0.32 },
+          { text: 'more pedal force', x: 480, y: 366, anchor: 'end', note: true, at: 0.42 },
+          { text: 'the same ground (illustrative counts)', x: 270, y: 536, anchor: 'middle', note: true, at: 0.48 },
+          { text: 'Force', x: 150, y: 566, anchor: 'middle', at: 0.7 },
+          { text: 'Pedaling speed', x: 390, y: 566, anchor: 'middle', at: 0.72 },
+          { text: 'gears cannot create energy', x: 270, y: 648, anchor: 'middle', note: true, at: 0.86 }
+        ],
+        // a rider dot crosses the same ground on both rows; each pedal turn lights up as it passes
+        anim: function (ctx, L) {
+          if (L.t < L.T(0.5)) return;
+          var k = ((L.t - L.T(0.5)) / 4) % 1, x = 60 + 420 * k;
+          dot(ctx, x, 318, 6, L.C.gold); dot(ctx, x, 474, 6, L.C.gold);
+          ctx.strokeStyle = L.C.gold; ctx.lineWidth = 3;
+          rowA.forEach(function (cx) { if (x > cx) { ctx.beginPath(); ctx.arc(cx, 274, 27, 0, Math.PI * 2); ctx.stroke(); } });
+          rowB.forEach(function (cx) { if (x > cx) { ctx.beginPath(); ctx.arc(cx, 430, 27, 0, Math.PI * 2); ctx.stroke(); } });
+        }
+      };
+    },
+    // Count the teeth: a front ring with twice the rear's teeth turns the rear twice per pedal turn.
+    deep0: function (H) {
+      var spin = function (cx, cy, n) { return function (L) { var k = L.EP(L.t, L.T(0.5), L.T(0.82)); return { r: k * n * Math.PI * 2, ox: cx, oy: cy }; }; };
+      var teeth = function (cx, cy, r, n) { var o = []; for (var i = 0; i < n; i++) { var a = (i + 0.5) * 2 * Math.PI / n; o.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); } return o; };
+      var tf_ = teeth(170, 380, 112, 32), tr_ = teeth(410, 380, 62, 16);
+      return {
+        title: 'Counting teeth',
+        steps: [
+          { sh: gear(170, 380, 104, 32, 9), tone: 'ink', fill: 'wood', lw: 3, at: 0, tf: spin(170, 380, 1) },
+          { sh: gear(410, 380, 54, 16, 9), tone: 'ink', fill: 'wood', lw: 3, at: 0.04, tf: spin(410, 380, 2) },
+          { sh: 'M170 266 L410 316 M170 494 L410 444', tone: 'ink', lw: 3, dash: [4, 5], at: 0.08 },
+          { sh: H.merge(H.shape('M170 380 L230 380'), H.rect(226, 368, 12, 24)), tone: 'ink', fill: 'ink', lw: 5, at: 0.12, tf: spin(170, 380, 1) },
+          { sh: H.merge(H.circle(410, 380, 7), H.shape('M410 380 L410 344')), tone: 'accent', lw: 4, at: 0.14, tf: spin(410, 380, 2) },
+          { sh: curveArrow(110, 300, 170, 248, 230, 300, 11), tone: 'accent', lw: 3, at: 0.5 }
+        ],
+        labels: [
+          { text: 'Front chainring', x: 170, y: 232, anchor: 'middle', at: 0.06 },
+          { text: 'Rear sprocket', x: 410, y: 300, anchor: 'middle', at: 0.08 },
+          { text: 'twice the rear’s teeth', x: 170, y: 532, anchor: 'middle', note: true, at: 0.42 },
+          { text: 'one pedal turn', x: 170, y: 560, anchor: 'middle', note: true, at: 0.52 },
+          { text: '2 turns per pedal turn', x: 410, y: 494, anchor: 'middle', note: true, at: 0.84 },
+          { text: 'usual chain drive', x: 270, y: 624, anchor: 'middle', note: true, at: 0.9 }
+        ],
+        // gold dots count the teeth: all of the front, then all of the rear
+        anim: function (ctx, L) {
+          var nf = Math.floor(32 * L.P(L.t, L.T(0.16), L.T(0.36))), nr = Math.floor(16 * L.P(L.t, L.T(0.3), L.T(0.42)));
+          var rf = L.EP(L.t, L.T(0.5), L.T(0.82)) * Math.PI * 2;
+          for (var i = 0; i < nf; i++) { var a = (i + 0.5) * 2 * Math.PI / 32 + rf; dot(ctx, 170 + 112 * Math.cos(a), 380 + 112 * Math.sin(a), 3.5, L.C.gold); }
+          for (var j = 0; j < nr; j++) { var b = (j + 0.5) * 2 * Math.PI / 16 + rf * 2; dot(ctx, 410 + 62 * Math.cos(b), 380 + 62 * Math.sin(b), 3.5, L.C.gold); }
+        }
+      };
+    }
+  });
+
+  // ---- gps-relativity
+  R('gps-relativity', {
+    titles: { core0: 'A satellite clock and a ground clock' },
+    // Speed puts the clocks about 7 microseconds a day behind, gravity about 45 ahead: net about 38 ahead.
+    core1: function (H) {
+      var Z = 200, s = 6, tick = function (y, gap) { var d = ''; for (var x = 150; x <= 486; x += gap) d += 'M' + f1(x) + ' ' + y + ' L' + f1(x) + ' ' + (y - 16) + ' '; return d + 'M150 ' + y + ' L486 ' + y; };
+      return {
+        title: 'Speed, gravity and the net gain',
+        steps: [
+          { sh: 'M' + Z + ' 236 L' + Z + ' 470', tone: 'muted', lw: 2, dash: [6, 7], at: 0 },
+          { sh: arrow(Z, 264, Z - 7 * s, 264, 10), tone: 'ink', lw: 6, at: 0.02 },
+          { sh: arrow(Z, 344, Z + 45 * s, 344, 13), tone: 'accent', lw: 6, at: 0.12 },
+          { sh: arrow(Z, 424, Z + 38 * s, 424, 13), tone: 'gold', lw: 7, at: 0.36 },
+          { sh: tick(560, 30), tone: 'ink', lw: 3, at: 0.62 },
+          { sh: tick(620, 33), tone: 'accent', lw: 3, at: 0.68 }
+        ],
+        labels: [
+          { text: 'in step with the ground', x: Z, y: 226, anchor: 'middle', note: true, at: 0.01 },
+          { text: 'Speed', x: 40, y: 270, at: 0.02 },
+          { text: 'about 7 microseconds a day behind', x: Z + 12, y: 296, note: true, at: 0.06 },
+          { text: 'Gravity', x: 40, y: 350, at: 0.12 },
+          { text: 'about 45 microseconds a day ahead', x: Z + 12, y: 376, note: true, at: 0.16 },
+          { text: 'Net', x: 40, y: 430, at: 0.36 },
+          { text: 'about 38 microseconds a day ahead', x: Z + 12, y: 456, note: true, at: 0.4 },
+          { text: 'Ground', x: 40, y: 560, at: 0.62 },
+          { text: 'Satellite, as built', x: 40, y: 594, note: true, at: 0.68 },
+          { text: 'tick spacing exaggerated', x: 486, y: 648, anchor: 'end', note: true, at: 0.76 }
+        ],
+        // a dot runs along each row of ticks at its own rate: the satellite clock ticks slightly slower
+        anim: function (ctx, L) {
+          if (L.t < L.T(0.72)) return;
+          var e = L.t - L.T(0.72), n1 = Math.floor(e * 2.5) % 12, n2 = Math.floor(e * 2.5 * 30 / 33) % 11;
+          dot(ctx, 150 + n1 * 30, 538, 4.5, L.C.ink); dot(ctx, 150 + n2 * 33, 598, 4.5, L.C.accent);
+        }
+      };
+    },
+    // Distance = speed of light x travel time, so a tiny timing error becomes a large distance error.
+    deep0: function (H) {
+      return {
+        title: 'Tiny timing error, large distance error',
+        steps: [
+          { sh: 'M396 196 L444 196 L444 226 L396 226 Z M352 202 L388 202 L388 220 L352 220 Z M452 202 L488 202 L488 220 L452 220 Z M388 211 L396 211 M444 211 L452 211', tone: 'ink', fill: 'wood', lw: 3, at: 0 },
+          { sh: 'M98 312 L122 312 L122 352 L98 352 Z M104 344 L116 344', tone: 'ink', fill: 'ivory', lw: 3, at: 0.04 },
+          { sh: 'M410 232 L120 306', tone: 'accent', lw: 3, dash: [10, 8], at: 0.08 },
+          { sh: H.rect(60, 418, 6, 18), tone: 'gold', fill: 'gold', lw: 2, at: 0.36 },
+          { sh: arrow(70, 446, 70, 476, 9), tone: 'muted', lw: 2.5, at: 0.5 },
+          { sh: H.rect(60, 484, 380, 18), tone: 'gold', fill: 'gold', lw: 2, at: 0.56, dur: 1.2 }
+        ],
+        labels: [
+          { text: 'Satellite', x: 420, y: 264, anchor: 'middle', at: 0.02 },
+          { text: 'Receiver', x: 110, y: 384, anchor: 'middle', at: 0.06 },
+          { text: 'distance = speed of light × travel time', x: 270, y: 590, anchor: 'middle', note: true, at: 0.16 },
+          { text: 'a tiny timing error', x: 80, y: 434, note: true, at: 0.38 },
+          { text: 'a large error in distance', x: 60, y: 530, note: true, at: 0.6 }
+        ],
+        anim: function (ctx, L) {
+          if (L.t < L.T(0.1)) return;
+          var k = ((L.t - L.T(0.1)) * 0.7) % 1;
+          dot(ctx, 410 - 290 * k, 232 + 74 * k, 5, L.C.accent);
+        }
+      };
+    }
+  });
+
+  // ---- woodcut-reversal
+  function letterR(ctx, L, x, y, at, flip, col) {
+    var p = L.EP(L.t, L.T(at), L.T(at) + 0.6);
+    if (p <= 0) return;
+    ctx.save(); ctx.globalAlpha = p; ctx.translate(x, y); ctx.scale(flip ? -p : p, p);
+    ctx.font = '700 92px "Playfair Display"'; ctx.letterSpacing = '0px'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = col; ctx.fillText('R', 0, 4); ctx.restore();
+  }
+  R('woodcut-reversal', {
+    titles: { core0: 'Block face and paper print' },
+    // Carved as an ordinary R it prints backward; reversed first, it prints readable.
+    core1: function (H) {
+      return {
+        title: 'Carving it reversed',
+        words: ['the letter “R”, drawn four times (twice reversed)'],
+        steps: [
+          { sh: [H.rect(90, 236, 120, 120), H.rect(90, 432, 120, 120)], tone: 'ink', fill: 'wood', lw: 3.5, at: 0 },
+          { sh: [H.rect(330, 236, 120, 120), H.rect(330, 432, 120, 120)], tone: 'ink', fill: 'ivory', lw: 3.5, at: 0.04 },
+          { sh: [arrow(222, 296, 318, 296, 13), arrow(222, 492, 318, 492, 13)], tone: 'muted', lw: 3, at: 0.12 },
+          { sh: 'M90 566 L210 566', tone: 'gold', lw: 4, at: 0.56 }
+        ],
+        labels: [
+          { text: 'Block face', x: 150, y: 214, anchor: 'middle', at: 0.02 },
+          { text: 'Paper print', x: 390, y: 214, anchor: 'middle', at: 0.04 },
+          { text: 'an ordinary R', x: 150, y: 384, anchor: 'middle', note: true, at: 0.1 },
+          { text: 'prints backward', x: 390, y: 384, anchor: 'middle', note: true, at: 0.22 },
+          { text: 'reversed first', x: 150, y: 594, anchor: 'middle', note: true, at: 0.42 },
+          { text: 'a readable R', x: 390, y: 594, anchor: 'middle', note: true, at: 0.54 },
+          { text: 'planning what appears after contact', x: 270, y: 640, anchor: 'middle', note: true, at: 0.78 }
+        ],
+        anim: function (ctx, L) {
+          letterR(ctx, L, 150, 296, 0.08, false, L.C.ink);
+          letterR(ctx, L, 390, 296, 0.18, true, L.C.ink);
+          letterR(ctx, L, 150, 492, 0.4, true, L.C.ink);
+          letterR(ctx, L, 390, 492, 0.5, false, L.C.ink);
+        }
+      };
+    },
+    // A stamp with a left-pointing arrow on its inked face prints an arrow pointing right.
+    deep0: function (H) {
+      var press = function (L) { var d = L.EP(L.t, L.T(0.16), L.T(0.28)) - L.EP(L.t, L.T(0.32), L.T(0.44)); return { y: 64 * d }; };
+      return {
+        title: 'A stamp’s arrow',
+        steps: [
+          { sh: 'M60 424 L240 424', tone: 'ink', lw: 4, at: 0 },
+          { sh: 'M136 250 L164 250 L164 300 L136 300 Z M110 300 L190 300 L190 340 L110 340 Z', tone: 'ink', fill: 'wood', lw: 3.5, at: 0.02, tf: press },
+          { sh: 'M110 340 L190 340 L190 348 L110 348 Z', tone: 'ink', fill: 'accent', lw: 2, at: 0.06, tf: press },
+          { sh: H.rect(300, 208, 170, 128), tone: 'ink', fill: 'wood', lw: 3.5, at: 0.06 },
+          { sh: arrow(440, 272, 330, 272, 26), tone: 'accent', lw: 10, at: 0.1 },
+          { sh: 'M110 424 L190 424', tone: 'accent', lw: 8, at: 0.3 },
+          { sh: H.rect(300, 420, 170, 128), tone: 'ink', fill: 'ivory', lw: 3.5, at: 0.46 },
+          { sh: arrow(330, 484, 440, 484, 26), tone: 'ink', lw: 10, at: 0.52 },
+          { sh: curveArrow(484, 300, 506, 380, 484, 460, 11), tone: 'muted', lw: 2.5, at: 0.5 }
+        ],
+        labels: [
+          { text: 'Stamp', x: 150, y: 228, anchor: 'middle', at: 0.04 },
+          { text: 'Inked face', x: 385, y: 196, anchor: 'middle', at: 0.08 },
+          { text: 'points left', x: 385, y: 362, anchor: 'middle', note: true, at: 0.12 },
+          { text: 'press, then lift', x: 150, y: 468, anchor: 'middle', note: true, at: 0.3 },
+          { text: 'Print', x: 385, y: 408, anchor: 'middle', at: 0.48 },
+          { text: 'points right', x: 385, y: 574, anchor: 'middle', note: true, at: 0.56 },
+          { text: 'the same reversal as a woodcut', x: 270, y: 630, anchor: 'middle', note: true, at: 0.8 }
+        ]
+      };
+    }
+  });
+
+  // ---- shadow-puppetry: the template cut (the bespoke cut has its own scenes)
+  var swing = function (L, ph) { return Math.sin(L.t * 1.7 + ph) * 0.35; };
+  R('shadow-puppetry', {
+    // Figures of leather or paper behind a lit screen, moved with rods, with music and singing.
+    core0: function (H) {
+      return {
+        title: 'Figures, rods, screen and music',
+        steps: [
+          { sh: H.rect(80, 236, 380, 250), tone: 'ink', fill: 'cgold', fillAlpha: 0.32, lw: 4, at: 0 },
+          { sh: 'M104 486 L98 512 M436 486 L442 512', tone: 'ink', lw: 4, at: 0.02 },
+          { sh: [noteGlyph(448, 584), noteGlyph(482, 572)], tone: 'accent', lw: 3.5, at: 0.5 },
+          { sh: [H.circle(442, 584, 7), H.circle(458, 580, 7), H.circle(476, 572, 7), H.circle(492, 568, 7)], tone: 'accent', fill: 'accent', lw: 2, at: 0.52 },
+          { sh: 'M432 522 C438 514 444 514 450 522 C456 530 462 530 468 522 C474 514 480 514 486 522', tone: 'accent', lw: 3, at: 0.56 }
+        ],
+        labels: [
+          { text: 'Lit screen', x: 270, y: 222, anchor: 'middle', at: 0.04 },
+          { text: 'figures of leather or paper', x: 270, y: 264, anchor: 'middle', note: true, at: 0.2 },
+          { text: 'Rods', x: 150, y: 610, anchor: 'middle', at: 0.36 },
+          { text: 'Music and singing', x: 410, y: 610, anchor: 'middle', at: 0.54 },
+          { text: 'light, silhouettes and sound', x: 270, y: 646, anchor: 'middle', note: true, at: 0.8 }
+        ],
+        anim: function (ctx, L, H) {
+          var a = L.EP(L.t, L.T(0.06), L.T(0.16));
+          if (a <= 0) return;
+          ctx.globalAlpha = a;
+          var f1_ = figure(190, 338, 0.7, 1, -0.4 + swing(L, 0), -0.6), f2 = figure(350, 338, 0.7, -1, -0.3 + swing(L, 2), -0.5 + swing(L, 1) * 0.5);
+          figPaint(ctx, H, f1_, L.C.ink, L.C.ink, 2.5); figPaint(ctx, H, f2, L.C.ink, L.C.ink, 2.5);
+          var r = L.EP(L.t, L.T(0.3), L.T(0.4));
+          if (r > 0) {
+            ctx.globalAlpha = a * r; ctx.strokeStyle = L.C.gold; ctx.lineWidth = 2.5;
+            [[f1_.neck, 150, 540], [f1_.hand, 200, 546], [f2.neck, 390, 540], [f2.hand, 340, 546]].forEach(function (q) { ctx.beginPath(); ctx.moveTo(q[0][0], q[0][1]); ctx.lineTo(q[1], q[2]); ctx.stroke(); });
+            ctx.fillStyle = L.C.wood; ctx.strokeStyle = L.C.ink; ctx.lineWidth = 3;
+            [[150, 536], [200, 542], [390, 536], [340, 542]].forEach(function (p) { H.trace(ctx, H.shape(rodHand(p[0], p[1]))); ctx.fill(); ctx.stroke(); });
+          }
+          ctx.globalAlpha = 1;
+        }
+      };
+    },
+    // Skills passed down; a figure on display shows an object, a performance makes it act.
+    core1: function (H) {
+      return {
+        title: 'On display, in performance',
+        steps: [
+          { sh: [person(150, 250, 0.9), person(270, 256, 0.75), person(390, 262, 0.62)], tone: 'accent', lw: 3.5, at: 0 },
+          { sh: [arrow(184, 240, 230, 240, 10), arrow(304, 246, 352, 246, 10)], tone: 'muted', lw: 3, at: 0.06 },
+          { sh: 'M96 560 L204 560 L204 576 L96 576 Z M150 560 L150 540', tone: 'ink', fill: 'wood', lw: 3, at: 0.26 },
+          { sh: H.rect(300, 372, 176, 200), tone: 'ink', fill: 'cgold', fillAlpha: 0.32, lw: 3.5, at: 0.44 },
+          { sh: noteGlyph(452, 440), tone: 'accent', lw: 3, at: 0.6 },
+          { sh: H.circle(446, 440, 6), tone: 'accent', fill: 'accent', lw: 2, at: 0.62 }
+        ],
+        labels: [
+          { text: 'families, troupes, master to pupil', x: 270, y: 330, anchor: 'middle', note: true, at: 0.08 },
+          { text: 'On display', x: 150, y: 352, anchor: 'middle', at: 0.26 },
+          { text: 'shows an object', x: 150, y: 608, anchor: 'middle', note: true, at: 0.34 },
+          { text: 'In performance', x: 388, y: 358, anchor: 'middle', at: 0.46 },
+          { text: 'joints, voices and music', x: 388, y: 608, anchor: 'middle', note: true, at: 0.62 },
+          { text: 'coordinated skills make it act', x: 270, y: 642, anchor: 'middle', note: true, at: 0.82 }
+        ],
+        anim: function (ctx, L, H) {
+          var a = L.EP(L.t, L.T(0.28), L.T(0.36));
+          if (a > 0) { ctx.globalAlpha = a; figPaint(ctx, H, figure(150, 422, 0.6, 1, -0.2, -0.2), L.C.wood, L.C.ink, 3); }
+          var b = L.EP(L.t, L.T(0.48), L.T(0.56));
+          if (b > 0) {
+            ctx.globalAlpha = b;
+            var f = figure(376, 420, 0.6, 1, -0.5 + swing(L, 0), -0.7 + swing(L, 1));
+            figPaint(ctx, H, f, L.C.ink, L.C.ink, 2.5);
+            ctx.strokeStyle = L.C.gold; ctx.lineWidth = 2.5;
+            ctx.beginPath(); ctx.moveTo(f.hand[0], f.hand[1]); ctx.lineTo(400, 586); ctx.moveTo(f.neck[0], f.neck[1]); ctx.lineTo(360, 586); ctx.stroke();
+          }
+          ctx.globalAlpha = 1;
+        }
+      };
+    },
+    // A side view: the screen divides the visible story from the hands, rods, music and voices behind it.
+    deep0: function (H) {
+      var bob = function (L) { return { y: Math.sin(L.t * 1.6) * 8 * L.EP(L.t, L.T(0.5), L.T(0.6)) }; };
+      return {
+        title: 'Two sides of the screen',
+        steps: [
+          { sh: 'M270 210 L270 520 M262 204 L278 204 M262 526 L278 526 M270 526 L270 576 M246 576 L294 576', tone: 'ink', lw: 4, at: 0 },
+          { sh: 'M60 470 C70 450 120 450 130 470 L136 540 L54 540 Z M95 440 C80 440 74 428 74 418 C74 404 84 396 95 396 C106 396 116 404 116 418 C116 428 110 440 95 440 Z', tone: 'ink', fill: 'wood', lw: 3, at: 0.08 },
+          { sh: 'M262 300 L248 300 L248 450 L262 450 Z', tone: 'ink', fill: 'ink', lw: 2, at: 0.14, tf: bob },
+          { sh: 'M420 300 C420 318 470 318 470 300 Z M445 314 L445 330 M432 332 L458 332 M445 300 C436 288 440 278 445 268 C450 278 454 288 445 300 Z', tone: 'gold', fill: 'cgold', lw: 3, at: 0.36 },
+          { sh: ['M420 290 L300 260', 'M418 300 L300 330', 'M420 310 L300 410'], tone: 'gold', lw: 1.5, dash: [5, 6], at: 0.4 },
+          { sh: 'M276 300 L284 300 L284 450 L276 450 Z', tone: 'ink', fill: 'wood', lw: 2.5, at: 0.44, tf: bob },
+          { sh: ['M284 310 L380 498', 'M284 400 L404 500'], tone: 'ink', lw: 2.5, at: 0.5, tf: bob },
+          { sh: ['M370 494 C362 506 368 524 382 528 C394 530 400 518 394 504 Z', 'M396 496 C390 508 396 526 410 528 C422 528 426 516 420 504 Z'], tone: 'ink', fill: 'wood', lw: 3, at: 0.54 },
+          { sh: noteGlyph(470, 440), tone: 'accent', lw: 3, at: 0.72 },
+          { sh: [H.circle(464, 440, 7), H.circle(480, 436, 7)], tone: 'accent', fill: 'accent', lw: 2, at: 0.74 },
+          { sh: 'M400 360 C406 352 412 352 418 360 C424 368 430 368 436 360 C442 352 448 352 454 360', tone: 'accent', lw: 3, at: 0.76 }
+        ],
+        labels: [
+          { text: 'Screen', x: 270, y: 190, anchor: 'middle', at: 0.02 },
+          { text: 'Visible story', x: 100, y: 372, anchor: 'middle', at: 0.1 },
+          { text: 'figures and their movements', x: 150, y: 600, anchor: 'middle', note: true, at: 0.18 },
+          { text: 'Behind the screen', x: 400, y: 190, anchor: 'middle', at: 0.38 },
+          { text: 'hands controlling the rods', x: 512, y: 628, anchor: 'end', note: true, at: 0.56 },
+          { text: 'music and voices', x: 505, y: 404, anchor: 'end', note: true, at: 0.78 }
+        ],
+        anim: function (ctx, L) {
+          if (L.t < L.T(0.4)) return;
+          dot(ctx, 445, 288, 18 + 2 * Math.sin(L.t * 9), L.C.cgold, 0.25);
+        }
       };
     }
   });

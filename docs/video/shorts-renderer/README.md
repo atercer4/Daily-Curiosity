@@ -8,7 +8,9 @@ Open `index.html` in a desktop Chrome or Edge (it needs WebCodecs). Pick a card,
 
 - **Cards:** the 25 cards that are live on the site, each checked against its register Draft Hash before it renders. A card approved later can be pasted in as JSON with its hash, and it loads only if the hash matches.
 - **Cuts:** long (60–75 s) and short (30–45 s). Captions are the card's own sentences, word for word. Framing words that the card doesn't contain are flagged for the two-reviewer check in `../VIDEO_PROCESS.md`.
-- **Figures:** each card's coded visual, or a hand-drawn scene (`src/drawings.js`) for cards without one.
+- **Opening:** the first figure is on screen from 0:00, with the cover question writing in as its title. The cover is still made, as the thumbnail still (the first file in the stills zip). "Open on the cover for 3 seconds" brings back the old opening.
+- **Captions:** a few words at a time (the default) or whole sentences, in a box from 62% of the height, kept clear of the Shorts buttons on the right. With a voiceover loaded, the word being spoken turns gold.
+- **Figures:** each card's coded visual, or a hand-drawn scene (`src/drawings.js`) for cards without one. A gold retrace keeps something moving at least every 4 seconds.
 - **Sound (optional):** a voiceover file, a music file or a generated ambient bed. Caption starts can be pinned to the voiceover. With sound, the MP4 carries AAC (or Opus where AAC isn't available). Without it, the render is silent.
 - **Output:** the MP4, a zip of still frames, and a list of this session's renders.
 
@@ -24,17 +26,39 @@ Open `index.html` in a desktop Chrome or Edge (it needs WebCodecs). Pick a card,
 | `src/scene.js` | Shared drawing helpers and paper grain. |
 | `src/short-full.js`, `src/short.js` | The bespoke shadow-puppetry Short, long and short cuts. |
 | `cards/approved-cards.json` | The cards with their Draft Hashes. |
-| `build.py` | Rebuilds `index.html` from the files above. |
+| `build.py` | Rebuilds `index.html` from the files above (`--check` tells you if the committed copy is out of date). |
+| `tools/render.cjs` | Renders a Short and its stills without a browser (node canvas and ffmpeg). |
+| `tools/safe-area-test.cjs` | Makes the phone test clip for the Shorts player's safe area. |
+| `tools/sync-cards.cjs` | Checks the cards against the live text in `SRC/content.js`, and adds a newly approved card. |
+| `tests/renderer.test.cjs` | Card hashes, site match, word-for-word captions, voiceover timing, layout, and the rebuild check. |
 
-## Rebuilding
+## Rebuilding and checking
 
-Work in a scratch folder outside the repo for the packages:
+The packages live in `tools/` (ignored by git). Install them once:
 
 ```sh
-cd /path/to/scratch
-npm i @fontsource/playfair-display@5.3.0 @fontsource/source-sans-3@5.3.1 mp4-muxer@5.2.2
-python3 /path/to/repo/docs/video/shorts-renderer/build.py node_modules
+cd docs/video/shorts-renderer/tools && npm ci && cd ..
+python3 build.py            # rebuild index.html after changing src/, cards/ or page.tpl.html
+python3 build.py --check    # exits 1 if index.html is out of date
+node --test tests/renderer.test.cjs
 ```
+
+The card, caption and voiceover checks run without the packages; the layout and rebuild checks are skipped without them.
+
+## Rendering without a browser
+
+`tools/render.cjs` draws the same frames as the page on a node canvas and encodes them with ffmpeg (H.264, 1080×1920, 30 fps, silent; sound is mixed only in the page). It needs ffmpeg on the PATH.
+
+```sh
+node tools/render.cjs heat-pump                       # the long cut, written to out/
+node tools/render.cjs heat-pump --cut short --stills  # the short cut, plus the thumbnail and stills as PNGs
+node tools/render.cjs heat-pump --captions sentences --open cover --no-video --stills
+node tools/render.cjs shadow-puppetry --template      # the template Short instead of the puppet scenes
+```
+
+## A newly approved card
+
+`node tools/sync-cards.cjs` reports any card whose site text no longer matches. To add a card that is live on the site, give its register Draft Hash: `node tools/sync-cards.cjs --add card-id=HASH`. It is added only if the site text hashes to that value. Then rebuild `index.html`.
 
 ## Licences
 

@@ -12,6 +12,7 @@
 @font-face{font-family:"Playfair Display";font-weight:700;font-style:normal;src:url(data:font/woff2;base64,__PF700__) format("woff2")}
 @font-face{font-family:"Source Sans 3";font-weight:400;font-style:normal;src:url(data:font/woff2;base64,__SS400__) format("woff2")}
 @font-face{font-family:"Source Sans 3";font-weight:600;font-style:normal;src:url(data:font/woff2;base64,__SS600__) format("woff2")}
+@font-face{font-family:"Source Sans 3";font-weight:700;font-style:normal;src:url(data:font/woff2;base64,__SS700__) format("woff2")}
 :root{color-scheme:dark;--bg:#1A1513;--panel:#28201C;--line:#46372F;--ink:#F6F0E2;--muted:#CBBDB5;--gold:#E2B867;--bad:#F08A7E;--warn:#F0C27E}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:radial-gradient(90% 70% at 30% 20%,#32241E,var(--bg));background-attachment:fixed;color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
@@ -150,6 +151,14 @@ ol.renders .msg:empty{display:none}
           <p class="note" style="margin-top:0">One figure per paragraph. Where a card has drawn scenes, its figures start on them; you can switch any figure back to a template. A typed title is new framing text, so it joins the check list below.</p>
           <div id="figs"></div>
         </details>
+        <details id="capBox" style="margin-top:6px">
+          <summary>Captions and opening</summary>
+          <div class="opts" style="margin-top:4px">
+            <label class="opt"><input class="ctl" type="radio" name="capmode" value="phrases" checked> <span><b>A few words at a time</b><br>Each sentence in short phrases, word for word; the spoken word turns gold when a voiceover is loaded</span></label>
+            <label class="opt"><input class="ctl" type="radio" name="capmode" value="sentences"> <span><b>Whole sentences</b><br>One full sentence on screen at a time, in a smaller size</span></label>
+          </div>
+          <label class="opt" style="margin-top:8px"><input id="coverOpen" class="ctl" type="checkbox"> <span><b>Open on the cover for 3 seconds</b><br>Off: the first figure is on screen from 0:00 with the cover question as its title, and the cover is still made as the thumbnail still</span></label>
+        </details>
         <details id="timeBox" style="margin-top:6px">
           <summary>Time the captions to a voiceover</summary>
           <p class="note" style="margin-top:0">Play the preview with your voiceover, pause where a sentence starts, then press Now on that caption. You can also type a start in seconds. Captions you don’t set follow on at reading speed, and each caption stays up until the next one starts.</p>
@@ -157,7 +166,7 @@ ol.renders .msg:empty{display:none}
           <p class="note warn" id="timeWarn" hidden></p>
           <div class="row" style="margin-top:12px"><button id="clearTimes" class="small ctl" type="button">Clear all caption times</button></div>
         </details>
-        <p class="note" id="bespokeNote" hidden>These scenes keep the script and timing they were drawn for, so the sentences, figure titles and caption times can’t be changed here. Sound still works. Switch to reusable templates to choose sentences or time captions to a voiceover.</p>
+        <p class="note" id="bespokeNote" hidden>These scenes keep the script and timing they were drawn for, so the sentences, figure titles, caption times and caption style can’t be changed here: captions show a few words at a time, and the Short opens on the cover. Sound still works. Switch to reusable templates to choose sentences, the caption style or the opening, or to time captions to a voiceover.</p>
       </div>
 
       <div class="panel" id="soundPanel">
@@ -260,6 +269,7 @@ __AUDIO__
   const sel = new Map(), figs = new Map(), titles = new Map();
   let ready = false, grain = null, playing = !reduce, t = 0, last = 0, busy = false;
   let cfg = null, downloads = null, stillsZip = null, STILLS = [];
+  let capMode = 'phrases', coverOpen = false;
   const renders = []; let shown = null, rseq = 0;
   const pins = new Map();               // card|cut -> { beatId: start seconds }
   const AU = { voice: null, vGain: 1, vStart: 0, music: 'none', mfile: null, mGain: 0.35 };
@@ -334,14 +344,16 @@ __AUDIO__
   }
 
   // ---- build the Short from the current choices ---------------------------------
+  // caption style, opening, and the gold spoken-word highlight (on whenever a voiceover is loaded)
+  const look = () => ({ captionMode: capMode, open: coverOpen ? 'cover' : 'hot', highlight: !!AU.voice });
   function rebuild(resetT) {
     if (!cur) return;
     const bes = BESPOKE[cur.card.id];
     if (mode === 'bespoke' && bes) M = bes[cut];
     else {
       const k = key();
-      if (!sel.has(k)) sel.set(k, E.defaults(cur.card, cut));
-      M = E.build(cur.card, { cut, select: sel.get(k), figs: figs.get(cur.card.id) || {}, titles: titles.get(cur.card.id) || {}, starts: pins.get(k) || {}, minDuration: voiceEnd() });
+      if (!sel.has(k)) sel.set(k, E.defaults(cur.card, cut, coverOpen ? 3.9 : undefined));
+      M = E.build(cur.card, Object.assign({ cut, select: sel.get(k), figs: figs.get(cur.card.id) || {}, titles: titles.get(cur.card.id) || {}, starts: pins.get(k) || {}, minDuration: voiceEnd() }, look()));
     }
     M.layout(ctx);
     DUR = M.TL.duration; N = Math.round(DUR * FPS);
@@ -349,12 +361,13 @@ __AUDIO__
     const bt = M.TL.beats;
     if (mode === 'bespoke' && bes) {
       STILLS = cut === 'long'
-        ? [2.9, bt[2].b - 0.5, bt[4].b - 0.5, bt[6].b - 0.5, bt[10].b - 0.5, DUR - 0.5]
-        : [2.9, bt[1].a + 1.0, bt[2].b - 0.5, bt[3].b - 0.5, bt[4].b - 0.5, DUR - 0.5];
+        ? [2.9, bt[2].b - 0.5, bt[4].b - 0.5, bt[6].b - 0.5, bt[10].b - 0.5, DUR - 0.3]
+        : [2.9, bt[1].a + 1.0, bt[2].b - 0.5, bt[3].b - 0.5, bt[4].b - 0.5, DUR - 0.3];
     } else {
-      let pg = M.pages.map((p) => p.b - 0.5);
-      if (pg.length > 4) pg = [0, 1, 2, 3].map((j) => pg[Math.round(j * (pg.length - 1) / 3)]);
-      STILLS = [2.9].concat(pg, [DUR - 0.5]);
+      // the cover (also the thumbnail), two points on each page (after its drawing starts, and with its labels in), the end card
+      const pg = [];
+      M.pages.forEach((p) => { const a = Math.max(p.at + 0.9, 0.3); pg.push(a + (p.b - a) * 0.4, p.b - 0.4); });
+      STILLS = [-1].concat(pg, [DUR - 0.3]);
     }
     if (resetT) t = 0;
     t = Math.min(t, DUR - 0.05);
@@ -374,7 +387,7 @@ __AUDIO__
     ['long', 'short'].forEach((c) => {
       let d;
       if (mode === 'bespoke' && bes) d = bes[c].TL.duration;
-      else { const k = cur.card.id + '|' + c; const s = sel.get(k) || E.defaults(cur.card, c); d = E.build(cur.card, { cut: c, select: s, starts: pins.get(k) || {}, minDuration: voiceEnd() }).TL.duration; }
+      else { const k = cur.card.id + '|' + c; const s = sel.get(k) || E.defaults(cur.card, c, coverOpen ? 3.9 : undefined); d = E.build(cur.card, Object.assign({ cut: c, select: s, starts: pins.get(k) || {}, minDuration: voiceEnd() }, look())).TL.duration; }
       $(c === 'long' ? 'lLong' : 'lShort').textContent = (c === 'long' ? 'Long cut, ' : 'Short cut, ') + Math.round(d) + ' seconds';
       $(c === 'long' ? 'lLongD' : 'lShortD').textContent = mode === 'bespoke' && bes
         ? (c === 'long' ? 'Three puppet figures: the screen, the boundary, the craft' : 'The hook and the first puppet figure only')
@@ -384,7 +397,7 @@ __AUDIO__
 
   function drawSentences() {
     const bes = BESPOKE[cur.card.id] && mode === 'bespoke';
-    $('sentBox').hidden = bes; $('figBox').hidden = bes; $('timeBox').hidden = bes; $('bespokeNote').hidden = !bes;
+    $('sentBox').hidden = bes; $('figBox').hidden = bes; $('timeBox').hidden = bes; $('capBox').hidden = bes; $('bespokeNote').hidden = !bes;
     if (bes) return;
     const U = E.units(cur.card), s = sel.get(key()), box = $('sents');
     box.replaceChildren();
@@ -447,8 +460,8 @@ __AUDIO__
   }
 
   function drawScript() {
-    const bt = M.TL.beats;
-    $('scriptMeta').textContent = bt.length + ' captions, ' + M.TL.words + ' words, ' + DUR.toFixed(1) + ' s. The cover question is on screen from 0:00 and the sources close the Short.';
+    const bt = M.TL.beats, bes = mode === 'bespoke' && BESPOKE[cur.card.id];
+    $('scriptMeta').textContent = bt.length + ' captions, ' + M.TL.words + ' words, ' + DUR.toFixed(1) + ' s. ' + (bes || coverOpen ? 'The cover question is on screen from 0:00' : 'The first figure is on screen from 0:00 with the cover question as its title (the cover is the thumbnail still)') + ', and the card’s address and sources close the Short.';
     $('script').replaceChildren();
     bt.forEach((b) => { const li = document.createElement('li'); li.append(el('span', 't', mmss(b.a)), el('span', '', b.text)); $('script').append(li); });
   }
@@ -599,7 +612,7 @@ __AUDIO__
         const ve = AU.vStart + AU.voice.dur;
         out.push('The voiceover runs from ' + AU.vStart.toFixed(1) + ' s to ' + ve.toFixed(1) + ' s.');
         if (ve > DUR) { warn = true; out.push('The Short is ' + DUR.toFixed(1) + ' s, so the voiceover is cut off there.'); }
-        else if (!bes && voiceEnd() > M.TL.end + 0.7 + 3.3 + 0.05) out.push('The end card holds until ' + DUR.toFixed(1) + ' s so the voiceover can finish.');
+        else if (!bes && voiceEnd() > M.TL.end + 0.7 + 3.0 + 0.05) out.push('The end card holds until ' + DUR.toFixed(1) + ' s so the voiceover can finish.');
       }
       if (AU.music === 'file' && AU.mfile && AU.mfile.dur < DUR - 0.05) out.push('Your music file is ' + AU.mfile.dur.toFixed(1) + ' s, so the last ' + (DUR - AU.mfile.dur).toFixed(1) + ' s have no music.');
     }
@@ -641,7 +654,7 @@ __AUDIO__
 
   async function init() {
     if (typeof Mp4Muxer === 'undefined' || typeof DCENGINE === 'undefined') { status('The page did not load completely. Reload it and try again.', 'bad'); return; }
-    const fonts = ['italic 400 44px "Playfair Display"', '700 18px "Playfair Display"', '600 27px "Source Sans 3"', '400 16px "Source Sans 3"'];
+    const fonts = ['italic 400 44px "Playfair Display"', '700 18px "Playfair Display"', '600 27px "Source Sans 3"', '700 18px "Source Sans 3"', '400 16px "Source Sans 3"'];
     try { await Promise.all(fonts.map((f) => document.fonts.load(f, 'Hg'))); } catch (e) {}
     const missing = fonts.filter((f) => !document.fonts.check(f, 'Hg'));
     status('Building the paper grain…');
@@ -762,9 +775,10 @@ __AUDIO__
       try {
         const files = [], base = NAME.replace(/\.mp4$/, '');
         for (const [i, s] of STILLS.entries()) {
-          M.draw(ctx, s, S, grain);
+          if (s < 0 && M.drawCover) { M.drawCover(ctx, S); if (grain) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 0.22; ctx.globalCompositeOperation = 'multiply'; ctx.drawImage(grain, 0, 0); ctx.restore(); } }
+          else M.draw(ctx, Math.max(0, s), S, grain);
           const b = await new Promise((r) => cv.toBlob(r, 'image/png'));
-          files.push({ name: base + '-still-' + (i + 1) + '-' + s.toFixed(1) + 's.png', data: new Uint8Array(await b.arrayBuffer()) });
+          files.push({ name: base + '-still-' + (i + 1) + '-' + (s < 0 ? 'cover-thumbnail' : s.toFixed(1) + 's') + '.png', data: new Uint8Array(await b.arrayBuffer()) });
         }
         stillsZip = zip(files);
       } finally { lockUi(false); if (ready) show(); }
@@ -851,7 +865,17 @@ __AUDIO__
   $('pick').addEventListener('change', () => { if (!busy) chooseCard(parseInt($('pick').value, 10)); });
   document.querySelectorAll('input[name=cut]').forEach((r) => r.addEventListener('change', () => { if (r.checked && !busy) { cut = r.value; rebuild(true); } }));
   document.querySelectorAll('input[name=mode]').forEach((r) => r.addEventListener('change', () => { if (r.checked && !busy) { mode = r.value; rebuild(true); } }));
-  $('resetSel').addEventListener('click', () => { sel.set(key(), E.defaults(cur.card, cut)); rebuild(false); });
+  $('resetSel').addEventListener('click', () => { sel.set(key(), E.defaults(cur.card, cut, coverOpen ? 3.9 : undefined)); rebuild(false); });
+  document.querySelectorAll('input[name=capmode]').forEach((r) => r.addEventListener('change', () => { if (r.checked && !busy) { capMode = r.value; rebuild(false); } }));
+  $('coverOpen').addEventListener('change', (e) => {
+    if (busy) return;
+    const was = coverOpen ? 3.9 : undefined;
+    coverOpen = !!e.target.checked;
+    // the opening changes how much time the default paragraphs fill, so recompute only selections that are
+    // still the defaults; a selection with sentences ticked or unticked by hand is kept as it is
+    if (cur) ['long', 'short'].forEach((c) => { const k = cur.card.id + '|' + c, s = sel.get(k); if (s && s.join('\n') === E.defaults(cur.card, c, was).join('\n')) sel.delete(k); });
+    rebuild(true);
+  });
   $('pasteGo').addEventListener('click', () => { pasteLoad().catch((e) => { $('pasteNote').className = 'note bad'; $('pasteNote').textContent = 'Could not load it: ' + (e && e.message ? e.message : String(e)); }); });
   $('play').addEventListener('click', () => { wake(); setPlay(!playing); });
   $('clearTimes').addEventListener('click', () => { pins.delete(key()); rebuild(false); });

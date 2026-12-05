@@ -40,6 +40,27 @@ var SHORT = (function () {
   var EP = function (t, a, b) { return ease(P(t, a, b)); };
 
   // ---- timeline -------------------------------------------------------------
+  // the same phrase splitting as engine.js
+  var WEAK_END = /^(a|an|the|of|to|in|on|and|or|but|nor|with|for|from|by|at|as|than|its|their|his|her|our|your|my|is|are|was|were|be|into|onto|per|not|no|very|this|these|those|each|every|both|one|two)$/i;
+  var STARTER = /^(and|but|or|so|because|while|which|who|whose|where|when|that|than|then|to|from|with|without|into|for|in|on|at|by|as|after|before|until|unless|although|though|if)$/i;
+  function bare(w) { return String(w).replace(/[^A-Za-z’']/g, ''); }
+  function phrases(text) {
+    var w = String(text).split(' '), out = [], cur = [];
+    for (var i = 0; i < w.length; i++) {
+      cur.push(w[i]);
+      var left = w.length - 1 - i, n = cur.length, brk = false;
+      if (left === 0) brk = true;
+      else if (left >= 2 || n >= 7) {
+        var punct = /[,;:.!?)\]”’"]$/.test(w[i]) || /[—–]$/.test(w[i]), weak = WEAK_END.test(bare(w[i]));
+        if (punct && n >= 2) brk = true;
+        else if (n >= 3 && !weak && STARTER.test(bare(w[i + 1]))) brk = true;
+        else if (n >= 5 && !weak) brk = true;
+        else if (n >= 7) brk = true;
+      }
+      if (brk) { out.push(cur.join(' ')); cur = []; }
+    }
+    return out.length ? out : [String(text)];
+  }
   var TL = { beats: [], turns: { p1: 3.0 } };
   (function () {
     var t = 3.9, prev = 'p1';
@@ -50,7 +71,12 @@ var SHORT = (function () {
       t += d;
     });
     TL.turns.end = t;
-    TL.duration = Math.ceil((t + TURN + 3.3) * 30) / 30;
+    TL.beats.forEach(function (b) {
+      var ps = phrases(b.text), tot = 0, acc = 0;
+      ps.forEach(function (x) { tot += x.length + 3; });
+      b.chunks = ps.map(function (x) { var c = { text: x, a: b.a + (b.b - b.a) * acc / tot }; acc += x.length + 3; c.b = b.a + (b.b - b.a) * acc / tot; return c; });
+    });
+    TL.duration = Math.ceil((t + TURN + 3.0) * 30) / 30;
     TL.words = TL.beats.reduce(function (s, b) { return s + b.words; }, 0);
   })();
   var B = function (i) { return TL.beats[i]; };
@@ -62,11 +88,11 @@ var SHORT = (function () {
     brand: { font: '700 18px "Playfair Display"', ls: 0.72 },
     mast: { font: '600 13px "Source Sans 3"', ls: 13 * 0.16 },
     fig: { font: 'italic 400 30px "Playfair Display"', ls: 0 },
-    lcap: { font: '600 14px "Source Sans 3"', ls: 14 * 0.12 },
+    lcap: { font: '700 17px "Source Sans 3"', ls: 17 * 0.1 },
     lit: { font: 'italic 400 24px "Playfair Display"', ls: 0 },
-    cap: { font: '600 27px "Source Sans 3"', ls: 0 },
+    cap: { font: '600 30px "Source Sans 3"', ls: 0 },
     note: { font: 'italic 400 15px "Playfair Display"', ls: 0 },
-    src: { font: '600 21px "Source Sans 3"', ls: 0 },
+    src: { font: '600 18px "Source Sans 3"', ls: 0 },
     srcH: { font: 'italic 400 40px "Playfair Display"', ls: 0 }
   };
   function use(ctx, f) { ctx.font = f.font; ctx.letterSpacing = f.ls + 'px'; }
@@ -108,14 +134,18 @@ var SHORT = (function () {
     m = met(ctx, F.mast); L.mast = { y: 58 + m.asc, rule: 58 + m.asc + m.desc + 10 };
     m = met(ctx, F.fig); L.fig = { y: 110 + m.asc };
     L.lcap = met(ctx, F.lcap); L.lit = met(ctx, F.lit);
-    // captions: box left/right 32, padding 16/18, bottom 120, 27px/1.25, centred
-    var cm = met(ctx, F.cap), clh = 27 * 1.25;
+    // captions: one short phrase at a time (joined, the phrases give back the sentence word for word), in a box
+    // at x 52-452, top y 604, so they sit in the 60-70% band and clear the Shorts buttons on the right
+    var cm = met(ctx, F.cap), clh = 30 * 1.22;
     L.caps = TL.beats.map(function (b) {
-      var lines = wrap(ctx, F.cap, b.text, 540 - 64 - 36);
-      var h = lines.length * clh + 32, top = 840 - h;
-      return { lines: lines, top: top, h: h, base0: top + 16 + (clh - (cm.asc + cm.desc)) / 2 + cm.asc, lh: clh };
+      return b.chunks.map(function (c) {
+        var lines = wrap(ctx, F.cap, c.text, 356), n = lines.length;
+        for (var bw = 348; n > 1 && bw > 160; bw -= 8) { var tl = wrap(ctx, F.cap, c.text, bw); if (tl.length > n) break; lines = tl; }
+        var h = lines.length * clh + 28, top = 604;
+        return { lines: lines, top: top, h: h, base0: top + 14 + (clh - (cm.asc + cm.desc)) / 2 + cm.asc, lh: clh };
+      });
     });
-    L.srcLines = CARD.sources.map(function (s) { return wrap(ctx, F.src, s, 420); });
+    L.srcLines = CARD.sources.map(function (s) { return wrap(ctx, F.src, s, 400); });
     m = met(ctx, F.src); L.src = m;
     ctx.restore();
     return L;
@@ -219,8 +249,17 @@ var SHORT = (function () {
   function rot(a, tx, ty) { var c = Math.cos(a), s = Math.sin(a); return [c, s, -s, c, tx, ty]; }
   function app(m, p) { return [m[0] * p[0] + m[2] * p[1] + m[4], m[1] * p[0] + m[3] * p[1] + m[5]]; }
   var OX = 0;
-  function ST(ctx, S) { ctx.setTransform(S, 0, 0, S, OX * S, 0); }
-  function setM(ctx, S, m) { ctx.setTransform(S * m[0], S * m[1], S * m[2], S * m[3], S * (m[4] + OX), S * m[5]); }
+  // While a page's figure draws (FIGON), the drawing is scaled to FS about the top centre, as in engine.js,
+  // so it ends above the captions; the masthead, titles, cover and end card are drawn at full size.
+  var FIGON = false, FS = 0.86;
+  function ST(ctx, S) {
+    if (FIGON) ctx.setTransform(S * FS, 0, 0, S * FS, (OX + 270 * (1 - FS)) * S, (152 - 150 * FS) * S);
+    else ctx.setTransform(S, 0, 0, S, OX * S, 0);
+  }
+  function setM(ctx, S, m) {
+    if (FIGON) ctx.setTransform(S * FS * m[0], S * FS * m[1], S * FS * m[2], S * FS * m[3], S * (FS * m[4] + 270 * (1 - FS) + OX), S * (FS * m[5] + 152 - 150 * FS));
+    else ctx.setTransform(S * m[0], S * m[1], S * m[2], S * m[3], S * (m[4] + OX), S * m[5]);
+  }
 
   // o: {x,y,s,mx, draw, fill, carve, a1, a2 (front arm angles), b1, b2 (back arm), silhouette, holeCol}
   function puppet(ctx, S, o) {
@@ -327,6 +366,7 @@ var SHORT = (function () {
   function p1(ctx, S, t) {
     var T0 = TL.turns.p1;
     pageBg(ctx, S, FIG.p1, t, T0 + 0.6);
+    FIGON = true;
     var b0 = B(0), b1 = B(1), b2 = B(2), b3 = B(3), b4 = B(4);
     // screen frame draws on, then the light floods in
     ST(ctx, S);
@@ -354,11 +394,13 @@ var SHORT = (function () {
     label(ctx, 36, 600, 'THE FIGURE', 'leather or paper', EP(t, b2.a + 0.6, b2.a + 1.4), 300);
     label(ctx, 300, 236, 'THE SCREEN', 'illuminated', EP(t, b2.a + 2.0, b2.a + 2.8), 180);
     label(ctx, 404, 610, 'RODS', 'moved by performers', EP(t, b3.a + 1.2, b3.a + 2.0), 120);
+    FIGON = false;
   }
 
   function p2(ctx, S, t) {
     var T0 = TL.turns.p2, b5 = B(5), b6 = B(6);
     pageBg(ctx, S, FIG.p2, t, T0 + 0.7);
+    FIGON = true;
     ST(ctx, S);
     // light from the lamp
     var lp = EP(t, b5.a + 1.0, b5.a + 2.0);
@@ -382,14 +424,16 @@ var SHORT = (function () {
     G.rods2.forEach(function (r, i) { strokeOn(ctx, r, EP(t, b6.a + 1.6 + i * 0.3, b6.a + 2.4 + i * 0.3), 3, C.ink); });
     G.hands2.forEach(function (h, i) { strokeOn(ctx, h, EP(t, b6.a + 2.4 + i * 0.3, b6.a + 3.0 + i * 0.3), 4, C.ink); });
     label(ctx, 36, 196, 'THE VISIBLE STORY', 'figures and their movements', EP(t, b6.a + 0.5, b6.a + 1.3), 200);
-    label(ctx, 300, 580, 'BEHIND THEM', 'the hands controlling the rods', EP(t, b6.a + 3.0, b6.a + 3.8), 210);
+    label(ctx, 300, 566, 'BEHIND THEM', 'the hands controlling the rods', EP(t, b6.a + 3.0, b6.a + 3.8), 236);
     var np = EP(t, b6.a + 3.6, b6.a + 4.2);
     if (np > 0) { ctx.save(); ctx.globalAlpha = 1; ctx.beginPath(); ctx.rect(16, 612, 300 * np + 20, 40); ctx.clip(); ctx.fillStyle = C.ink; use(ctx, F.note); ctx.fillText('Simplified, not to scale', 36, 642); ctx.restore(); }
+    FIGON = false;
   }
 
   function p3(ctx, S, t) {
     var T0 = TL.turns.p3, b7 = B(7), b8 = B(8), b9 = B(9), b10 = B(10);
     pageBg(ctx, S, FIG.p3, t, T0 + 0.7);
+    FIGON = true;
     ST(ctx, S);
     label(ctx, 36, 176, 'PASSED DOWN', 'in families, in troupes and from master to pupil', EP(t, b7.a + 1.2, b7.a + 2.4), 440);
     // left: the figure on display
@@ -411,6 +455,7 @@ var SHORT = (function () {
     strokeOn(ctx, G.note1, EP(t, b9.a + 3.0, b9.a + 3.6), 3, C.ink);
     G.note1h.forEach(function (h, i) { carve(ctx, EP(t, b9.a + 3.4 + i * 0.15, b9.a + 3.8 + i * 0.15), 464 + i * 16, 277 - i * 6, function () { ctx.fillStyle = C.ink; trace(ctx, h); ctx.fill(); }); });
     label(ctx, 300, 562, 'IN PERFORMANCE', 'reveals the skills', EP(t, b10.a + 2.6, b10.a + 3.4), 200);
+    FIGON = false;
   }
 
 
@@ -431,7 +476,7 @@ var SHORT = (function () {
       }
       return f;
     };
-    var fh = fit(25), fp = { font: fh.font.replace(/(\d+)px/, function (m, n) { return Math.round(n * 1.2) + 'px'; }), ls: 0 };
+    var fh = fit(28), fp = { font: fh.font.replace(/(\d+)px/, function (m, n) { return Math.round(n * 1.2) + 'px'; }), ls: 0 };
     ctx.font = fp.font; if (ctx.measureText(k.path).width > MAXW) fp = fh;
     var put = function (f, text, y, p, col) {
       if (p <= 0) return;
@@ -444,36 +489,36 @@ var SHORT = (function () {
     // gold hairline draws on, kicker fades in, host then path write in, gold underline carves under the path
     var r = EP(t, t0, t0 + 0.4);
     ctx.save(); ctx.globalAlpha = 0.55; ctx.strokeStyle = C.cgold; ctx.lineWidth = 1.4; ctx.lineCap = 'butt';
-    ctx.beginPath(); ctx.moveTo(X, 650); ctx.lineTo(X + MAXW * r, 650); ctx.stroke(); ctx.restore();
+    ctx.beginPath(); ctx.moveTo(X, 176); ctx.lineTo(X + MAXW * r, 176); ctx.stroke(); ctx.restore();
     var a = P(t, t0 + 0.05, t0 + 0.4);
-    if (a > 0) { ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = C.cgold; ctx.font = fk.font; ctx.letterSpacing = fk.ls + 'px'; ctx.fillText('READ THE FULL CARD', X, 688); ctx.restore(); }
-    ctx.save(); ctx.globalAlpha = 0.8; put(fh, k.host, 730, EP(t, t0 + 0.1, t0 + 0.55), C.ivory); ctx.restore();
-    var wp = put(fp, k.path, 772, EP(t, t0 + 0.25, t0 + 0.75), C.ivory);
+    if (a > 0) { ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = C.cgold; ctx.font = fk.font; ctx.letterSpacing = fk.ls + 'px'; ctx.fillText('READ THE FULL CARD', X, 214); ctx.restore(); }
+    ctx.save(); ctx.globalAlpha = 0.8; put(fh, k.host, 258, EP(t, t0 + 0.1, t0 + 0.55), C.ivory); ctx.restore();
+    var wp = put(fp, k.path, 304, EP(t, t0 + 0.25, t0 + 0.75), C.ivory);
     if (wp) {
       var u = EP(t, t0 + 0.7, t0 + 1.1);
-      if (u > 0) { ctx.save(); ctx.strokeStyle = C.cgold; ctx.lineWidth = 3; ctx.lineCap = 'butt'; ctx.beginPath(); ctx.moveTo(X, 784); ctx.lineTo(X + wp * u, 784); ctx.stroke(); ctx.restore(); }
+      if (u > 0) { ctx.save(); ctx.strokeStyle = C.cgold; ctx.lineWidth = 3; ctx.lineCap = 'butt'; ctx.beginPath(); ctx.moveTo(X, 318); ctx.lineTo(X + wp * u, 318); ctx.stroke(); ctx.restore(); }
     }
     ctx.letterSpacing = '0px';
   }
   function endCard(ctx, S, t) {
-    ST(ctx, S);
+    FIGON = false; ST(ctx, S);
     ctx.save(); ctx.translate(270, 336); ctx.scale(1, 768 / 648);
     var g = ctx.createRadialGradient(0, 0, 0, 0, 0, 648); g.addColorStop(0, C.cov1); g.addColorStop(1, C.cov2);
     ctx.fillStyle = g; ctx.fillRect(-1200, -1200, 2400, 2400); ctx.restore();
-    var t0 = TL.turns.end + 0.5;
+    var t0 = TL.turns.end + TURN * 0.6;
     endLink(ctx, t, t0, CARD.id, C);
-    var a = P(t, t0, t0 + 0.4);
-    if (a > 0) { ctx.globalAlpha = a; ctx.fillStyle = C.cgold; use(ctx, F.kicker); ctx.fillText('SOURCES', 48, 300); }
+    var a = P(t, t0 + 0.9, t0 + 1.2);
+    if (a > 0) { ctx.globalAlpha = a; ctx.fillStyle = C.cgold; use(ctx, F.kicker); ctx.fillText('SOURCES', 48, 392); }
     ctx.globalAlpha = 1;
-    var y = 360;
+    var y = 428;
     L.srcLines.forEach(function (lines, i) {
-      var p = EP(t, t0 + 0.4 + i * 0.5, t0 + 1.2 + i * 0.5);
+      var p = EP(t, t0 + 0.9 + i * 0.25, t0 + 1.5 + i * 0.25);
       lines.forEach(function (l, j) {
         if (p <= 0) return;
-        ctx.save(); ctx.beginPath(); ctx.rect(28, y + j * 30 - 30, (l.w + 20) * p + 20, 44); ctx.clip();
-        ctx.fillStyle = C.ivory; use(ctx, F.src); ctx.fillText(l.s, 48, y + j * 30); ctx.restore();
+        ctx.save(); ctx.beginPath(); ctx.rect(28, y + j * 24 - 24, (l.w + 20) * p + 20, 36); ctx.clip();
+        ctx.fillStyle = 'rgba(249,245,232,0.8)'; use(ctx, F.src); ctx.fillText(l.s, 48, y + j * 24); ctx.restore();
       });
-      y += lines.length * 30 + 26;
+      y += lines.length * 24 + 14;
     });
     ctx.globalAlpha = 0.85; ctx.fillStyle = C.ivory; use(ctx, F.brand); ctx.fillText('Daily Curiosity', L.brand.x, L.brand.y); ctx.globalAlpha = 1;
   }
@@ -487,21 +532,23 @@ var SHORT = (function () {
   ].filter(function (sc) { return sc.at !== undefined; });
 
   function captions(ctx, S, t) {
-    ST(ctx, S);
+    FIGON = false; ST(ctx, S);
     for (var i = 0; i < TL.beats.length; i++) {
       var b = TL.beats[i]; if (t < b.a || t >= b.b) continue;
       var al = Math.min(P(t, b.a, b.a + 0.2), 1 - P(t, b.b - 0.15, b.b)); if (al <= 0) return;
-      var c = L.caps[i];
+      var ci = 0; for (var j = 0; j < b.chunks.length; j++) if (t >= b.chunks[j].a) ci = j;
+      var c = L.caps[i][ci];
       ctx.globalAlpha = al; ctx.fillStyle = 'rgba(31,30,26,0.9)';
-      ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(32, c.top, 476, c.h, 6); else ctx.rect(32, c.top, 476, c.h); ctx.fill();
+      ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(52, c.top, 400, c.h, 6); else ctx.rect(52, c.top, 400, c.h); ctx.fill();
       ctx.fillStyle = C.ivory; use(ctx, F.cap);
-      c.lines.forEach(function (l, j) { ctx.fillText(l.s, 270 - l.w / 2, c.base0 + j * c.lh); });
+      c.lines.forEach(function (l, k) { ctx.fillText(l.s, 252 - l.w / 2, c.base0 + k * c.lh); });
       ctx.globalAlpha = 1; return;
     }
   }
 
   // Draw frame t. S = canvas pixels per design px (2 for 1080x1920). grain: canvas at the same size, or null.
   function draw(ctx, t, S, grain) {
+    FIGON = false;
     ST(ctx, S);
     ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
     var k = 0;

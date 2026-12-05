@@ -18,6 +18,13 @@ var DCENGINE = (function () {
   };
   var BASE = { ivory: '#F9F5E8', ink: '#1F1E1A', gold: '#B8893D', cgold: '#E2B867', wood: '#E9DABA', muted: 'rgba(31,30,26,0.55)' };
   var WPS = 2.6, PAD = 0.35, TURN = 0.7;
+  // Opening: by default the first page is on screen from 0:00 with the cover question in its title slot
+  // (the "hot open"), and the first caption starts at 1.0 s, so the topic is visible within 2 s. The clean
+  // cover is still drawn for the thumbnail and the stills (drawCover). opts.open = 'cover' keeps the old
+  // 3 s cover at the start. END_HOLD: time the end card holds after the page turn.
+  var OPEN_CAP = 1.0, COVER_CAP = 3.9, END_HOLD = 3.0;
+  // The figure layer is scaled down so drawings end above the captions (FS about the top of the area).
+  var FS = 0.86, FX = function (x) { return 270 + FS * (x - 270); }, FY = function (y) { return 152 + FS * (y - 150); };
   var ORDER = ['id', 'category', 'title', 'question', 'tease', 'hook', 'core', 'deep', 'sources', 'visual', 'recall'];
 
   var clamp = function (x, a, b) { a = a === undefined ? 0 : a; b = b === undefined ? 1 : b; return Math.max(a, Math.min(b, x)); };
@@ -60,28 +67,55 @@ var DCENGINE = (function () {
     (card.deep || []).forEach(function (p, i) { add('deep' + i, 'Deep ' + (i + 1), p); });
     return { list: u, problems: problems };
   }
-  function estDuration(us) {
+  function estDuration(us, start) {
     if (!us.length) return 0;
-    var t = 3.9, prev = null;
+    var t = start === undefined ? OPEN_CAP : start, prev = null;
     us.forEach(function (b, i) {
       var pg = pageKey(b.sec);
       if (i > 0 && pg !== prev) t += TURN + 0.2;
       prev = pg; t += PAD + b.words / WPS;
     });
-    return Math.ceil((t + TURN + 3.3) * 30) / 30;
+    return Math.ceil((t + TURN + END_HOLD) * 30) / 30;
   }
   function pageKey(sec) { return sec === 'hook' ? 'core0' : sec; }
   // Default selection for a cut: long = 60 to 75 s (process doc v1.0), short = 30 to 45 s.
-  function defaults(card, cut) {
+  function defaults(card, cut, start) {
     // a prefix of the card in reading order: hook, core, then deep (long cut) or hook, core (short cut)
     var all = units(card).list, sel = [];
     var lo = cut === 'long' ? 60 : 30, hi = cut === 'long' ? 75 : 45;
     var order = cut === 'long' ? all : all.filter(function (u) { return u.sec === 'hook' || /^core/.test(u.sec); });
+    var reg = DRAWN[String(card.id || '')];
     for (var i = 0; i < order.length; i++) {
+      // a card with drawn scenes doesn't open a page that has no scene of its own once the cut is long enough
+      var newPage = !sel.length || pageKey(sel[sel.length - 1].sec) !== pageKey(order[i].sec);
+      if (reg && newPage && !sceneFn(card.id, pageKey(order[i].sec)) && estDuration(sel, start) >= lo) break;
       var next = sel.concat([order[i]]);
-      if (estDuration(next) <= hi || estDuration(sel) < lo || order[i].sec === 'hook') sel = next; else break;
+      if (estDuration(next, start) <= hi || estDuration(sel, start) < lo || order[i].sec === 'hook') sel = next; else break;
     }
     return sel.map(function (u) { return u.id; });
+  }
+  // Few-words captions: a sentence split into short phrases at natural breaks. Joined with single spaces
+  // the phrases give back the sentence exactly, so the captions stay word for word.
+  var WEAK_END = /^(a|an|the|of|to|in|on|and|or|but|nor|with|for|from|by|at|as|than|its|their|his|her|our|your|my|is|are|was|were|be|into|onto|per|not|no|very|this|these|those|each|every|both|one|two)$/i;
+  var STARTER = /^(and|but|or|so|because|while|which|who|whose|where|when|that|than|then|to|from|with|without|into|for|in|on|at|by|as|after|before|until|unless|although|though|if)$/i;
+  function bare(w) { return String(w).replace(/[^A-Za-z’']/g, ''); }
+  function chunks(text) {
+    var w = String(text).split(' '), out = [], cur = [];
+    for (var i = 0; i < w.length; i++) {
+      cur.push(w[i]);
+      var left = w.length - 1 - i, n = cur.length, brk = false;
+      if (left === 0) brk = true;
+      else if (left >= 2 || n >= 7) {
+        var punct = /[,;:.!?)\]”’"]$/.test(w[i]) || /[—–]$/.test(w[i]);
+        var weak = WEAK_END.test(bare(w[i]));
+        if (punct && n >= 2) brk = true;
+        else if (n >= 3 && !weak && STARTER.test(bare(w[i + 1]))) brk = true;
+        else if (n >= 5 && !weak) brk = true;
+        else if (n >= 7) brk = true;
+      }
+      if (brk) { out.push(cur.join(' ')); cur = []; }
+    }
+    return out.length ? out : [String(text)];
   }
   function parseQuestion(q) {
     var words = [], key = [], inKey = false;
@@ -217,7 +251,9 @@ var DCENGINE = (function () {
       sources: (card.sources || []).map(function (s) { return typeof s === 'string' ? s : String(s.label || s.url || ''); }).filter(Boolean)
     };
     var U = units(card);
-    var sel = opts.select || defaults(card, opts.cut || 'long');
+    var HOT = opts.open !== 'cover', CAP0 = HOT ? OPEN_CAP : COVER_CAP;
+    var MODE = opts.captionMode === 'sentences' ? 'sentences' : 'phrases', HL = !!opts.highlight;
+    var sel = opts.select || defaults(card, opts.cut || 'long', CAP0);
     var beatsU = U.list.filter(function (u) { return sel.indexOf(u.id) >= 0; });
     var vk = visualKind(card);
     var flags = [];
@@ -231,9 +267,16 @@ var DCENGINE = (function () {
       if (!last || last.key !== key) PAGES.push({ key: key, units: [] });
       PAGES[PAGES.length - 1].units.push(u);
     });
+    function sceneTitleFor(key, tp) {
+      var reg = DRAWN[card.id];
+      if (!reg) return '';
+      if (tp === 'drawn') { var sp = reg[key](HELP, C) || {}; return typeof sp.title === 'string' ? sp.title : ''; }
+      if (tp === 'visual' && reg.titles && typeof reg.titles[key] === 'string') return reg.titles[key];
+      return '';
+    }
     var phraseN = 0, LATER = ['A closer look', 'Looking again', 'One more detail', 'Another angle', 'In practice'];
     PAGES.forEach(function (pg, i) {
-      var hasDrawn = !!(DRAWN[card.id] && DRAWN[card.id][pg.key]);
+      var hasDrawn = typeof sceneFn(card.id, pg.key) === 'function';
       var tplDefault = hasDrawn ? 'drawn' : vk ? (i === 0 ? 'visual' : (i % 2 ? 'emblem' : 'phrase')) : (i % 2 ? 'emblem' : 'phrase');
       var tp = (opts.figs && opts.figs[pg.key]) || tplDefault;
       if (tp === 'visual' && !vk) tp = 'phrase';
@@ -241,7 +284,13 @@ var DCENGINE = (function () {
       pg.hasDrawn = hasDrawn;
       pg.tpl = tp;
       pg.phraseN = tp === 'phrase' ? phraseN++ : -1;
-      var defTitle = 'Fig. ' + (i + 1) + ' — ' + (i === 0 ? String(card.title || '') : i === 1 ? (Q.key ? Q.key.charAt(0).toUpperCase() + Q.key.slice(1) : String(card.title || '')) : LATER[(i - 2) % LATER.length]);
+      // Each figure's title names what that figure shows. Titles are written next to each scene in drawings.js
+      // (spec.title for a drawn page, the card's 'titles' entry for a page that shows the card's own visual).
+      // A page with neither (a new card, or an extra page) falls back to the card's title on page 1 and to
+      // plain framing words after that, never to a cut-down piece of the question.
+      var sceneTitle = sceneTitleFor(pg.key, tp);
+      pg.titleSource = sceneTitle ? 'scene' : i === 0 ? 'card' : 'framing';
+      var defTitle = 'Fig. ' + (i + 1) + ' — ' + (sceneTitle || (i === 0 ? String(card.title || '') : LATER[(i - 1) % LATER.length]));
       pg.title = (opts.titles && typeof opts.titles[pg.key] === 'string') ? opts.titles[pg.key] : defTitle;
       pg.defTitle = defTitle;
     });
@@ -253,16 +302,16 @@ var DCENGINE = (function () {
     var TL = { beats: [], pages: PAGES, turns: [] };
     (function () {
       var starts = opts.starts || {}, GAP = TURN + 0.2, MIN = 0.5;
-      var t = 3.9, prevA = null, prevPage = -1;
+      var t = CAP0, prevA = null, prevPage = -1;
       PAGES.forEach(function (pg, i) {
         pg.units.forEach(function (u, j) {
           var d = PAD + u.words / WPS, newPage = j === 0;
-          var lo = prevA === null ? 3.9 : prevA + MIN + (newPage ? GAP : 0);
+          var lo = prevA === null ? CAP0 : prevA + MIN + (newPage ? GAP : 0);
           var nat = j === 0 && i > 0 ? t + GAP : t;
           var pin = typeof starts[u.id] === 'number' && isFinite(starts[u.id]);
           var a = Math.max(lo, pin ? starts[u.id] : nat);
           TL.beats.push({ scene: i, text: u.text, words: u.words, a: a, b: a + d, id: u.id, pinned: pin, natural: d });
-          if (newPage) { pg.a = a; pg.at = i === 0 ? 3.0 : a - GAP; }
+          if (newPage) { pg.a = a; pg.at = i === 0 ? (HOT ? -1 : 3.0) : a - GAP; }
           t = a + d; prevA = a; prevPage = i;
         });
       });
@@ -274,8 +323,36 @@ var DCENGINE = (function () {
         b.b = Math.max(b.a + 0.4, b.b > limit || Object.keys(starts).length ? limit : b.b);
       });
       PAGES.forEach(function (pg) { var bs = TL.beats.filter(function (b) { return b.scene === PAGES.indexOf(pg); }); pg.b = bs.length ? bs[bs.length - 1].b : pg.a; });
-      TL.end = TL.beats.length ? TL.beats[TL.beats.length - 1].b : 3.0;
-      var dur = TL.end + TURN + 3.3;
+      TL.end = TL.beats.length ? TL.beats[TL.beats.length - 1].b : CAP0;
+      // phrase timing inside each caption: by characters, spread over the time the sentence is spoken.
+      // Without a voiceover that is the caption's whole time on screen. With pinned starts, a caption also
+      // spans the pause before the next sentence, so its speaking time is estimated from the voiceover itself:
+      // a straight-line fit of gap = pause + pace x characters over pinned captions followed by another
+      // pinned one on the same page. The last phrase then stays up through the pause. c.e is when the
+      // phrase's last word is spoken (the gold highlight follows it).
+      var px = [], py = [];
+      TL.beats.forEach(function (b, k) { var n = TL.beats[k + 1]; if (b.pinned && n && n.pinned && n.scene === b.scene) { px.push(b.text.length + 3); py.push(n.a - b.a); } });
+      var spc = 0;
+      if (px.length >= 3) {
+        var mx = 0, my = 0, sxx = 0, sxy = 0;
+        px.forEach(function (x, k) { mx += x / px.length; my += py[k] / px.length; });
+        px.forEach(function (x, k) { sxx += (x - mx) * (x - mx); sxy += (x - mx) * (py[k] - my); });
+        var slope = sxx > 0 ? sxy / sxx : 0, icpt = my - slope * mx;
+        // fall back to no pause when the fit is unusable (too few distinct lengths, negative pace or pause)
+        spc = slope > 0 && icpt >= 0 ? slope : my / mx;
+      }
+      TL.beats.forEach(function (b) {
+        var ps = MODE === 'phrases' ? chunks(b.text) : [b.text], tot = 0, acc = 0;
+        ps.forEach(function (x) { tot += x.length + 3; });
+        var speak = b.pinned && spc ? Math.min(b.b - b.a, Math.max(tot * spc, 0.4)) : b.b - b.a;
+        b.chunks = ps.map(function (x) { var c = { text: x, a: b.a + speak * acc / tot }; acc += x.length + 3; c.b = c.e = b.a + speak * acc / tot; return c; });
+        b.chunks[b.chunks.length - 1].b = b.b;
+      });
+      // the question sits in page 1's title slot until the first caption after the hook
+      var firstCore = TL.beats.filter(function (b) { return b.scene === 0 && !/^hook/.test(b.id); })[0];
+      TL.qSwap = firstCore ? firstCore.a : Infinity;
+      TL.hot = HOT; TL.cap0 = CAP0;
+      var dur = TL.end + TURN + END_HOLD;
       if (typeof opts.minDuration === 'number' && isFinite(opts.minDuration)) dur = Math.max(dur, opts.minDuration);
       TL.duration = Math.ceil(dur * 30) / 30;
       TL.words = TL.beats.reduce(function (s, b) { return s + b.words; }, 0);
@@ -288,11 +365,12 @@ var DCENGINE = (function () {
       brand: { font: '700 18px "Playfair Display"', ls: 0.72 },
       mast: { font: '600 13px "Source Sans 3"', ls: 13 * 0.16 },
       fig: { font: 'italic 400 30px "Playfair Display"', ls: 0 },
-      lcap: { font: '600 14px "Source Sans 3"', ls: 14 * 0.12 },
+      lcap: { font: '700 18px "Source Sans 3"', ls: 18 * 0.1 },
       lit: { font: 'italic 400 24px "Playfair Display"', ls: 0 },
-      cap: { font: '600 27px "Source Sans 3"', ls: 0 },
-      note: { font: 'italic 400 15px "Playfair Display"', ls: 0 },
-      src: { font: '600 21px "Source Sans 3"', ls: 0 },
+      cap: { font: MODE === 'phrases' ? '600 30px "Source Sans 3"' : '600 26px "Source Sans 3"', ls: 0 },
+      note: { font: 'italic 400 18px "Playfair Display"', ls: 0 },
+      src: { font: '600 18px "Source Sans 3"', ls: 0 },
+      tq: { font: 'italic 400 30px "Playfair Display"', ls: 0 },
       big: { font: 'italic 400 56px "Playfair Display"', ls: 0 },
       qs: { font: 'italic 400 24px "Playfair Display"', ls: 0 },
       glyph: { font: '700 150px "Playfair Display"', ls: 0 }
@@ -308,6 +386,18 @@ var DCENGINE = (function () {
       });
       if (cur) lines.push(cur);
       return lines.map(function (s) { return { s: s, w: ctx.measureText(s).width }; });
+    }
+    // wrap words into lines and keep each word's x offset (for the gold word highlight)
+    function wrapWords(ctx, f, words, maxW) {
+      use(ctx, f);
+      var sp = ctx.measureText(' ').width, lines = [], cur = null;
+      words.forEach(function (w) {
+        var ww = ctx.measureText(w).width;
+        if (!cur || (cur.words.length && cur.w + sp + ww > maxW)) { cur = { words: [], w: 0 }; lines.push(cur); }
+        var x = cur.words.length ? cur.w + sp : 0;
+        cur.words.push({ s: w, x: x, w: ww }); cur.w = x + ww;
+      });
+      return lines;
     }
     function fontAt(f, size) { return { font: f.font.replace(/\d+px/, size + 'px'), ls: f.ls * size / parseFloat(/(\d+)px/.exec(f.font)[1]) }; }
 
@@ -353,15 +443,39 @@ var DCENGINE = (function () {
         var mm = met(ctx, f); use(ctx, f);
         return { f: f, y: 110 + mm.asc, w: ctx.measureText(pg.title).width };
       });
-      // captions: box left/right 32, padding 16/18, bottom 120, 27px/1.25, centred
-      var cm = met(ctx, F.cap), clh = 27 * 1.25;
+      // the hot open's title slot: the cover question in up to two lines, its key phrase underlined in gold
+      if (HOT) {
+        var tqf = F.tq, tqs = 30, tl;
+        for (; tqs >= 20; tqs -= 1) { tqf = fontAt(F.tq, tqs); tl = wrapWords(ctx, tqf, Q.words.map(function (w) { return w.w; }), 468); if (tl.length <= 2) break; }
+        var tlh = tqs * 1.12, b2 = tl.length > 1 ? 146 : 136;
+        L.tq = { f: tqf, words: [], under: [] };
+        tl.forEach(function (ln, li) {
+          var yb = b2 - (tl.length - 1 - li) * tlh;
+          ln.words.forEach(function (w) { L.tq.words.push({ w: w.s, x: 36 + w.x, y: yb, ww: w.w, key: Q.words[L.tq.words.length] && Q.words[L.tq.words.length].key }); });
+        });
+        L.tq.words.forEach(function (w) {
+          if (!w.key) return;
+          use(ctx, tqf); var trimmed = w.w.replace(/[?.!,;:]+$/, ''), ww = trimmed !== w.w ? ctx.measureText(trimmed).width : w.ww;
+          var last = L.tq.under[L.tq.under.length - 1];
+          if (last && last.y === w.y + 7) last.x2 = w.x + ww; else L.tq.under.push({ x1: w.x, x2: w.x + ww, y: w.y + 7 });
+        });
+      }
+      // captions: in the 60-70% band of the frame (top fixed at y 592 of 960), box x 52-452 so the right edge
+      // stays clear of the Shorts buttons; one phrase (one or two lines) at a time, or a whole sentence
+      var cf = F.cap, csz = parseFloat(/(\d+)px/.exec(F.cap.font)[1]), clh = csz * 1.22, cm = met(ctx, cf);
+      L.capBox = { x: 52, w: 400, top: 592, pad: 14, cx: 252 };
       L.caps = TL.beats.map(function (b) {
-        var lines = wrap(ctx, F.cap, b.text, 540 - 64 - 36);
-        var h = lines.length * clh + 32, top = 840 - h;
-        return { lines: lines, top: top, h: h, base0: top + 16 + (clh - (cm.asc + cm.desc)) / 2 + cm.asc, lh: clh };
+        return b.chunks.map(function (c) {
+          var f = cf, lh = clh, lines = wrapWords(ctx, f, c.text.split(' '), 400 - 36), m2 = cm;
+          if (lines.length > (MODE === 'sentences' ? 3 : 2)) { f = fontAt(cf, csz - 3); lh = (csz - 3) * 1.22; lines = wrapWords(ctx, f, c.text.split(' '), 400 - 36); m2 = met(ctx, f); }
+          // balance the lines (no one-word last line where a narrower wrap gives the same line count)
+          if (lines.length > 1) for (var bw = 400 - 44; bw > 160; bw -= 8) { var tryL = wrapWords(ctx, f, c.text.split(' '), bw); if (tryL.length > lines.length) break; lines = tryL; }
+          var h = lines.length * lh + 2 * L.capBox.pad;
+          return { f: f, lines: lines, top: L.capBox.top, h: h, base0: L.capBox.top + L.capBox.pad + (lh - (m2.asc + m2.desc)) / 2 + m2.asc, lh: lh };
+        });
       });
-      L.srcLines = CARD.sources.map(function (s) { return wrap(ctx, F.src, s, 420); });
-      L.pageLayouts = PAGES.map(function (pg) { return layoutFig(ctx, pg); });
+      L.srcLines = CARD.sources.map(function (s) { return wrap(ctx, F.src, s, 400); });
+      L.pageLayouts = PAGES.map(function (pg) { return planMotion(pg, layoutFig(ctx, pg)); });
       ctx.restore();
       return L;
     }
@@ -374,13 +488,85 @@ var DCENGINE = (function () {
       if (pg.tpl === 'emblem') return { emblem: emblemShapes(card.category) };
       return layoutPhrase(ctx, pg);
     }
+    // Labels are drawn at full size over the scaled figure: capitals 18px bold, notes 20px italic, stepping
+    // down together (not below 14px capitals) only when two labels would touch.
+    var LADDER = [[18, 20], [18, 19], [17, 19], [17, 18], [16, 18], [16, 17], [15, 17], [15, 16], [14, 16]];
+    // Labels take the largest size on the ladder at which none collide. At each size a label that sits just
+    // under another (a caps label with its note below it) is first moved down a little to clear it, and a label
+    // that dips into the caption band is lifted out of it.
+    function fitLabels(ctx, labs) {
+      var best = null;
+      LADDER.some(function (z) { best = settle(labelBoxes(ctx, labs, z[0], z[1])); return !overlaps(best); });
+      return best || [];
+    }
+    function settle(bs) {
+      var order = bs.map(function (b, i) { return i; }).sort(function (i, j) { return bs[i].y - bs[j].y; });
+      order.forEach(function (i, oi) {
+        var b = bs[i];
+        for (var pass = 0; pass < 3; pass++) {
+          var moved = false;
+          order.slice(0, oi).forEach(function (j) {
+            var o = bs[j];
+            if (b.x < o.x + o.w + 6 && o.x < b.x + b.w + 6 && b.top < o.bot + 3 && o.top < b.bot) {
+              var d = o.bot + 3 - b.top;
+              if (d > 0 && d <= 16 && (b.push || 0) + d <= 16) { b.y += d; b.top += d; b.bot += d; b.push = (b.push || 0) + d; moved = true; }
+            }
+          });
+          if (!moved) break;
+        }
+        if (b.bot > 586) { var u = b.bot - 586; b.y -= u; b.top -= u; b.bot -= u; }
+      });
+      return bs;
+    }
+    // Points along every fixed stroke of a figure, in screen coordinates (the figure layer is scaled by FS).
+    function strokePts(shs) {
+      var pts = [];
+      shs.forEach(function (sh) {
+        sh.subs.forEach(function (sub) {
+          for (var j = 1; j < sub.pts.length; j++) {
+            var p0 = sub.pts[j - 1], p1 = sub.pts[j], k = Math.max(1, Math.ceil(Math.hypot(p1[0] - p0[0], p1[1] - p0[1]) / 3));
+            for (var q = 0; q <= k; q++) pts.push([FX(p0[0] + (p1[0] - p0[0]) * q / k), FY(p0[1] + (p1[1] - p0[1]) * q / k)]);
+          }
+        });
+      });
+      return pts;
+    }
+    // A label that would sit on a stroke moves the shortest way off it (up to about 30 px), staying clear of
+    // the other labels, inside the frame, below the title and above the captions. If there is no such spot it
+    // stays where its scene put it.
+    var NUDGES = (function () {
+      var o = [];
+      [0, -8, 8, -16, 16, -24, 24, -32, 32].forEach(function (dx) { [0, -4, 4, -8, 8, -12, 12, -16, 16, -20, 20, -24, 24].forEach(function (dy) { if (dx || dy) o.push([dx, dy]); }); });
+      return o.sort(function (p, q) { return Math.hypot(p[0], 1.6 * p[1]) - Math.hypot(q[0], 1.6 * q[1]); });
+    })();
+    function clearOfStrokes(bs, pts) {
+      var hits = function (b, dx, dy) {
+        var x0 = b.x + dx - 2, x1 = b.x + b.w + dx + 2, y0 = b.top + dy + 1, y1 = b.bot + dy - 1, n = 0;
+        for (var i = 0; i < pts.length; i++) { var p = pts[i]; if (p[0] > x0 && p[0] < x1 && p[1] > y0 && p[1] < y1) n++; }
+        return n;
+      };
+      var free = function (b, dx, dy) {
+        if (b.x + dx < 28 || b.x + b.w + dx > 512 || b.top + dy < 150 || b.bot + dy > 586) return false;
+        return bs.every(function (o) { return o === b || !(b.x + dx < o.x + o.w + 6 && o.x < b.x + b.w + dx + 6 && b.top + dy < o.bot + 2 && o.top < b.bot + dy + 2); });
+      };
+      bs.forEach(function (b) {
+        if (hits(b, 0, 0) <= 2 && b.top >= 150) return;
+        for (var i = 0; i < NUDGES.length; i++) {
+          var d = NUDGES[i];
+          if (hits(b, d[0], d[1]) <= 2 && free(b, d[0], d[1])) { b.x += d[0]; b.y += d[1]; b.top += d[1]; b.bot += d[1]; return; }
+        }
+      });
+      return bs;
+    }
     function labelBoxes(ctx, labs, cs, ns) {
-      var cf = fontAt(F.lcap, cs), nf = fontAt(F.lit, ns), cmm = met(ctx, cf), nmm = met(ctx, nf);
+      var cf = fontAt(F.lcap, cs), nf = fontAt(F.lit, ns);
       return labs.map(function (l) {
-        var f = l.note ? nf : cf, mm = l.note ? nmm : cmm, s = l.note ? l.text : l.text.toUpperCase();
-        use(ctx, f); var w = ctx.measureText(s).width;
+        var f = l.note ? nf : cf, s = l.note ? l.text : l.text.toUpperCase();
+        use(ctx, f); var m = ctx.measureText(s), w = m.width;
+        var asc = m.actualBoundingBoxAscent || 0.72 * (l.note ? ns : cs), desc = m.actualBoundingBoxDescent || 0;
         var x = l.anchor === 'end' ? l.x - w : l.anchor === 'middle' ? l.x - w / 2 : l.x;
-        return { s: s, f: f, note: l.note, x: x, y: l.y, w: w, top: l.y - mm.asc, bot: l.y + mm.desc };
+        x = Math.max(28, Math.min(x, 512 - w));
+        return { s: s, f: f, note: l.note, x: x, y: l.y, w: w, top: l.y - asc, bot: l.y + desc };
       });
     }
     function overlaps(bs) {
@@ -418,21 +604,21 @@ var DCENGINE = (function () {
         var tone = sp.tone === 'accent' ? C.accent : sp.tone === 'muted' ? C.muted : C.ink;
         shapes.push({ sh: sh, col: tone, lw: sp.tone === 'muted' ? 3 : 4, fill: !!sp.fill, dash: sp.dash ? [8, 7] : null });
       });
-      var labs = (v.labels || []).filter(function (l) { return typeof l.text === 'string'; }).map(function (l) { return { x: X(l.x), y: Y(l.y), text: l.text, note: !!l.note, anchor: l.anchor }; });
-      var best = null;
-      [[14, 22], [14, 20], [13, 18], [13, 17], [12, 16], [12, 15], [11, 14]].some(function (z) { best = labelBoxes(ctx, labs, z[0], z[1]); return !overlaps(best); });
+      var labs = (v.labels || []).filter(function (l) { return typeof l.text === 'string'; }).map(function (l) { return { x: FX(X(l.x)), y: FY(Y(l.y)), text: l.text, note: !!l.note, anchor: l.anchor }; });
       var note = firstSentenceIfScale(v.caption);
-      return { shapes: shapes, labels: best || [], note: note, noteY: Math.min(Y(vb[1] + vb[3]) + 34, 660) };
+      return { shapes: shapes, labels: clearOfStrokes(fitLabels(ctx, labs), strokePts(shapes.map(function (x) { return x.sh; }))), note: note, noteY: Math.min(FY(Y(vb[1] + vb[3])) + 30, 584) };
     }
+    // Bars are laid out on screen (labels and figures at their full size); each bar's shape is kept in the
+    // figure layer's coordinates so it draws and re-traces with the rest of the figure.
     function layoutBars(ctx) {
       var v = card.visual, items = v.items.slice(0, 5), max = +v.max || Math.max.apply(null, items.map(function (it) { return +it.value || 0; })) || 1;
-      var x0 = 48, wMax = 444, y = 210, rows = [];
-      items.forEach(function (it) {
-        var w = clamp((+it.value || 0) / max) * wMax;
-        rows.push({ lab: String(it.label || ''), det: String(it.detail || ''), bar: rectS(x0, y + 44, Math.max(w, 2), 34), y: y });
-        y += 120;
+      var n = items.length || 1, pitch = clamp((568 - 172) / n, 80, 118), rows = [];
+      var IX = function (x) { return 270 + (x - 270) / FS; }, IY = function (y) { return 150 + (y - 152) / FS; };
+      items.forEach(function (it, k) {
+        var w = clamp((+it.value || 0) / max) * 444, Y0 = 172 + k * pitch;
+        rows.push({ lab: String(it.label || ''), det: String(it.detail || ''), bar: rectS(IX(48), IY(Y0 + 26), Math.max(w, 2) / FS, 28 / FS), ly: Y0 + 16, dy: Y0 + 26 + 28 + (pitch < 100 ? 22 : 26) });
       });
-      return { rows: rows, note: firstSentenceIfScale(v.caption) || '', noteY: y + 10 };
+      return { rows: rows, detF: pitch < 100 ? fontAt(F.lit, 20) : F.lit, note: firstSentenceIfScale(v.caption) || '', noteY: Math.min(172 + n * pitch + 6, 584) };
     }
     function layoutMirror(ctx) {
       var v = card.visual;
@@ -470,11 +656,11 @@ var DCENGINE = (function () {
             alpha: st.alpha === undefined ? 1 : st.alpha, fillAlpha: st.fillAlpha, dash: st.dash ? (Array.isArray(st.dash) ? st.dash : [8, 7]) : null, at: st.at, dur: st.dur, tf: st.tf, fade: st.fade, noStroke: !!st.noStroke, grp: steps.length && j ? steps[steps.length - 1].grp : steps.length });
         });
       });
-      var labs = (spec.labels || []).map(function (l) { return { x: l.x, y: l.y, text: String(l.text), note: !!l.note, anchor: l.anchor, at: l.at, tone: l.tone }; });
-      var best = null;
-      [[14, 22], [14, 20], [13, 18], [13, 17], [12, 16], [12, 15], [11, 14]].some(function (z) { best = labelBoxes(ctx, labs, z[0], z[1]); return !overlaps(best); });
-      (best || []).forEach(function (b, k) { b.at = labs[k].at; b.tone = labs[k].tone; });
-      return { drawn: true, steps: steps, labels: best || [], anim: spec.anim || null, under: spec.under || null };
+      var labs = (spec.labels || []).map(function (l) { return { x: FX(l.x), y: FY(l.y), text: String(l.text), note: !!l.note, anchor: l.anchor, at: l.at, tone: l.tone }; });
+      var best = fitLabels(ctx, labs);
+      best.forEach(function (b, k) { b.at = labs[k].at; b.tone = labs[k].tone; });
+      clearOfStrokes(best, strokePts(steps.filter(function (x) { return !x.tf && !x.noStroke; }).map(function (x) { return x.sh; })));
+      return { drawn: true, steps: steps, labels: best, anim: spec.anim || null, under: spec.under || null };
     }
 
     // decorative category motifs (no facts, no words)
@@ -515,10 +701,12 @@ var DCENGINE = (function () {
     // ---- scenes ----------------------------------------------------------------------
     var OX = 0;
     function ST(ctx, S) { ctx.setTransform(S, 0, 0, S, OX * S, 0); }
-    function writeIn(ctx, f, text, x, y, p, col, w) {
+    // halo: figure labels get a thin paper-coloured outline, so a label that crosses a line stays readable
+    function writeIn(ctx, f, text, x, y, p, col, w, halo) {
       if (p <= 0) return;
       use(ctx, f); if (w === undefined) w = ctx.measureText(text).width;
       ctx.save(); ctx.beginPath(); ctx.rect(x - 20, y - 80, (w + 20) * p + 20, 120); ctx.clip();
+      if (halo) { ctx.strokeStyle = C.ivory; ctx.lineWidth = 5; ctx.lineJoin = 'round'; ctx.strokeText(text, x, y); }
       ctx.fillStyle = col; ctx.fillText(text, x, y); ctx.restore();
     }
     function pageBg(ctx, S, i, t) {
@@ -529,57 +717,84 @@ var DCENGINE = (function () {
       ctx.fillText(L.mast.fn, 504 - L.mast.fnw + L.mf.ls, L.mast.y);
       ctx.fillStyle = 'rgba(31,30,26,0.2)'; ctx.fillRect(36, L.mast.rule, 468, 1);
       var fg = L.figs[i], pg = PAGES[i];
+      if (TL.hot && i === 0) {
+        // hot open: the cover question writes in word by word from 0:00, its key phrase is underlined in
+        // gold, then it gives way to the figure's own title when the first caption after the hook starts
+        var qs = TL.qSwap, out = isFinite(qs) ? 1 - P(t, qs - 0.3, qs) : 1;
+        if (out > 0) {
+          ctx.save(); ctx.globalAlpha = out; use(ctx, L.tq.f); ctx.fillStyle = C.ink;
+          L.tq.words.forEach(function (w, k) { writeIn(ctx, L.tq.f, w.w, w.x, w.y, EP(t, k * 0.07, k * 0.07 + 0.3), C.ink, w.ww); });
+          var tot = 0; L.tq.under.forEach(function (u) { tot += u.x2 - u.x1; });
+          var left = tot * EP(t, 0.8, 1.3);
+          ctx.strokeStyle = C.gold; ctx.lineWidth = 3; ctx.lineCap = 'butt';
+          L.tq.under.forEach(function (u) { if (left <= 0) return; var w = Math.min(left, u.x2 - u.x1); left -= w; ctx.beginPath(); ctx.moveTo(u.x1, u.y); ctx.lineTo(u.x1 + w, u.y); ctx.stroke(); });
+          ctx.restore();
+        }
+        if (isFinite(qs)) writeIn(ctx, fg.f, pg.title, 36, fg.y, EP(t, qs, qs + 0.7), C.ink, fg.w);
+        return;
+      }
       writeIn(ctx, fg.f, pg.title, 36, fg.y, EP(t, pg.at + 0.6, pg.at + 1.3), C.ink, fg.w);
     }
+    // the figure starts drawing with the page's first caption; on the hot open it starts at 0:00, so the
+    // topic is on screen within the first 2 s
+    function figA(pg) { return TL.hot && pg === PAGES[0] ? Math.min(pg.a, 0.1) : pg.a; }
+    function figLayer(ctx, S) { ST(ctx, S); ctx.transform(FS, 0, 0, FS, 270 * (1 - FS), 152 - 150 * FS); }
     function figure(ctx, S, i, t) {
-      var pg = PAGES[i], lay = L.pageLayouts[i], a = pg.a, b = pg.b, span = Math.max(2, b - a);
-      ST(ctx, S);
+      var pg = PAGES[i], lay = L.pageLayouts[i], a = figA(pg), b = pg.b, span = Math.max(2, b - a), W = 1 / FS;
+      if (pg.tpl === 'drawn') { drawnFigure(ctx, S, pg, lay, t); return; }
+      figLayer(ctx, S);
       if (pg.tpl === 'visual' && vk === 'plate') {
         var s0 = a + 0.5, dShapes = clamp(span * 0.35, 2.0, 6.0), n = lay.shapes.length || 1, step = dShapes / n;
         lay.shapes.forEach(function (sp, k) {
           var st = s0 + k * step, en = st + Math.max(0.5, step * 1.8);
-          strokeOn(ctx, sp.sh, EP(t, st, en), sp.lw, sp.col, sp.dash);
+          strokeOn(ctx, sp.sh, EP(t, st, en), sp.lw * W, sp.col, sp.dash);
           if (sp.fill) fillWipe(ctx, sp.sh, EP(t, en - 0.2, en + 0.4), sp.col);
         });
+        retraces(ctx, lay, t);
+        ST(ctx, S);
         var l0 = s0 + dShapes + 0.4, gap = clamp((b - 1.0 - l0) / Math.max(1, lay.labels.length), 0.35, 1.4);
-        lay.labels.forEach(function (lb, k) { writeIn(ctx, lb.f, lb.s, lb.x, lb.y, EP(t, l0 + k * gap, l0 + k * gap + 0.7), lb.note ? C.ink : C.accent, lb.w); });
-        if (lay.note) writeIn(ctx, F.note, lay.note, 36, lay.noteY, EP(t, l0 + lay.labels.length * gap, l0 + lay.labels.length * gap + 0.8), C.ink);
+        lay.labels.forEach(function (lb, k) { writeIn(ctx, lb.f, lb.s, lb.x, lb.y, EP(t, l0 + k * gap, l0 + k * gap + 0.7), lb.note ? C.ink : C.accent, lb.w, true); });
+        if (lay.note) writeIn(ctx, F.note, lay.note, 40, lay.noteY, EP(t, l0 + lay.labels.length * gap, l0 + lay.labels.length * gap + 0.8), C.ink);
       } else if (pg.tpl === 'visual' && vk === 'bars') {
         var nb = lay.rows.length, per = clamp((span - 1) / nb, 0.8, 4);
         lay.rows.forEach(function (r, k) {
           var st = a + 0.5 + k * per;
-          writeIn(ctx, fontAt(F.lcap, 14), r.lab.toUpperCase(), 48, r.y + 14, EP(t, st, st + 0.6), C.accent);
-          strokeOn(ctx, r.bar, EP(t, st + 0.3, st + 1.2), 3, C.ink);
+          figLayer(ctx, S);
+          strokeOn(ctx, r.bar, EP(t, st + 0.3, st + 1.2), 3 * W, C.ink);
           fillWipe(ctx, r.bar, EP(t, st + 1.0, st + 1.5), C.accent);
-          writeIn(ctx, F.lit, r.det, 48, r.y + 108, EP(t, st + 1.3, st + 2.0), C.ink);
+          ST(ctx, S);
+          writeIn(ctx, F.lcap, r.lab.toUpperCase(), 48, r.ly, EP(t, st, st + 0.6), C.accent);
+          writeIn(ctx, lay.detF, r.det, 48, r.dy, EP(t, st + 1.3, st + 2.0), C.ink);
         });
-        if (lay.note) writeIn(ctx, F.note, lay.note, 36, lay.noteY, EP(t, a + 0.5 + nb * per, a + 1.3 + nb * per), C.ink);
+        figLayer(ctx, S); retraces(ctx, lay, t); ST(ctx, S);
+        if (lay.note) writeIn(ctx, F.note, lay.note, 48, lay.noteY, EP(t, a + 0.5 + nb * per, a + 1.3 + nb * per), C.ink);
       } else if (pg.tpl === 'visual' && vk === 'mirror') {
         lay.panels.forEach(function (pn, k) {
           var st = a + 0.5 + k * clamp(span / 2, 1.2, 4);
-          strokeOn(ctx, pn.box, EP(t, st, st + 1.0), 4, C.ink);
+          figLayer(ctx, S);
+          strokeOn(ctx, pn.box, EP(t, st, st + 1.0), 4 * W, C.ink);
           fillWipe(ctx, pn.box, EP(t, st + 0.8, st + 1.3), k === 0 ? C.wood : C.ivory);
-          strokeOn(ctx, pn.box, 1, 4, C.ink);
+          strokeOn(ctx, pn.box, EP(t, st, st + 1.0) >= 1 ? 1 : 0, 4 * W, C.ink);
           var gp = EP(t, st + 1.2, st + 1.9);
           if (gp > 0) {
-            ctx.save(); ctx.globalAlpha = 1; use(ctx, F.glyph); ctx.fillStyle = C.ink; ctx.textAlign = 'center';
-            var cx = pn.x + 105, cy = 430;
-            ctx.translate(cx, cy); ctx.scale(pn.mirror ? -gp : gp, gp); ctx.fillText('R', 0, 0); ctx.restore(); ctx.textAlign = 'left';
+            ctx.save(); use(ctx, F.glyph); ctx.fillStyle = C.ink; ctx.textAlign = 'center';
+            ctx.translate(pn.x + 105, 430); ctx.scale(pn.mirror ? -gp : gp, gp); ctx.fillText('R', 0, 0); ctx.restore(); ctx.textAlign = 'left';
           }
-          writeIn(ctx, fontAt(F.lcap, 14), pn.lab.toUpperCase(), pn.x + 6, 226, EP(t, st + 1.6, st + 2.2), C.accent);
-          writeIn(ctx, fontAt(F.lit, 22), pn.det, pn.x + 6, 540, EP(t, st + 2.0, st + 2.7), C.ink);
+          ST(ctx, S);
+          writeIn(ctx, F.lcap, pn.lab.toUpperCase(), FX(pn.x + 6), FY(226), EP(t, st + 1.6, st + 2.2), C.accent);
+          writeIn(ctx, fontAt(F.lit, 22), pn.det, FX(pn.x + 6), FY(540) + 6, EP(t, st + 2.0, st + 2.7), C.ink);
         });
-      } else if (pg.tpl === 'drawn') {
-        drawnFigure(ctx, S, pg, lay, t);
+        figLayer(ctx, S); retraces(ctx, lay, t);
       } else if (pg.tpl === 'emblem') {
         var es = lay.emblem, d = clamp(span * 0.5, 2.5, 6), stp = d / es.length;
         es.forEach(function (e, k) {
           var col = e.kind === 'accent' ? C.accent : e.kind === 'muted' ? C.muted : C.ink;
-          strokeOn(ctx, e.sh, EP(t, a + 0.4 + k * stp, a + 0.4 + k * stp + Math.max(0.6, stp * 2)), e.lw, col);
+          strokeOn(ctx, e.sh, EP(t, a + 0.4 + k * stp, a + 0.4 + k * stp + Math.max(0.6, stp * 2)), e.lw * W, col);
         });
+        retraces(ctx, lay, t);
       } else {
         var ph = lay;
-        strokeOn(ctx, ph.frame, EP(t, a + 0.2, a + 1.4), 4, C.ink);
+        strokeOn(ctx, ph.frame, EP(t, a + 0.2, a + 1.4), 4 * W, C.ink);
         [[72, 196], [468, 196], [468, 576], [72, 576]].forEach(function (c, k) {
           carve(ctx, EP(t, a + 1.0 + k * 0.12, a + 1.5 + k * 0.12), c[0], c[1], function () { ctx.fillStyle = C.accent; ctx.beginPath(); ctx.arc(c[0], c[1], 7, 0, Math.PI * 2); ctx.fill(); });
         });
@@ -592,36 +807,109 @@ var DCENGINE = (function () {
         });
         var ul = EP(t, k0 + ph.lines.length * 0.6 + 0.4, k0 + ph.lines.length * 0.6 + 1.2), ly = y + (ph.lines.length - 1) * ph.lh + 14;
         var wmax = 0; ph.lines.forEach(function (l) { wmax = Math.max(wmax, l.w); });
-        if (ul > 0) { ctx.strokeStyle = C.gold; ctx.lineWidth = 3; ctx.lineCap = 'butt'; ctx.beginPath(); ctx.moveTo(270 - wmax / 2, ly); ctx.lineTo(270 - wmax / 2 + wmax * ul, ly); ctx.stroke(); }
+        if (ul > 0) { ctx.strokeStyle = C.gold; ctx.lineWidth = 3 * W; ctx.lineCap = 'butt'; ctx.beginPath(); ctx.moveTo(270 - wmax / 2, ly); ctx.lineTo(270 - wmax / 2 + wmax * ul, ly); ctx.stroke(); }
+        retraces(ctx, lay, t);
       }
+      ST(ctx, S);
+    }
+    // ---- motion plan -------------------------------------------------------------------
+    // Every page lists when something new starts moving (a stroke drawing on, a label writing in). Where the
+    // figure would otherwise sit still for more than 4 s, a gold re-trace runs over a part already drawn
+    // (the newest first), every 3.5 s, so there is new motion at least every 3-5 s (Style C: strokes draw
+    // on, nothing fades in as a whole).
+    var GAP_MAX = 4.0, RETRACE_EVERY = 3.5, RETRACE_LEN = 1.6;
+    function drawnTimes(pg, lay) {
+      var a = figA(pg), b = pg.b, span = Math.max(2.4, b - a), T0 = a + 0.3, TS = Math.max(1.5, span - 0.9);
+      var T = function (f) { return T0 + f * TS; };
+      var dEnd = Math.min(0.5, 7 / TS), groups = 0;
+      lay.steps.forEach(function (s) { groups = Math.max(groups, s.grp + 1); });
+      var gN = Math.max(1, groups);
+      var steps = lay.steps.map(function (s) {
+        var f0 = s.at !== undefined ? s.at : (s.grp / gN) * dEnd, st = T(f0);
+        return { st: st, en: st + (s.dur || Math.max(0.6, Math.min(2.2, 1.8 * dEnd * TS / gN))) };
+      });
+      var nl = lay.labels.length, l0 = Math.min(0.62, dEnd + 0.04), gap = nl > 1 ? (0.86 - l0) / (nl - 1) : 0;
+      var labels = lay.labels.map(function (lb, k) { return T(lb.at !== undefined ? lb.at : l0 + k * Math.min(gap, 0.12)); });
+      return { T: T, T0: T0, TS: TS, dEnd: dEnd, steps: steps, labels: labels };
+    }
+    function planMotion(pg, lay) {
+      var a = figA(pg), b = pg.b, span = Math.max(2, b - a), ev = [], pool = [];
+      if (pg.tpl === 'drawn') {
+        var dt = drawnTimes(pg, lay); lay.times = dt;
+        lay.steps.forEach(function (s, k) { ev.push(dt.steps[k].st); if (!s.tf && !s.noStroke && !(s.fade)) pool.push({ sh: s.sh, lw: s.lw, en: dt.steps[k].en, st: dt.steps[k].st, g: s.grp }); });
+        dt.labels.forEach(function (x) { ev.push(x); });
+      } else if (pg.tpl === 'visual' && vk === 'plate') {
+        var s0 = a + 0.5, dS = clamp(span * 0.35, 2.0, 6.0), n = lay.shapes.length || 1, stp = dS / n;
+        lay.shapes.forEach(function (sp, k) { var st = s0 + k * stp; ev.push(st); pool.push({ sh: sp.sh, lw: sp.lw, st: st, en: st + Math.max(0.5, stp * 1.8), g: k }); });
+        var l0 = s0 + dS + 0.4, gp = clamp((b - 1.0 - l0) / Math.max(1, lay.labels.length), 0.35, 1.4);
+        lay.labels.forEach(function (lb, k) { ev.push(l0 + k * gp); });
+        if (lay.note) ev.push(l0 + lay.labels.length * gp);
+      } else if (pg.tpl === 'visual' && vk === 'bars') {
+        var per = clamp((span - 1) / lay.rows.length, 0.8, 4);
+        lay.rows.forEach(function (r, k) { var st = a + 0.5 + k * per; ev.push(st, st + 0.3, st + 1.3); pool.push({ sh: r.bar, lw: 3, st: st + 0.3, en: st + 1.5, g: k }); });
+        if (lay.note) ev.push(a + 0.5 + lay.rows.length * per);
+      } else if (pg.tpl === 'visual' && vk === 'mirror') {
+        lay.panels.forEach(function (pn, k) { var st = a + 0.5 + k * clamp(span / 2, 1.2, 4); ev.push(st, st + 1.2, st + 1.6, st + 2.0); pool.push({ sh: pn.box, lw: 4, st: st, en: st + 1.0, g: k }); });
+      } else if (pg.tpl === 'emblem') {
+        var d = clamp(span * 0.5, 2.5, 6), sp_ = d / lay.emblem.length;
+        lay.emblem.forEach(function (e, k) { var st = a + 0.4 + k * sp_; ev.push(st); pool.push({ sh: e.sh, lw: e.lw, st: st, en: st + Math.max(0.6, sp_ * 2), g: k }); });
+      } else {
+        ev.push(a + 0.2, a + 1.2); pool.push({ sh: lay.frame, lw: 4, st: a + 0.2, en: a + 1.4, g: 0 });
+      }
+      // the hot open's title writes in word by word from 0:00
+      if (TL.hot && PAGES.indexOf(pg) === 0) { ev.push(0, 0.5); if (isFinite(TL.qSwap)) ev.push(TL.qSwap); }
+      else ev.push(pg.at + 0.6);
+      ev = ev.filter(function (x) { return x <= b; }).sort(function (x, y) { return x - y; });
+      var retr = [], seq_ = ev.concat([b]), cur = seq_[0], k = 0;
+      for (var i = 1; i < seq_.length; i++) {
+        while (seq_[i] - cur > GAP_MAX && cur + RETRACE_EVERY < b) {
+          cur += RETRACE_EVERY;
+          var done = pool.filter(function (p) { return p.en <= cur; });
+          if (!done.length) continue;
+          var gs = []; done.forEach(function (p) { if (gs.indexOf(p.g) < 0) gs.push(p.g); });
+          gs.sort(function (x, y) { var sx = 0, sy = 0; done.forEach(function (p) { if (p.g === x) sx = Math.max(sx, p.st); if (p.g === y) sy = Math.max(sy, p.st); }); return sy - sx; });
+          var g = gs[k % gs.length]; k++;
+          retr.push({ t: cur, items: done.filter(function (p) { return p.g === g; }) });
+        }
+        cur = Math.max(cur, seq_[i]);
+      }
+      lay.retr = retr;
+      lay.motion = ev.concat(retr.map(function (r) { return r.t; })).sort(function (x, y) { return x - y; });
+      return lay;
+    }
+    function retraces(ctx, lay, t) {
+      (lay.retr || []).forEach(function (r) {
+        if (t < r.t || t > r.t + RETRACE_LEN) return;
+        var p = EP(t, r.t, r.t + 0.8), al = 0.9 * (1 - P(t, r.t + 1.0, r.t + RETRACE_LEN));
+        ctx.save(); ctx.globalAlpha = al;
+        r.items.forEach(function (it) { strokeOn(ctx, it.sh, p, (it.lw + 2) / FS, C.gold); });
+        ctx.restore();
+      });
     }
     // Timing for drawn scenes uses page fractions: f 0 is just after the page's first caption starts,
     // f 1 is just before its last caption ends. Unplaced steps share the opening stretch in order.
     function drawnFigure(ctx, S, pg, lay, t) {
-      var a = pg.a, b = pg.b, span = Math.max(2.4, b - a), T0 = a + 0.3, TS = Math.max(1.5, span - 0.9);
-      var T = function (f) { return T0 + f * TS; };
-      var dEnd = Math.min(0.5, 7 / TS), n = Math.max(1, lay.steps.length);
-      var groups = 0; lay.steps.forEach(function (s) { groups = Math.max(groups, s.grp + 1); });
-      var Lc = { t: t, a: a, b: b, T: T, f: clamp((t - T0) / TS, -1, 2), lt: t - a, C: C, EP: EP, P: P, ease: ease, clamp: clamp };
-      if (lay.under) { ctx.save(); lay.under(ctx, Lc, HELP); ctx.restore(); ST(ctx, S); }
-      var gi = -1, gN = Math.max(1, groups);
+      var dt = lay.times, a = figA(pg), b = pg.b, T = dt.T;
+      var Lc = { t: t, a: a, b: b, T: T, f: clamp((t - dt.T0) / dt.TS, -1, 2), lt: t - a, C: C, EP: EP, P: P, ease: ease, clamp: clamp };
+      figLayer(ctx, S);
+      if (lay.under) { ctx.save(); lay.under(ctx, Lc, HELP); ctx.restore(); figLayer(ctx, S); }
       lay.steps.forEach(function (s, k) {
-        var f0 = s.at !== undefined ? s.at : (s.grp / gN) * dEnd;
-        var st = T(f0), en = st + (s.dur || Math.max(0.6, Math.min(2.2, 1.8 * dEnd * TS / gN)));
+        var st = dt.steps[k].st, en = dt.steps[k].en;
         var al = s.alpha;
         if (s.fade) al *= 1 - P(t, T(s.fade[0]), T(s.fade[1]));
         if (al <= 0 || t < st) return;
         ctx.save(); ctx.globalAlpha = al;
         if (s.tf) { var m = s.tf(Lc) || {}; ctx.translate((m.x || 0) + (m.ox || 0), (m.y || 0) + (m.oy || 0)); if (m.r) ctx.rotate(m.r); if (m.s !== undefined) ctx.scale(m.s, m.s); ctx.translate(-(m.ox || 0), -(m.oy || 0)); }
         if (s.fill) { ctx.save(); ctx.globalAlpha = al * (s.fillAlpha || 1); fillWipe(ctx, s.sh, EP(t, en - 0.25, en + 0.35), s.fill); ctx.restore(); }
-        if (!s.noStroke) strokeOn(ctx, s.sh, EP(t, st, en), s.lw, s.col, s.dash);
+        if (!s.noStroke) strokeOn(ctx, s.sh, EP(t, st, en), s.lw / FS, s.col, s.dash);
         ctx.restore();
       });
-      if (lay.anim) { ctx.save(); lay.anim(ctx, Lc, HELP); ctx.restore(); ST(ctx, S); }
-      var nl = lay.labels.length, l0 = Math.min(0.62, dEnd + 0.04), gap = nl > 1 ? (0.86 - l0) / (nl - 1) : 0;
+      if (lay.anim) { ctx.save(); lay.anim(ctx, Lc, HELP); ctx.restore(); figLayer(ctx, S); }
+      retraces(ctx, lay, t);
+      ST(ctx, S);
       lay.labels.forEach(function (lb, k) {
-        var f = lb.at !== undefined ? lb.at : l0 + k * Math.min(gap, 0.12);
-        writeIn(ctx, lb.f, lb.s, lb.x, lb.y, EP(t, T(f), T(f) + 0.7), lb.tone ? tone(lb.tone) : lb.note ? C.ink : C.accent, lb.w);
+        var f = dt.labels[k];
+        writeIn(ctx, lb.f, lb.s, lb.x, lb.y, EP(t, f, f + 0.7), lb.tone ? tone(lb.tone) : lb.note ? C.ink : C.accent, lb.w, true);
       });
     }
     function coverBg(ctx) {
@@ -667,7 +955,7 @@ var DCENGINE = (function () {
         }
         return f;
       };
-      var fh = fit(25), fp = { font: fh.font.replace(/(\d+)px/, function (m, n) { return Math.round(n * 1.2) + 'px'; }), ls: 0 };
+      var fh = fit(28), fp = { font: fh.font.replace(/(\d+)px/, function (m, n) { return Math.round(n * 1.2) + 'px'; }), ls: 0 };
       ctx.font = fp.font; if (ctx.measureText(k.path).width > MAXW) fp = fh;
       var put = function (f, text, y, p, col) {
         if (p <= 0) return;
@@ -680,45 +968,61 @@ var DCENGINE = (function () {
       // gold hairline draws on, kicker fades in, host then path write in, gold underline carves under the path
       var r = EP(t, t0, t0 + 0.4);
       ctx.save(); ctx.globalAlpha = 0.55; ctx.strokeStyle = C.cgold; ctx.lineWidth = 1.4; ctx.lineCap = 'butt';
-      ctx.beginPath(); ctx.moveTo(X, 650); ctx.lineTo(X + MAXW * r, 650); ctx.stroke(); ctx.restore();
+      ctx.beginPath(); ctx.moveTo(X, 176); ctx.lineTo(X + MAXW * r, 176); ctx.stroke(); ctx.restore();
       var a = P(t, t0 + 0.05, t0 + 0.4);
-      if (a > 0) { ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = C.cgold; ctx.font = fk.font; ctx.letterSpacing = fk.ls + 'px'; ctx.fillText('READ THE FULL CARD', X, 688); ctx.restore(); }
-      ctx.save(); ctx.globalAlpha = 0.8; put(fh, k.host, 730, EP(t, t0 + 0.1, t0 + 0.55), C.ivory); ctx.restore();
-      var wp = put(fp, k.path, 772, EP(t, t0 + 0.25, t0 + 0.75), C.ivory);
+      if (a > 0) { ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = C.cgold; ctx.font = fk.font; ctx.letterSpacing = fk.ls + 'px'; ctx.fillText('READ THE FULL CARD', X, 214); ctx.restore(); }
+      ctx.save(); ctx.globalAlpha = 0.8; put(fh, k.host, 258, EP(t, t0 + 0.1, t0 + 0.55), C.ivory); ctx.restore();
+      var wp = put(fp, k.path, 304, EP(t, t0 + 0.25, t0 + 0.75), C.ivory);
       if (wp) {
         var u = EP(t, t0 + 0.7, t0 + 1.1);
-        if (u > 0) { ctx.save(); ctx.strokeStyle = C.cgold; ctx.lineWidth = 3; ctx.lineCap = 'butt'; ctx.beginPath(); ctx.moveTo(X, 784); ctx.lineTo(X + wp * u, 784); ctx.stroke(); ctx.restore(); }
+        if (u > 0) { ctx.save(); ctx.strokeStyle = C.cgold; ctx.lineWidth = 3; ctx.lineCap = 'butt'; ctx.beginPath(); ctx.moveTo(X, 318); ctx.lineTo(X + wp * u, 318); ctx.stroke(); ctx.restore(); }
       }
       ctx.letterSpacing = '0px';
     }
+    // End card: the card's address first and largest, high in the frame; the sources below it, smaller,
+    // writing in quickly after it.
     function endCard(ctx, S, t) {
       ST(ctx, S); coverBg(ctx);
-      var t0 = TL.end + 0.5, a = P(t, t0, t0 + 0.4);
+      var t0 = TL.end + TURN * 0.6, a = P(t, t0 + 0.9, t0 + 1.2);
       endLink(ctx, t, t0, card.id, C);
-      if (a > 0) { ctx.globalAlpha = a; ctx.fillStyle = C.cgold; use(ctx, F.kicker); ctx.fillText('SOURCES', 48, 300); }
+      if (a > 0) { ctx.globalAlpha = a; ctx.fillStyle = C.cgold; use(ctx, F.kicker); ctx.fillText('SOURCES', 48, 392); }
       ctx.globalAlpha = 1;
-      var y = 360;
+      var y = 428;
       L.srcLines.forEach(function (lines, i) {
-        var p = EP(t, t0 + 0.4 + i * 0.5, t0 + 1.2 + i * 0.5);
-        lines.forEach(function (l, j) { writeIn(ctx, F.src, l.s, 48, y + j * 30, p, C.ivory, l.w); });
-        y += lines.length * 30 + 26;
+        var p = EP(t, t0 + 0.9 + i * 0.25, t0 + 1.5 + i * 0.25);
+        lines.forEach(function (l, j) { writeIn(ctx, F.src, l.s, 48, y + j * 24, p, 'rgba(249,245,232,0.8)', l.w); });
+        y += lines.length * 24 + 14;
       });
       ctx.globalAlpha = 0.85; ctx.fillStyle = C.ivory; use(ctx, F.brand); ctx.fillText('Daily Curiosity', L.brand.x, L.brand.y); ctx.globalAlpha = 1;
     }
-    var SCENES = [{ at: -1, fn: cover }];
+    var SCENES = TL.hot ? [] : [{ at: -1, fn: cover }];
     PAGES.forEach(function (pg, i) { SCENES.push({ at: pg.at, fn: function (ctx, S, t) { pageBg(ctx, S, i, t); figure(ctx, S, i, t); } }); });
     SCENES.push({ at: TL.end, fn: endCard });
 
+    // One phrase at a time (or one whole sentence in 'sentences' mode) in a dark box in the 60-70% band.
+    // With opts.highlight (set when a voiceover is loaded), the word being spoken turns gold; word times are
+    // spread over the phrase by word length, so they follow the voiceover's pinned caption starts.
     function captions(ctx, S, t) {
       ST(ctx, S);
       for (var i = 0; i < TL.beats.length; i++) {
         var b = TL.beats[i]; if (t < b.a || t >= b.b) continue;
+        var ci = 0; for (var j = 0; j < b.chunks.length; j++) if (t >= b.chunks[j].a) ci = j;
+        var ch = b.chunks[ci], c = L.caps[i][ci];
         var al = Math.min(P(t, b.a, b.a + 0.2), 1 - P(t, b.b - 0.15, b.b)); if (al <= 0) return;
-        var c = L.caps[i];
+        var bx = L.capBox;
         ctx.globalAlpha = al; ctx.fillStyle = 'rgba(31,30,26,0.9)';
-        ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(32, c.top, 476, c.h, 6); else ctx.rect(32, c.top, 476, c.h); ctx.fill();
-        ctx.fillStyle = C.ivory; use(ctx, F.cap);
-        c.lines.forEach(function (l, j) { ctx.fillText(l.s, 270 - l.w / 2, c.base0 + j * c.lh); });
+        ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(bx.x, c.top, bx.w, c.h, 6); else ctx.rect(bx.x, c.top, bx.w, c.h); ctx.fill();
+        use(ctx, c.f);
+        var nW = 0, tot = 0; c.lines.forEach(function (l) { l.words.forEach(function (w) { tot += w.s.length + 1; }); });
+        var acc = 0, span = ch.e - ch.a;
+        c.lines.forEach(function (l, li) {
+          var x0 = bx.cx - l.w / 2, y = c.base0 + li * c.lh;
+          l.words.forEach(function (w) {
+            var wa = ch.a + span * acc / tot; acc += w.s.length + 1; var wb = ch.a + span * acc / tot;
+            ctx.fillStyle = HL && t >= wa && t < wb ? C.cgold : C.ivory;
+            ctx.fillText(w.s, x0 + w.x, y); nW++;
+          });
+        });
         ctx.globalAlpha = 1; return;
       }
     }
@@ -750,17 +1054,19 @@ var DCENGINE = (function () {
     // What on screen is not the card's approved hook/core/deep text, for the two-reviewer gate.
     flags.push('End card: “READ THE FULL CARD” and the card’s page address, ' + SITE + '/cards/' + card.id + '. Check the address opens this card before publishing.');
     PAGES.forEach(function (pg, i) {
-      flags.push('Figure title ' + (i + 1) + ': “' + pg.title + '”' + (pg.title === pg.defTitle ? (i === 0 ? ' (default, the card’s title)' : i === 1 ? ' (default, from the card’s question)' : ' (default, new framing words)') : ' (typed on this page)') + '.');
+      flags.push('Figure title ' + (i + 1) + ': “' + pg.title + '”' + (pg.title !== pg.defTitle ? ' (typed on this page, new framing words)' : pg.titleSource === 'card' ? ' (the card’s title)' : ' (new framing words)') + '.');
       if (pg.tpl === 'drawn') {
-        var dl = ((DRAWN[card.id][pg.key](HELP, C) || {}).labels || []).map(function (l) { return '“' + (l.note ? String(l.text) : String(l.text).toUpperCase()) + '”'; });
+        var spec_ = DRAWN[card.id][pg.key](HELP, C) || {};
+        var dl = (spec_.labels || []).map(function (l) { return '“' + (l.note ? String(l.text) : String(l.text).toUpperCase()) + '”'; });
         flags.push('Figure ' + (i + 1) + ' is a hand-drawn scene for this card (original simplified line art)' + (dl.length ? '. New label words: ' + dl.join(', ') + '.' : ', with no label words.'));
+        (spec_.words || []).forEach(function (w) { flags.push('Figure ' + (i + 1) + ' also draws ' + w + '.'); });
       }
       if (pg.tpl === 'emblem') flags.push('Figure ' + (i + 1) + ' is a decorative ' + (card.category || '') + ' motif, not a drawing of the topic.');
       if (pg.tpl === 'phrase') flags.push('Figure ' + (i + 1) + (pg.phraseN > 0 ? ' shows the card’s tease and title' : ' shows the cover question and its underlined phrase') + ', no drawing of the topic.');
       if (pg.tpl === 'visual') flags.push('Figure ' + (i + 1) + ' redraws the card’s approved ' + vk + ' visual and its labels for video (labels shown in capitals; layout rescaled).');
     });
 
-    return { C: C, CARD: CARD, TL: TL, F: F, layout: layout, draw: draw, pages: PAGES, flags: flags, visualKind: vk, drawnKeys: Object.keys(DRAWN[card.id] || {}) };
+    return { C: C, CARD: CARD, TL: TL, F: F, layout: layout, draw: draw, _L: function () { return L; }, drawCover: function (ctx, S) { ctx.save(); ST(ctx, S); cover(ctx, S, 4); ctx.restore(); }, motion: function () { return L ? L.pageLayouts.map(function (ly, i) { return { a: PAGES[i].at, b: PAGES[i].b, times: ly.motion }; }) : null; }, chunks: chunks, pages: PAGES, flags: flags, visualKind: vk, drawnKeys: Object.keys(DRAWN[card.id] || {}).filter(function (k) { return sceneFn(card.id, k); }) };
   }
 
   // geometry helpers handed to drawings.js scene functions
@@ -768,6 +1074,7 @@ var DCENGINE = (function () {
   function merge() { var o = { subs: [], len: 0 }; for (var i = 0; i < arguments.length; i++) { var s = arguments[i]; if (typeof s === 'string') s = shape(s); o.subs = o.subs.concat(s.subs); o.len += s.len; } return o; }
   var HELP = { shape: shape, circle: circle, rect: rectS, line: lineS, poly: polyS, ell: ell, merge: merge, strokeOn: strokeOn, fillWipe: fillWipe, trace: trace, carve: carve, clamp: clamp, ease: ease, EP: EP, P: P };
   function register(id, pages) { DRAWN[id] = pages; }
+  function sceneFn(id, key) { var r = DRAWN[id]; return r && key !== 'titles' && typeof r[key] === 'function' ? r[key] : null; }
   function drawnFor(id) { return DRAWN[id] || null; }
   return { build: build, register: register, drawnFor: drawnFor, HELP: HELP, units: units, defaults: defaults, estDuration: estDuration, canonical: canonical, visualKind: visualKind, parseQuestion: parseQuestion, CAT: CAT, sentences: sentences };
 })();

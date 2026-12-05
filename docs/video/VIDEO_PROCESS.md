@@ -68,6 +68,32 @@ Video-specific rules, sized for a 540×960 design canvas rendered at 2× (1080×
 - Motion helpers: P(t,a,b) for progress and cubic ease-in-out; draw-on via pathLength=1 + dash offset; carving via scale from the edge; write-in via clip-path: inset().
 - The saved style-test page is the starting template; its captions are placeholder copy that hasn't been fact-checked.
 
+## 6. Shorts safe area (YouTube player overlay)
+
+On a phone, the Shorts player covers the bottom of the frame with the title, channel and description, and the right edge with the like, comment, share and remix buttons. Text there can't be read.
+
+**What the Shorts renderer does now (5 Dec 2026, pending this test):**
+
+- Captions sit in a box from 61.7% to at most 72.2% of the height (y 592–693 of 960), one or two lines, and end 16% short of the right edge (x 52–452 of 540).
+- Figures and labels stay between 15.6% and 61% of the height (y 150–586), inside x 28–512.
+- The end card puts the card's address at the top (about 18–33% of the height), with the sources below it.
+
+These differ from section 1, which was written for a caption 120px above the bottom. They come from the renderer improvement brief (4 Dec 2026), not from a measurement yet.
+
+**Measured safe area:** not measured yet. Record it here from the owner's phone test below, or from a published source with its link and date. Don't fill it in from guesses.
+
+| Device and app version | Date | Lowest uncovered band (from the top) | Rightmost uncovered column | Measured by |
+|---|---|---|---|---|
+| | | | | |
+
+**How to run the phone test (owner):**
+
+1. Make the clip: `node shorts-renderer/tools/safe-area-test.cjs` (or use the copy from the renderer task). It is 20 seconds of numbered bands every 5% of the height, numbered columns every 5% of the width on the right, and the renderer's real caption box, figure area and end-card address drawn in place.
+2. Upload it to the channel as **Unlisted**, with a plain title like "safe area test".
+3. On the phone, open its link in the YouTube app so it plays in the Shorts player. Wait until the title and buttons show, then take a screenshot.
+4. Note the lowest band number you can still read in full above the title and description, and the rightmost column number left of the buttons. Check that the caption box and end-card address are clear.
+5. Send the screenshot. The numbers go in the table above, and the renderer's caption band moves if they need to. Then delete the test video or leave it unlisted.
+
 ## Open
 
 - Confirm which Suno plan generated the pilot audio (it must be a paid plan for monetized use).
