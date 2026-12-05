@@ -664,11 +664,11 @@
           { sh: arrow(470, 290, 420, 342, 12), tone: 'ink', lw: 3, at: 0.44 }
         ],
         labels: [
-          { text: 'Stainless steel', x: 270, y: 620, anchor: 'middle', at: 0.08 },
-          { text: 'Chromium', x: 70, y: 610, at: 0.2 },
+          { text: 'Stainless steel', x: 470, y: 612, anchor: 'end', at: 0.08 },
+          { text: 'Chromium', x: 70, y: 612, at: 0.2 },
           { text: 'Thin protective oxide film', x: 476, y: 280, anchor: 'end', at: 0.42 },
           { text: 'part of the material, not paint', x: 270, y: 230, anchor: 'middle', note: true, at: 0.6 },
-          { text: 'simplified; film drawn far thicker than it is', x: 36, y: 652, note: true, at: 0.76 }
+          { text: 'simplified; film drawn far thicker than it is', x: 36, y: 646, note: true, at: 0.76 }
         ]
       };
     },
@@ -786,7 +786,7 @@
           { text: 'Four error-correction levels', x: 70, y: 212, at: 0.04 },
           { text: 'message', x: 155, y: 546, anchor: 'middle', note: true, at: 0.5 },
           { text: 'More protection requires more space', x: 70, y: 592, at: 0.6 },
-          { text: 'proportions illustrative', x: 504, y: 212, anchor: 'end', note: true, at: 0.8 }
+          { text: 'proportions illustrative', x: 504, y: 262, anchor: 'end', note: true, at: 0.8 }
         ]
       };
     },
@@ -939,8 +939,8 @@
           ctx.globalAlpha = 1;
         },
         labels: [
-          { text: 'Scenes from the Bible', x: 36, y: 230, at: 0.36 },
-          { text: 'and the lives of saints', x: 36, y: 256, note: true, at: 0.4 },
+          { text: 'Scenes from the Bible', x: 36, y: 178, at: 0.36 },
+          { text: 'and the lives of saints', x: 36, y: 204, note: true, at: 0.4 },
           { text: 'glimmering colored light', x: 270, y: 640, anchor: 'middle', note: true, at: 0.7 }
         ]
       };
@@ -1056,7 +1056,8 @@
           { text: 'Hieroglyphs', x: 330, y: 250, at: 0.32 },
           { text: 'a message from priests', x: 330, y: 278, note: true, at: 0.36 },
           { text: 'Demotic', x: 330, y: 380, at: 0.46 },
-          { text: 'everyday Egyptian writing', x: 330, y: 408, note: true, at: 0.5 },
+          { text: 'everyday Egyptian', x: 330, y: 408, note: true, at: 0.5 },
+          { text: 'writing', x: 330, y: 432, note: true, at: 0.52 },
           { text: 'Greek', x: 330, y: 510, at: 0.6 },
           { text: 'the administration', x: 330, y: 538, note: true, at: 0.64 }
         ]
@@ -1326,7 +1327,7 @@
           { text: '16 October 1834', x: 150, y: 400, anchor: 'middle', note: true, at: 0.56 },
           { text: 'unsupervised', x: 150, y: 428, anchor: 'middle', note: true, at: 0.62 },
           { text: 'Two cartloads of tallies', x: 150, y: 602, anchor: 'middle', at: 0.5 },
-          { text: 'Heating furnaces', x: 377, y: 602, anchor: 'middle', at: 0.3 }
+          { text: 'Heating furnaces', x: 500, y: 628, anchor: 'end', at: 0.3 }
         ],
         anim: function (ctx, L) {
           if (L.f < 0.64) return; var k = L.EP(L.t, L.T(0.64), L.T(0.74));
@@ -1873,7 +1874,7 @@
           { text: 'cables pulled tight', x: 270, y: 290, anchor: 'middle', note: true, at: 0.26 },
           { text: 'Compression', x: 270, y: 580, anchor: 'middle', at: 0.44 },
           { text: 'towers squeezed downward', x: 270, y: 608, anchor: 'middle', note: true, at: 0.48 },
-          { text: 'where the jobs connect', x: 270, y: 482, anchor: 'middle', note: true, at: 0.74 },
+          { text: 'where the jobs connect', x: 270, y: 198, anchor: 'middle', note: true, at: 0.74 },
           { text: 'simplified, not to scale', x: 270, y: 642, anchor: 'middle', note: true, at: 0.86 }
         ],
         anim: function (ctx, L) {
@@ -2219,15 +2220,15 @@
           { sh: ['M370 494 C362 506 368 524 382 528 C394 530 400 518 394 504 Z', 'M396 496 C390 508 396 526 410 528 C422 528 426 516 420 504 Z'], tone: 'ink', fill: 'wood', lw: 3, at: 0.54 },
           { sh: noteGlyph(470, 440), tone: 'accent', lw: 3, at: 0.72 },
           { sh: [H.circle(464, 440, 7), H.circle(480, 436, 7)], tone: 'accent', fill: 'accent', lw: 2, at: 0.74 },
-          { sh: 'M400 376 C406 368 412 368 418 376 C424 384 430 384 436 376 C442 368 448 368 454 376', tone: 'accent', lw: 3, at: 0.76 }
+          { sh: 'M400 360 C406 352 412 352 418 360 C424 368 430 368 436 360 C442 352 448 352 454 360', tone: 'accent', lw: 3, at: 0.76 }
         ],
         labels: [
           { text: 'Screen', x: 270, y: 190, anchor: 'middle', at: 0.02 },
           { text: 'Visible story', x: 100, y: 372, anchor: 'middle', at: 0.1 },
           { text: 'figures and their movements', x: 150, y: 600, anchor: 'middle', note: true, at: 0.18 },
           { text: 'Behind the screen', x: 400, y: 190, anchor: 'middle', at: 0.38 },
-          { text: 'hands controlling the rods', x: 396, y: 566, anchor: 'middle', note: true, at: 0.56 },
-          { text: 'music and voices', x: 500, y: 344, anchor: 'end', note: true, at: 0.78 }
+          { text: 'hands controlling the rods', x: 512, y: 628, anchor: 'end', note: true, at: 0.56 },
+          { text: 'music and voices', x: 505, y: 404, anchor: 'end', note: true, at: 0.78 }
         ],
         anim: function (ctx, L) {
           if (L.t < L.T(0.4)) return;

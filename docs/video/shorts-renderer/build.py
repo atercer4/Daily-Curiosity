@@ -56,6 +56,7 @@ parts = {
     '__PF700__': b64(os.path.join(pf, 'playfair-display-latin-700-normal.woff2')),
     '__SS400__': b64(os.path.join(ss, 'source-sans-3-latin-400-normal.woff2')),
     '__SS600__': b64(os.path.join(ss, 'source-sans-3-latin-600-normal.woff2')),
+    '__SS700__': b64(os.path.join(ss, 'source-sans-3-latin-700-normal.woff2')),
     '__MUXER__': mux, '__SCENE__': scene, '__AUDIO__': aud, '__LIB__': lib,
 }
 for k, v in parts.items():
