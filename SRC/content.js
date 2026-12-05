@@ -1587,5 +1587,40 @@ const DAILY_CURIOSITIES = [
       "prompt": "How does a Fresnel lens make a lighthouse beam stronger?",
       "reveal": "Its glass prisms reflect and refract the lamp’s light, focusing it into a single beam. It loses at most 20% of the light, compared with 60–80% for a light with a reflector."
     }
+  },
+  {
+    "id": "jacquard-cards",
+    "category": "History & Society",
+    "title": "The loom that read punched cards",
+    "question": "How did a silk loom {follow a pattern punched into cards?}",
+    "tease": "Jacquard's loom read its patterns from a chain of punch cards. Whether each hole was punched decided whether a hook was raised or lowered.",
+    "hook": "In 1801, Joseph Marie Jacquard demonstrated a loom that enabled unskilled workers to weave complex patterns in silk. It followed patterns coded on large punched cards.",
+    "core": [
+      "At that time, two people were needed on each loom. Jacquard did not invent a whole new loom but a head that attaches to the loom. It was controlled by a chain of punch cards laced together in a sequence, with one complete card corresponding to one row of the design.",
+      "Each hole position in the card corresponded to a hook, which could either be raised or lowered, depending on whether the hole was punched. The hook raised or lowered the harness that carried and guided the thread. The sequence of raised and lowered threads created the pattern. The draw boy was no longer needed."
+    ],
+    "deep": [
+      "A complex pattern woven by the loom needed tens of thousands of individually punched cards. But once made, the cards could be used many times to create identical fabric. One silk Jacquard portrait from 1839 was woven with 24,000 punched cards.",
+      "After the 1801 demonstration, it took Jacquard several more years to perfect the device and make it commercially successful. The loom was fiercely opposed by silk-weavers in Paris, who rightly saw it would put many of them out of work. It became standard throughout the industrializing world for weaving luxury fabrics.",
+      "Charles Babbage's un-built Analytical Engine was envisioned in 1837. Babbage decided that its input would be stored on punch cards, modeled after Jacquard's system. Later, Herman Hollerith built an electro-mechanical tabulator to analyze statistical information stored on punched cards for the U.S. Census of 1890."
+    ],
+    "sources": [
+      {
+        "label": "Computer History Museum — The Punched Card's Pedigree",
+        "url": "https://www.computerhistory.org/revolution/story/4"
+      },
+      {
+        "label": "Computer History Museum, The Storage Engine — 1801: Punched cards control Jacquard loom",
+        "url": "https://www.computerhistory.org/storageengine/punched-cards-control-jacquard-loom/"
+      },
+      {
+        "label": "IEEE Spectrum — The Jacquard Loom: A Driver of the Industrial Revolution",
+        "url": "https://spectrum.ieee.org/the-jacquard-loom-a-driver-of-the-industrial-revolution"
+      }
+    ],
+    "recall": {
+      "prompt": "In a Jacquard loom, what did one punched card stand for?",
+      "reveal": "One complete card corresponded to one row of the design. Each hole position matched a hook that was raised or lowered depending on whether the hole was punched."
+    }
   }
 ];
