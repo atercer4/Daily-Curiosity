@@ -7521,7 +7521,15 @@ if (false && typeof module !== 'undefined' && module.exports) module.exports = D
   document.querySelectorAll('input[name=mode]').forEach((r) => r.addEventListener('change', () => { if (r.checked && !busy) { mode = r.value; rebuild(true); } }));
   $('resetSel').addEventListener('click', () => { sel.set(key(), E.defaults(cur.card, cut, coverOpen ? 3.9 : undefined)); rebuild(false); });
   document.querySelectorAll('input[name=capmode]').forEach((r) => r.addEventListener('change', () => { if (r.checked && !busy) { capMode = r.value; rebuild(false); } }));
-  $('coverOpen').addEventListener('change', (e) => { if (busy) return; coverOpen = !!e.target.checked; if (cur) { sel.delete(cur.card.id + '|long'); sel.delete(cur.card.id + '|short'); } rebuild(true); });
+  $('coverOpen').addEventListener('change', (e) => {
+    if (busy) return;
+    const was = coverOpen ? 3.9 : undefined;
+    coverOpen = !!e.target.checked;
+    // the opening changes how much time the default paragraphs fill, so recompute only selections that are
+    // still the defaults; a selection with sentences ticked or unticked by hand is kept as it is
+    if (cur) ['long', 'short'].forEach((c) => { const k = cur.card.id + '|' + c, s = sel.get(k); if (s && s.join('\n') === E.defaults(cur.card, c, was).join('\n')) sel.delete(k); });
+    rebuild(true);
+  });
   $('pasteGo').addEventListener('click', () => { pasteLoad().catch((e) => { $('pasteNote').className = 'note bad'; $('pasteNote').textContent = 'Could not load it: ' + (e && e.message ? e.message : String(e)); }); });
   $('play').addEventListener('click', () => { wake(); setPlay(!playing); });
   $('clearTimes').addEventListener('click', () => { pins.delete(key()); rebuild(false); });
