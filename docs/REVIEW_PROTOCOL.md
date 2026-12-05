@@ -75,10 +75,18 @@ Access status is exactly one of:
 
 - Verdict is exactly one of `SUPPORTED`, `UNSUPPORTED`, `WRONG/MISLEADING` (including inferences beyond the source and misattribution to a source), or `UNVERIFIED-ACCESS` (the only source for it could not be opened).
 - `SUPPORTED` needs a short verbatim quote from a source whose status is `OPENED`, `OPENED-PARTIAL` (from the readable part) or `OWNER-COPY`.
-- Framing sentences that make no factual claim may be marked `SUPPORTED` with "framing; no factual claim" in the quote column.
+- Framing sentences that make no factual claim may be marked `SUPPORTED` with "framing; no factual claim" in the quote column, or `FRAMING` (below).
+
+**Key claims, framing and quote recheck (owner decision, 3 December 2026).**
+- *Key claims* are numbers, dates, names, places, quantities, mechanisms, causes, firsts and comparatives ("first", "most", "twice", "only", "larger"). A key claim is `SUPPORTED` only with a short verbatim quote, as above.
+- `FRAMING`: a sentence or phrase with no key claim, such as a transition, a question to the reader, a plain restatement of a neighbouring quoted claim, or background an educated reader would accept as common knowledge. It needs no quote, provided no opened source contradicts it; the reviewer names the reason. A phrase that slips in a key claim is never `FRAMING`.
+- *Quote recheck:* when a reviewer's fetch tool can't return the passage for a claim on an opened source, the reviewer checks the builder's evidence quote for that claim (draft Doc evidence table; each quote is one verbatim excerpt of at most 120 characters) against the same page. Confirmed: `SUPPORTED` "(builder quote confirmed on page)". Neither confirmed nor contradicted: `QUOTE-NOT-RETRIEVED`. Contradicted: `WRONG/MISLEADING`. The Claude reviewer opens the evidence table only after finishing its own claim table.
+- *Changed-sentence re-review:* a reviewer reviewing version n+1 that reviewed version n itself may carry forward each word-for-word unchanged sentence it marked `SUPPORTED` or `FRAMING` in version n, as `SUPPORTED (carried from v<n>)` with its previous report's link. It still opens every source, fully checks every changed or new sentence, and must still flag a carried sentence it now sees is `WRONG/MISLEADING`; it may not fail a carried sentence as merely `UNSUPPORTED` or `QUOTE-NOT-RETRIEVED`. The draft Doc and the Review Queue doc list the previous version and the changed sentences (field labels only).
 
 **Verdict rules:**
-- PASS only if every claim is `SUPPORTED`.
+- PASS only if every claim is `SUPPORTED` or `FRAMING`, or `QUOTE-NOT-RETRIEVED` on a non-key claim.
+- `QUOTE-NOT-RETRIEVED` on a key claim is a FAIL, classed MINOR (see repeated FAILs below).
+- Clarity notes are advice, not FAIL items, unless the sentence is misleading.
 - Any `UNSUPPORTED` or `WRONG/MISLEADING` claim is a FAIL with the exact fix.
 - Any `UNVERIFIED-ACCESS` claim is a FAIL whose correction names the blocked source, so the owner can save a copy or the builder can find a readable replacement. Access blockers are recorded as FAILs, never skipped.
 - A key claim (numbers, dates, names, mechanisms, causes) that rests only on Wikipedia fails.
@@ -86,6 +94,16 @@ Access status is exactly one of:
 - A source that is blocked but not relied on by any claim is acceptable if the report says so.
 
 **Before coding**, the builder opens both linked reports and confirms each has both tables and covers the exact hash. If a report is non-conforming, the card is not coded: the builder notifies the owner which report is missing what, and moves on to other work. The builder never edits or adds rows for the other reviewer. Reviews logged before this rule (15 November 2026) are grandfathered.
+
+### Repeated FAILs
+
+Owner decisions, 25 November and 3 December 2026.
+- The builder classifies every FAIL and keeps a running `Failed versions:` list in the register's Notes column:
+  - **MINOR**: wording-level fixes, such as dropping or rewording an unsourced word or phrase, hedging to match the source, aligning a caption, moving a label, or a key claim marked `QUOTE-NOT-RETRIEVED`.
+  - **MAJOR**: a key claim wrong or unsourced with no replacement source, a source blocked with no replacement, a misattribution, or a visual that needs redrawing.
+  - If both reviewers failed a version, it is MAJOR if either FAIL is.
+- A card goes on **HOLD**, and the owner is notified, when it has 3 or more MAJOR failed versions, or has reached 6 versions in total. Other FAILs are routine and are revised in the next evening run.
+- Only the owner, in a live session, can allow another version past a HOLD or drop a card.
 
 ### Visual assessment
 
