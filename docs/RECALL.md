@@ -152,3 +152,9 @@ Exactly one optional prompt and response per card. Responses synthesize the exis
 - ID: `manuscript-gold`
 - Prompt: What could several layers of bole under gold leaf do?
 - Response: Bole, a red earth usually mixed with gypsum, gave the thin gold leaf a firm ground. Applying several layers of it could make the gold look thick.
+
+## Glass that sent a light to the horizon
+
+- ID: `fresnel-lens`
+- Prompt: How does a Fresnel lens make a lighthouse beam stronger?
+- Response: Its glass prisms reflect and refract the lamp’s light, focusing it into a single beam. It loses at most 20% of the light, compared with 60–80% for a light with a reflector.
