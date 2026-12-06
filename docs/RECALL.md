@@ -170,3 +170,9 @@ Exactly one optional prompt and response per card. Responses synthesize the exis
 - ID: `rainbow-angle`
 - Prompt: Why can't you see a rainbow when the sun is high in the sky?
 - Response: The primary rainbow forms about 42° from the anti-solar point, at the shadow of your head. If the sun is more than 42° above the horizon, no rainbow will be visible.
+
+## Wheels shaped to take a curve
+
+- ID: `train-wheel-cones`
+- Prompt: On a curve, why does the outer train wheel travel further than the inner one?
+- Response: The wheels are conical. The outer wheel rides on the thicker part of its tread and the inner wheel on a smaller circumference, so turning at the same rate, the outer one goes further.

@@ -90,6 +90,7 @@ A visual must explain something the prose cannot do as well (rule 1). Reuse a pl
 | 26 | Engineering & Technology | Glass that sent a light to the horizon | Optics / lighthouses | Lost-light numbers; prisms that bend the beam, then flashes and lens orders |
 | 27 | History & Society | The loom that read punched cards | Textile machinery / information history | Machine reading a code; hole → hook → thread, then the cards’ later uses |
 | 28 | Science & Nature | Why a rainbow sits at one angle | Atmospheric optics | One angle, then the geometry; minimum deviation, the anti-solar point, the secondary bow and the dark band |
+| 29 | Engineering & Technology | Wheels shaped to take a curve | Railways / wheelsets | A puzzle (solid axle, longer outer rail), then the shape that solves it; self-centring, flanges, hunting |
 
 ## Source register and per-card visual decisions
 
@@ -364,9 +365,22 @@ Topic from the Gemini research inbox (Topic Candidates 2026-11-30, candidate 1);
 - [American Meteorological Society, Glossary of Meteorology — Alexander's dark band](https://glossary.ametsoc.org/wiki/Alexander%27s_dark_band): the dark region between the primary and secondary bows, named after Alexander of Aphrodisias (the glossary spells it "Alphrodisias"), the first person known to have commented upon it; head of the Lyceum from 198 to 211 A.D.
 - Register-approved v4 (Draft Hash `3d2bed6b65c34e341218aa2b9b4a8149a81eb5398a6d748a192d415bb6fcebf0`; Claude PASS 4 December and ChatGPT PASS 5 December 2026), coded in issue #96.
 
+### Phase 2 additions (issue #98, December 2026)
+
+Topic from the Gemini research inbox (Topic Candidates 2026-11-30, candidate 2); drafted by the build agent (Claude) and approved by both reviewers in the Editorial Review Register before coding. The ID is appended to `DAILY_CARD_IDS` after `jacquard-cards` (History → Engineering → wrap to `venus-clocks`, Science), so no two consecutive cards share a category. Category counts are now 7 / 8 / 7 / 7.
+
+### 29. Wheels shaped to take a curve
+
+- ID: `train-wheel-cones`; category: Engineering & Technology.
+- Subject: Railways / wheelsets. A solid axle turns both wheels at the same rate although the outer rail of a curve is longer; conical wheels let the outer wheel ride on its thicker tread and the inner wheel on a smaller circumference, so the train momentarily runs on wheels of effectively two different sizes. Deep Dive: self-centring (the Science Buddies cup model), flanges and their friction, hunting, the US 1:20 taper, and the differential that train cars do without.
+- Visual: Deferred (cards first, owner decision 25 November 2026): a cross-section of a conical wheelset shifted outward on a curve (not to scale) may be added later as its own register-approved draft version.
+- [Practical Engineering — Why Are Rails Shaped Like That?](https://practical.engineering/blog/2023/10/3/why-are-rails-shaped-like-that): solid axles called a wheelset, both wheels turning at the same rate; the outer rail longer; cylindrical wheels would always slip in a turn; conical wheels wider next to the flange; outer wheel on the thicker part of its tread, inner wheel toward its smaller-circumference edge; self-centring; flanges and friction; sinusoidal motion and hunting behavior, worst with empty cars at higher speeds; a US 1:20 taper, about a quarter inch (6 mm); the differential gearbox versus clever geometry.
+- [Science Buddies — Train Wheel Science](https://www.sciencebuddies.org/stem-activities/train-wheel-science): the outside of a curve slightly longer; wheels effectively two different sizes when turning; two cups taped with their tops facing each other stay on a sloped track even when off-centered, automatically correcting course toward the center.
+- Register-approved v5 (Draft Hash `d6bfbb7f87f16150896ab31cd54cfaf66d70254460f8750e473aaaad307567c5`; Claude PASS 5 December and ChatGPT PASS 6 December 2026), coded in issue #98.
+
 ## Visual scope
 
-Two retained local HTML/CSS explanatory visuals, both inside the optional Deep Dive: Venus duration bars (117, 225, 243 Earth days on one zero-based scale) and woodcut reversal (reversed block R, normal paper R). Both retain relationship-based text alternatives and captions. Since issue #27, `gps-relativity` adds a third: a register-approved orbit plate in The idea, with a numbers strip and a cover drawing. Since issue #79, `bicycle-gears` adds a fourth: a register-approved chain-drive plate in Look closer. Since issue #83, `heat-pump` adds a fifth: a register-approved refrigerant-loop plate in Look closer (not to scale). Since issue #84, `suspension-bridge` adds a sixth: a register-approved load-path plate in Look closer (not to scale). No new visual assets, stock images, AI images, decorative diagrams, or external image requests. The other 22 cards intentionally omit visuals for the reasons above.
+Two retained local HTML/CSS explanatory visuals, both inside the optional Deep Dive: Venus duration bars (117, 225, 243 Earth days on one zero-based scale) and woodcut reversal (reversed block R, normal paper R). Both retain relationship-based text alternatives and captions. Since issue #27, `gps-relativity` adds a third: a register-approved orbit plate in The idea, with a numbers strip and a cover drawing. Since issue #79, `bicycle-gears` adds a fourth: a register-approved chain-drive plate in Look closer. Since issue #83, `heat-pump` adds a fifth: a register-approved refrigerant-loop plate in Look closer (not to scale). Since issue #84, `suspension-bridge` adds a sixth: a register-approved load-path plate in Look closer (not to scale). No new visual assets, stock images, AI images, decorative diagrams, or external image requests. The other 23 cards intentionally omit visuals for the reasons above.
 
 ## Source-read limitations and independent checks
 
