@@ -29,6 +29,7 @@ const DAILY_CARD_IDS = Object.freeze([
   "exchequer-tallies",
   "manuscript-gold",
   "fresnel-lens",
+  "rainbow-angle",
   "jacquard-cards"
 ]);
 const DAILY_EPOCH = Date.UTC(2026, 9, 22);

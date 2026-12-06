@@ -1622,5 +1622,44 @@ const DAILY_CURIOSITIES = [
       "prompt": "In a Jacquard loom, what did one punched card stand for?",
       "reveal": "One complete card corresponded to one row of the design. Each hole position matched a hook that was raised or lowered depending on whether the hole was punched."
     }
+  },
+  {
+    "id": "rainbow-angle",
+    "category": "Science & Nature",
+    "title": "Why a rainbow sits at one angle",
+    "question": "Why does a primary rainbow sit {about 42 degrees from your head's shadow?}",
+    "tease": "A primary rainbow forms around the shadow of your head, about 42 degrees out. If the sun is more than 42 degrees up, no rainbow will be visible.",
+    "hook": "You need the sun to your back and the rain in front of you. The rainbow forms a circular arc around the anti-solar point, located at the shadow of your head.",
+    "core": [
+      "Inside a raindrop, the light path involves refraction and a single reflection. Of all the rays that can enter the raindrop, one has the smallest angle of deviation. Rays near this minimum-deviation path form a concentrated, strong beam about 42° from the anti-solar point.",
+      "The colors run from blue along the inner portion of the bow to red on the outside edge. The primary rainbow forms between about 40° and 42° from the anti-solar point. If the sun is more than 42° above the horizon, no rainbow will be visible. At sunset, an observer would see a full semi-circle of the rainbow, with the top of the arch 42° above the horizon."
+    ],
+    "deep": [
+      "The anti-solar point is the point on the celestial sphere that lies directly opposite the Sun from the observer. It is 180° away from the Sun. If the Sun is in the sky, the anti-solar point is below the horizon. If the Sun has set, the anti-solar point is above the horizon.",
+      "The secondary rainbow involves two reflections inside the falling droplets. It is about 10° further out from the anti-solar point than the primary bow, is about twice as wide, and has its colors reversed.",
+      "The region between the two rainbows should be a bit darker than the sky just outside the secondary rainbow. This dark region is called Alexander's dark band. It is named after Alexander of Aphrodisias, the first person known to have commented upon it. He was the head of the Lyceum from 198 to 211 A.D."
+    ],
+    "sources": [
+      {
+        "label": "National Weather Service, Flagstaff — rainbow explainer",
+        "url": "https://www.weather.gov/fgz/Rainbow"
+      },
+      {
+        "label": "HyperPhysics, Georgia State University — Primary and Secondary Rainbows",
+        "url": "https://hyperphysics.gsu.edu/hbase/atmos/rbowpri.html"
+      },
+      {
+        "label": "Paris Observatory, An Etymological Dictionary of Astronomy and Astrophysics — antisolar point",
+        "url": "https://dictionary.obspm.fr/terms/antisolar-point/"
+      },
+      {
+        "label": "American Meteorological Society, Glossary of Meteorology — Alexander's dark band",
+        "url": "https://glossary.ametsoc.org/wiki/Alexander%27s_dark_band"
+      }
+    ],
+    "recall": {
+      "prompt": "Why can't you see a rainbow when the sun is high in the sky?",
+      "reveal": "The primary rainbow forms about 42° from the anti-solar point, at the shadow of your head. If the sun is more than 42° above the horizon, no rainbow will be visible."
+    }
   }
 ];
