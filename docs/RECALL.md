@@ -164,3 +164,9 @@ Exactly one optional prompt and response per card. Responses synthesize the exis
 - ID: `jacquard-cards`
 - Prompt: In a Jacquard loom, what did one punched card stand for?
 - Response: One complete card corresponded to one row of the design. Each hole position matched a hook that was raised or lowered depending on whether the hole was punched.
+
+## Wheels shaped to take a curve
+
+- ID: `train-wheel-cones`
+- Prompt: On a curve, why does the outer train wheel travel further than the inner one?
+- Response: The wheels are conical. The outer wheel rides on the thicker part of its tread and the inner wheel on a smaller circumference, so turning at the same rate, the outer one goes further.

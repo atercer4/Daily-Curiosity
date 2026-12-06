@@ -89,6 +89,7 @@ A visual must explain something the prose cannot do as well (rule 1). Reuse a pl
 | 25 | Arts & Culture | Gold that sparkles as pages turn | Manuscript illumination / materials | Appearance versus material; two forms of gold and the ground beneath |
 | 26 | Engineering & Technology | Glass that sent a light to the horizon | Optics / lighthouses | Lost-light numbers; prisms that bend the beam, then flashes and lens orders |
 | 27 | History & Society | The loom that read punched cards | Textile machinery / information history | Machine reading a code; hole → hook → thread, then the cards’ later uses |
+| 28 | Engineering & Technology | Wheels shaped to take a curve | Railways / wheelsets | A puzzle (solid axle, longer outer rail), then the shape that solves it; self-centring, flanges, hunting |
 
 ## Source register and per-card visual decisions
 
@@ -348,9 +349,22 @@ Topic from the Gemini research inbox (Topic Candidates 2026-11-30, candidate 4);
 - [IEEE Spectrum — The Jacquard Loom: A Driver of the Industrial Revolution](https://spectrum.ieee.org/the-jacquard-loom-a-driver-of-the-industrial-revolution): two people needed on each loom; a head that attaches to the loom, controlled by a chain of punch cards laced together in a sequence, one complete card per row of the design; hole position, hook and harness; the draw boy no longer needed; several more years to make it commercially successful; opposed by silk-weavers in Paris; standard for luxury fabrics; Babbage's analytical engine envisioned in 1837 with punch-card input modeled after Jacquard's system. The 1801/1803/1804 dates given by different sources for later stages are not used.
 - Register-approved v3 (Draft Hash `177bc3a8ed46c389080d48990d8b87c43fa37f35417efef3cb5603d740bb1452`; Claude PASS 3 December and ChatGPT PASS 5 December 2026), coded in issue #97.
 
+### Phase 2 additions (issue #98, December 2026)
+
+Topic from the Gemini research inbox (Topic Candidates 2026-11-30, candidate 2); drafted by the build agent (Claude) and approved by both reviewers in the Editorial Review Register before coding. The ID is appended to `DAILY_CARD_IDS` after `jacquard-cards` (History → Engineering → wrap to `venus-clocks`, Science), so no two consecutive cards share a category. Category counts are now 6 / 8 / 7 / 7.
+
+### 28. Wheels shaped to take a curve
+
+- ID: `train-wheel-cones`; category: Engineering & Technology.
+- Subject: Railways / wheelsets. A solid axle turns both wheels at the same rate although the outer rail of a curve is longer; conical wheels let the outer wheel ride on its thicker tread and the inner wheel on a smaller circumference, so the train momentarily runs on wheels of effectively two different sizes. Deep Dive: self-centring (the Science Buddies cup model), flanges and their friction, hunting, the US 1:20 taper, and the differential that train cars do without.
+- Visual: Deferred (cards first, owner decision 25 November 2026): a cross-section of a conical wheelset shifted outward on a curve (not to scale) may be added later as its own register-approved draft version.
+- [Practical Engineering — Why Are Rails Shaped Like That?](https://practical.engineering/blog/2023/10/3/why-are-rails-shaped-like-that): solid axles called a wheelset, both wheels turning at the same rate; the outer rail longer; cylindrical wheels would always slip in a turn; conical wheels wider next to the flange; outer wheel on the thicker part of its tread, inner wheel toward its smaller-circumference edge; self-centring; flanges and friction; sinusoidal motion and hunting behavior, worst with empty cars at higher speeds; a US 1:20 taper, about a quarter inch (6 mm); the differential gearbox versus clever geometry.
+- [Science Buddies — Train Wheel Science](https://www.sciencebuddies.org/stem-activities/train-wheel-science): the outside of a curve slightly longer; wheels effectively two different sizes when turning; two cups taped with their tops facing each other stay on a sloped track even when off-centered, automatically correcting course toward the center.
+- Register-approved v5 (Draft Hash `d6bfbb7f87f16150896ab31cd54cfaf66d70254460f8750e473aaaad307567c5`; Claude PASS 5 December and ChatGPT PASS 6 December 2026), coded in issue #98.
+
 ## Visual scope
 
-Two retained local HTML/CSS explanatory visuals, both inside the optional Deep Dive: Venus duration bars (117, 225, 243 Earth days on one zero-based scale) and woodcut reversal (reversed block R, normal paper R). Both retain relationship-based text alternatives and captions. Since issue #27, `gps-relativity` adds a third: a register-approved orbit plate in The idea, with a numbers strip and a cover drawing. Since issue #79, `bicycle-gears` adds a fourth: a register-approved chain-drive plate in Look closer. Since issue #83, `heat-pump` adds a fifth: a register-approved refrigerant-loop plate in Look closer (not to scale). Since issue #84, `suspension-bridge` adds a sixth: a register-approved load-path plate in Look closer (not to scale). No new visual assets, stock images, AI images, decorative diagrams, or external image requests. The other 21 cards intentionally omit visuals for the reasons above.
+Two retained local HTML/CSS explanatory visuals, both inside the optional Deep Dive: Venus duration bars (117, 225, 243 Earth days on one zero-based scale) and woodcut reversal (reversed block R, normal paper R). Both retain relationship-based text alternatives and captions. Since issue #27, `gps-relativity` adds a third: a register-approved orbit plate in The idea, with a numbers strip and a cover drawing. Since issue #79, `bicycle-gears` adds a fourth: a register-approved chain-drive plate in Look closer. Since issue #83, `heat-pump` adds a fifth: a register-approved refrigerant-loop plate in Look closer (not to scale). Since issue #84, `suspension-bridge` adds a sixth: a register-approved load-path plate in Look closer (not to scale). No new visual assets, stock images, AI images, decorative diagrams, or external image requests. The other 22 cards intentionally omit visuals for the reasons above.
 
 ## Source-read limitations and independent checks
 

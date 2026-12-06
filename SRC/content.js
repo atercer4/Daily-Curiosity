@@ -1622,5 +1622,36 @@ const DAILY_CURIOSITIES = [
       "prompt": "In a Jacquard loom, what did one punched card stand for?",
       "reveal": "One complete card corresponded to one row of the design. Each hole position matched a hook that was raised or lowered depending on whether the hole was punched."
     }
+  },
+  {
+    "id": "train-wheel-cones",
+    "category": "Engineering & Technology",
+    "title": "Wheels shaped to take a curve",
+    "question": "How do train wheels {get around curves without a differential?}",
+    "tease": "Both wheels on a train axle turn together, yet the outer rail of a curve is longer. The answer is in the shape of the wheels.",
+    "hook": "Most railway cars use solid axles attached to both wheels, called a wheelset. A solid axle means both wheels turn at the same rate, even where the track curves.",
+    "core": [
+      "When a train track curves, the inner rail of the track is shorter than the outer rail. Solid-axled wheelsets with cylindrical wheels would always experience some degree of slipping around a turn.",
+      "The wheels are actually conical: wider on the inside next to the flange, and gently narrowing toward the outside. In a curve, the outer wheel rides on the thicker part of its tread, while the inner wheel rides toward its edge, which has a smaller circumference. Turning at the same rate, the outer wheel travels further with each rotation. When a train is turning, it is momentarily running on wheels that are effectively two different sizes."
+    ],
+    "deep": [
+      "A wheelset with conical wheels will naturally tend to self-center itself between two rails. In a Science Buddies activity, two cups taped with their tops facing each other, so each cup is widest on the inside, should stay on a sloped track even when off-centered, automatically correcting its course toward the center.",
+      "Flanges, the lip on the inside of each wheel, can keep a train from derailing even if one wheel lifts off the track. But a flange is a big surface that creates a lot of friction around every curve.",
+      "The tapered wheels also give a wheelset a gentle sinusoidal side-to-side motion. When speed amplifies that motion, it is called hunting behavior. It's worst with empty cars, and usually only happens at higher speeds. One standard in the US uses a 1:20 taper, so the outside diameter is roughly a quarter inch, or 6 millimeters, less than the inside diameter. Most vehicles have a differential gearbox to deal with this challenge of navigating curves; train cars just use some clever geometry."
+    ],
+    "sources": [
+      {
+        "label": "Practical Engineering — Why Are Rails Shaped Like That?",
+        "url": "https://practical.engineering/blog/2023/10/3/why-are-rails-shaped-like-that"
+      },
+      {
+        "label": "Science Buddies — Train Wheel Science",
+        "url": "https://www.sciencebuddies.org/stem-activities/train-wheel-science"
+      }
+    ],
+    "recall": {
+      "prompt": "On a curve, why does the outer train wheel travel further than the inner one?",
+      "reveal": "The wheels are conical. The outer wheel rides on the thicker part of its tread and the inner wheel on a smaller circumference, so turning at the same rate, the outer one goes further."
+    }
   }
 ];
