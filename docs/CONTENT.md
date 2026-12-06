@@ -87,6 +87,8 @@ A visual must explain something the prose cannot do as well (rule 1). Reuse a pl
 | 23 | Science & Nature | The smell waiting on the ground | Soil chemistry / fluid physics | Sensory observation; hidden ingredients and the launch mechanism |
 | 24 | History & Society | The receipts that burned Parliament | Public finance / institutions | Obsolete record system as cause; follow the disposal |
 | 25 | Arts & Culture | Gold that sparkles as pages turn | Manuscript illumination / materials | Appearance versus material; two forms of gold and the ground beneath |
+| 26 | Engineering & Technology | Glass that sent a light to the horizon | Optics / lighthouses | Lost-light numbers; prisms that bend the beam, then flashes and lens orders |
+| 27 | History & Society | The loom that read punched cards | Textile machinery / information history | Machine reading a code; hole → hook → thread, then the cards’ later uses |
 
 ## Source register and per-card visual decisions
 
@@ -319,9 +321,36 @@ Topic from the Gemini research inbox (Topic Candidates 2026-11-25, candidate 3);
 - [J. Paul Getty Museum — The Making of a Medieval Book](https://getty.edu/art/exhibitions/making): illumination from the Latin illuminare, "to light up or illuminate", the glow of the colors, especially gold and silver; the order of work (outline drawing with leadpoint or quill and ink; areas for gold painted with bole, "a refined red clay", or gum ammoniac, "sap"; leaf laid down and burnished so it "sparkles as the pages are turned"; then paints, pigments usually mixed with egg white to form tempera).
 - Register-approved v1 (Draft Hash `8312fcddb9e47b9c59410274642bee7be9399f3cf2b1dfd02a8d3c37c6541d10`; Claude PASS 25 November and ChatGPT PASS 26 November 2026), coded in issue #86.
 
+### Phase 2 additions (issue #88, December 2026)
+
+Topic from the Gemini research inbox (Topic Candidates 2026-11-23, candidate 2); drafted by the build agent (Claude) and approved by both reviewers in the Editorial Review Register before coding. The ID is appended to `DAILY_CARD_IDS` after `manuscript-gold` (Arts → Engineering → wrap to `venus-clocks`, Science), so no two consecutive cards share a category. Category counts are now 6 / 7 / 7 / 6.
+
+### 26. Glass that sent a light to the horizon
+
+- ID: `fresnel-lens`; category: Engineering & Technology.
+- Subject: Optics / lighthouses. An open flame loses nearly 97% of its light and a light with a reflector 60–80%; Fresnel's 1822 lens of glass prisms in a brass framework loses at most 20% and could reach the horizon. Deep Dive: fixed and revolving lights, clockwork rotation and flash patterns, lens orders.
+- Visual: Deferred (cards first, owner decision 25 November 2026): a diagram of prism rings bending lamp light into a horizontal beam may be added later as its own register-approved draft version.
+- [National Park Service, Cape Hatteras National Seashore — The Fresnel lens](https://www.nps.gov/caha/learn/historyculture/fresnellens.htm?pagewanted=all): open flame loses nearly 97%, a reflector 60–80%, a Fresnel lens at most 20%; brightest earlier beams seen from 8–12 miles; light could reach the horizon, more than 20 miles away; giant beehive of multi-faceted prisms in a brass framework, most lenses with hundreds of prisms; prisms reflect and refract light; most earlier lights solid and steady; clockwork rotation; almost unlimited patterns; Bodie Island first order timing; orders (first order 12 feet high and more than 6 feet in diameter; sixth order about one foot wide, harbors and channels).
+- [National Park Service — Fresnel lens](https://www.nps.gov/articles/fresnel-lens.htm): early lenses thick, excessively heavy and of poor quality glass; Fresnel completed his design in 1822; light refracted horizontally and vertically, a much stronger beam; fixed or revolving lenses; flashes per minute set by flash panels and rotation speed; clock mechanism wound by hand every few hours before automation.
+- Register-approved v4 (Draft Hash `2ab4245ed57a61e6fec81c878c733c59e1e859d3fc5e2b6f99126d3274e708f0`; Claude PASS 3 December and ChatGPT PASS 4 December 2026), coded in issue #88.
+
+### Phase 2 additions (issue #97, December 2026)
+
+Topic from the Gemini research inbox (Topic Candidates 2026-11-30, candidate 4); drafted by the build agent (Claude) and approved by both reviewers in the Editorial Review Register before coding. The ID is appended to `DAILY_CARD_IDS` after `fresnel-lens` (Engineering → History → wrap to `venus-clocks`, Science), so no two consecutive cards share a category. Category counts are now 6 / 7 / 7 / 7.
+
+### 27. The loom that read punched cards
+
+- ID: `jacquard-cards`; category: History & Society.
+- Subject: Textile machinery / information history. Jacquard's 1801 loom head read a chain of punched cards (one card per row of the design; each hole position matched a hook raised or lowered by whether it was punched), replacing the draw boy. Deep Dive: tens of thousands of reusable cards, the 1839 silk portrait, opposition by silk-weavers, Babbage's Analytical Engine and Hollerith's 1890 census tabulator.
+- Visual: Deferred (cards first, owner decision 25 November 2026): a historical object drawing of a punched card pressed against hooks (hole = hook raised) with harness and threads may be added later as its own register-approved draft version.
+- [Computer History Museum — The Punched Card's Pedigree](https://www.computerhistory.org/revolution/story/4): Jacquard's 1801 loom wove textiles following patterns coded on large punched cards; a complex pattern needed tens of thousands of individually punched cards, which could be used many times; Babbage's un-built Analytical Engine.
+- [Computer History Museum, The Storage Engine — 1801: Punched cards control Jacquard loom](https://www.computerhistory.org/storageengine/punched-cards-control-jacquard-loom/): demonstrated in 1801 a loom that enabled unskilled workers to weave complex patterns in silk; silk portrait woven with 24,000 punched cards (1839, image caption); Babbage's punched cards for the Analytical Engine in 1837; Hollerith's electro-mechanical tabulator for the U.S. Census of 1890.
+- [IEEE Spectrum — The Jacquard Loom: A Driver of the Industrial Revolution](https://spectrum.ieee.org/the-jacquard-loom-a-driver-of-the-industrial-revolution): two people needed on each loom; a head that attaches to the loom, controlled by a chain of punch cards laced together in a sequence, one complete card per row of the design; hole position, hook and harness; the draw boy no longer needed; several more years to make it commercially successful; opposed by silk-weavers in Paris; standard for luxury fabrics; Babbage's analytical engine envisioned in 1837 with punch-card input modeled after Jacquard's system. The 1801/1803/1804 dates given by different sources for later stages are not used.
+- Register-approved v3 (Draft Hash `177bc3a8ed46c389080d48990d8b87c43fa37f35417efef3cb5603d740bb1452`; Claude PASS 3 December and ChatGPT PASS 5 December 2026), coded in issue #97.
+
 ## Visual scope
 
-Two retained local HTML/CSS explanatory visuals, both inside the optional Deep Dive: Venus duration bars (117, 225, 243 Earth days on one zero-based scale) and woodcut reversal (reversed block R, normal paper R). Both retain relationship-based text alternatives and captions. Since issue #27, `gps-relativity` adds a third: a register-approved orbit plate in The idea, with a numbers strip and a cover drawing. Since issue #79, `bicycle-gears` adds a fourth: a register-approved chain-drive plate in Look closer. Since issue #83, `heat-pump` adds a fifth: a register-approved refrigerant-loop plate in Look closer (not to scale). Since issue #84, `suspension-bridge` adds a sixth: a register-approved load-path plate in Look closer (not to scale). No new visual assets, stock images, AI images, decorative diagrams, or external image requests. The other 19 cards intentionally omit visuals for the reasons above.
+Two retained local HTML/CSS explanatory visuals, both inside the optional Deep Dive: Venus duration bars (117, 225, 243 Earth days on one zero-based scale) and woodcut reversal (reversed block R, normal paper R). Both retain relationship-based text alternatives and captions. Since issue #27, `gps-relativity` adds a third: a register-approved orbit plate in The idea, with a numbers strip and a cover drawing. Since issue #79, `bicycle-gears` adds a fourth: a register-approved chain-drive plate in Look closer. Since issue #83, `heat-pump` adds a fifth: a register-approved refrigerant-loop plate in Look closer (not to scale). Since issue #84, `suspension-bridge` adds a sixth: a register-approved load-path plate in Look closer (not to scale). No new visual assets, stock images, AI images, decorative diagrams, or external image requests. The other 21 cards intentionally omit visuals for the reasons above.
 
 ## Source-read limitations and independent checks
 

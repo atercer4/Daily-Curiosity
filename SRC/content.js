@@ -1556,5 +1556,71 @@ const DAILY_CURIOSITIES = [
       "prompt": "What could several layers of bole under gold leaf do?",
       "reveal": "Bole, a red earth usually mixed with gypsum, gave the thin gold leaf a firm ground. Applying several layers of it could make the gold look thick."
     }
+  },
+  {
+    "id": "fresnel-lens",
+    "category": "Engineering & Technology",
+    "title": "Glass that sent a light to the horizon",
+    "question": "How did glass prisms help {lighthouse beams reach the horizon?}",
+    "tease": "An open flame loses nearly 97% of its light. A Fresnel lens, with its hundreds of glass prisms, loses a maximum of 20%.",
+    "hook": "An open flame loses nearly 97% of its light. In 1822, Augustin Fresnel completed a lens design whose light could shine all the way to the horizon.",
+    "core": [
+      "Early lighthouse lenses were thick, excessively heavy, and of poor quality glass. A light with a reflector placed behind it loses 60–80% of its light. Before Fresnel’s lens, the brightest lighthouse beams could be seen only from 8–12 miles away.",
+      "Fresnel’s lens resembles a giant beehive: multi-faceted glass prisms mounted in a brass framework. Most Fresnel lenses contain hundreds of glass prisms. The prisms reflect and refract, or bend, the light, and his design refracted it both horizontally and vertically, producing a much stronger beam. A Fresnel lens loses a maximum of 20% of its light, and its beam could reach more than 20 miles."
+    ],
+    "deep": [
+      "The lens also changed what a light could do. Before the Fresnel lens, most lighthouses had only solid, steady lights. A Fresnel lens may be fixed, showing a steady light all around the horizon, or revolving, producing a flash. The number of flashes per minute depends on the number of flash panels and the speed at which the lens revolves.",
+      "Originally, a clockwork type mechanism rotated the lens, and before automation it had to be wound by hand every few hours. The lens could produce an almost unlimited combination of patterns. The first order lens at Bodie Island Lighthouse is on for 2.5 seconds, off for 2.5, on for 2.5, then off for 22.5.",
+      "Lenses came in sizes called orders. A first order lens can be 12 feet in height and more than 6 feet in diameter. A sixth order lens is only about one foot wide and was used in harbors and channels."
+    ],
+    "sources": [
+      {
+        "label": "National Park Service, Cape Hatteras National Seashore — The Fresnel lens",
+        "url": "https://www.nps.gov/caha/learn/historyculture/fresnellens.htm?pagewanted=all"
+      },
+      {
+        "label": "National Park Service — Fresnel lens",
+        "url": "https://www.nps.gov/articles/fresnel-lens.htm"
+      }
+    ],
+    "recall": {
+      "prompt": "How does a Fresnel lens make a lighthouse beam stronger?",
+      "reveal": "Its glass prisms reflect and refract the lamp’s light, focusing it into a single beam. It loses at most 20% of the light, compared with 60–80% for a light with a reflector."
+    }
+  },
+  {
+    "id": "jacquard-cards",
+    "category": "History & Society",
+    "title": "The loom that read punched cards",
+    "question": "How did a silk loom {follow a pattern punched into cards?}",
+    "tease": "Jacquard's loom read its patterns from a chain of punch cards. Whether each hole was punched decided whether a hook was raised or lowered.",
+    "hook": "In 1801, Joseph Marie Jacquard demonstrated a loom that enabled unskilled workers to weave complex patterns in silk. It followed patterns coded on large punched cards.",
+    "core": [
+      "At that time, two people were needed on each loom. Jacquard did not invent a whole new loom but a head that attaches to the loom. It was controlled by a chain of punch cards laced together in a sequence, with one complete card corresponding to one row of the design.",
+      "Each hole position in the card corresponded to a hook, which could either be raised or lowered, depending on whether the hole was punched. The hook raised or lowered the harness that carried and guided the thread. The sequence of raised and lowered threads created the pattern. The draw boy was no longer needed."
+    ],
+    "deep": [
+      "A complex pattern woven by the loom needed tens of thousands of individually punched cards. But once made, the cards could be used many times to create identical fabric. One silk Jacquard portrait from 1839 was woven with 24,000 punched cards.",
+      "After the 1801 demonstration, it took Jacquard several more years to perfect the device and make it commercially successful. The loom was fiercely opposed by silk-weavers in Paris, who rightly saw it would put many of them out of work. It became standard throughout the industrializing world for weaving luxury fabrics.",
+      "Charles Babbage's un-built Analytical Engine was envisioned in 1837. Babbage decided that its input would be stored on punch cards, modeled after Jacquard's system. Later, Herman Hollerith built an electro-mechanical tabulator to analyze statistical information stored on punched cards for the U.S. Census of 1890."
+    ],
+    "sources": [
+      {
+        "label": "Computer History Museum — The Punched Card's Pedigree",
+        "url": "https://www.computerhistory.org/revolution/story/4"
+      },
+      {
+        "label": "Computer History Museum, The Storage Engine — 1801: Punched cards control Jacquard loom",
+        "url": "https://www.computerhistory.org/storageengine/punched-cards-control-jacquard-loom/"
+      },
+      {
+        "label": "IEEE Spectrum — The Jacquard Loom: A Driver of the Industrial Revolution",
+        "url": "https://spectrum.ieee.org/the-jacquard-loom-a-driver-of-the-industrial-revolution"
+      }
+    ],
+    "recall": {
+      "prompt": "In a Jacquard loom, what did one punched card stand for?",
+      "reveal": "One complete card corresponded to one row of the design. Each hole position matched a hook that was raised or lowered depending on whether the hole was punched."
+    }
   }
 ];
