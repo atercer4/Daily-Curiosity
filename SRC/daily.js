@@ -29,7 +29,6 @@ const DAILY_CARD_IDS = Object.freeze([
   "exchequer-tallies",
   "manuscript-gold",
   "fresnel-lens",
-  "rainbow-angle",
   "jacquard-cards",
   "train-wheel-cones"
 ]);
