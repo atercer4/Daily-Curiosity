@@ -1655,41 +1655,6 @@ const DAILY_CURIOSITIES = [
     }
   },
   {
-    "id": "gecko-feet",
-    "category": "Science & Nature",
-    "title": "Feet that stick without glue",
-    "question": "How can a gecko {stick without any glue?}",
-    "tease": "Gecko feet have no glue, no suction and no sticky glands. Their grip comes from the shape of millions of tiny hairs.",
-    "hook": "Geckos stick to surfaces without suction, glue or static electricity. And they lack glands on the surfaces of their feet. So what holds them on?",
-    "core": [
-      "A gecko’s toes are lined with millions of tiny hairs called setae, with up to 500,000 on a single foot. Each seta has hundreds of tips, called spatulae, each only 200 billionths of a meter wide.",
-      "In 2002, researchers reported the first direct experimental evidence that gecko setae stick by van der Waals forces, which are weak molecular attractions. Live gecko toes stuck equally well to strongly hydrophobic and strongly hydrophilic surfaces. That led the team to reject the use of mechanisms relying on high surface polarity, including capillary adhesion."
-    ],
-    "deep": [
-      "Weak forces can still add up. The researchers measured about 40 micronewtons of adhesion from a single seta. A UC Berkeley news release about the work put it in everyday terms: a single seta can lift the weight of an ant, and a million setae, which could easily fit onto the area of a dime, could lift a 45-pound child.",
-      "Letting go matters as much as holding on. A UC Berkeley history of the research notes that a seta is non-adhesive unless first dragged parallel to the surface, and that it detaches at angles greater than 30 degrees.",
-      "The researchers concluded that geometry, not surface chemistry, is the central design principle in the evolution of adhesive setae: the size and shape of the tips determine the stickiness. The team’s preliminary physical models, minute artificial hair tips that were still rudimentary, provided proof of concept that humans can fabricate dry, adhesive microstructures."
-    ],
-    "sources": [
-      {
-        "label": "Autumn et al. (2002), PNAS — Evidence for van der Waals adhesion in gecko setae (PubMed Central)",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC129431"
-      },
-      {
-        "label": "UC Berkeley News (2002) — Gecko feet and van der Waals forces",
-        "url": "https://newsarchive.berkeley.edu/news/media/releases/2002/08/26_gecko.html"
-      },
-      {
-        "label": "UC Berkeley EECS — History of Synthetic Gecko Adhesive Research",
-        "url": "https://people.eecs.berkeley.edu/~ronf/Gecko/gecko-history.html"
-      }
-    ],
-    "recall": {
-      "prompt": "What holds a gecko’s foot to a surface?",
-      "reveal": "Van der Waals forces, weak molecular attractions, acting through millions of tiny hairs called setae and their hundreds of tips. Geckos use no glue, suction or foot glands."
-    }
-  },
-  {
     "id": "antikythera-gears",
     "category": "History & Society",
     "title": "Bronze gears that modeled the sky",
