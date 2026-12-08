@@ -170,3 +170,9 @@ Exactly one optional prompt and response per card. Responses synthesize the exis
 - ID: `train-wheel-cones`
 - Prompt: On a curve, why does the outer train wheel travel further than the inner one?
 - Response: The wheels are conical. The outer wheel rides on the thicker part of its tread and the inner wheel on a smaller circumference, so turning at the same rate, the outer one goes further.
+
+## Bronze gears that modeled the sky
+
+- ID: `antikythera-gears`
+- Prompt: What did the hands of the Antikythera mechanism show?
+- Response: Gear trains drove at least seven hands: one for the Sun, one for the Moon and one for each of the five planets visible to the naked eye.

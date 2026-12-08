@@ -1653,5 +1653,36 @@ const DAILY_CURIOSITIES = [
       "prompt": "On a curve, why does the outer train wheel travel further than the inner one?",
       "reveal": "The wheels are conical. The outer wheel rides on the thicker part of its tread and the inner wheel on a smaller circumference, so turning at the same rate, the outer one goes further."
     }
+  },
+  {
+    "id": "antikythera-gears",
+    "category": "History & Society",
+    "title": "Bronze gears that modeled the sky",
+    "question": "What was a {2,000-year-old set of bronze gears} built to show?",
+    "tease": "Greek sponge divers found it in a shipwreck. Inside its fragments were gears that tracked the Sun, the Moon and the planets.",
+    "hook": "The Antikythera mechanism was discovered in a Roman-era shipwreck in 1901 by Greek sponge divers near the small Mediterranean island of Antikythera. It is a hand-powered device built around bronze gears.",
+    "core": [
+      "Only about a third of the mechanism has survived, split into 82 fragments that include 30 surviving bronze gears. Bits of wood found on the fragments suggest it was housed in a wooden case, similar in size to a mantel clock, with a knob or handle on the side for winding it.",
+      "Trains of interlocking gearwheels drove at least seven hands: one for the Sun, one for the Moon and one for each of the five planets visible to the naked eye. A rotating black and silver ball showed the phase of the Moon. Another dial showed the timing of lunar and solar eclipses."
+    ],
+    "deep": [
+      "X-ray data from 2005 revealed thousands of text characters hidden inside the fragments, unread for nearly 2,000 years. Inscriptions on the back cover include a description of the cosmos display.",
+      "Like a clock, the case would’ve had a large circular face with rotating hands. Two numbers in the X-rays of the front cover, 462 years and 442 years, accurately represent cycles of Venus and Saturn. A dial also displayed the timing of major athletic festivals, including the Olympics.",
+      "Researchers at University College London call it the most complex piece of engineering to have survived from the ancient world. Smithsonian magazine puts it more strongly: nothing else like this has ever been discovered from antiquity, and nothing as sophisticated, or even close, appears again for more than a thousand years. The device is kept at the National Archaeological Museum in Athens."
+    ],
+    "sources": [
+      {
+        "label": "UCL News (2021) — Experts recreate a mechanical Cosmos for the world's first computer",
+        "url": "https://www.ucl.ac.uk/news/2021/mar/experts-recreate-mechanical-cosmos-worlds-first-computer"
+      },
+      {
+        "label": "Smithsonian Magazine — Decoding the Antikythera Mechanism, the First Computer",
+        "url": "https://www.smithsonianmag.com/history/decoding-antikythera-mechanism-first-computer-180953979"
+      }
+    ],
+    "recall": {
+      "prompt": "What did the hands of the Antikythera mechanism show?",
+      "reveal": "Gear trains drove at least seven hands: one for the Sun, one for the Moon and one for each of the five planets visible to the naked eye."
+    }
   }
 ];
