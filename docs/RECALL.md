@@ -170,3 +170,9 @@ Exactly one optional prompt and response per card. Responses synthesize the exis
 - ID: `train-wheel-cones`
 - Prompt: On a curve, why does the outer train wheel travel further than the inner one?
 - Response: The wheels are conical. The outer wheel rides on the thicker part of its tread and the inner wheel on a smaller circumference, so turning at the same rate, the outer one goes further.
+
+## Feet that stick without glue
+
+- ID: `gecko-feet`
+- Prompt: What holds a gecko’s foot to a surface?
+- Response: Van der Waals forces, weak molecular attractions, acting through millions of tiny hairs called setae and their hundreds of tips. Geckos use no glue, suction or foot glands.

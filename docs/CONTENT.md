@@ -90,6 +90,7 @@ A visual must explain something the prose cannot do as well (rule 1). Reuse a pl
 | 26 | Engineering & Technology | Glass that sent a light to the horizon | Optics / lighthouses | Lost-light numbers; prisms that bend the beam, then flashes and lens orders |
 | 27 | History & Society | The loom that read punched cards | Textile machinery / information history | Machine reading a code; hole → hook → thread, then the cards’ later uses |
 | 28 | Engineering & Technology | Wheels shaped to take a curve | Railways / wheelsets | A puzzle (solid axle, longer outer rail), then the shape that solves it; self-centring, flanges, hunting |
+| 29 | Science & Nature | Feet that stick without glue | Biology / adhesion physics | No glue, no suction: then the hairs and their tips; van der Waals forces, letting go, geometry over chemistry |
 
 ## Source register and per-card visual decisions
 
@@ -362,9 +363,23 @@ Topic from the Gemini research inbox (Topic Candidates 2026-11-30, candidate 2);
 - [Science Buddies — Train Wheel Science](https://www.sciencebuddies.org/stem-activities/train-wheel-science): the outside of a curve slightly longer; wheels effectively two different sizes when turning; two cups taped with their tops facing each other stay on a sloped track even when off-centered, automatically correcting course toward the center.
 - Register-approved v5 (Draft Hash `d6bfbb7f87f16150896ab31cd54cfaf66d70254460f8750e473aaaad307567c5`; Claude PASS 5 December and ChatGPT PASS 6 December 2026), coded in issue #98.
 
+### Phase 2 additions (issue #89, December 2026)
+
+Topic from the Gemini research inbox; drafted by the build agent (Claude) and approved by both reviewers in the Editorial Review Register before coding. The ID is added to `DAILY_CARD_IDS` between `jacquard-cards` and `train-wheel-cones` (History → Science → Engineering) rather than at the end, because the list ends in Engineering and wraps to `venus-clocks` (Science), so a Science card appended last would sit next to another Science card. No two consecutive cards share a category. Category counts are now 7 / 8 / 7 / 7.
+
+### 29. Feet that stick without glue
+
+- ID: `gecko-feet`; category: Science & Nature.
+- Subject: Biology / adhesion physics. Gecko toes carry millions of setae (up to 500,000 on a single foot), each with hundreds of spatulae about 200 billionths of a meter wide; in 2002 Autumn and colleagues reported the first direct experimental evidence that setae stick by van der Waals forces, rejecting capillary adhesion. Deep Dive: about 40 micronewtons per seta, the Berkeley ant and 45-pound-child comparison, detachment above 30 degrees, and geometry rather than surface chemistry as the design principle.
+- Visual: Deferred (cards first, owner decision 25 November 2026): a natural-history plate zooming from toe to seta to spatula tips (not to scale) may be added later as its own register-approved draft version.
+- [Autumn et al. (2002), PNAS — Evidence for van der Waals adhesion in gecko setae (PubMed Central)](https://pmc.ncbi.nlm.nih.gov/articles/PMC129431): no suction, glue, static electricity or foot glands; setae and spatulae counts and size; first direct experimental evidence for van der Waals adhesion; equal adhesion on strongly hydrophobic and hydrophilic surfaces; capillary adhesion rejected; geometry, not surface chemistry; preliminary artificial tips as proof of concept. ChatGPT's review used the owner's saved copy in Drive `04_Fact_Check_Sources` because PMC returned a bot check.
+- [UC Berkeley News (2002) — Gecko feet and van der Waals forces](https://newsarchive.berkeley.edu/news/media/releases/2002/08/26_gecko.html): a single seta can lift the weight of an ant; a million setae, which could fit onto the area of a dime, could lift a 45-pound child.
+- [UC Berkeley EECS — History of Synthetic Gecko Adhesive Research](https://people.eecs.berkeley.edu/~ronf/Gecko/gecko-history.html): a seta is non-adhesive unless first dragged parallel to the surface, and detaches at angles greater than 30 degrees.
+- Register-approved v4 (Draft Hash `02ef6a36140070510904ba0b1481991884aa9742c5f21404db0dd4b0a79a36f3`; Claude PASS 3 December and ChatGPT PASS 7 December 2026), coded in issue #89.
+
 ## Visual scope
 
-Two retained local HTML/CSS explanatory visuals, both inside the optional Deep Dive: Venus duration bars (117, 225, 243 Earth days on one zero-based scale) and woodcut reversal (reversed block R, normal paper R). Both retain relationship-based text alternatives and captions. Since issue #27, `gps-relativity` adds a third: a register-approved orbit plate in The idea, with a numbers strip and a cover drawing. Since issue #79, `bicycle-gears` adds a fourth: a register-approved chain-drive plate in Look closer. Since issue #83, `heat-pump` adds a fifth: a register-approved refrigerant-loop plate in Look closer (not to scale). Since issue #84, `suspension-bridge` adds a sixth: a register-approved load-path plate in Look closer (not to scale). No new visual assets, stock images, AI images, decorative diagrams, or external image requests. The other 22 cards intentionally omit visuals for the reasons above.
+Two retained local HTML/CSS explanatory visuals, both inside the optional Deep Dive: Venus duration bars (117, 225, 243 Earth days on one zero-based scale) and woodcut reversal (reversed block R, normal paper R). Both retain relationship-based text alternatives and captions. Since issue #27, `gps-relativity` adds a third: a register-approved orbit plate in The idea, with a numbers strip and a cover drawing. Since issue #79, `bicycle-gears` adds a fourth: a register-approved chain-drive plate in Look closer. Since issue #83, `heat-pump` adds a fifth: a register-approved refrigerant-loop plate in Look closer (not to scale). Since issue #84, `suspension-bridge` adds a sixth: a register-approved load-path plate in Look closer (not to scale). No new visual assets, stock images, AI images, decorative diagrams, or external image requests. The other 23 cards intentionally omit visuals for the reasons above.
 
 ## Source-read limitations and independent checks
 
