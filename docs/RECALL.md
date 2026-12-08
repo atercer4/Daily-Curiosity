@@ -176,3 +176,9 @@ Exactly one optional prompt and response per card. Responses synthesize the exis
 - ID: `gecko-feet`
 - Prompt: What holds a gecko’s foot to a surface?
 - Response: Van der Waals forces, weak molecular attractions, acting through millions of tiny hairs called setae and their hundreds of tips. Geckos use no glue, suction or foot glands.
+
+## Bronze gears that modeled the sky
+
+- ID: `antikythera-gears`
+- Prompt: What did the hands of the Antikythera mechanism show?
+- Response: Gear trains drove at least seven hands: one for the Sun, one for the Moon and one for each of the five planets visible to the naked eye.

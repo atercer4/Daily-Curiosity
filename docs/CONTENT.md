@@ -91,6 +91,7 @@ A visual must explain something the prose cannot do as well (rule 1). Reuse a pl
 | 27 | History & Society | The loom that read punched cards | Textile machinery / information history | Machine reading a code; hole → hook → thread, then the cards’ later uses |
 | 28 | Engineering & Technology | Wheels shaped to take a curve | Railways / wheelsets | A puzzle (solid axle, longer outer rail), then the shape that solves it; self-centring, flanges, hunting |
 | 29 | Science & Nature | Feet that stick without glue | Biology / adhesion physics | No glue, no suction: then the hairs and their tips; van der Waals forces, letting go, geometry over chemistry |
+| 30 | History & Society | Bronze gears that modeled the sky | Ancient technology / astronomy | A shipwreck object, then what its gears drove; hidden inscriptions, Venus and Saturn cycles, the games dial |
 
 ## Source register and per-card visual decisions
 
@@ -377,9 +378,22 @@ Topic from the Gemini research inbox; drafted by the build agent (Claude) and ap
 - [UC Berkeley EECS — History of Synthetic Gecko Adhesive Research](https://people.eecs.berkeley.edu/~ronf/Gecko/gecko-history.html): a seta is non-adhesive unless first dragged parallel to the surface, and detaches at angles greater than 30 degrees.
 - Register-approved v4 (Draft Hash `02ef6a36140070510904ba0b1481991884aa9742c5f21404db0dd4b0a79a36f3`; Claude PASS 3 December and ChatGPT PASS 7 December 2026), coded in issue #89.
 
+### Phase 2 additions (issue #107, December 2026)
+
+Topic from the Gemini research inbox (Topic Candidates 2026-12-07, candidate 4); drafted by the build agent (Claude) and approved by both reviewers in the Editorial Review Register before coding. The ID is appended to `DAILY_CARD_IDS` after `train-wheel-cones` (Engineering → History → wrap to `venus-clocks`, Science), so no two consecutive cards share a category. Category counts are now 7 / 8 / 7 / 8.
+
+### 30. Bronze gears that modeled the sky
+
+- ID: `antikythera-gears`; category: History & Society.
+- Subject: Ancient technology / astronomy. The Antikythera mechanism, found by Greek sponge divers in a Roman-era shipwreck in 1901: about a third survives, in 82 fragments with 30 bronze gears, once housed in a wooden case; gear trains drove at least seven hands (Sun, Moon and the five naked-eye planets), a Moon-phase ball and an eclipse dial. Deep Dive: thousands of hidden characters revealed by 2005 X-ray data, the 462-year and 442-year cycles of Venus and Saturn, the athletic-festivals dial, and its place in the National Archaeological Museum in Athens.
+- Visual: Deferred (cards first, owner decision 25 November 2026): a historical object drawing of the front face (Sun, Moon and planet hands, Moon-phase ball, eclipse and games dials; not to scale) may be added later as its own register-approved draft version.
+- [UCL News (2021) — Experts recreate a mechanical Cosmos for the world's first computer](https://www.ucl.ac.uk/news/2021/mar/experts-recreate-mechanical-cosmos-worlds-first-computer): discovered in 1901 by Greek sponge divers; a hand-powered device; only a third survived, in 82 fragments; 30 surviving bronze gears; seven hands for the Sun, Moon and five planets; the back-cover description of the cosmos display; 462 years and 442 years for Venus and Saturn; the most complex piece of engineering to have survived from the ancient world.
+- [Smithsonian Magazine — Decoding the Antikythera Mechanism, the First Computer](https://www.smithsonianmag.com/history/decoding-antikythera-mechanism-first-computer-180953979): a wooden case about the size of a mantel clock with a winding knob; the rotating black and silver Moon-phase ball; the eclipse dial; thousands of characters hidden inside the fragments; the athletic-festivals dial including the Olympics; nothing as sophisticated for more than a thousand years; kept at the National Archaeological Museum in Athens. Smithsonian dates the recovery 1900–1901; the card follows UCL's 1901.
+- Register-approved v1 (Draft Hash `3fb2ea4e04ec32ea77a5016782217a108bf9d7ea3cd0d72c6baa91427de3fcc2`; Claude PASS 7 December and ChatGPT PASS 8 December 2026), coded in issue #107.
+
 ## Visual scope
 
-Two retained local HTML/CSS explanatory visuals, both inside the optional Deep Dive: Venus duration bars (117, 225, 243 Earth days on one zero-based scale) and woodcut reversal (reversed block R, normal paper R). Both retain relationship-based text alternatives and captions. Since issue #27, `gps-relativity` adds a third: a register-approved orbit plate in The idea, with a numbers strip and a cover drawing. Since issue #79, `bicycle-gears` adds a fourth: a register-approved chain-drive plate in Look closer. Since issue #83, `heat-pump` adds a fifth: a register-approved refrigerant-loop plate in Look closer (not to scale). Since issue #84, `suspension-bridge` adds a sixth: a register-approved load-path plate in Look closer (not to scale). No new visual assets, stock images, AI images, decorative diagrams, or external image requests. The other 23 cards intentionally omit visuals for the reasons above.
+Two retained local HTML/CSS explanatory visuals, both inside the optional Deep Dive: Venus duration bars (117, 225, 243 Earth days on one zero-based scale) and woodcut reversal (reversed block R, normal paper R). Both retain relationship-based text alternatives and captions. Since issue #27, `gps-relativity` adds a third: a register-approved orbit plate in The idea, with a numbers strip and a cover drawing. Since issue #79, `bicycle-gears` adds a fourth: a register-approved chain-drive plate in Look closer. Since issue #83, `heat-pump` adds a fifth: a register-approved refrigerant-loop plate in Look closer (not to scale). Since issue #84, `suspension-bridge` adds a sixth: a register-approved load-path plate in Look closer (not to scale). No new visual assets, stock images, AI images, decorative diagrams, or external image requests. The other 24 cards intentionally omit visuals for the reasons above.
 
 ## Source-read limitations and independent checks
 
