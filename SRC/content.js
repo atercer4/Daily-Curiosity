@@ -1684,5 +1684,79 @@ const DAILY_CURIOSITIES = [
       "prompt": "What did the hands of the Antikythera mechanism show?",
       "reveal": "Gear trains drove at least seven hands: one for the Sun, one for the Moon and one for each of the five planets visible to the naked eye."
     }
+  },
+  {
+    "id": "atkins-cyanotypes",
+    "category": "Arts & Culture",
+    "title": "Seaweed pictures printed by the sun",
+    "question": "How did a botanical artist {illustrate a book with sunlight?}",
+    "tease": "Anna Atkins placed algae directly on light-sensitive paper and let sunlight make the picture.",
+    "hook": "In 1843, Anna Atkins self-published Photographs of British Algae: Cyanotype Impressions. It was the first book ever to be printed and illustrated by photography, and she made every print herself.",
+    "core": [
+      "Her method was the cyanotype, a process invented in 1842 by Sir John Herschel, who was also a family acquaintance. It uses paper coated with a light-sensitive solution produced with ferric salts.",
+      "Atkins made her plates by placing algae directly on light-sensitized paper and exposing the paper to sunlight. A print is exposed to light for between 10 and 40 minutes. Exposure to daylight produces a Prussian blue image that is insoluble. The image is then fixed by washing in water, appearing as a white negative on a cyan blue background."
+    ],
+    "deep": [
+      "Her plates follow the names in William Harvey's unillustrated Manual of British Algae (1841), and she labeled each plate in her own hand. The book was distributed in parts to selected recipients between 1843 and 1853. The Natural History Museum's volumes have 411 plates each. There are thought to be only 20 known copies of the book, 15 of which are substantially complete.",
+      "Women were restricted from professionally practising science for most of the nineteenth century. Botany, however, was a subject that was accessible to all. Compared to the then-new field of photography, cyanotypes were a much lower-cost method for creating printed impressions.",
+      "The same process was long used by architects to duplicate their line drawings as blueprints. The Metropolitan Museum of Art describes Atkins's book as uniting rational science with art."
+    ],
+    "sources": [
+      {
+        "label": "Natural History Museum — Anna Atkins's cyanotypes: The first book of photographs",
+        "url": "https://www.nhm.ac.uk/discover/anna-atkins-cyanotypes-the-first-book-of-photographs"
+      },
+      {
+        "label": "The Met — Anna Atkins, Photographs of British Algae: Cyanotype Impressions",
+        "url": "https://www.metmuseum.org/art/collection/search/286656"
+      },
+      {
+        "label": "V&A Blog — A blueprint for the future: Cyanotypes by Anna Atkins",
+        "url": "https://www.vam.ac.uk/blog/caring-for-our-collections/a-blueprint-for-the-future-cyanotypes-by-anna-atkins"
+      }
+    ],
+    "recall": {
+      "prompt": "What made the background of Anna Atkins's algae prints blue?",
+      "reveal": "Her paper was coated with a light-sensitive solution made with iron salts. Daylight produced an insoluble Prussian blue image, and washing in water left each specimen as a white negative."
+    }
+  },
+  {
+    "id": "rainbow-angle",
+    "category": "Science & Nature",
+    "title": "Why a rainbow sits at one angle",
+    "question": "Why does a primary rainbow sit {about 42 degrees from your head's shadow?}",
+    "tease": "A primary rainbow forms around the shadow of your head, about 42 degrees out.",
+    "hook": "You need the sun to your back and the rain in front of you. The rainbow forms a circular arc around the anti-solar point, located at the shadow of your head.",
+    "core": [
+      "Inside a raindrop, the light path involves refraction and a single reflection. Of all the rays that can enter the raindrop, one has the smallest angle of deviation. Rays near this minimum-deviation path form a concentrated, strong beam about 42° from the anti-solar point.",
+      "The colors run from blue along the inner portion of the bow to red on the outside edge. The primary rainbow forms between about 40° and 42° from the anti-solar point. With the sun more than 42° up, the whole rainbow circle is below the horizon. At sunset, an observer would see a full semi-circle of the rainbow, with the top of the arch 42° above the horizon."
+    ],
+    "deep": [
+      "The anti-solar point is the point on the celestial sphere that lies directly opposite the Sun from the observer. It is 180° away from the Sun. If the Sun is in the sky, the anti-solar point is below the horizon. If the Sun has set, the anti-solar point is above the horizon.",
+      "The secondary rainbow involves two reflections inside the falling droplets. It is about 10° further out from the anti-solar point than the primary bow, is about twice as wide, and has its colors reversed.",
+      "The region between the two rainbows should be a bit darker than the sky just outside the secondary rainbow. This dark region is called Alexander's dark band. It is named after Alexander of Aphrodisias, the first person known to have commented upon it. He was the head of the Lyceum from 198 to 211 A.D."
+    ],
+    "sources": [
+      {
+        "label": "National Weather Service, Flagstaff — rainbow explainer",
+        "url": "https://www.weather.gov/fgz/Rainbow"
+      },
+      {
+        "label": "HyperPhysics, Georgia State University — Primary and Secondary Rainbows",
+        "url": "https://hyperphysics.gsu.edu/hbase/atmos/rbowpri.html"
+      },
+      {
+        "label": "Paris Observatory, An Etymological Dictionary of Astronomy and Astrophysics — antisolar point",
+        "url": "https://dictionary.obspm.fr/terms/antisolar-point/"
+      },
+      {
+        "label": "American Meteorological Society, Glossary of Meteorology — Alexander's dark band",
+        "url": "https://glossary.ametsoc.org/wiki/Alexander%27s_dark_band"
+      }
+    ],
+    "recall": {
+      "prompt": "Why can't you see a rainbow when the sun is high in the sky?",
+      "reveal": "The primary rainbow forms about 42° from the anti-solar point, at the shadow of your head. With the sun more than 42° up, the whole rainbow circle is below the horizon."
+    }
   }
 ];

@@ -176,3 +176,15 @@ Exactly one optional prompt and response per card. Responses synthesize the exis
 - ID: `antikythera-gears`
 - Prompt: What did the hands of the Antikythera mechanism show?
 - Response: Gear trains drove at least seven hands: one for the Sun, one for the Moon and one for each of the five planets visible to the naked eye.
+
+## Seaweed pictures printed by the sun
+
+- ID: `atkins-cyanotypes`
+- Prompt: What made the background of Anna Atkins's algae prints blue?
+- Response: Her paper was coated with a light-sensitive solution made with iron salts. Daylight produced an insoluble Prussian blue image, and washing in water left each specimen as a white negative.
+
+## Why a rainbow sits at one angle
+
+- ID: `rainbow-angle`
+- Prompt: Why can't you see a rainbow when the sun is high in the sky?
+- Response: The primary rainbow forms about 42° from the anti-solar point, at the shadow of your head. With the sun more than 42° up, the whole rainbow circle is below the horizon.
