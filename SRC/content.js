@@ -1684,5 +1684,40 @@ const DAILY_CURIOSITIES = [
       "prompt": "What did the hands of the Antikythera mechanism show?",
       "reveal": "Gear trains drove at least seven hands: one for the Sun, one for the Moon and one for each of the five planets visible to the naked eye."
     }
+  },
+  {
+    "id": "atkins-cyanotypes",
+    "category": "Arts & Culture",
+    "title": "Seaweed pictures printed by the sun",
+    "question": "How did a botanical artist {illustrate a book with sunlight?}",
+    "tease": "Anna Atkins placed algae directly on light-sensitive paper and let sunlight make the picture.",
+    "hook": "In 1843, Anna Atkins self-published Photographs of British Algae: Cyanotype Impressions. It was the first book ever to be printed and illustrated by photography, and she made every print herself.",
+    "core": [
+      "Her method was the cyanotype, a process invented in 1842 by Sir John Herschel, who was also a family acquaintance. It uses paper coated with a light-sensitive solution produced with ferric salts.",
+      "Atkins made her plates by placing algae directly on light-sensitized paper and exposing the paper to sunlight. A print is exposed to light for between 10 and 40 minutes. Exposure to daylight produces a Prussian blue image that is insoluble. The image is then fixed by washing in water, appearing as a white negative on a cyan blue background."
+    ],
+    "deep": [
+      "Her plates follow the names in William Harvey's unillustrated Manual of British Algae (1841), and she labeled each plate in her own hand. The book was distributed in parts to selected recipients between 1843 and 1853. The Natural History Museum's volumes have 411 plates each. There are thought to be only 20 known copies of the book, 15 of which are substantially complete.",
+      "Women were restricted from professionally practising science for most of the nineteenth century. Botany, however, was a subject that was accessible to all. Compared to the then-new field of photography, cyanotypes were a much lower-cost method for creating printed impressions.",
+      "The same process was long used by architects to duplicate their line drawings as blueprints. The Metropolitan Museum of Art describes Atkins's book as uniting rational science with art."
+    ],
+    "sources": [
+      {
+        "label": "Natural History Museum — Anna Atkins's cyanotypes: The first book of photographs",
+        "url": "https://www.nhm.ac.uk/discover/anna-atkins-cyanotypes-the-first-book-of-photographs"
+      },
+      {
+        "label": "The Met — Anna Atkins, Photographs of British Algae: Cyanotype Impressions",
+        "url": "https://www.metmuseum.org/art/collection/search/286656"
+      },
+      {
+        "label": "V&A Blog — A blueprint for the future: Cyanotypes by Anna Atkins",
+        "url": "https://www.vam.ac.uk/blog/caring-for-our-collections/a-blueprint-for-the-future-cyanotypes-by-anna-atkins"
+      }
+    ],
+    "recall": {
+      "prompt": "What made the background of Anna Atkins's algae prints blue?",
+      "reveal": "Her paper was coated with a light-sensitive solution made with iron salts. Daylight produced an insoluble Prussian blue image, and washing in water left each specimen as a white negative."
+    }
   }
 ];

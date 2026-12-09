@@ -91,6 +91,7 @@ A visual must explain something the prose cannot do as well (rule 1). Reuse a pl
 | 27 | History & Society | The loom that read punched cards | Textile machinery / information history | Machine reading a code; hole → hook → thread, then the cards’ later uses |
 | 28 | Engineering & Technology | Wheels shaped to take a curve | Railways / wheelsets | A puzzle (solid axle, longer outer rail), then the shape that solves it; self-centring, flanges, hunting |
 | 29 | History & Society | Bronze gears that modeled the sky | Ancient technology / astronomy | A shipwreck object, then what its gears drove; hidden inscriptions, Venus and Saturn cycles, the games dial |
+| 30 | Arts & Culture | Seaweed pictures printed by the sun | Photography / botanical illustration | A book illustrated by sunlight, then how a cyanotype is made; Harvey’s names, the plates and copies, women in science, blueprints |
 
 ## Source register and per-card visual decisions
 
@@ -376,9 +377,23 @@ Topic from the Gemini research inbox (Topic Candidates 2026-12-07, candidate 4);
 - [Smithsonian Magazine — Decoding the Antikythera Mechanism, the First Computer](https://www.smithsonianmag.com/history/decoding-antikythera-mechanism-first-computer-180953979): a wooden case about the size of a mantel clock with a winding knob; the rotating black and silver Moon-phase ball; the eclipse dial; thousands of characters hidden inside the fragments; the athletic-festivals dial including the Olympics; nothing as sophisticated for more than a thousand years; kept at the National Archaeological Museum in Athens. Smithsonian dates the recovery 1900–1901; the card follows UCL's 1901.
 - Register-approved v1 (Draft Hash `3fb2ea4e04ec32ea77a5016782217a108bf9d7ea3cd0d72c6baa91427de3fcc2`; Claude PASS 7 December and ChatGPT PASS 8 December 2026), coded in issue #107.
 
+### Phase 2 additions (issue #106, December 2026)
+
+Topic from the Gemini research inbox (Topic Candidates 2026-12-07, candidate 3); drafted by the build agent (Claude) and approved by both reviewers in the Editorial Review Register before coding. The ID is appended to `DAILY_CARD_IDS` after `antikythera-gears` (History → Arts → wrap to `venus-clocks`, Science), so no two consecutive cards share a category. Category counts are now 6 / 8 / 8 / 8.
+
+### 30. Seaweed pictures printed by the sun
+
+- ID: `atkins-cyanotypes`; category: Arts & Culture.
+- Subject: Photography / botanical illustration. Anna Atkins's self-published Photographs of British Algae: Cyanotype Impressions (1843), the first book printed and illustrated by photography: the cyanotype process (invented in 1842 by Sir John Herschel, paper coated with a solution made with ferric salts), algae laid directly on the paper, 10 to 40 minutes in sunlight, an insoluble Prussian blue image fixed by washing in water. Deep Dive: plates following William Harvey's Manual of British Algae, distribution in parts from 1843 to 1853, 411 plates per Natural History Museum volume, about 20 known copies, botany as a subject open to women, cyanotypes' low cost, and the process's later use for architects' blueprints.
+- Visual: Deferred (cards first, owner decision 25 November 2026): a cultural-process drawing (algae on iron-salt paper, sunlight turning exposed paper Prussian blue, a water wash leaving a white silhouette) may be added later as its own register-approved draft version.
+- [Natural History Museum — Anna Atkins's cyanotypes: The first book of photographs](https://www.nhm.ac.uk/discover/anna-atkins-cyanotypes-the-first-book-of-photographs): Atkins as an English botanical artist, collector and photographer; the self-published 1843 book; Herschel; the Museum's volumes and plates; the number of known copies; women and botany; cyanotypes' cost compared with photography.
+- [The Met — Anna Atkins, Photographs of British Algae: Cyanotype Impressions](https://www.metmuseum.org/art/collection/search/286656): algae placed directly on light-sensitized paper; Harvey's unillustrated manual and the handwritten labels; the process's use for architects' blueprints; uniting science with art.
+- [V&A Blog — A blueprint for the future: Cyanotypes by Anna Atkins](https://www.vam.ac.uk/blog/caring-for-our-collections/a-blueprint-for-the-future-cyanotypes-by-anna-atkins): the ferric-salt solution; 10 to 40 minutes' exposure; the insoluble Prussian blue image and the water wash; distribution in parts between 1843 and 1853.
+- Register-approved v2 (Draft Hash `156c402e2d26a1057f86f86fc93ad7920988de6444820df370ad9039498806a0`; Claude PASS 8 December and ChatGPT PASS 9 December 2026), coded in issue #106.
+
 ## Visual scope
 
-Two retained local HTML/CSS explanatory visuals, both inside the optional Deep Dive: Venus duration bars (117, 225, 243 Earth days on one zero-based scale) and woodcut reversal (reversed block R, normal paper R). Both retain relationship-based text alternatives and captions. Since issue #27, `gps-relativity` adds a third: a register-approved orbit plate in The idea, with a numbers strip and a cover drawing. Since issue #79, `bicycle-gears` adds a fourth: a register-approved chain-drive plate in Look closer. Since issue #83, `heat-pump` adds a fifth: a register-approved refrigerant-loop plate in Look closer (not to scale). Since issue #84, `suspension-bridge` adds a sixth: a register-approved load-path plate in Look closer (not to scale). No new visual assets, stock images, AI images, decorative diagrams, or external image requests. The other 23 cards intentionally omit visuals for the reasons above.
+Two retained local HTML/CSS explanatory visuals, both inside the optional Deep Dive: Venus duration bars (117, 225, 243 Earth days on one zero-based scale) and woodcut reversal (reversed block R, normal paper R). Both retain relationship-based text alternatives and captions. Since issue #27, `gps-relativity` adds a third: a register-approved orbit plate in The idea, with a numbers strip and a cover drawing. Since issue #79, `bicycle-gears` adds a fourth: a register-approved chain-drive plate in Look closer. Since issue #83, `heat-pump` adds a fifth: a register-approved refrigerant-loop plate in Look closer (not to scale). Since issue #84, `suspension-bridge` adds a sixth: a register-approved load-path plate in Look closer (not to scale). No new visual assets, stock images, AI images, decorative diagrams, or external image requests. The other 24 cards intentionally omit visuals for the reasons above.
 
 ## Source-read limitations and independent checks
 

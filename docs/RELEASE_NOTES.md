@@ -10,7 +10,7 @@ This is the stable, public baseline that Phase 2 content work builds on. Authori
 - **Today's Curiosity:** a card chosen by date from a fixed permutation in `SRC/daily.js`, starting at the 2026-10-22 epoch. The same date always shows the same card.
 - **Explore More:** five native category buttons (four categories plus Surprise Me). Categories cycle their cards without an immediate repeat. Explore is independent of Today.
 - **Card interaction:** Hook → Core Insight → Deep Dive & Sources → optional recall, all native `details` disclosures that start closed.
-- **Library:** 29 cards: the original 20 (five per category) plus nine Phase 2 cards (issues #17, #19, #86, #88, #97, #98 and #107), with 64 source links and six explanatory visuals (Venus bars, woodcut mirror, since issue #27 the GPS orbit plate with its numbers strip and cover drawing, since issue #79 the bicycle-gears chain-drive plate, since issue #83 the heat-pump refrigerant-loop plate, and since issue #84 the suspension-bridge load-path plate). Registers: [CONTENT.md](CONTENT.md) for content and sources, [RECALL.md](RECALL.md) for recall prompts and responses.
+- **Library:** 30 cards: the original 20 (five per category) plus ten Phase 2 cards (issues #17, #19, #86, #88, #97, #98, #107 and #106), with 67 source links and six explanatory visuals (Venus bars, woodcut mirror, since issue #27 the GPS orbit plate with its numbers strip and cover drawing, since issue #79 the bicycle-gears chain-drive plate, since issue #83 the heat-pump refrigerant-loop plate, and since issue #84 the suspension-bridge load-path plate). Registers: [CONTENT.md](CONTENT.md) for content and sources, [RECALL.md](RECALL.md) for recall prompts and responses.
 - **Safeguards:** CI runs syntax checks, the regression suite and a secret guard on every pull request. `tests/baseline/` pins the original fields of all 20 cards and `SRC/daily.js`.
 
 ## Changes since the git import
@@ -57,13 +57,14 @@ The v7 baseline was imported from Dropbox on 10 November 2026, with the old `sna
 | (this PR) | #97 | Phase 2 card: `jacquard-cards` (Jacquard's punched-card loom head, and the cards' later use by Babbage and Hollerith), dual-approved register draft v3, text only (visual deferred while cards come first), with its card page. Sources 57 → 60. |
 | (this PR) | #98 | Phase 2 card: `train-wheel-cones` (how conical wheels on a solid axle take a curve: self-centring, flanges and hunting), dual-approved register draft v5, text only (visual deferred while cards come first), with its card page. Sources 60 → 62. |
 | (this PR) | #107 | Phase 2 card: `antikythera-gears` (the Antikythera mechanism: bronze gear trains driving Sun, Moon and planet hands, with eclipse and games dials), dual-approved register draft v1, text only (visual deferred while cards come first), with its card page. Sources 62 → 64. |
+| (this PR) | #106 | Phase 2 card: `atkins-cyanotypes` (Anna Atkins’s 1843 book of algae printed by sunlight: the cyanotype process, its plates and copies, and its later use for blueprints), dual-approved register draft v2, text only (visual deferred while cards come first), with its card page. Sources 64 → 67. |
 
 Original card text has changed only through approved fixes: the recall wording fix in issue #5 and the 13 register-approved cards above.
 
 ## Known limitations
 
 - The daily card follows the local date when the tab is shown again (issue #66), but not while the page stays on screen past midnight; timezone or system-clock changes can repeat or skip a card.
-- The library repeats every 29 days. This length grows as Phase 2 adds cards: since issue #13 the rotation length equals the library size, and new cards are appended after the original 20.
+- The library repeats every 30 days. This length grows as Phase 2 adds cards: since issue #13 the rotation length equals the library size, and new cards are appended after the original 20.
 - Recall is ephemeral and unevaluated by design; nothing is recorded.
 - Source links are external and can break; existing link issues are noted in CONTENT.md.
 

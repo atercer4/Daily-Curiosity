@@ -176,3 +176,9 @@ Exactly one optional prompt and response per card. Responses synthesize the exis
 - ID: `antikythera-gears`
 - Prompt: What did the hands of the Antikythera mechanism show?
 - Response: Gear trains drove at least seven hands: one for the Sun, one for the Moon and one for each of the five planets visible to the naked eye.
+
+## Seaweed pictures printed by the sun
+
+- ID: `atkins-cyanotypes`
+- Prompt: What made the background of Anna Atkins's algae prints blue?
+- Response: Her paper was coated with a light-sensitive solution made with iron salts. Daylight produced an insoluble Prussian blue image, and washing in water left each specimen as a white negative.
