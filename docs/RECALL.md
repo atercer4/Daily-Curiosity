@@ -188,3 +188,9 @@ Exactly one optional prompt and response per card. Responses synthesize the exis
 - ID: `rainbow-angle`
 - Prompt: Why can't you see a rainbow when the sun is high in the sky?
 - Response: The primary rainbow forms about 42° from the anti-solar point, at the shadow of your head. With the sun more than 42° up, the whole rainbow circle is below the horizon.
+
+## Why light bulbs were filled with gas
+
+- ID: `gas-filled-bulb`
+- Prompt: What two changes did Irving Langmuir suggest to stop tungsten bulbs from blackening?
+- Response: Filling the bulbs with nitrogen, and later argon, and twisting the filament into a spiral form to inhibit the vaporization of tungsten.

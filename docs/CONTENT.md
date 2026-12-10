@@ -93,6 +93,7 @@ A visual must explain something the prose cannot do as well (rule 1). Reuse a pl
 | 29 | History & Society | Bronze gears that modeled the sky | Ancient technology / astronomy | A shipwreck object, then what its gears drove; hidden inscriptions, Venus and Saturn cycles, the games dial |
 | 30 | Arts & Culture | Seaweed pictures printed by the sun | Photography / botanical illustration | A book illustrated by sunlight, then how a cyanotype is made; Harvey’s names, the plates and copies, women in science, blueprints |
 | 31 | Science & Nature | Why a rainbow sits at one angle | Atmospheric optics | Sun behind, rain ahead: then the one path through a drop that makes the bow; colours, the 42° limit, the secondary bow and Alexander’s dark band |
+| 32 | Engineering & Technology | Why light bulbs were filled with gas | Lighting / industrial research | A blackening bulb, then the fix: nitrogen (later argon) and a coiled filament; Langmuir’s heat findings, the 1916 patent, the Nobel Prize, the 10 percent limit |
 
 ## Source register and per-card visual decisions
 
@@ -407,9 +408,22 @@ Topic from the Gemini research inbox (Topic Candidates 2026-11-30, candidate 1);
 - [American Meteorological Society, Glossary of Meteorology — Alexander's dark band](https://glossary.ametsoc.org/wiki/Alexander%27s_dark_band): the dark band's name, Alexander of Aphrodisias as the first known to comment on it, and his headship of the Lyceum (198–211 A.D.).
 - Register-approved v6 (Draft Hash `cb432672b4bae5d35797e7c170704b492949a6c33b500e1a8b663b4853aa4fe8`; Claude PASS 6 December and ChatGPT PASS 7 December 2026), coded in issue #96.
 
+### Phase 2 additions (issue #109, December 2026)
+
+Topic from the Gemini research inbox (Topic Candidates 2026-12-07, candidate 2); drafted by the build agent (Claude) and approved by both reviewers in the Editorial Review Register before coding. The ID is appended to `DAILY_CARD_IDS` after `atkins-cyanotypes` (Arts → Engineering → wrap to `venus-clocks`, Science), so no two consecutive cards share a category. Category counts are now 7 / 9 / 8 / 8.
+
+### 32. Why light bulbs were filled with gas
+
+- ID: `gas-filled-bulb`; category: Engineering & Technology.
+- Subject: Lighting / industrial research. General Electric's new tungsten-filament bulbs blackened or grew dim as evaporated tungsten coated the glass; since the 1830s, work on the lamp had tinkered with the filament and the bulb's atmosphere (vacuum or inert gas). Irving Langmuir, a GE researcher, found that nitrogen slowed the evaporation and suggested filling bulbs with nitrogen, later argon, and coiling the filament. Deep Dive: his findings on how thin, thick and coiled filaments radiate heat; DOE's 1913 doubling of efficiency; the patent of 18 April 1916 and the Nernst lamp made virtually obsolete; the 1932 Nobel Prize (the first nonacademic chemist); and the 1950s limit of about 10 percent of energy turned into light.
+- Visual: Deferred (cards first, owner decision 25 November 2026): a diagram of a straight filament in a vacuum bulb with tungsten blackening the glass beside a coiled filament in a nitrogen- or argon-filled bulb may be added later as its own register-approved draft version.
+- [APS News — This Month in Physics History: April 18, 1916: Langmuir Patents the Incandescent Lamp](https://www.aps.org/apsnews/2003/04/this-month-in-physics-history): GE's blackening tungsten bulbs; Langmuir as a GE researcher; nitrogen slowing evaporation; nitrogen, later argon, and the spiral filament; thin, thick and coiled filaments radiating heat; the 18 April 1916 patent, the Nernst lamp and the design still used; the 1932 Nobel Prize.
+- [U.S. Department of Energy — The History of the Light Bulb](https://www.energy.gov/articles/history-light-bulb): the filament producing light when heated by a current; the 1835 constant electric light and the following decades of work on the filament and the bulb's atmosphere; Langmuir's 1913 inert-gas finding doubling efficiency; about 10 percent by the 1950s.
+- Register-approved v2 (Draft Hash `169a1ad796fd67a9b55286be08b8b2ca9f9506038f5600e17ec01205188e774e`; Claude PASS 9 December and ChatGPT PASS 10 December 2026), coded in issue #109.
+
 ## Visual scope
 
-Two retained local HTML/CSS explanatory visuals, both inside the optional Deep Dive: Venus duration bars (117, 225, 243 Earth days on one zero-based scale) and woodcut reversal (reversed block R, normal paper R). Both retain relationship-based text alternatives and captions. Since issue #27, `gps-relativity` adds a third: a register-approved orbit plate in The idea, with a numbers strip and a cover drawing. Since issue #79, `bicycle-gears` adds a fourth: a register-approved chain-drive plate in Look closer. Since issue #83, `heat-pump` adds a fifth: a register-approved refrigerant-loop plate in Look closer (not to scale). Since issue #84, `suspension-bridge` adds a sixth: a register-approved load-path plate in Look closer (not to scale). No new visual assets, stock images, AI images, decorative diagrams, or external image requests. The other 25 cards intentionally omit visuals for the reasons above.
+Two retained local HTML/CSS explanatory visuals, both inside the optional Deep Dive: Venus duration bars (117, 225, 243 Earth days on one zero-based scale) and woodcut reversal (reversed block R, normal paper R). Both retain relationship-based text alternatives and captions. Since issue #27, `gps-relativity` adds a third: a register-approved orbit plate in The idea, with a numbers strip and a cover drawing. Since issue #79, `bicycle-gears` adds a fourth: a register-approved chain-drive plate in Look closer. Since issue #83, `heat-pump` adds a fifth: a register-approved refrigerant-loop plate in Look closer (not to scale). Since issue #84, `suspension-bridge` adds a sixth: a register-approved load-path plate in Look closer (not to scale). No new visual assets, stock images, AI images, decorative diagrams, or external image requests. The other 26 cards intentionally omit visuals for the reasons above.
 
 ## Source-read limitations and independent checks
 

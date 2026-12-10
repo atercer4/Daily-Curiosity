@@ -1758,5 +1758,36 @@ const DAILY_CURIOSITIES = [
       "prompt": "Why can't you see a rainbow when the sun is high in the sky?",
       "reveal": "The primary rainbow forms about 42° from the anti-solar point, at the shadow of your head. With the sun more than 42° up, the whole rainbow circle is below the horizon."
     }
+  },
+  {
+    "id": "gas-filled-bulb",
+    "category": "Engineering & Technology",
+    "title": "Why light bulbs were filled with gas",
+    "question": "Why were light bulbs {filled with gas?}",
+    "tease": "Tungsten bulbs would blacken as evaporated tungsten coated the inside of the bulb. Irving Langmuir's fix was to add gas and coil the filament.",
+    "hook": "General Electric's new tungsten filament light bulbs had a problem: the lamps would blacken or grow dim as the inside of the bulb became coated with evaporated tungsten.",
+    "core": [
+      "An incandescent bulb's filament produces light when heated by an electrical current. Since the 1830s, scientists working on the lamp had tinkered with the filament and with the bulb's atmosphere: whether air is vacuumed out of the bulb or it is filled with an inert gas to prevent the filament from oxidizing and burning out.",
+      "Irving Langmuir, a researcher at General Electric, found that the presence of nitrogen slowed the evaporation process. He suggested filling the bulbs with nitrogen, and later argon, and twisting the filament into a spiral form to inhibit the vaporization of tungsten."
+    ],
+    "deep": [
+      "Langmuir's investigations of the hot tungsten filament also showed that thin filaments radiated heat faster than thick filaments, while coiled tungsten wire radiated heat as if it were a solid rod.",
+      "The U.S. Department of Energy says that in 1913, Irving Langmuir figured out that placing an inert gas like nitrogen inside the bulb doubled its efficiency. His improved device was patented on April 18, 1916. The American Physical Society writes that it soon made the Nernst lamp and others like it virtually obsolete, and is the basis for the design still used today.",
+      "Langmuir was awarded the Nobel Prize in chemistry in 1932, the first nonacademic chemist to be so honored. By the 1950s, researchers had only figured out how to convert about 10 percent of the energy the incandescent bulb used into light, and began to focus on other lighting solutions."
+    ],
+    "sources": [
+      {
+        "label": "APS News — This Month in Physics History: April 18, 1916: Langmuir Patents the Incandescent Lamp",
+        "url": "https://www.aps.org/apsnews/2003/04/this-month-in-physics-history"
+      },
+      {
+        "label": "U.S. Department of Energy — The History of the Light Bulb",
+        "url": "https://www.energy.gov/articles/history-light-bulb"
+      }
+    ],
+    "recall": {
+      "prompt": "What two changes did Irving Langmuir suggest to stop tungsten bulbs from blackening?",
+      "reveal": "Filling the bulbs with nitrogen, and later argon, and twisting the filament into a spiral form to inhibit the vaporization of tungsten."
+    }
   }
 ];
