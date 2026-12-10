@@ -10,7 +10,7 @@ This is the stable, public baseline that Phase 2 content work builds on. Authori
 - **Today's Curiosity:** a card chosen by date from a fixed permutation in `SRC/daily.js`, starting at the 2026-10-22 epoch. The same date always shows the same card.
 - **Explore More:** five native category buttons (four categories plus Surprise Me). Categories cycle their cards without an immediate repeat. Explore is independent of Today.
 - **Card interaction:** Hook → Core Insight → Deep Dive & Sources → optional recall, all native `details` disclosures that start closed.
-- **Library:** 31 cards: the original 20 (five per category) plus 11 Phase 2 cards (issues #17, #19, #86, #88, #97, #98, #107, #106 and #96), with 71 source links and six explanatory visuals (Venus bars, woodcut mirror, since issue #27 the GPS orbit plate with its numbers strip and cover drawing, since issue #79 the bicycle-gears chain-drive plate, since issue #83 the heat-pump refrigerant-loop plate, and since issue #84 the suspension-bridge load-path plate). Registers: [CONTENT.md](CONTENT.md) for content and sources, [RECALL.md](RECALL.md) for recall prompts and responses.
+- **Library:** 33 cards: the original 20 (five per category) plus 13 Phase 2 cards (issues #17, #19, #86, #88, #97, #98, #107, #106, #96, #109 and #105), with 75 source links and six explanatory visuals (Venus bars, woodcut mirror, since issue #27 the GPS orbit plate with its numbers strip and cover drawing, since issue #79 the bicycle-gears chain-drive plate, since issue #83 the heat-pump refrigerant-loop plate, and since issue #84 the suspension-bridge load-path plate). Registers: [CONTENT.md](CONTENT.md) for content and sources, [RECALL.md](RECALL.md) for recall prompts and responses.
 - **Safeguards:** CI runs syntax checks, the regression suite and a secret guard on every pull request. `tests/baseline/` pins the original fields of all 20 cards and `SRC/daily.js`.
 
 ## Changes since the git import
@@ -59,13 +59,15 @@ The v7 baseline was imported from Dropbox on 10 November 2026, with the old `sna
 | (this PR) | #107 | Phase 2 card: `antikythera-gears` (the Antikythera mechanism: bronze gear trains driving Sun, Moon and planet hands, with eclipse and games dials), dual-approved register draft v1, text only (visual deferred while cards come first), with its card page. Sources 62 → 64. |
 | (this PR) | #106 | Phase 2 card: `atkins-cyanotypes` (Anna Atkins’s 1843 book of algae printed by sunlight: the cyanotype process, its plates and copies, and its later use for blueprints), dual-approved register draft v2, text only (visual deferred while cards come first), with its card page. Sources 64 → 67. |
 | (this PR) | #96 | Phase 2 card: `rainbow-angle` (why a primary rainbow sits about 42° from the anti-solar point: one refraction-and-reflection path through a drop, the 42° limit, the secondary bow and Alexander’s dark band), dual-approved register draft v6, text only (visual deferred while cards come first), with its card page. Sources 67 → 71. |
+| (this PR) | #109 | Phase 2 card: `gas-filled-bulb` (why incandescent bulbs were filled with gas: Langmuir’s nitrogen, later argon, and coiled filament against tungsten blackening; the 1916 patent and the 1932 Nobel Prize), dual-approved register draft v2, text only (visual deferred while cards come first), with its card page. Sources 71 → 73. |
+| (this PR) | #105 | Phase 2 card: `thunder-rumble` (why thunder rolls: a shock wave from each point along the bolt, the 10-yard shock, warm and cool air and inversions), dual-approved register draft v2, text only (visual deferred while cards come first), with its card page. Sources 73 → 75. |
 
 Original card text has changed only through approved fixes: the recall wording fix in issue #5 and the 13 register-approved cards above.
 
 ## Known limitations
 
 - The daily card follows the local date when the tab is shown again (issue #66), but not while the page stays on screen past midnight; timezone or system-clock changes can repeat or skip a card.
-- The library repeats every 31 days. This length grows as Phase 2 adds cards: since issue #13 the rotation length equals the library size, and new cards are appended after the original 20.
+- The library repeats every 33 days. This length grows as Phase 2 adds cards: since issue #13 the rotation length equals the library size, and new cards are appended after the original 20.
 - Recall is ephemeral and unevaluated by design; nothing is recorded.
 - Source links are external and can break; existing link issues are noted in CONTENT.md.
 
