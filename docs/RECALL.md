@@ -194,3 +194,9 @@ Exactly one optional prompt and response per card. Responses synthesize the exis
 - ID: `gas-filled-bulb`
 - Prompt: What two changes did Irving Langmuir suggest to stop tungsten bulbs from blackening?
 - Response: Filling the bulbs with nitrogen, and later argon, and twisting the filament into a spiral form to inhibit the vaporization of tungsten.
+
+## Why thunder rolls instead of snapping
+
+- ID: `thunder-rumble`
+- Prompt: Why does thunder become a long rumble rather than a single crack?
+- Response: A shock wave forms at each point along the lightning bolt. Waves from more distant parts of the bolt arrive later, and together they make the continuous rumble.
