@@ -95,6 +95,7 @@ A visual must explain something the prose cannot do as well (rule 1). Reuse a pl
 | 31 | Science & Nature | Why a rainbow sits at one angle | Atmospheric optics | Sun behind, rain ahead: then the one path through a drop that makes the bow; colours, the 42° limit, the secondary bow and Alexander’s dark band |
 | 32 | Engineering & Technology | Why light bulbs were filled with gas | Lighting / industrial research | A blackening bulb, then the fix: nitrogen (later argon) and a coiled filament; Langmuir’s heat findings, the 1916 patent, the Nobel Prize, the 10 percent limit |
 | 33 | Science & Nature | Why thunder rolls instead of snapping | Weather / acoustics | A crack, then a rumble: a shock wave from every point of the bolt; heating, pressure, the 10-yard shock, warm and cool air, inversions |
+| 34 | Arts & Culture | A print that begins as solid black | Printmaking / intaglio | A plate that prints black, then the light scraped out of it: rocker, burr, scraper and burnisher; the name, Amsterdam origins, London’s golden age, worn plates |
 
 ## Source register and per-card visual decisions
 
@@ -435,9 +436,22 @@ Topic from the Gemini research inbox (Topic Candidates 2026-12-07, candidate 1);
 - [NOAA National Severe Storms Laboratory — Severe Weather 101: Lightning FAQ](https://nssl.noaa.gov/education/svrwx101/lightning/faq): above 50,000°F in a few millionths of a second; no time to expand, very high pressure, outward expansion; a shock wave for the first 10 yards; thunder as an accumulation of multiple sound waves.
 - Register-approved v2 (Draft Hash `76b65f8503031bd876514072d1d15359a34332311259a4393c056368a5badd8d`; Claude PASS 8 December and ChatGPT PASS 9 December 2026), coded in issue #105.
 
+### Phase 2 additions (issue #112, December 2026)
+
+Topic from the Gemini research inbox (Topic Candidates 2026-12-09, candidate 3); drafted by the build agent (Claude) and approved by both reviewers in the Editorial Review Register before coding. The ID is appended to `DAILY_CARD_IDS` after `gas-filled-bulb` (Engineering → Arts → wrap to `venus-clocks`, Science), so no two consecutive cards share a category. Category counts are now 8 / 9 / 9 / 8.
+
+### 34. A print that begins as solid black
+
+- ID: `mezzotint`; category: Arts & Culture.
+- Subject: Printmaking / intaglio. In a mezzotint, gradations of light and shade rather than lines form the image: the copperplate is first roughened ("grounded") with a rocker until it would print a solid field of velvety black, then a scraper and a burnisher smooth selected passages of the burr so they hold less ink and print lighter; the name comes from the Italian mezzo ("half") and tinta ("tone"). Deep Dive: mezzotint as intaglio, the burr and the intaglio press; first developed in Amsterdam in the second quarter of the seventeenth century by Ludwig von Siegen and Prince Rupert of the Rhine; London's eighteenth-century golden age translating oil paintings; plates wearing quickly, so only a few first-rate impressions.
+- Visual: Deferred (cards first, owner decision 25 November 2026): a three-stage plate cross-section (smooth copper, rocked burr printing black, scraped and burnished areas printing lighter, not to scale) may be added later as its own register-approved draft version.
+- [The Metropolitan Museum of Art — The Printed Image in the West: Mezzotint](https://www.metmuseum.org/essays/the-printed-image-in-the-west-mezzotint): gradations rather than lines; the rocker, grounding and the solid black field; the burr, scraper and burnisher; the name and halftones; intaglio and the press; Amsterdam, von Siegen and Rupert; London's golden age; translating oil paintings; rapid wear of the plate.
+- [Victoria and Albert Museum — What is print?](https://www.vam.ac.uk/articles/what-is-print): mezzotint as an intaglio technique; smoother and more polished areas holding less ink and appearing lighter in the print.
+- Register-approved v2 (Draft Hash `d8bdc9adfcf1dffe2f5ad148dfcaf2787ce582473ad4f43bf90b8f975e874030`; Claude PASS 10 December and ChatGPT PASS 11 December 2026), coded in issue #112.
+
 ## Visual scope
 
-Two retained local HTML/CSS explanatory visuals, both inside the optional Deep Dive: Venus duration bars (117, 225, 243 Earth days on one zero-based scale) and woodcut reversal (reversed block R, normal paper R). Both retain relationship-based text alternatives and captions. Since issue #27, `gps-relativity` adds a third: a register-approved orbit plate in The idea, with a numbers strip and a cover drawing. Since issue #79, `bicycle-gears` adds a fourth: a register-approved chain-drive plate in Look closer. Since issue #83, `heat-pump` adds a fifth: a register-approved refrigerant-loop plate in Look closer (not to scale). Since issue #84, `suspension-bridge` adds a sixth: a register-approved load-path plate in Look closer (not to scale). No new visual assets, stock images, AI images, decorative diagrams, or external image requests. The other 27 cards intentionally omit visuals for the reasons above.
+Two retained local HTML/CSS explanatory visuals, both inside the optional Deep Dive: Venus duration bars (117, 225, 243 Earth days on one zero-based scale) and woodcut reversal (reversed block R, normal paper R). Both retain relationship-based text alternatives and captions. Since issue #27, `gps-relativity` adds a third: a register-approved orbit plate in The idea, with a numbers strip and a cover drawing. Since issue #79, `bicycle-gears` adds a fourth: a register-approved chain-drive plate in Look closer. Since issue #83, `heat-pump` adds a fifth: a register-approved refrigerant-loop plate in Look closer (not to scale). Since issue #84, `suspension-bridge` adds a sixth: a register-approved load-path plate in Look closer (not to scale). No new visual assets, stock images, AI images, decorative diagrams, or external image requests. The other 28 cards intentionally omit visuals for the reasons above.
 
 ## Source-read limitations and independent checks
 

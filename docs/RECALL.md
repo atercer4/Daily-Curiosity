@@ -200,3 +200,9 @@ Exactly one optional prompt and response per card. Responses synthesize the exis
 - ID: `thunder-rumble`
 - Prompt: Why does thunder become a long rumble rather than a single crack?
 - Response: A shock wave forms at each point along the lightning bolt. Waves from more distant parts of the bolt arrive later, and together they make the continuous rumble.
+
+## A print that begins as solid black
+
+- ID: `mezzotint`
+- Prompt: Why do the smoothed parts of a mezzotint plate print lighter?
+- Response: Smoother and more polished areas hold less ink, so they appear lighter in the print.
