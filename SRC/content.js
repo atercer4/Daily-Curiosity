@@ -1820,5 +1820,36 @@ const DAILY_CURIOSITIES = [
       "prompt": "Why does thunder become a long rumble rather than a single crack?",
       "reveal": "A shock wave forms at each point along the lightning bolt. Waves from more distant parts of the bolt arrive later, and together they make the continuous rumble."
     }
+  },
+  {
+    "id": "mezzotint",
+    "category": "Arts & Culture",
+    "title": "A print that begins as solid black",
+    "question": "How does a mezzotint {make a picture without lines?}",
+    "tease": "A roughened mezzotint plate first prints solid black. The artist then smooths parts of it so they hold less ink and print lighter.",
+    "hook": "In a mezzotint, subtle gradations of light and shade, rather than lines, form the image. The work starts from a copperplate that would print solid black.",
+    "core": [
+      "First, the artist (or an assistant) roughens (or “grounds”) the copperplate using a rocker, a broad, semi-circular, serrated-edged, chisel-like tool specific to mezzotint. If printed at this stage, the plate yields a solid field of rich, velvety black.",
+      "Then, using a scraper and a burnisher, the artist smoothes selected passages of the burr, reducing or removing its ink-catching capacity. Smoother and more polished areas hold less ink, so they appear lighter in the print. The name comes from the Italian mezzo (“half”) and tinta (“tone”): a mezzotint presents halftones."
+    ],
+    "deep": [
+      "Mezzotint is a kind of intaglio print. Moved rhythmically and repeatedly across the plate, the rocker yields an overall texture, or burr, that will catch the ink. Finally, the artist or a specialist printer inks the plate and transfers the design to a sheet of dampened paper by running it through an intaglio press.",
+      "The technique was first developed in the printmaking center of Amsterdam in the second quarter of the seventeenth century. Two amateur artists, the German lieutenant-colonel Ludwig von Siegen and the exiled Bohemian prince Rupert of the Rhine, arrived at it virtually simultaneously, but apparently independently.",
+      "Mezzotints found a notably appreciative audience in London, where the technique had a golden age in the middle and later years of the eighteenth century. The mezzotint served primarily to translate oil paintings into printed form. But a plate’s roughened surface deteriorates rapidly from repeated printing, so each plate gives only a small number of truly first-rate impressions."
+    ],
+    "sources": [
+      {
+        "label": "The Metropolitan Museum of Art — The Printed Image in the West: Mezzotint",
+        "url": "https://www.metmuseum.org/essays/the-printed-image-in-the-west-mezzotint"
+      },
+      {
+        "label": "Victoria and Albert Museum — What is print?",
+        "url": "https://www.vam.ac.uk/articles/what-is-print"
+      }
+    ],
+    "recall": {
+      "prompt": "Why do the smoothed parts of a mezzotint plate print lighter?",
+      "reveal": "Smoother and more polished areas hold less ink, so they appear lighter in the print."
+    }
   }
 ];
