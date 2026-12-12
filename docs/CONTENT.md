@@ -97,6 +97,7 @@ A visual must explain something the prose cannot do as well (rule 1). Reuse a pl
 | 33 | Science & Nature | Why thunder rolls instead of snapping | Weather / acoustics | A crack, then a rumble: a shock wave from every point of the bolt; heating, pressure, the 10-yard shock, warm and cool air, inversions |
 | 34 | Arts & Culture | A print that begins as solid black | Printmaking / intaglio | A plate that prints black, then the light scraped out of it: rocker, burr, scraper and burnisher; the name, Amsterdam origins, London’s golden age, worn plates |
 | 35 | History & Society | Records kept in knotted string | Andean record-keeping / quipu | Colored cords instead of an alphabet: knot type and position, base-ten values, censuses and tribute to Cuzco; fibers, decimal places, the khipu kamayuq, Spanish destruction, the search for a “Rosetta quipu” |
+| 36 | Engineering & Technology | Cooking hotter than boiling water | Kitchen physics / pressure | A pot capped at 100°C, then the sealed cooker: trapped steam, almost 30 psi, 121°C and faster cooking; no drying out, altitude, pressure canning at 240°F, modern safety mechanisms |
 
 ## Source register and per-card visual decisions
 
@@ -463,9 +464,22 @@ Topic from the Gemini research inbox (Topic Candidates 2026-12-09, candidate 4);
 - [National Endowment for the Humanities — Quipus, The Inca Language of Knots](https://www.neh.gov/project/quipus-inca-language-knots): talking knots instead of an alphabet; colored cords on a topmost strand; knot type and position and base-ten values; censuses and tribute to Cuzco; factotums and bureaucrats; Urton's more complex ciphers; Spanish transcriptions; the "Rosetta quipu".
 - Register-approved v3 (Draft Hash `2db0797d51598c8d98b73b1cf09bc10a6c3258744098c7de67e3d9cb0da0d9c2`; Claude PASS 11 December and ChatGPT PASS 12 December 2026), coded in issue #111.
 
+### Phase 2 additions (issue #114, December 2026)
+
+Topic from the Gemini research inbox (Topic Candidates 2026-12-09, candidate 2); drafted by the build agent (Claude) and approved by both reviewers in the Editorial Review Register before coding. The ID is appended to `DAILY_CARD_IDS` after `khipu-cords` (History → Engineering → wrap to `venus-clocks`, Science), so no two consecutive cards share a category. Category counts are now 8 / 10 / 9 / 9.
+
+### 36. Cooking hotter than boiling water
+
+- ID: `pressure-cooker`; category: Engineering & Technology.
+- Subject: Kitchen physics. In an open pot at atmospheric pressure (14.7 psi) water boils at 100°C (212°F) and liquid water cannot be hotter than its boiling point; in a sealed pressure cooker trapped steam raises the pressure by an additional 15 psi, to almost 30 psi, where water boils at 121°C (250°F), and cooking reactions usually go faster. Deep Dive: food does not dry out and rice needs only enough water to absorb; lower boiling points at altitude; boiling-water canners capped at 212°F at sea level, while only pressure canners reach the 240°F needed to kill a deadly pathogen, with pressure adjusted above 1,000 feet; modern cookers' pressure-limiting mechanisms.
+- Visual: Deferred (cards first, owner decision 25 November 2026): a side-by-side open pot (14.7 psi, 100°C/212°F) and sealed cooker (almost 30 psi, 121°C/250°F) may be added later as its own register-approved draft version.
+- [Exploratorium — Pressure Cooking](https://www.exploratorium.edu/food/pressure-cooking): 14.7 psi and 100°C (212°F); liquid water capped at its boiling point; sealed cooker, trapped steam and the extra 15 psi to almost 30 psi; 121°C (250°F); faster reactions; no drying out; rice; altitude; safety mechanisms and older cookers.
+- [University of Illinois Extension — Pressure Canners](https://extension.illinois.edu/food-preservation/pressure-canners): boiling-water canners never above 212°F at sea level; pressurized steam in sealed pressure canners; only pressure canners reach the required 240°F; pressure adjustments above 1,000 feet.
+- Register-approved v2 (Draft Hash `2340e1c4058631cd42bac9f268504f3f69a4c987d027c38de1ce351b00fcd992`; Claude PASS 11 December and ChatGPT PASS 12 December 2026), coded in issue #114.
+
 ## Visual scope
 
-Two retained local HTML/CSS explanatory visuals, both inside the optional Deep Dive: Venus duration bars (117, 225, 243 Earth days on one zero-based scale) and woodcut reversal (reversed block R, normal paper R). Both retain relationship-based text alternatives and captions. Since issue #27, `gps-relativity` adds a third: a register-approved orbit plate in The idea, with a numbers strip and a cover drawing. Since issue #79, `bicycle-gears` adds a fourth: a register-approved chain-drive plate in Look closer. Since issue #83, `heat-pump` adds a fifth: a register-approved refrigerant-loop plate in Look closer (not to scale). Since issue #84, `suspension-bridge` adds a sixth: a register-approved load-path plate in Look closer (not to scale). No new visual assets, stock images, AI images, decorative diagrams, or external image requests. The other 29 cards intentionally omit visuals for the reasons above.
+Two retained local HTML/CSS explanatory visuals, both inside the optional Deep Dive: Venus duration bars (117, 225, 243 Earth days on one zero-based scale) and woodcut reversal (reversed block R, normal paper R). Both retain relationship-based text alternatives and captions. Since issue #27, `gps-relativity` adds a third: a register-approved orbit plate in The idea, with a numbers strip and a cover drawing. Since issue #79, `bicycle-gears` adds a fourth: a register-approved chain-drive plate in Look closer. Since issue #83, `heat-pump` adds a fifth: a register-approved refrigerant-loop plate in Look closer (not to scale). Since issue #84, `suspension-bridge` adds a sixth: a register-approved load-path plate in Look closer (not to scale). No new visual assets, stock images, AI images, decorative diagrams, or external image requests. The other 30 cards intentionally omit visuals for the reasons above.
 
 ## Source-read limitations and independent checks
 
