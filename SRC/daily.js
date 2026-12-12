@@ -36,7 +36,8 @@ const DAILY_CARD_IDS = Object.freeze([
   "atkins-cyanotypes",
   "thunder-rumble",
   "gas-filled-bulb",
-  "mezzotint"
+  "mezzotint",
+  "khipu-cords"
 ]);
 const DAILY_EPOCH = Date.UTC(2026, 9, 22);
 
