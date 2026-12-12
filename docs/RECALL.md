@@ -212,9 +212,3 @@ Exactly one optional prompt and response per card. Responses synthesize the exis
 - ID: `khipu-cords`
 - Prompt: What two things about a knot let a quipu encode information?
 - Response: The knot's type and its position on the cord. Together they could encode values from a base-ten numbering scheme.
-
-## Cooking hotter than boiling water
-
-- ID: `pressure-cooker`
-- Prompt: Why can water in a pressure cooker get hotter than 100°C?
-- Response: Trapped steam can raise the pressure inside the sealed cooker to almost 30 psi. At that pressure, water boils at 121°C (250°F).
