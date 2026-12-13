@@ -96,6 +96,7 @@ A visual must explain something the prose cannot do as well (rule 1). Reuse a pl
 | 32 | Engineering & Technology | Why light bulbs were filled with gas | Lighting / industrial research | A blackening bulb, then the fix: nitrogen (later argon) and a coiled filament; Langmuir’s heat findings, the 1916 patent, the Nobel Prize, the 10 percent limit |
 | 33 | Science & Nature | Why thunder rolls instead of snapping | Weather / acoustics | A crack, then a rumble: a shock wave from every point of the bolt; heating, pressure, the 10-yard shock, warm and cool air, inversions |
 | 34 | Arts & Culture | A print that begins as solid black | Printmaking / intaglio | A plate that prints black, then the light scraped out of it: rocker, burr, scraper and burnisher; the name, Amsterdam origins, London’s golden age, worn plates |
+| 35 | History & Society | Records kept in knotted string | Andean record-keeping / quipu | No alphabet, then knotted coloured cords: knot kind and position, base ten, censuses and tribute to Cuzco; cotton and animal fibre, the khipu kamayuq, colonial destruction, the search for a “Rosetta quipu” |
 
 ## Source register and per-card visual decisions
 
@@ -449,9 +450,22 @@ Topic from the Gemini research inbox (Topic Candidates 2026-12-09, candidate 3);
 - [Victoria and Albert Museum — What is print?](https://www.vam.ac.uk/articles/what-is-print): mezzotint as an intaglio technique; smoother and more polished areas holding less ink and appearing lighter in the print.
 - Register-approved v2 (Draft Hash `d8bdc9adfcf1dffe2f5ad148dfcaf2787ce582473ad4f43bf90b8f975e874030`; Claude PASS 10 December and ChatGPT PASS 11 December 2026), coded in issue #112.
 
+### Phase 2 additions (issue #111, December 2026)
+
+Topic from the Gemini research inbox (Topic Candidates 2026-12-09, candidate 4); drafted by the build agent (Claude) and approved by both reviewers in the Editorial Review Register before coding. Version 4 is an owner-authorized rewrite in original wording under the 10-word verbatim cap (owner decision on issue #118). The ID is appended to `DAILY_CARD_IDS` after `mezzotint` (Arts → History → wrap to `venus-clocks`, Science), so no two consecutive cards share a category. Category counts are now 8 / 9 / 9 / 9.
+
+### 35. Records kept in knotted string
+
+- ID: `khipu-cords`; category: History & Society.
+- Subject: Andean record-keeping. The quipu (khipu in Quechua) is a centuries-old form of information-keeping from the Incan and Andean mountain peoples, used for numerical records from at least the 9th century; coloured cords hang from a top strand, a knot's type and position encode information, including base-ten values, and the Inca used them to tally censuses and tribute sent to Cuzco. Deep Dive: cotton or animal fibres; knots at intervals marking decimal places in Incan quipus; the khipu kamayuq who made and read them; an imperial language of record-keeping; possible more complex ciphers; destruction in the mid-1500s, few Spanish transcriptions, the numerical-only debate and the search for a “Rosetta quipu”.
+- Visual: Deferred (cards first, owner decision 25 November 2026): a pendant cord on the top strand with knots at decimal positions and colour coding may be added later as its own register-approved draft version.
+- [Harvard Library — Long Before the W-2, There Was the Quipu: Accounting Systems of Incan and Andean Peoples](https://library.harvard.edu/about/news/2023-04-12/long-w-2-there-was-quipu-accounting-systems-incan-and-andean-peoples): the name khipu in Quechua; centuries-old information-keeping; at least the 9th century; farmstock, debts and taxes; cotton or animal fibres and dyes; knots at intervals marking decimal places; the khipu kamayuq; thousands destroyed in the mid-1500s; the debate over numerical use and untranslated quipus.
+- [National Endowment for the Humanities — Quipus, The Inca Language of Knots](https://www.neh.gov/project/quipus-inca-language-knots): knots in place of an alphabet; coloured cords from a topmost strand; type and position, base-ten values; censuses and tribute to Cuzco; an imperial language of record-keeping; Urton and more complex ciphers; few Spanish transcriptions; the “Rosetta quipu”.
+- Register-approved v4 (Draft Hash `eb6d21bc371bc8b0ae71a020545e44dbeb0b9695b2f2db60f911bf6b814861fd`; Claude PASS 12 December and ChatGPT PASS 13 December 2026), coded in issue #111.
+
 ## Visual scope
 
-Two retained local HTML/CSS explanatory visuals, both inside the optional Deep Dive: Venus duration bars (117, 225, 243 Earth days on one zero-based scale) and woodcut reversal (reversed block R, normal paper R). Both retain relationship-based text alternatives and captions. Since issue #27, `gps-relativity` adds a third: a register-approved orbit plate in The idea, with a numbers strip and a cover drawing. Since issue #79, `bicycle-gears` adds a fourth: a register-approved chain-drive plate in Look closer. Since issue #83, `heat-pump` adds a fifth: a register-approved refrigerant-loop plate in Look closer (not to scale). Since issue #84, `suspension-bridge` adds a sixth: a register-approved load-path plate in Look closer (not to scale). No new visual assets, stock images, AI images, decorative diagrams, or external image requests. The other 28 cards intentionally omit visuals for the reasons above.
+Two retained local HTML/CSS explanatory visuals, both inside the optional Deep Dive: Venus duration bars (117, 225, 243 Earth days on one zero-based scale) and woodcut reversal (reversed block R, normal paper R). Both retain relationship-based text alternatives and captions. Since issue #27, `gps-relativity` adds a third: a register-approved orbit plate in The idea, with a numbers strip and a cover drawing. Since issue #79, `bicycle-gears` adds a fourth: a register-approved chain-drive plate in Look closer. Since issue #83, `heat-pump` adds a fifth: a register-approved refrigerant-loop plate in Look closer (not to scale). Since issue #84, `suspension-bridge` adds a sixth: a register-approved load-path plate in Look closer (not to scale). No new visual assets, stock images, AI images, decorative diagrams, or external image requests. The other 29 cards intentionally omit visuals for the reasons above.
 
 ## Source-read limitations and independent checks
 

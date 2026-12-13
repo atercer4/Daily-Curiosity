@@ -1851,5 +1851,36 @@ const DAILY_CURIOSITIES = [
       "prompt": "Why do the smoothed parts of a mezzotint plate print lighter?",
       "reveal": "Smoother and more polished areas hold less ink, so they appear lighter in the print."
     }
+  },
+  {
+    "id": "khipu-cords",
+    "category": "History & Society",
+    "title": "Records kept in knotted string",
+    "question": "How did the Inca {keep records without an alphabet?}",
+    "tease": "The Inca kept their records on colored cords. A knot's meaning came from its kind and its place on the cord, with numbers written in base ten.",
+    "hook": "The Inca had no alphabet. In its place, they tied knots in colored cords, and those cords kept count of censuses and of the tribute communities sent to Cuzco.",
+    "core": [
+      "Harvard Library describes the quipu (khipu in Quechua) as a way of keeping information that Incan and Andean mountain peoples used for centuries. By the 9th century at the latest, they were using the cords for numerical records, such as farmstock, debts, and taxes owed or paid.",
+      "Each quipu has a main strand at the top with colored cords hanging down from it. A knot's meaning depended on its kind and its position, and numbers followed a base-ten system. With these cords, the empire tallied censuses and the tribute that distant communities sent to the capital, Cuzco."
+    ],
+    "deep": [
+      "The cords were made of cotton or animal fiber and dyed many colors. In Incan quipus, knots tied at intervals along a cord marked decimal places. Specialists known as khipu kamayuq, or Quipucamayoc, both made the cords and read them.",
+      "An NEH article calls quipus essential tools for the empire's officials and clerks, a record-keeping language of the state. Anthropologist Gary Urton and others think some quipus may hold even more complex codes.",
+      "During Spanish colonization of the Incan and Andean homelands in the mid-1500s, thousands of quipus were destroyed. Only a handful of quipu readings were written down by the Spanish. Scholars still debate whether quipus recorded only numbers. Many have never been translated, and some may have told stories or preserved history. Urton calls the hoped-for key a “Rosetta quipu,” and the search for one continues."
+    ],
+    "sources": [
+      {
+        "label": "Harvard Library — Long Before the W-2, There Was the Quipu: Accounting Systems of Incan and Andean Peoples",
+        "url": "https://library.harvard.edu/about/news/2023-04-12/long-w-2-there-was-quipu-accounting-systems-incan-and-andean-peoples"
+      },
+      {
+        "label": "National Endowment for the Humanities — Quipus, The Inca Language of Knots",
+        "url": "https://www.neh.gov/project/quipus-inca-language-knots"
+      }
+    ],
+    "recall": {
+      "prompt": "What two things about a knot let a quipu encode information?",
+      "reveal": "Its kind and where it sat on the cord. Read together, they could record numbers in a base-ten system."
+    }
   }
 ];
