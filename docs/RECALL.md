@@ -206,3 +206,9 @@ Exactly one optional prompt and response per card. Responses synthesize the exis
 - ID: `mezzotint`
 - Prompt: Why do the smoothed parts of a mezzotint plate print lighter?
 - Response: Smoother and more polished areas hold less ink, so they appear lighter in the print.
+
+## Records kept in knotted string
+
+- ID: `khipu-cords`
+- Prompt: What two things about a knot let a quipu encode information?
+- Response: Its kind and where it sat on the cord. Read together, they could record numbers in a base-ten system.
