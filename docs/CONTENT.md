@@ -100,7 +100,7 @@ A visual must explain something the prose cannot do as well (rule 1). Reuse a pl
 
 ## Source register and per-card visual decisions
 
-The links below are exactly those displayed in each card’s Deep Dive & Sources. Copy is original synthesis, not extracted passages. Sources were researched using publisher pages and indexed publisher text; a search result is not a successful live link check. Source attribution describes support, not independent editorial approval.
+The links below are exactly those displayed in each card’s Deep Dive & Sources. Copy is original synthesis, not extracted passages. **10-word verbatim cap (owner decision, 12 December 2026, #118):** no run of more than 10 consecutive words in a card may match a source’s text, except proper names, titles, fixed technical terms and numbers with units. Absolute source phrasing (“none”, “never”, “cannot”) is kept only when it holds generally, not just for the case the source describes. The cap applies to new and revised drafts; live cards are not rewritten unless the owner asks. Sources were researched using publisher pages and indexed publisher text; a search result is not a successful live link check. Source attribution describes support, not independent editorial approval.
 
 ### 1. A year before a full turn
 
