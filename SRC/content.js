@@ -1882,5 +1882,36 @@ const DAILY_CURIOSITIES = [
       "prompt": "What two things about a knot let a quipu encode information?",
       "reveal": "Its kind and where it sat on the cord. Read together, they could record numbers in a base-ten system."
     }
+  },
+  {
+    "id": "ocean-blue",
+    "category": "Science & Nature",
+    "title": "A blue the sea makes itself",
+    "question": "Why does the ocean {stay blue beneath the surface?}",
+    "tease": "The sea's surface can mirror the sky. Dive below it, where the water is no longer reflecting the sky, and the blue is still there.",
+    "hook": "The sea's surface does reflect the sky, and it can turn gray in a storm or pink at sunrise. Below the surface, that explanation fails, yet the blue remains.",
+    "core": [
+      "The color comes from the water itself. Sunlight holds the whole range of visible colors, and each has its own wavelength. Red light's waves are long, while blue and violet have the shortest of all.",
+      "Water acts as a filter on that mixture. It absorbs the longest wavelengths first, so most red and orange light is gone once you are more than a few meters down. Yellow and green disappear next. Blue and violet reach the deepest, and particles in the water scatter them, so the water itself seems to be blue."
+    ],
+    "deep": [
+      "Not all seawater looks blue. Silt and sand, washed in from land or lifted off the seafloor by waves, send back more of the longer wavelengths and tint the water brown. Where phytoplankton are plentiful, the sea can look green or even red. These tiny algae carry molecules such as chlorophyll, which absorb some wavelengths and reflect others.",
+      "Clear shallows often look turquoise, because light gets all the way to the bottom and bounces off the sand. Where the water is very shallow, some green light is left too, giving the blue-green seen around islands and reefs.",
+      "Farther down, the light itself runs out. NOAA says hardly any gets past 656 feet (200 meters), and none goes beyond 3,280 feet (1,000 meters). Many deep-sea creatures are black or red. A red surface absorbs blue light, so in the faint light from above, these animals are effectively invisible."
+    ],
+    "sources": [
+      {
+        "label": "Woods Hole Oceanographic Institution — Why is the ocean blue?",
+        "url": "https://www.whoi.edu/ocean-learning-hub/ocean-facts/why-is-the-ocean-blue/"
+      },
+      {
+        "label": "NOAA National Ocean Service — Why is the ocean blue?",
+        "url": "https://oceanservice.noaa.gov/facts/oceanblue.html"
+      }
+    ],
+    "recall": {
+      "prompt": "Why does the ocean still look blue when you are underwater?",
+      "reveal": "Water absorbs the longest wavelengths first, so red and orange fade near the surface. Blue light reaches deeper and is scattered by particles, so the water itself seems blue."
+    }
   }
 ];

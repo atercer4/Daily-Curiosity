@@ -97,6 +97,7 @@ A visual must explain something the prose cannot do as well (rule 1). Reuse a pl
 | 33 | Science & Nature | Why thunder rolls instead of snapping | Weather / acoustics | A crack, then a rumble: a shock wave from every point of the bolt; heating, pressure, the 10-yard shock, warm and cool air, inversions |
 | 34 | Arts & Culture | A print that begins as solid black | Printmaking / intaglio | A plate that prints black, then the light scraped out of it: rocker, burr, scraper and burnisher; the name, Amsterdam origins, London’s golden age, worn plates |
 | 35 | History & Society | Records kept in knotted string | Andean record-keeping / quipu | No alphabet, then knotted coloured cords: knot kind and position, base ten, censuses and tribute to Cuzco; cotton and animal fibre, the khipu kamayuq, colonial destruction, the search for a “Rosetta quipu” |
+| 36 | Science & Nature | A blue the sea makes itself | Oceanography / light | The sky’s reflection, then the blue below it: long wavelengths absorbed first, blue scattered; brown, green and turquoise water, the limits of light, red and black deep-sea animals |
 
 ## Source register and per-card visual decisions
 
@@ -463,9 +464,22 @@ Topic from the Gemini research inbox (Topic Candidates 2026-12-09, candidate 4);
 - [National Endowment for the Humanities — Quipus, The Inca Language of Knots](https://www.neh.gov/project/quipus-inca-language-knots): knots in place of an alphabet; coloured cords from a topmost strand; type and position, base-ten values; censuses and tribute to Cuzco; an imperial language of record-keeping; Urton and more complex ciphers; few Spanish transcriptions; the “Rosetta quipu”.
 - Register-approved v4 (Draft Hash `eb6d21bc371bc8b0ae71a020545e44dbeb0b9695b2f2db60f911bf6b814861fd`; Claude PASS 12 December and ChatGPT PASS 13 December 2026), coded in issue #111.
 
+### Phase 2 additions (issue #123, December 2026)
+
+Topic from the Gemini research inbox (Topic Candidates 2026-12-14, candidate 2); drafted by the build agent (Claude) and approved by both reviewers in the Editorial Review Register before coding. The ID is placed in `DAILY_CARD_IDS` between `mezzotint` and `khipu-cords` (Arts → Science → History → wrap to `venus-clocks`, Science), so no two consecutive cards share a category. Category counts are now 9 / 9 / 9 / 9.
+
+### 36. A blue the sea makes itself
+
+- ID: `ocean-blue`; category: Science & Nature.
+- Subject: Light in seawater. The surface reflects the sky, but the blue remains below it: water absorbs the longest wavelengths first, so red and orange are mostly gone within a few meters, then yellow and green, while blue and violet reach deepest and are scattered by particles. Deep Dive: sediment turns water brown and phytoplankton green or red; turquoise shallows; hardly any light past 200 meters and none past 1,000; red and black deep-sea animals.
+- Visual: Deferred (cards first, owner decision 25 November 2026): a diagram of light entering the sea (red and orange fading within meters, blue reaching deepest) may be added later as its own register-approved draft version.
+- [Woods Hole Oceanographic Institution — Why is the ocean blue?](https://www.whoi.edu/ocean-learning-hub/ocean-facts/why-is-the-ocean-blue/): the surface reflecting the sky and the blue remaining below; the visible spectrum and wavelengths; absorption order; scattering by particles; sediment, phytoplankton and chlorophyll; turquoise shallows; red and black deep-sea animals.
+- [NOAA National Ocean Service — Why is the ocean blue?](https://oceanservice.noaa.gov/facts/oceanblue.html): the ocean as a sunlight filter; other hues; hardly any light past 656 feet (200 meters) and none past 3,280 feet (1,000 meters).
+- Register-approved v1 (Draft Hash `37644af1303e5248b7fc9a8b7f6e5dfdda29ceb5b8ac99fe6ab5de57d6902605`; Claude PASS 14 December and ChatGPT PASS 15 December 2026), coded in issue #123.
+
 ## Visual scope
 
-Two retained local HTML/CSS explanatory visuals, both inside the optional Deep Dive: Venus duration bars (117, 225, 243 Earth days on one zero-based scale) and woodcut reversal (reversed block R, normal paper R). Both retain relationship-based text alternatives and captions. Since issue #27, `gps-relativity` adds a third: a register-approved orbit plate in The idea, with a numbers strip and a cover drawing. Since issue #79, `bicycle-gears` adds a fourth: a register-approved chain-drive plate in Look closer. Since issue #83, `heat-pump` adds a fifth: a register-approved refrigerant-loop plate in Look closer (not to scale). Since issue #84, `suspension-bridge` adds a sixth: a register-approved load-path plate in Look closer (not to scale). No new visual assets, stock images, AI images, decorative diagrams, or external image requests. The other 29 cards intentionally omit visuals for the reasons above.
+Two retained local HTML/CSS explanatory visuals, both inside the optional Deep Dive: Venus duration bars (117, 225, 243 Earth days on one zero-based scale) and woodcut reversal (reversed block R, normal paper R). Both retain relationship-based text alternatives and captions. Since issue #27, `gps-relativity` adds a third: a register-approved orbit plate in The idea, with a numbers strip and a cover drawing. Since issue #79, `bicycle-gears` adds a fourth: a register-approved chain-drive plate in Look closer. Since issue #83, `heat-pump` adds a fifth: a register-approved refrigerant-loop plate in Look closer (not to scale). Since issue #84, `suspension-bridge` adds a sixth: a register-approved load-path plate in Look closer (not to scale). No new visual assets, stock images, AI images, decorative diagrams, or external image requests. The other 30 cards intentionally omit visuals for the reasons above.
 
 ## Source-read limitations and independent checks
 
