@@ -212,3 +212,9 @@ Exactly one optional prompt and response per card. Responses synthesize the exis
 - ID: `khipu-cords`
 - Prompt: What two things about a knot let a quipu encode information?
 - Response: Its kind and where it sat on the cord. Read together, they could record numbers in a base-ten system.
+
+## A blue the sea makes itself
+
+- ID: `ocean-blue`
+- Prompt: Why does the ocean still look blue when you are underwater?
+- Response: Water absorbs the longest wavelengths first, so red and orange fade near the surface. Blue light reaches deeper and is scattered by particles, so the water itself seems blue.
