@@ -1913,5 +1913,36 @@ const DAILY_CURIOSITIES = [
       "prompt": "Why does the ocean still look blue when you are underwater?",
       "reveal": "Water absorbs the longest wavelengths first, so red and orange fade near the surface. Blue light reaches deeper and is scattered by particles, so the water itself seems blue."
     }
+  },
+  {
+    "id": "seurat-dots",
+    "category": "Arts & Culture",
+    "title": "Colors meant to mix in the eye",
+    "question": "Why did Seurat paint {in separate dots of color?}",
+    "tease": "Up close, Seurat's La Grande Jatte breaks into dots and dashes of color. He and his circle believed the eye, not the palette, should do the mixing.",
+    "hook": "Stand close to Georges Seurat's A Sunday on La Grande Jatte—1884 and its figures come apart into dots and dashes, with complementary colors placed next to one another.",
+    "core": [
+      "Seurat set the example for a circle of painters known as the Neo-Impressionists. They gave up the spontaneity of Impressionism for a measured way of painting based on science and optics. Writers on color theory, among them Charles Henry and Eugène Chevreul, encouraged them. The painters came to believe that separate, interwoven touches of pigment would look more vibrant to a viewer than colors blended beforehand on a palette.",
+      "The approach was known as mélange optique, or optical mixture. The painters felt that such careful work would make light seem to shimmer on the canvas. Two terms came into use: Divisionism, for separating color into individual strokes, and Pointillism, for applying precise dots."
+    ],
+    "deep": [
+      "The critic Félix Fénéon first used the name Neo-Impressionism in Paris in 1886, at the eighth and final Impressionist exhibition. He was describing paintings by Seurat, Paul Signac, Camille Pissarro and Camille's son Lucien. The Met calls La Grande Jatte a virtual manifesto for the technique.",
+      "The painting is about ten feet wide. Seurat prepared for it with many smaller sketches, painted and drawn, and several larger canvases. Two years after starting, he went back to it, building up the silhouettes of some figures and putting in new ones. The Art Institute of Chicago dates the work 1884–86 and its added border 1888–89.",
+      "Seurat died early, in 1891, and Signac took up the cause. Signac said the separated elements would come back together as brilliantly colored lights. Others borrowed the method later. In the early twentieth century, Fauve artists turned to it for purity of color, and the abstract painters Mondrian and Kandinsky practiced Pointillism too."
+    ],
+    "sources": [
+      {
+        "label": "The Met, Heilbrunn Timeline of Art History — Georges Seurat (1859–1891) and Neo-Impressionism",
+        "url": "https://www.metmuseum.org/essays/georges-seurat-1859-1891-and-neo-impressionism"
+      },
+      {
+        "label": "Art Institute of Chicago — A Sunday on La Grande Jatte — 1884",
+        "url": "https://www.artic.edu/artworks/27992/a-sunday-on-la-grande-jatte-1884"
+      }
+    ],
+    "recall": {
+      "prompt": "What did Seurat and the Neo-Impressionists expect separate touches of color to do?",
+      "reveal": "Mix in the observer's eye (mélange optique, or optical mixture), giving a greater vibrancy of color than mixing pigments on the palette."
+    }
   }
 ];

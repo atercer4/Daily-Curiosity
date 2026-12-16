@@ -98,6 +98,7 @@ A visual must explain something the prose cannot do as well (rule 1). Reuse a pl
 | 34 | Arts & Culture | A print that begins as solid black | Printmaking / intaglio | A plate that prints black, then the light scraped out of it: rocker, burr, scraper and burnisher; the name, Amsterdam origins, London’s golden age, worn plates |
 | 35 | History & Society | Records kept in knotted string | Andean record-keeping / quipu | No alphabet, then knotted coloured cords: knot kind and position, base ten, censuses and tribute to Cuzco; cotton and animal fibre, the khipu kamayuq, colonial destruction, the search for a “Rosetta quipu” |
 | 36 | Science & Nature | A blue the sea makes itself | Oceanography / light | The sky’s reflection, then the blue below it: long wavelengths absorbed first, blue scattered; brown, green and turquoise water, the limits of light, red and black deep-sea animals |
+| 37 | Arts & Culture | Colors meant to mix in the eye | Painting / color theory | Figures that dissolve into dots up close, then why: separate touches meant to mix in the eye; Divisionism and Pointillism, the 1886 exhibition, how La Grande Jatte was made, Signac, the Fauves, Mondrian and Kandinsky |
 
 ## Source register and per-card visual decisions
 
@@ -477,9 +478,22 @@ Topic from the Gemini research inbox (Topic Candidates 2026-12-14, candidate 2);
 - [NOAA National Ocean Service — Why is the ocean blue?](https://oceanservice.noaa.gov/facts/oceanblue.html): the ocean as a sunlight filter; other hues; hardly any light past 656 feet (200 meters) and none past 3,280 feet (1,000 meters).
 - Register-approved v1 (Draft Hash `37644af1303e5248b7fc9a8b7f6e5dfdda29ceb5b8ac99fe6ab5de57d6902605`; Claude PASS 14 December and ChatGPT PASS 15 December 2026), coded in issue #123.
 
+### Phase 2 additions (issue #102, December 2026)
+
+Topic from the Gemini research inbox (Topic Candidates 2026-12-04, candidate 3); drafted by the build agent (Claude) and approved by both reviewers in the Editorial Review Register before coding. The ID is appended to `DAILY_CARD_IDS` after `khipu-cords` (History → Arts → wrap to `venus-clocks`, Science), so no two consecutive cards share a category. Category counts are now 10 Arts & Culture and 9 in each other category.
+
+### 37. Colors meant to mix in the eye
+
+- ID: `seurat-dots`; category: Arts & Culture.
+- Subject: Seurat’s separate touches of color. The Neo-Impressionists came to believe that interwoven touches of pigment would look more vibrant to a viewer than colors blended on a palette (mélange optique, or optical mixture); Divisionism and Pointillism. Deep Dive: Félix Fénéon’s name for the movement at the 1886 Impressionist exhibition; the width, studies, reworking and dates of *A Sunday on La Grande Jatte — 1884*; Signac after Seurat’s death in 1891; the Fauves, Mondrian and Kandinsky.
+- Visual: Deferred (cards first, owner decision 25 November 2026): a two-scale zoom of unmixed complementary dots may be added later as its own register-approved draft version.
+- [The Met, Heilbrunn Timeline of Art History — Georges Seurat (1859–1891) and Neo-Impressionism](https://www.metmuseum.org/essays/georges-seurat-1859-1891-and-neo-impressionism): the Neo-Impressionist circle and its measured technique; color theory, Henry and Chevreul; optical mixture and the shimmer of light; Divisionism and Pointillism; Fénéon and the 1886 exhibition; the “virtual manifesto”; Seurat’s death and Signac; the Fauves, Mondrian and Kandinsky.
+- [Art Institute of Chicago — A Sunday on La Grande Jatte — 1884](https://www.artic.edu/artworks/27992/a-sunday-on-la-grande-jatte-1884): dots and dashes of complementary colors seen up close; the painting’s width; sketches and larger canvases; the return two years after starting; the dates of the work and its border.
+- Register-approved v2 (Draft Hash `a037a9c402e8b9e5c6b31b6d27acd5f7bace929ae0655ca4d845444a78798140`; Claude PASS 15 December and ChatGPT PASS 16 December 2026), coded in issue #102.
+
 ## Visual scope
 
-Two retained local HTML/CSS explanatory visuals, both inside the optional Deep Dive: Venus duration bars (117, 225, 243 Earth days on one zero-based scale) and woodcut reversal (reversed block R, normal paper R). Both retain relationship-based text alternatives and captions. Since issue #27, `gps-relativity` adds a third: a register-approved orbit plate in The idea, with a numbers strip and a cover drawing. Since issue #79, `bicycle-gears` adds a fourth: a register-approved chain-drive plate in Look closer. Since issue #83, `heat-pump` adds a fifth: a register-approved refrigerant-loop plate in Look closer (not to scale). Since issue #84, `suspension-bridge` adds a sixth: a register-approved load-path plate in Look closer (not to scale). No new visual assets, stock images, AI images, decorative diagrams, or external image requests. The other 30 cards intentionally omit visuals for the reasons above.
+Two retained local HTML/CSS explanatory visuals, both inside the optional Deep Dive: Venus duration bars (117, 225, 243 Earth days on one zero-based scale) and woodcut reversal (reversed block R, normal paper R). Both retain relationship-based text alternatives and captions. Since issue #27, `gps-relativity` adds a third: a register-approved orbit plate in The idea, with a numbers strip and a cover drawing. Since issue #79, `bicycle-gears` adds a fourth: a register-approved chain-drive plate in Look closer. Since issue #83, `heat-pump` adds a fifth: a register-approved refrigerant-loop plate in Look closer (not to scale). Since issue #84, `suspension-bridge` adds a sixth: a register-approved load-path plate in Look closer (not to scale). No new visual assets, stock images, AI images, decorative diagrams, or external image requests. The other 31 cards intentionally omit visuals for the reasons above.
 
 ## Source-read limitations and independent checks
 

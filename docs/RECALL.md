@@ -218,3 +218,9 @@ Exactly one optional prompt and response per card. Responses synthesize the exis
 - ID: `ocean-blue`
 - Prompt: Why does the ocean still look blue when you are underwater?
 - Response: Water absorbs the longest wavelengths first, so red and orange fade near the surface. Blue light reaches deeper and is scattered by particles, so the water itself seems blue.
+
+## Colors meant to mix in the eye
+
+- ID: `seurat-dots`
+- Prompt: What did Seurat and the Neo-Impressionists expect separate touches of color to do?
+- Response: Mix in the observer's eye (mélange optique, or optical mixture), giving a greater vibrancy of color than mixing pigments on the palette.
