@@ -1944,5 +1944,37 @@ const DAILY_CURIOSITIES = [
       "prompt": "What did Seurat and the Neo-Impressionists expect separate touches of color to do?",
       "reveal": "Mix in the observer's eye (mélange optique, or optical mixture), giving a greater vibrancy of color than mixing pigments on the palette."
     }
+  },
+  {
+    "id": "pressure-cooker",
+    "category": "Engineering & Technology",
+    "title": "Cooking hotter than boiling water",
+    "question": "How does a pressure cooker {get water hotter than boiling?}",
+    "tease": "At sea level, an open pot of water tops out at 100°C (212°F). In a pressure cooker, trapped steam lets water boil at up to about 121°C (250°F).",
+    "hook": "At sea level, water in an ordinary pot boils at 100°C (212°F), and liquid water can't get any hotter than its boiling point. A pressure cooker gets around that limit by raising the pressure.",
+    "core": [
+      "When the sealed cooker heats up, its water eventually turns to steam. The steam has no way out, so it gathers above the food. Packing in all those water molecules pushes up the pressure inside.",
+      "An open pot works at normal air pressure, 14.7 pounds per square inch (psi). A pressure cooker can add 15 psi more, bringing the total to almost 30 psi, where water boils at 121°C (250°F). Most cooking reactions, such as breaking down tough meat tissue or softening vegetable starch, tend to go faster when it is hotter."
+    ],
+    "deep": [
+      "Because the cooker is sealed, food stays moist and rice can be cooked with less water. Still, adding water is an important precaution: most cookers' instructions list a minimum amount.",
+      "Air pressure drops as you climb above sea level, and lower pressure means a lower boiling point. On a mountain, a simmering pot stays below 100°C (212°F), so food takes longer to cook.",
+      "Home canning runs into the same limit. At sea level, water in a boiling-water canner never gets above 212°F, however long it boils. A sealed pressure canner traps steam so the water can get hotter, and only pressure canners reach the 240°F needed to kill a deadly pathogen. Above 1,000 feet, the pressure has to be adjusted to reach the right temperatures.",
+      "Modern cookers, whether electric or stovetop, have mechanisms that stop too much pressure from building up. They are far safer than the cookers of decades past, which had a habit of exploding."
+    ],
+    "sources": [
+      {
+        "label": "Exploratorium — Pressure Cooking",
+        "url": "https://www.exploratorium.edu/food/pressure-cooking"
+      },
+      {
+        "label": "University of Illinois Extension — Pressure Canners",
+        "url": "https://extension.illinois.edu/food-preservation/pressure-canners"
+      }
+    ],
+    "recall": {
+      "prompt": "Why can water in a pressure cooker get hotter than 100°C?",
+      "reveal": "Steam trapped in the sealed cooker can push the pressure up to almost 30 psi, and at that pressure water boils at 121°C (250°F)."
+    }
   }
 ];

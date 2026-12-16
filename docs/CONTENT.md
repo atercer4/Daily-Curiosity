@@ -99,6 +99,7 @@ A visual must explain something the prose cannot do as well (rule 1). Reuse a pl
 | 35 | History & Society | Records kept in knotted string | Andean record-keeping / quipu | No alphabet, then knotted coloured cords: knot kind and position, base ten, censuses and tribute to Cuzco; cotton and animal fibre, the khipu kamayuq, colonial destruction, the search for a “Rosetta quipu” |
 | 36 | Science & Nature | A blue the sea makes itself | Oceanography / light | The sky’s reflection, then the blue below it: long wavelengths absorbed first, blue scattered; brown, green and turquoise water, the limits of light, red and black deep-sea animals |
 | 37 | Arts & Culture | Colors meant to mix in the eye | Painting / color theory | Figures that dissolve into dots up close, then why: separate touches meant to mix in the eye; Divisionism and Pointillism, the 1886 exhibition, how La Grande Jatte was made, Signac, the Fauves, Mondrian and Kandinsky |
+| 38 | Engineering & Technology | Cooking hotter than boiling water | Cooking / pressure and boiling point | The boiling-point limit of an open pot, then the way around it: trapped steam, higher pressure, water at 121°C; moisture and minimum water, altitude, pressure canning, modern safety mechanisms |
 
 ## Source register and per-card visual decisions
 
@@ -491,9 +492,22 @@ Topic from the Gemini research inbox (Topic Candidates 2026-12-04, candidate 3);
 - [Art Institute of Chicago — A Sunday on La Grande Jatte — 1884](https://www.artic.edu/artworks/27992/a-sunday-on-la-grande-jatte-1884): dots and dashes of complementary colors seen up close; the painting’s width; sketches and larger canvases; the return two years after starting; the dates of the work and its border.
 - Register-approved v2 (Draft Hash `a037a9c402e8b9e5c6b31b6d27acd5f7bace929ae0655ca4d845444a78798140`; Claude PASS 15 December and ChatGPT PASS 16 December 2026), coded in issue #102.
 
+### Phase 2 additions (issue #114, December 2026)
+
+Topic from the Gemini research inbox (Topic Candidates 2026-12-09, candidate 2); drafted by the build agent (Claude) and approved by both reviewers in the Editorial Review Register before coding. The ID is appended to `DAILY_CARD_IDS` after `seurat-dots` (Arts → Engineering → wrap to `venus-clocks`, Science), so no two consecutive cards share a category. Category counts are now 10 Arts & Culture, 10 Engineering & Technology, 9 Science & Nature and 9 History & Society.
+
+### 38. Cooking hotter than boiling water
+
+- ID: `pressure-cooker`; category: Engineering & Technology.
+- Subject: Pressure and boiling point. Trapped steam raises the pressure in a sealed cooker by up to 15 psi, to almost 30 psi, where water boils at 121°C (250°F), so most cooking reactions go faster. Deep Dive: food stays moist and rice needs less water, but cookers have a minimum amount of water; lower boiling points at altitude; why home canning needs a pressure canner to reach 240°F; mechanisms that stop too much pressure building up.
+- Visual: Deferred (cards first, owner decision 25 November 2026): a side-by-side diagram of an open pot and a sealed cooker may be added later as its own register-approved draft version.
+- [Exploratorium — Pressure Cooking](https://www.exploratorium.edu/food/pressure-cooking): boiling point and pressure; trapped steam; 14.7, 15 and almost 30 psi; faster reactions; moisture, rice and the minimum-water precaution; altitude; safety mechanisms.
+- [University of Illinois Extension — Pressure Canners](https://extension.illinois.edu/food-preservation/pressure-canners): the 212°F limit of boiling-water canners; pressurized steam; the 240°F needed for canning safety; pressure adjustments above 1,000 feet.
+- Register-approved v5 (Draft Hash `6a94fac26d370d8cd6a8ba8568b3605eae5ef403f8c9475c467b56b0f5dc925e`; Claude PASS 14 December and ChatGPT PASS 16 December 2026, corrected report), coded in issue #114. It replaces the v2 text removed from PR #117 after Codex’s findings (issue #118).
+
 ## Visual scope
 
-Two retained local HTML/CSS explanatory visuals, both inside the optional Deep Dive: Venus duration bars (117, 225, 243 Earth days on one zero-based scale) and woodcut reversal (reversed block R, normal paper R). Both retain relationship-based text alternatives and captions. Since issue #27, `gps-relativity` adds a third: a register-approved orbit plate in The idea, with a numbers strip and a cover drawing. Since issue #79, `bicycle-gears` adds a fourth: a register-approved chain-drive plate in Look closer. Since issue #83, `heat-pump` adds a fifth: a register-approved refrigerant-loop plate in Look closer (not to scale). Since issue #84, `suspension-bridge` adds a sixth: a register-approved load-path plate in Look closer (not to scale). No new visual assets, stock images, AI images, decorative diagrams, or external image requests. The other 31 cards intentionally omit visuals for the reasons above.
+Two retained local HTML/CSS explanatory visuals, both inside the optional Deep Dive: Venus duration bars (117, 225, 243 Earth days on one zero-based scale) and woodcut reversal (reversed block R, normal paper R). Both retain relationship-based text alternatives and captions. Since issue #27, `gps-relativity` adds a third: a register-approved orbit plate in The idea, with a numbers strip and a cover drawing. Since issue #79, `bicycle-gears` adds a fourth: a register-approved chain-drive plate in Look closer. Since issue #83, `heat-pump` adds a fifth: a register-approved refrigerant-loop plate in Look closer (not to scale). Since issue #84, `suspension-bridge` adds a sixth: a register-approved load-path plate in Look closer (not to scale). No new visual assets, stock images, AI images, decorative diagrams, or external image requests. The other 32 cards intentionally omit visuals for the reasons above.
 
 ## Source-read limitations and independent checks
 
