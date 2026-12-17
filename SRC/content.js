@@ -1976,5 +1976,102 @@ const DAILY_CURIOSITIES = [
       "prompt": "Why can water in a pressure cooker get hotter than 100°C?",
       "reveal": "Steam trapped in the sealed cooker can push the pressure up to almost 30 psi, and at that pressure water boils at 121°C (250°F)."
     }
+  },
+  {
+    "id": "gecko-feet",
+    "category": "Science & Nature",
+    "title": "Feet that stick without glue",
+    "question": "How can a gecko {stick without any glue?}",
+    "tease": "Gecko feet have no glue, no suction and no sticky glands. Their grip comes from the shape of millions of tiny hairs.",
+    "hook": "Geckos stick to surfaces without suction, glue or static electricity. And they lack glands on the surfaces of their feet. So what holds them on?",
+    "core": [
+      "A gecko’s toes are lined with millions of tiny hairs called setae, with up to 500,000 on a single foot. Each seta has hundreds of tips, called spatulae, each only 200 billionths of a meter wide.",
+      "In 2002, researchers reported the first direct experimental evidence that gecko setae stick by van der Waals forces, which are weak molecular attractions. Live gecko toes stuck equally well to strongly hydrophobic and strongly hydrophilic surfaces. That led the team to rule out explanations that depend on a highly polar surface, including capillary adhesion."
+    ],
+    "deep": [
+      "Weak forces can still add up. A UC Berkeley news release about the work offered two comparisons: one seta can lift an ant’s weight, and a million setae, a patch that would easily fit on a dime, could lift a 45-pound child.",
+      "Letting go matters as much as holding on. A UC Berkeley history of the research notes that a seta is non-adhesive unless first dragged parallel to the surface, and that it detaches at angles greater than 30 degrees.",
+      "The researchers concluded that evolution’s central design principle for sticky hairs is geometry, not surface chemistry: the size and shape of the tips determine the stickiness. In the news release, one of them credited geometry with letting a gecko hold up its whole body by one toe. The team’s preliminary physical models, minute artificial hair tips that were still rudimentary, provided proof of concept that humans can fabricate dry, adhesive microstructures."
+    ],
+    "sources": [
+      {
+        "label": "Autumn et al. (2002), PNAS — Evidence for van der Waals adhesion in gecko setae (PubMed Central)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC129431"
+      },
+      {
+        "label": "UC Berkeley News (2002) — Gecko feet and van der Waals forces",
+        "url": "https://newsarchive.berkeley.edu/news/media/releases/2002/08/26_gecko.html"
+      },
+      {
+        "label": "UC Berkeley EECS — History of Synthetic Gecko Adhesive Research",
+        "url": "https://people.eecs.berkeley.edu/~ronf/Gecko/gecko-history.html"
+      }
+    ],
+    "recall": {
+      "prompt": "What holds a gecko’s foot to a surface?",
+      "reveal": "Van der Waals forces, weak molecular attractions, acting through millions of tiny hairs called setae and their hundreds of tips. Geckos use no glue, suction or foot glands."
+    }
+  },
+  {
+    "id": "wet-sand-footprint",
+    "category": "Science & Nature",
+    "title": "Why wet sand dries under your foot",
+    "question": "Why does wet beach sand {turn dry when you step on it?}",
+    "tease": "Wet sand around your foot dries out as you put weight on it. The pressure makes the sand expand and lets the water drain away.",
+    "hook": "You can observe a strange property of sand when walking on a beach. The wet sand around your foot dries out as you put your weight on it.",
+    "core": [
+      "The effect is called dilatancy, and it happens in granular materials such as sand. Osborne Reynolds first described it in 1885: densely packed grains have to spread apart before they can flow or change shape. The grains need that extra room to move past one another. There is a minimum packing density at which this spreading becomes necessary.",
+      "On the beach, the pressure of your foot deforms the sand, and that makes the sand expand. That allows the water to drain away, so the sand around your foot looks dry."
+    ],
+    "deep": [
+      "Reynolds, an engineer, came to dilatancy through research on the luminiferous ether, which he pictured as a mass of rigid grains touching one another.",
+      "In February 1886 he demonstrated the effect before the Royal Society of Great Britain. He filled a rubber balloon with buckshot, filled the voids with water, and connected the balloon to a water-filled glass tube. When he squeezed the balloon, the buckshot shifted into a looser arrangement, so the empty spaces between the pellets grew. That drew water into the balloon and lowered the water level in the tube.",
+      "In a modified test, the balloon could neither take in nor expel water. When Reynolds attempted to squeeze it, the balloon quickly became so rigid that he could squeeze it no further. In modern geotechnical terms, dilatancy in the dense buckshot made the pore water pressure drop. Wet beach sand under a visitor's heel behaves the same way."
+    ],
+    "sources": [
+      {
+        "label": "H. M. Jaeger and Sidney R. Nagel — Physics of the Granular State (Science, 1992)",
+        "url": "https://pdodds.w3.uvm.edu/teaching/courses/2009-08UVM-300/docs/others/1992/jaeger1992a.pdf"
+      },
+      {
+        "label": "ASCE Geo-Institute — An ethereal discovery: the connection between soil mechanics and the dawn of relativity in physics",
+        "url": "https://www.geoinstitute.org/news/ethereal-discovery-connection-between-soil-mechanics-and-dawn-relativity-physics"
+      }
+    ],
+    "recall": {
+      "prompt": "Why does wet sand around your foot dry out when you step on it?",
+      "reveal": "The pressure of your foot makes the sand expand, which lets the water drain away. A densely packed material has to spread for its grains to move."
+    }
+  },
+  {
+    "id": "painted-statues",
+    "category": "Arts & Culture",
+    "title": "The color missing from marble statues",
+    "question": "Were ancient marble statues {meant to look white?}",
+    "tease": "Greek and Roman sculpture was once bright with paint, gold and silver. Time and cleaning took most of it, but traces can still be found.",
+    "hook": "Greek and Roman sculpture was once rich with paint, gilding, silvering and inlay. By the time Roman marbles were rediscovered in the Renaissance, long burial had left them almost bare of color.",
+    "core": [
+      "Getty says ancient statues were typically painted. On some marbles, paint and gilding covered the whole figure and hid the stone. On others, color was used sparingly, to pick out details such as hair, eyes and lips.",
+      "Why does so little survive? Burial, aging and harsh cleaning all wore the color away, and so did early modern restoration. Yet many works still hold evidence of it. Researchers look with microscopes, take ultraviolet and infrared photographs, and analyze the materials. What they find is fragmentary and has changed over time, so nobody can be certain exactly how a statue looked."
+    ],
+    "deep": [
+      "Other clues come from outside the statues. Ancient wall paintings and vessels show sculptures in vivid color, and Greek and Latin texts mention the art of painting figures. Paint was not the only decoration, either: Greek and Roman sculpture was also gilded, silvered and inlaid.",
+      "One painted head shown in a 2008 Getty exhibition is terracotta, not marble. It keeps traces of bright blue on its beard, reddish brown on its hair, and pink on its lips and face. Getty experts identified the blue as Egyptian blue, one of the earliest pigments made by people. The unusual coloring suggests a supernatural figure, probably a god.",
+      "White stone had admirers too. Romans prized white marble for its translucency, its uniformity and the fine detail it could take. They also quarried colored marbles from across the Roman world."
+    ],
+    "sources": [
+      {
+        "label": "The Metropolitan Museum of Art — Polychromy of Roman Marble Sculpture",
+        "url": "https://www.metmuseum.org/essays/polychromy-of-roman-marble-sculpture"
+      },
+      {
+        "label": "J. Paul Getty Museum — The Color of Life (Getty Villa Exhibitions)",
+        "url": "https://www.getty.edu/art/exhibitions/color_of_life/"
+      }
+    ],
+    "recall": {
+      "prompt": "Why do ancient marble statues look white today?",
+      "reveal": "Most of their color is gone. Burial, aging, restoration and cleaning wore away the paint and gilding, though many works still keep traces."
+    }
   }
 ];

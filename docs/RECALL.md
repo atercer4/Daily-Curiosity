@@ -230,3 +230,21 @@ Exactly one optional prompt and response per card. Responses synthesize the exis
 - ID: `pressure-cooker`
 - Prompt: Why can water in a pressure cooker get hotter than 100°C?
 - Response: Steam trapped in the sealed cooker can push the pressure up to almost 30 psi, and at that pressure water boils at 121°C (250°F).
+
+## Feet that stick without glue
+
+- ID: `gecko-feet`
+- Prompt: What holds a gecko’s foot to a surface?
+- Response: Van der Waals forces, weak molecular attractions, acting through millions of tiny hairs called setae and their hundreds of tips. Geckos use no glue, suction or foot glands.
+
+## Why wet sand dries under your foot
+
+- ID: `wet-sand-footprint`
+- Prompt: Why does wet sand around your foot dry out when you step on it?
+- Response: The pressure of your foot makes the sand expand, which lets the water drain away. A densely packed material has to spread for its grains to move.
+
+## The color missing from marble statues
+
+- ID: `painted-statues`
+- Prompt: Why do ancient marble statues look white today?
+- Response: Most of their color is gone. Burial, aging, restoration and cleaning wore away the paint and gilding, though many works still keep traces.
