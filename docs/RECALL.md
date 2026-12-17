@@ -230,3 +230,9 @@ Exactly one optional prompt and response per card. Responses synthesize the exis
 - ID: `pressure-cooker`
 - Prompt: Why can water in a pressure cooker get hotter than 100°C?
 - Response: Steam trapped in the sealed cooker can push the pressure up to almost 30 psi, and at that pressure water boils at 121°C (250°F).
+
+## Feet that stick without glue
+
+- ID: `gecko-feet`
+- Prompt: What holds a gecko’s foot to a surface?
+- Response: Van der Waals forces, weak molecular attractions, acting through millions of tiny hairs called setae and their hundreds of tips. Geckos use no glue, suction or foot glands.

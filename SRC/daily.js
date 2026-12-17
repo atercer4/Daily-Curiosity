@@ -39,6 +39,7 @@ const DAILY_CARD_IDS = Object.freeze([
   "mezzotint",
   "ocean-blue",
   "khipu-cords",
+  "gecko-feet",
   "seurat-dots",
   "pressure-cooker"
 ]);

@@ -1976,5 +1976,40 @@ const DAILY_CURIOSITIES = [
       "prompt": "Why can water in a pressure cooker get hotter than 100°C?",
       "reveal": "Steam trapped in the sealed cooker can push the pressure up to almost 30 psi, and at that pressure water boils at 121°C (250°F)."
     }
+  },
+  {
+    "id": "gecko-feet",
+    "category": "Science & Nature",
+    "title": "Feet that stick without glue",
+    "question": "How can a gecko {stick without any glue?}",
+    "tease": "Gecko feet have no glue, no suction and no sticky glands. Their grip comes from the shape of millions of tiny hairs.",
+    "hook": "Geckos stick to surfaces without suction, glue or static electricity. And they lack glands on the surfaces of their feet. So what holds them on?",
+    "core": [
+      "A gecko’s toes are lined with millions of tiny hairs called setae, with up to 500,000 on a single foot. Each seta has hundreds of tips, called spatulae, each only 200 billionths of a meter wide.",
+      "In 2002, researchers reported the first direct experimental evidence that gecko setae stick by van der Waals forces, which are weak molecular attractions. Live gecko toes stuck equally well to strongly hydrophobic and strongly hydrophilic surfaces. That led the team to rule out explanations that depend on a highly polar surface, including capillary adhesion."
+    ],
+    "deep": [
+      "Weak forces can still add up. A UC Berkeley news release about the work offered two comparisons: one seta can lift an ant’s weight, and a million setae, a patch that would easily fit on a dime, could lift a 45-pound child.",
+      "Letting go matters as much as holding on. A UC Berkeley history of the research notes that a seta is non-adhesive unless first dragged parallel to the surface, and that it detaches at angles greater than 30 degrees.",
+      "The researchers concluded that evolution’s central design principle for sticky hairs is geometry, not surface chemistry: the size and shape of the tips determine the stickiness. In the news release, one of them credited geometry with letting a gecko hold up its whole body by one toe. The team’s preliminary physical models, minute artificial hair tips that were still rudimentary, provided proof of concept that humans can fabricate dry, adhesive microstructures."
+    ],
+    "sources": [
+      {
+        "label": "Autumn et al. (2002), PNAS — Evidence for van der Waals adhesion in gecko setae (PubMed Central)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC129431"
+      },
+      {
+        "label": "UC Berkeley News (2002) — Gecko feet and van der Waals forces",
+        "url": "https://newsarchive.berkeley.edu/news/media/releases/2002/08/26_gecko.html"
+      },
+      {
+        "label": "UC Berkeley EECS — History of Synthetic Gecko Adhesive Research",
+        "url": "https://people.eecs.berkeley.edu/~ronf/Gecko/gecko-history.html"
+      }
+    ],
+    "recall": {
+      "prompt": "What holds a gecko’s foot to a surface?",
+      "reveal": "Van der Waals forces, weak molecular attractions, acting through millions of tiny hairs called setae and their hundreds of tips. Geckos use no glue, suction or foot glands."
+    }
   }
 ];
