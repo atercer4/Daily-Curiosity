@@ -10,7 +10,7 @@ This is the stable, public baseline that Phase 2 content work builds on. Authori
 - **Today's Curiosity:** a card chosen by date from a fixed permutation in `SRC/daily.js`, starting at the 2026-10-22 epoch. The same date always shows the same card.
 - **Explore More:** five native category buttons (four categories plus Surprise Me). Categories cycle their cards without an immediate repeat. Explore is independent of Today.
 - **Card interaction:** Hook → Core Insight → Deep Dive & Sources → optional recall, all native `details` disclosures that start closed.
-- **Library:** 39 cards: the original 20 (five per category) plus 19 Phase 2 cards (issues #17, #19, #86, #88, #97, #98, #107, #106, #96, #109, #105, #112, #111, #123, #102, #114 and #89), with 88 source links and six explanatory visuals (Venus bars, woodcut mirror, since issue #27 the GPS orbit plate with its numbers strip and cover drawing, since issue #79 the bicycle-gears chain-drive plate, since issue #83 the heat-pump refrigerant-loop plate, and since issue #84 the suspension-bridge load-path plate). Registers: [CONTENT.md](CONTENT.md) for content and sources, [RECALL.md](RECALL.md) for recall prompts and responses.
+- **Library:** 40 cards: the original 20 (five per category) plus 20 Phase 2 cards (issues #17, #19, #86, #88, #97, #98, #107, #106, #96, #109, #105, #112, #111, #123, #102, #114, #89 and #116), with 90 source links and six explanatory visuals (Venus bars, woodcut mirror, since issue #27 the GPS orbit plate with its numbers strip and cover drawing, since issue #79 the bicycle-gears chain-drive plate, since issue #83 the heat-pump refrigerant-loop plate, and since issue #84 the suspension-bridge load-path plate). Registers: [CONTENT.md](CONTENT.md) for content and sources, [RECALL.md](RECALL.md) for recall prompts and responses.
 - **Safeguards:** CI runs syntax checks, the regression suite and a secret guard on every pull request. `tests/baseline/` pins the original fields of all 20 cards and `SRC/daily.js`.
 
 ## Changes since the git import
@@ -67,13 +67,14 @@ The v7 baseline was imported from Dropbox on 10 November 2026, with the old `sna
 | (this PR) | #102 | Phase 2 card: `seurat-dots` (why Seurat painted in separate dots: color meant to mix in the eye, Divisionism and Pointillism, how La Grande Jatte was made, and the painters who took up the method), dual-approved register draft v2 (original wording under the 10-word verbatim cap), text only (visual deferred while cards come first), with its card page. Sources 81 → 83. |
 | (this PR) | #114 | Phase 2 card: `pressure-cooker` (why trapped steam lets water boil at about 121°C: pressure and boiling point, faster cooking, minimum water, altitude, pressure canning and modern safety mechanisms), dual-approved register draft v5 (original wording under the 10-word verbatim cap), text only (visual deferred while cards come first), with its card page. Sources 83 → 85. |
 | (this PR) | #89 | Phase 2 card: `gecko-feet` (how millions of setae and their spatula tips let a gecko stick by van der Waals forces, and let go), dual-approved register draft v5 (original wording under the 10-word verbatim cap), text only (visual deferred while cards come first), with its card page. Sources 85 → 88. |
+| (this PR) | #116 | Phase 2 card: `wet-sand-footprint` (why wet beach sand dries around a footstep: Reynolds’s dilatancy, densely packed grains that must spread apart to move, and his 1886 balloon of buckshot), dual-approved register draft v4 (original wording under the 10-word verbatim cap), text only (visual deferred while cards come first), with its card page. Sources 88 → 90. |
 
-Original card text has changed only through approved fixes: the recall wording fix in issue #5 and the 19 register-approved cards above.
+Original card text has changed only through approved fixes: the recall wording fix in issue #5 and the 20 register-approved cards above.
 
 ## Known limitations
 
 - The daily card follows the local date when the tab is shown again (issue #66), but not while the page stays on screen past midnight; timezone or system-clock changes can repeat or skip a card.
-- The library repeats every 39 days. This length grows as Phase 2 adds cards: since issue #13 the rotation length equals the library size, and new cards are appended after the original 20.
+- The library repeats every 40 days. This length grows as Phase 2 adds cards: since issue #13 the rotation length equals the library size, and new cards are appended after the original 20.
 - Recall is ephemeral and unevaluated by design; nothing is recorded.
 - Source links are external and can break; existing link issues are noted in CONTENT.md.
 

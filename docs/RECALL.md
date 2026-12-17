@@ -236,3 +236,9 @@ Exactly one optional prompt and response per card. Responses synthesize the exis
 - ID: `gecko-feet`
 - Prompt: What holds a gecko’s foot to a surface?
 - Response: Van der Waals forces, weak molecular attractions, acting through millions of tiny hairs called setae and their hundreds of tips. Geckos use no glue, suction or foot glands.
+
+## Why wet sand dries under your foot
+
+- ID: `wet-sand-footprint`
+- Prompt: Why does wet sand around your foot dry out when you step on it?
+- Response: The pressure of your foot makes the sand expand, which lets the water drain away. A densely packed material has to spread for its grains to move.

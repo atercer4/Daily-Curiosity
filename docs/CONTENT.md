@@ -101,6 +101,7 @@ A visual must explain something the prose cannot do as well (rule 1). Reuse a pl
 | 37 | Arts & Culture | Colors meant to mix in the eye | Painting / color theory | Figures that dissolve into dots up close, then why: separate touches meant to mix in the eye; Divisionism and Pointillism, the 1886 exhibition, how La Grande Jatte was made, Signac, the Fauves, Mondrian and Kandinsky |
 | 38 | Engineering & Technology | Cooking hotter than boiling water | Cooking / pressure and boiling point | The boiling-point limit of an open pot, then the way around it: trapped steam, higher pressure, water at 121°C; moisture and minimum water, altitude, pressure canning, modern safety mechanisms |
 | 39 | Science & Nature | Feet that stick without glue | Biology / adhesion physics | No glue, no suction: then the hairs and their tips; van der Waals forces, letting go, geometry over chemistry |
+| 40 | Science & Nature | Why wet sand dries under your foot | Granular physics / dilatancy | A footstep on the beach, then why the sand dries: packed grains must spread, so the sand expands and the water drains away; Reynolds, the ether and his balloon of buckshot |
 
 ## Source register and per-card visual decisions
 
@@ -520,9 +521,22 @@ Topic from the Gemini research inbox (Topic Candidates 2026-11-25, candidate 1);
 - [UC Berkeley EECS — History of Synthetic Gecko Adhesive Research](https://people.eecs.berkeley.edu/~ronf/Gecko/gecko-history.html): weak molecular attractions; a seta is non-adhesive unless first dragged parallel to the surface, and detaches at angles greater than 30 degrees.
 - Register-approved v5 (Draft Hash `362f05498ea033b1ffb43c89d2b0e26e6360da7bc41fb29b01c85e54eb3f2574`; Claude PASS 16 December and ChatGPT PASS 17 December 2026), coded in issue #89. It replaces the v4 text removed from PR #108 after a Codex content finding: the 40-micronewton figure is gone.
 
+### Phase 2 additions (issue #116, December 2026)
+
+Topic from the Gemini research inbox (Topic Candidates 2026-12-11, candidate 1); drafted by the build agent (Claude) and approved by both reviewers in the Editorial Review Register before coding. The ID is added to `DAILY_CARD_IDS` between `seurat-dots` and `pressure-cooker` (Arts → Science → Engineering) rather than at the end, because the list wraps to `venus-clocks` (Science); no two consecutive cards share a category. Category counts are now 10 Arts & Culture, 10 Engineering & Technology, 11 Science & Nature and 9 History & Society.
+
+### 40. Why wet sand dries under your foot
+
+- ID: `wet-sand-footprint`; category: Science & Nature.
+- Subject: Granular physics. Foot pressure deforms wet beach sand; its densely packed grains have to spread apart to move, so the sand expands and the water drains away (dilatancy, first described by Osborne Reynolds in 1885). Deep Dive: Reynolds’s ether research, his February 1886 demonstration with a water-filled balloon of buckshot, and the modified test in which the balloon turned rigid as pore water pressure dropped.
+- Visual: Deferred (cards first, owner decision 25 November 2026): a two-panel close-up of packed grains before and after a footstep (not to scale) may be added later as its own register-approved draft version.
+- [H. M. Jaeger and Sidney R. Nagel — Physics of the Granular State (Science, 1992)](https://pdodds.w3.uvm.edu/teaching/courses/2009-08UVM-300/docs/others/1992/jaeger1992a.pdf): dilatancy seen when walking on a beach; Reynolds in 1885; densely packed material spreading to make room for passing grains; the minimum packing density. Both reviewers used the owner’s saved copy in Drive `04_Fact_Check_Sources`.
+- [ASCE Geo-Institute — An ethereal discovery: the connection between soil mechanics and the dawn of relativity in physics](https://www.geoinstitute.org/news/ethereal-discovery-connection-between-soil-mechanics-and-dawn-relativity-physics): Reynolds’s ether research and rigid granules; the February 1886 Royal Society demonstration; both balloon tests; pore water pressure; beach sand under visitors’ heels.
+- Register-approved v4 (Draft Hash `acfa8c539881b43fba1a77c1a18c37de976f03d1bcd1295b03bb41d8cadee9a6`; Claude PASS 16 December and ChatGPT PASS 17 December 2026), coded in issue #116.
+
 ## Visual scope
 
-Two retained local HTML/CSS explanatory visuals, both inside the optional Deep Dive: Venus duration bars (117, 225, 243 Earth days on one zero-based scale) and woodcut reversal (reversed block R, normal paper R). Both retain relationship-based text alternatives and captions. Since issue #27, `gps-relativity` adds a third: a register-approved orbit plate in The idea, with a numbers strip and a cover drawing. Since issue #79, `bicycle-gears` adds a fourth: a register-approved chain-drive plate in Look closer. Since issue #83, `heat-pump` adds a fifth: a register-approved refrigerant-loop plate in Look closer (not to scale). Since issue #84, `suspension-bridge` adds a sixth: a register-approved load-path plate in Look closer (not to scale). No new visual assets, stock images, AI images, decorative diagrams, or external image requests. The other 33 cards intentionally omit visuals for the reasons above.
+Two retained local HTML/CSS explanatory visuals, both inside the optional Deep Dive: Venus duration bars (117, 225, 243 Earth days on one zero-based scale) and woodcut reversal (reversed block R, normal paper R). Both retain relationship-based text alternatives and captions. Since issue #27, `gps-relativity` adds a third: a register-approved orbit plate in The idea, with a numbers strip and a cover drawing. Since issue #79, `bicycle-gears` adds a fourth: a register-approved chain-drive plate in Look closer. Since issue #83, `heat-pump` adds a fifth: a register-approved refrigerant-loop plate in Look closer (not to scale). Since issue #84, `suspension-bridge` adds a sixth: a register-approved load-path plate in Look closer (not to scale). No new visual assets, stock images, AI images, decorative diagrams, or external image requests. The other 34 cards intentionally omit visuals for the reasons above.
 
 ## Source-read limitations and independent checks
 

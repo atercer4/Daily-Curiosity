@@ -2011,5 +2011,36 @@ const DAILY_CURIOSITIES = [
       "prompt": "What holds a gecko’s foot to a surface?",
       "reveal": "Van der Waals forces, weak molecular attractions, acting through millions of tiny hairs called setae and their hundreds of tips. Geckos use no glue, suction or foot glands."
     }
+  },
+  {
+    "id": "wet-sand-footprint",
+    "category": "Science & Nature",
+    "title": "Why wet sand dries under your foot",
+    "question": "Why does wet beach sand {turn dry when you step on it?}",
+    "tease": "Wet sand around your foot dries out as you put weight on it. The pressure makes the sand expand and lets the water drain away.",
+    "hook": "You can observe a strange property of sand when walking on a beach. The wet sand around your foot dries out as you put your weight on it.",
+    "core": [
+      "The effect is called dilatancy, and it happens in granular materials such as sand. Osborne Reynolds first described it in 1885: densely packed grains have to spread apart before they can flow or change shape. The grains need that extra room to move past one another. There is a minimum packing density at which this spreading becomes necessary.",
+      "On the beach, the pressure of your foot deforms the sand, and that makes the sand expand. That allows the water to drain away, so the sand around your foot looks dry."
+    ],
+    "deep": [
+      "Reynolds, an engineer, came to dilatancy through research on the luminiferous ether, which he pictured as a mass of rigid grains touching one another.",
+      "In February 1886 he demonstrated the effect before the Royal Society of Great Britain. He filled a rubber balloon with buckshot, filled the voids with water, and connected the balloon to a water-filled glass tube. When he squeezed the balloon, the buckshot shifted into a looser arrangement, so the empty spaces between the pellets grew. That drew water into the balloon and lowered the water level in the tube.",
+      "In a modified test, the balloon could neither take in nor expel water. When Reynolds attempted to squeeze it, the balloon quickly became so rigid that he could squeeze it no further. In modern geotechnical terms, dilatancy in the dense buckshot made the pore water pressure drop. Wet beach sand under a visitor's heel behaves the same way."
+    ],
+    "sources": [
+      {
+        "label": "H. M. Jaeger and Sidney R. Nagel — Physics of the Granular State (Science, 1992)",
+        "url": "https://pdodds.w3.uvm.edu/teaching/courses/2009-08UVM-300/docs/others/1992/jaeger1992a.pdf"
+      },
+      {
+        "label": "ASCE Geo-Institute — An ethereal discovery: the connection between soil mechanics and the dawn of relativity in physics",
+        "url": "https://www.geoinstitute.org/news/ethereal-discovery-connection-between-soil-mechanics-and-dawn-relativity-physics"
+      }
+    ],
+    "recall": {
+      "prompt": "Why does wet sand around your foot dry out when you step on it?",
+      "reveal": "The pressure of your foot makes the sand expand, which lets the water drain away. A densely packed material has to spread for its grains to move."
+    }
   }
 ];
