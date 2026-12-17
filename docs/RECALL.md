@@ -242,3 +242,9 @@ Exactly one optional prompt and response per card. Responses synthesize the exis
 - ID: `wet-sand-footprint`
 - Prompt: Why does wet sand around your foot dry out when you step on it?
 - Response: The pressure of your foot makes the sand expand, which lets the water drain away. A densely packed material has to spread for its grains to move.
+
+## The color missing from marble statues
+
+- ID: `painted-statues`
+- Prompt: Why do ancient marble statues look white today?
+- Response: Most of their color is gone. Burial, aging, restoration and cleaning wore away the paint and gilding, though many works still keep traces.

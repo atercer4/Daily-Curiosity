@@ -102,6 +102,7 @@ A visual must explain something the prose cannot do as well (rule 1). Reuse a pl
 | 38 | Engineering & Technology | Cooking hotter than boiling water | Cooking / pressure and boiling point | The boiling-point limit of an open pot, then the way around it: trapped steam, higher pressure, water at 121°C; moisture and minimum water, altitude, pressure canning, modern safety mechanisms |
 | 39 | Science & Nature | Feet that stick without glue | Biology / adhesion physics | No glue, no suction: then the hairs and their tips; van der Waals forces, letting go, geometry over chemistry |
 | 40 | Science & Nature | Why wet sand dries under your foot | Granular physics / dilatancy | A footstep on the beach, then why the sand dries: packed grains must spread, so the sand expands and the water drains away; Reynolds, the ether and his balloon of buckshot |
+| 41 | Arts & Culture | The color missing from marble statues | Ancient sculpture / polychromy | White marble, then its lost paint, gilding and inlay; how the color went and how traces are found; wall paintings and texts, a terracotta head with Egyptian blue, Roman taste for white and colored marble |
 
 ## Source register and per-card visual decisions
 
@@ -534,9 +535,22 @@ Topic from the Gemini research inbox (Topic Candidates 2026-12-11, candidate 1);
 - [ASCE Geo-Institute — An ethereal discovery: the connection between soil mechanics and the dawn of relativity in physics](https://www.geoinstitute.org/news/ethereal-discovery-connection-between-soil-mechanics-and-dawn-relativity-physics): Reynolds’s ether research and rigid granules; the February 1886 Royal Society demonstration; both balloon tests; pore water pressure; beach sand under visitors’ heels.
 - Register-approved v4 (Draft Hash `acfa8c539881b43fba1a77c1a18c37de976f03d1bcd1295b03bb41d8cadee9a6`; Claude PASS 16 December and ChatGPT PASS 17 December 2026), coded in issue #116.
 
+### Phase 2 additions (issue #124, December 2026)
+
+Topic from the Gemini research inbox (Topic Candidates 2026-12-14, candidate 3); drafted by the build agent (Claude) and approved by both reviewers in the Editorial Review Register before coding. The ID is appended to `DAILY_CARD_IDS` after `pressure-cooker` (Engineering → Arts → wrap to `venus-clocks`, Science), so no two consecutive cards share a category. Category counts are now 11 Arts & Culture, 10 Engineering & Technology, 11 Science & Nature and 9 History & Society.
+
+### 41. The color missing from marble statues
+
+- ID: `painted-statues`; category: Arts & Culture.
+- Subject: Ancient sculpture and polychromy. Greek and Roman sculpture was painted, gilded, silvered and inlaid; burial, aging, early modern restoration and harsh cleaning removed most of the color, and researchers look for traces with microscopes, ultraviolet and infrared photography and materials analysis. Deep Dive: evidence from wall paintings, vessels and texts; a painted terracotta head shown at the Getty in 2008, with Egyptian blue on its beard; Roman taste for white marble and for colored marbles.
+- Visual: Deferred (cards first, owner decision 25 November 2026): one sculpted head shown bare and with its detected colors may be added later as its own register-approved draft version.
+- [The Metropolitan Museum of Art — Polychromy of Roman Marble Sculpture](https://www.metmuseum.org/essays/polychromy-of-roman-marble-sculpture): paint, gilding, silvering and inlay; the near absence of color at rediscovery in the Renaissance; complete and selective painting; causes of loss; methods of finding traces and their limits; white and colored marbles.
+- [J. Paul Getty Museum — The Color of Life (Getty Villa Exhibitions)](https://www.getty.edu/art/exhibitions/color_of_life/): statues typically painted in antiquity; fading through burial, aging and overzealous cleaning; wall paintings, vessels and texts; the terracotta head, its colors, Egyptian blue and the probable deity.
+- Register-approved v2 (Draft Hash `93ed30469535cdaa5149d98f4535085997d72c2b004b9e450e09e2127e6ddb38`; Claude PASS 16 December and ChatGPT PASS 17 December 2026), coded in issue #124.
+
 ## Visual scope
 
-Two retained local HTML/CSS explanatory visuals, both inside the optional Deep Dive: Venus duration bars (117, 225, 243 Earth days on one zero-based scale) and woodcut reversal (reversed block R, normal paper R). Both retain relationship-based text alternatives and captions. Since issue #27, `gps-relativity` adds a third: a register-approved orbit plate in The idea, with a numbers strip and a cover drawing. Since issue #79, `bicycle-gears` adds a fourth: a register-approved chain-drive plate in Look closer. Since issue #83, `heat-pump` adds a fifth: a register-approved refrigerant-loop plate in Look closer (not to scale). Since issue #84, `suspension-bridge` adds a sixth: a register-approved load-path plate in Look closer (not to scale). No new visual assets, stock images, AI images, decorative diagrams, or external image requests. The other 34 cards intentionally omit visuals for the reasons above.
+Two retained local HTML/CSS explanatory visuals, both inside the optional Deep Dive: Venus duration bars (117, 225, 243 Earth days on one zero-based scale) and woodcut reversal (reversed block R, normal paper R). Both retain relationship-based text alternatives and captions. Since issue #27, `gps-relativity` adds a third: a register-approved orbit plate in The idea, with a numbers strip and a cover drawing. Since issue #79, `bicycle-gears` adds a fourth: a register-approved chain-drive plate in Look closer. Since issue #83, `heat-pump` adds a fifth: a register-approved refrigerant-loop plate in Look closer (not to scale). Since issue #84, `suspension-bridge` adds a sixth: a register-approved load-path plate in Look closer (not to scale). No new visual assets, stock images, AI images, decorative diagrams, or external image requests. The other 35 cards intentionally omit visuals for the reasons above.
 
 ## Source-read limitations and independent checks
 

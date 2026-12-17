@@ -2042,5 +2042,36 @@ const DAILY_CURIOSITIES = [
       "prompt": "Why does wet sand around your foot dry out when you step on it?",
       "reveal": "The pressure of your foot makes the sand expand, which lets the water drain away. A densely packed material has to spread for its grains to move."
     }
+  },
+  {
+    "id": "painted-statues",
+    "category": "Arts & Culture",
+    "title": "The color missing from marble statues",
+    "question": "Were ancient marble statues {meant to look white?}",
+    "tease": "Greek and Roman sculpture was once bright with paint, gold and silver. Time and cleaning took most of it, but traces can still be found.",
+    "hook": "Greek and Roman sculpture was once rich with paint, gilding, silvering and inlay. By the time Roman marbles were rediscovered in the Renaissance, long burial had left them almost bare of color.",
+    "core": [
+      "Getty says ancient statues were typically painted. On some marbles, paint and gilding covered the whole figure and hid the stone. On others, color was used sparingly, to pick out details such as hair, eyes and lips.",
+      "Why does so little survive? Burial, aging and harsh cleaning all wore the color away, and so did early modern restoration. Yet many works still hold evidence of it. Researchers look with microscopes, take ultraviolet and infrared photographs, and analyze the materials. What they find is fragmentary and has changed over time, so nobody can be certain exactly how a statue looked."
+    ],
+    "deep": [
+      "Other clues come from outside the statues. Ancient wall paintings and vessels show sculptures in vivid color, and Greek and Latin texts mention the art of painting figures. Paint was not the only decoration, either: Greek and Roman sculpture was also gilded, silvered and inlaid.",
+      "One painted head shown in a 2008 Getty exhibition is terracotta, not marble. It keeps traces of bright blue on its beard, reddish brown on its hair, and pink on its lips and face. Getty experts identified the blue as Egyptian blue, one of the earliest pigments made by people. The unusual coloring suggests a supernatural figure, probably a god.",
+      "White stone had admirers too. Romans prized white marble for its translucency, its uniformity and the fine detail it could take. They also quarried colored marbles from across the Roman world."
+    ],
+    "sources": [
+      {
+        "label": "The Metropolitan Museum of Art — Polychromy of Roman Marble Sculpture",
+        "url": "https://www.metmuseum.org/essays/polychromy-of-roman-marble-sculpture"
+      },
+      {
+        "label": "J. Paul Getty Museum — The Color of Life (Getty Villa Exhibitions)",
+        "url": "https://www.getty.edu/art/exhibitions/color_of_life/"
+      }
+    ],
+    "recall": {
+      "prompt": "Why do ancient marble statues look white today?",
+      "reveal": "Most of their color is gone. Burial, aging, restoration and cleaning wore away the paint and gilding, though many works still keep traces."
+    }
   }
 ];
