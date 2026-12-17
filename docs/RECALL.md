@@ -224,3 +224,9 @@ Exactly one optional prompt and response per card. Responses synthesize the exis
 - ID: `seurat-dots`
 - Prompt: What did Seurat and the Neo-Impressionists expect separate touches of color to do?
 - Response: Mix in the observer's eye (mélange optique, or optical mixture), giving a greater vibrancy of color than mixing pigments on the palette.
+
+## Cooking hotter than boiling water
+
+- ID: `pressure-cooker`
+- Prompt: Why can water in a pressure cooker get hotter than 100°C?
+- Response: Steam trapped in the sealed cooker can push the pressure up to almost 30 psi, and at that pressure water boils at 121°C (250°F).
