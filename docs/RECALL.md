@@ -254,3 +254,9 @@ Exactly one optional prompt and response per card. Responses synthesize the exis
 - ID: `meter-survey`
 - Prompt: Why was the platinum bar that set the meter too short?
 - Response: Scientists had miscalculated the curvature of the Earth. The bar was 0.2 millimeters short, but its length was kept as the meter.
+
+## The flat floor under a puffy cloud
+
+- ID: `flat-clouds`
+- Prompt: Why do many cumulus clouds have flat bases?
+- Response: Rising air expands and cools. Where it reaches its dew point, water vapor condenses into cloud. That height varies little nearby, so the bases look level.

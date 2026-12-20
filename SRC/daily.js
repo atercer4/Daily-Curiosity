@@ -43,6 +43,7 @@ const DAILY_CARD_IDS = Object.freeze([
   "seurat-dots",
   "wet-sand-footprint",
   "pressure-cooker",
+  "flat-clouds",
   "painted-statues",
   "meter-survey"
 ]);

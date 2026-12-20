@@ -2104,5 +2104,37 @@ const DAILY_CURIOSITIES = [
       "prompt": "Why was the platinum bar that set the meter too short?",
       "reveal": "Scientists had miscalculated the curvature of the Earth. The bar was 0.2 millimeters short, but its length was kept as the meter."
     }
+  },
+  {
+    "id": "flat-clouds",
+    "category": "Science & Nature",
+    "title": "The flat floor under a puffy cloud",
+    "question": "Why do so many puffy clouds {have flat bottoms?}",
+    "tease": "The top of a cumulus cloud billows. Its base often looks level, because rising air starts to condense at nearly the same height.",
+    "hook": "Large cumulus clouds can look like cauliflowers: lumpy on top, yet flat underneath. Nothing solid is holding up that level base. So what draws the line?",
+    "core": [
+      "These clouds form when air near the ground rises. Pressure drops with height, so the climbing air expands, and expanding cools it. As it cools, its relative humidity goes up.",
+      "At a certain height, the air has cooled to its dew point. Its relative humidity is now 100 percent, and invisible water vapor begins to condense into tiny droplets. Meteorologists call that height the lifting condensation level. Temperature and dew point near the ground tend to be fairly even. So the rising air reaches this level at much the same height, and the cloud bases look level."
+    ],
+    "deep": [
+      "Air can start rising for several reasons. Sunlight warms the ground, which warms the air touching it. Air can also be pushed up over hills, or lifted when a cold air mass wedges beneath a warmer one.",
+      "Water vapor also needs something to condense on. Tiny particles of salt, dust and smoke, called condensation nuclei, do that job. The droplets are so small that they fall very slowly. In still air, an average droplet from a cloud base at 1,650 feet (500 meters) would need more than 10 hours to reach the ground.",
+      "Above the base, condensation gives off heat. That warms the rising air and makes it more buoyant than its surroundings, so it keeps climbing. More vapor condenses on the way up, building the billowing top.",
+      "The flat base isn’t a hard edge, though. It looks very flat from the ground. Fly through it during takeoff or landing, and you can see that the boundary isn’t sharp."
+    ],
+    "sources": [
+      {
+        "label": "The Weather Guys, University of Wisconsin–Madison — Why are clouds relatively flat on the bottom?",
+        "url": "https://wxguys.ssec.wisc.edu/2025/01/07/flat-bottom-clouds"
+      },
+      {
+        "label": "National Weather Service training page — Cloud Development",
+        "url": "https://www.weather.gov/source/zhu/ZHU_Training_Page/clouds/cloud_development/clouds.htm"
+      }
+    ],
+    "recall": {
+      "prompt": "Why do many cumulus clouds have flat bases?",
+      "reveal": "Rising air expands and cools. Where it reaches its dew point, water vapor condenses into cloud. That height varies little nearby, so the bases look level."
+    }
   }
 ];
