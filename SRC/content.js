@@ -2073,5 +2073,68 @@ const DAILY_CURIOSITIES = [
       "prompt": "Why do ancient marble statues look white today?",
       "reveal": "Most of their color is gone. Burial, aging, restoration and cleaning wore away the paint and gilding, though many works still keep traces."
     }
+  },
+  {
+    "id": "meter-survey",
+    "category": "History & Society",
+    "title": "The first meter came up short",
+    "question": "What if the first meter {missed its own target?}",
+    "tease": "To create a new unit of length, France set out to measure the Earth. The bar that fixed the meter missed its mark, and was kept anyway.",
+    "hook": "In 1792, two astronomers set out to survey the distance from Dunkirk to Barcelona. Their work led to the meter, and to a platinum bar that was 0.2 millimeters too short.",
+    "core": [
+      "France wanted measures that would last for all times and all peoples, so the meter was taken from the Earth itself. It was to be one ten-millionth of the distance from the North Pole to the equator, on a line through Paris. Pierre Méchain and Jean-Baptiste Delambre were sent to survey between Dunkirk and Barcelona.",
+      "About seven years later, the result became a bar of platinum. Only afterward did it emerge that scientists had miscalculated the curvature of the Earth, leaving the bar slightly short. Its length was kept as the meter anyway, and later definitions were chosen to stay close to it."
+    ],
+    "deep": [
+      "The route was split into two unequal parts. Delambre took the longer northern one, from Dunkirk to Rodez, and Méchain went from Rodez to Barcelona. They worked by triangulation, taking sightings with a very accurate new instrument, the Borda repeating circle.",
+      "Revolution and war made the task harder than expected. Delambre was arrested in September 1792, because his authorization came from a king who had himself been arrested. Soon he was arrested again, when his instruments made him look like a spy. In December 1793 the Committee of Public Safety removed him from the project, and he was not reinstated until May 1795. By June 1799, both men had reported and the platinum bar was made.",
+      "The meter no longer depends on a metal bar. In 1960 it was redefined by counting wavelengths of radiation. Since 1983 it has been the distance light travels in a vacuum in 1/299,792,458 of a second."
+    ],
+    "sources": [
+      {
+        "label": "National Institute of Standards and Technology — Meter (SI Redefinition)",
+        "url": "https://www.nist.gov/si-redefinition/meter"
+      },
+      {
+        "label": "MacTutor History of Mathematics, University of St Andrews — Jean Baptiste Joseph Delambre",
+        "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Delambre/"
+      }
+    ],
+    "recall": {
+      "prompt": "Why was the platinum bar that set the meter too short?",
+      "reveal": "Scientists had miscalculated the curvature of the Earth. The bar was 0.2 millimeters short, but its length was kept as the meter."
+    }
+  },
+  {
+    "id": "flat-clouds",
+    "category": "Science & Nature",
+    "title": "The flat floor under a puffy cloud",
+    "question": "Why do so many puffy clouds {have flat bottoms?}",
+    "tease": "The top of a cumulus cloud billows. Its base often looks level, because rising air starts to condense at nearly the same height.",
+    "hook": "Large cumulus clouds can look like cauliflowers: lumpy on top, yet flat underneath. Nothing solid is holding up that level base. So what draws the line?",
+    "core": [
+      "These clouds form when air near the ground rises. Pressure drops with height, so the climbing air expands, and expanding cools it. As it cools, its relative humidity goes up.",
+      "At a certain height, the air has cooled to its dew point. Its relative humidity is now 100 percent, and invisible water vapor begins to condense into tiny droplets. Meteorologists call that height the lifting condensation level. Temperature and dew point near the ground tend to be fairly even. So the rising air reaches this level at much the same height, and the cloud bases look level."
+    ],
+    "deep": [
+      "Air can start rising for several reasons. Sunlight warms the ground, which warms the air touching it. Air can also be pushed up over hills, or lifted when a cold air mass wedges beneath a warmer one.",
+      "Water vapor also needs something to condense on. Tiny particles of salt, dust and smoke, called condensation nuclei, do that job. The droplets are so small that they fall very slowly. In still air, an average droplet from a cloud base at 1,650 feet (500 meters) would need more than 10 hours to reach the ground.",
+      "Above the base, condensation gives off heat. That warms the rising air and makes it more buoyant than its surroundings, so it keeps climbing. More vapor condenses on the way up, building the billowing top.",
+      "The flat base isn’t a hard edge, though. It looks very flat from the ground. Fly through it during takeoff or landing, and you can see that the boundary isn’t sharp."
+    ],
+    "sources": [
+      {
+        "label": "The Weather Guys, University of Wisconsin–Madison — Why are clouds relatively flat on the bottom?",
+        "url": "https://wxguys.ssec.wisc.edu/2025/01/07/flat-bottom-clouds"
+      },
+      {
+        "label": "National Weather Service training page — Cloud Development",
+        "url": "https://www.weather.gov/source/zhu/ZHU_Training_Page/clouds/cloud_development/clouds.htm"
+      }
+    ],
+    "recall": {
+      "prompt": "Why do many cumulus clouds have flat bases?",
+      "reveal": "Rising air expands and cools. Where it reaches its dew point, water vapor condenses into cloud. That height varies little nearby, so the bases look level."
+    }
   }
 ];
