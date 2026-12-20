@@ -51,6 +51,8 @@ The older in-PR `## Fact-check: PASS — <sha>` comment is retired; the register
 
 A report that lacks either table below is **non-conforming**: it does not count as a PASS, even if the Review Log row says PASS.
 
+Both tables may be written as plain text, one row per line, with columns separated by `|` and the header row first (owner decision, 20 December 2026). A plain-text table must have the same columns and rows as a formatted one. A blank or partly filled table, in either format, is still non-conforming.
+
 **1. Source-access table.** One row per cited source URL, plus any owner-supplied copy used:
 
 | Source URL | Access status | What was read |
