@@ -2073,5 +2073,36 @@ const DAILY_CURIOSITIES = [
       "prompt": "Why do ancient marble statues look white today?",
       "reveal": "Most of their color is gone. Burial, aging, restoration and cleaning wore away the paint and gilding, though many works still keep traces."
     }
+  },
+  {
+    "id": "meter-survey",
+    "category": "History & Society",
+    "title": "The first meter came up short",
+    "question": "What if the first meter {missed its own target?}",
+    "tease": "To create a new unit of length, France set out to measure the Earth. The bar that fixed the meter missed its mark, and was kept anyway.",
+    "hook": "In 1792, two astronomers set out to survey the distance from Dunkirk to Barcelona. Their work led to the meter, and to a platinum bar that was 0.2 millimeters too short.",
+    "core": [
+      "France wanted measures that would last for all times and all peoples, so the meter was taken from the Earth itself. It was to be one ten-millionth of the distance from the North Pole to the equator, on a line through Paris. Pierre Méchain and Jean-Baptiste Delambre were sent to survey between Dunkirk and Barcelona.",
+      "About seven years later, the result became a bar of platinum. Only afterward did it emerge that scientists had miscalculated the curvature of the Earth, leaving the bar slightly short. Its length was kept as the meter anyway, and later definitions were chosen to stay close to it."
+    ],
+    "deep": [
+      "The route was split into two unequal parts. Delambre took the longer northern one, from Dunkirk to Rodez, and Méchain went from Rodez to Barcelona. They worked by triangulation, taking sightings with a very accurate new instrument, the Borda repeating circle.",
+      "Revolution and war made the task harder than expected. Delambre was arrested in September 1792, because his authorization came from a king who had himself been arrested. Soon he was arrested again, when his instruments made him look like a spy. In December 1793 the Committee of Public Safety removed him from the project, and he was not reinstated until May 1795. By June 1799, both men had reported and the platinum bar was made.",
+      "The meter no longer depends on a metal bar. In 1960 it was redefined by counting wavelengths of radiation. Since 1983 it has been the distance light travels in a vacuum in 1/299,792,458 of a second."
+    ],
+    "sources": [
+      {
+        "label": "National Institute of Standards and Technology — Meter (SI Redefinition)",
+        "url": "https://www.nist.gov/si-redefinition/meter"
+      },
+      {
+        "label": "MacTutor History of Mathematics, University of St Andrews — Jean Baptiste Joseph Delambre",
+        "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Delambre/"
+      }
+    ],
+    "recall": {
+      "prompt": "Why was the platinum bar that set the meter too short?",
+      "reveal": "Scientists had miscalculated the curvature of the Earth. The bar was 0.2 millimeters short, but its length was kept as the meter."
+    }
   }
 ];

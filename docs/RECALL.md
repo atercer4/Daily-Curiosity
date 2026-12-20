@@ -248,3 +248,9 @@ Exactly one optional prompt and response per card. Responses synthesize the exis
 - ID: `painted-statues`
 - Prompt: Why do ancient marble statues look white today?
 - Response: Most of their color is gone. Burial, aging, restoration and cleaning wore away the paint and gilding, though many works still keep traces.
+
+## The first meter came up short
+
+- ID: `meter-survey`
+- Prompt: Why was the platinum bar that set the meter too short?
+- Response: Scientists had miscalculated the curvature of the Earth. The bar was 0.2 millimeters short, but its length was kept as the meter.

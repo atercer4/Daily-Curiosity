@@ -103,6 +103,7 @@ A visual must explain something the prose cannot do as well (rule 1). Reuse a pl
 | 39 | Science & Nature | Feet that stick without glue | Biology / adhesion physics | No glue, no suction: then the hairs and their tips; van der Waals forces, letting go, geometry over chemistry |
 | 40 | Science & Nature | Why wet sand dries under your foot | Granular physics / dilatancy | A footstep on the beach, then why the sand dries: packed grains must spread, so the sand expands and the water drains away; Reynolds, the ether and his balloon of buckshot |
 | 41 | Arts & Culture | The color missing from marble statues | Ancient sculpture / polychromy | White marble, then its lost paint, gilding and inlay; how the color went and how traces are found; wall paintings and texts, a terracotta head with Egyptian blue, Roman taste for white and colored marble |
+| 42 | History & Society | The first meter came up short | Measurement history / geodesy | A platinum bar that missed its target, then where the target came from: a ten-millionth of the pole-to-equator distance, surveyed from Dunkirk to Barcelona; the two sectors, arrests and dismissal, the 1960 and 1983 definitions |
 
 ## Source register and per-card visual decisions
 
@@ -548,9 +549,22 @@ Topic from the Gemini research inbox (Topic Candidates 2026-12-14, candidate 3);
 - [J. Paul Getty Museum — The Color of Life (Getty Villa Exhibitions)](https://www.getty.edu/art/exhibitions/color_of_life/): statues typically painted in antiquity; fading through burial, aging and overzealous cleaning; wall paintings, vessels and texts; the terracotta head, its colors, Egyptian blue and the probable deity.
 - Register-approved v2 (Draft Hash `93ed30469535cdaa5149d98f4535085997d72c2b004b9e450e09e2127e6ddb38`; Claude PASS 16 December and ChatGPT PASS 17 December 2026), coded in issue #124.
 
+### Phase 2 additions (issue #129, December 2026)
+
+Topic from the Gemini research inbox (Topic Candidates 2026-12-16, candidate 4); drafted by the build agent (Claude) and approved by both reviewers in the Editorial Review Register before coding. The ID is appended to `DAILY_CARD_IDS` after `painted-statues` (Arts → History → wrap to `venus-clocks`, Science), so no two consecutive cards share a category. Category counts are now 11 Arts & Culture, 10 Engineering & Technology, 11 Science & Nature and 10 History & Society.
+
+### 42. The first meter came up short
+
+- ID: `meter-survey`; category: History & Society.
+- Subject: Measurement history and geodesy. The meter was meant to be one ten-millionth of the distance from the North Pole to the equator; Méchain and Delambre surveyed the line from Dunkirk to Barcelona from 1792, and the platinum bar that resulted was 0.2 millimeters short because the curvature of the Earth had been miscalculated. Deep Dive: the two sectors, triangulation and the Borda repeating circle; Delambre’s arrests, removal and reinstatement; the 1960 and 1983 redefinitions.
+- Visual: Deferred (cards first, owner decision 25 November 2026): one map of the surveyed line, with its two sectors, may be added later as its own register-approved draft version.
+- [National Institute of Standards and Technology — Meter (SI Redefinition)](https://www.nist.gov/si-redefinition/meter): the 1792 survey; the ten-millionth definition and the line through Paris; seven or so years of work; the platinum bar, its 0.2-millimeter shortfall and why its length was kept; the 1960 and 1983 definitions.
+- [MacTutor History of Mathematics, University of St Andrews — Jean Baptiste Joseph Delambre](https://mathshistory.st-andrews.ac.uk/Biographies/Delambre/): the two unequal sectors; triangulation with the Borda repeating circle; the arrests of 1792; the December 1793 removal and May 1795 reinstatement; the reports and the platinum bar of 1799.
+- Register-approved v1 (Draft Hash `81d7e120f5725ce78c447b1b3132a1a4073109baba7247dc59081f3af09d0a72`; Claude PASS 17 December and ChatGPT PASS 20 December 2026), coded in issue #129.
+
 ## Visual scope
 
-Two retained local HTML/CSS explanatory visuals, both inside the optional Deep Dive: Venus duration bars (117, 225, 243 Earth days on one zero-based scale) and woodcut reversal (reversed block R, normal paper R). Both retain relationship-based text alternatives and captions. Since issue #27, `gps-relativity` adds a third: a register-approved orbit plate in The idea, with a numbers strip and a cover drawing. Since issue #79, `bicycle-gears` adds a fourth: a register-approved chain-drive plate in Look closer. Since issue #83, `heat-pump` adds a fifth: a register-approved refrigerant-loop plate in Look closer (not to scale). Since issue #84, `suspension-bridge` adds a sixth: a register-approved load-path plate in Look closer (not to scale). No new visual assets, stock images, AI images, decorative diagrams, or external image requests. The other 35 cards intentionally omit visuals for the reasons above.
+Two retained local HTML/CSS explanatory visuals, both inside the optional Deep Dive: Venus duration bars (117, 225, 243 Earth days on one zero-based scale) and woodcut reversal (reversed block R, normal paper R). Both retain relationship-based text alternatives and captions. Since issue #27, `gps-relativity` adds a third: a register-approved orbit plate in The idea, with a numbers strip and a cover drawing. Since issue #79, `bicycle-gears` adds a fourth: a register-approved chain-drive plate in Look closer. Since issue #83, `heat-pump` adds a fifth: a register-approved refrigerant-loop plate in Look closer (not to scale). Since issue #84, `suspension-bridge` adds a sixth: a register-approved load-path plate in Look closer (not to scale). No new visual assets, stock images, AI images, decorative diagrams, or external image requests. The other 36 cards intentionally omit visuals for the reasons above.
 
 ## Source-read limitations and independent checks
 
