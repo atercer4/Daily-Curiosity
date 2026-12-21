@@ -44,6 +44,7 @@ const DAILY_CARD_IDS = Object.freeze([
   "wet-sand-footprint",
   "pressure-cooker",
   "star-compass",
+  "roman-concrete",
   "flat-clouds",
   "painted-statues",
   "meter-survey",

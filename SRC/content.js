@@ -2198,5 +2198,36 @@ const DAILY_CURIOSITIES = [
       "prompt": "What did Harry Beck's Tube map show instead of real distances?",
       "reveal": "The order of stations, the direction of each line and where lines cross, drawn only with horizontal, vertical and 45-degree lines."
     }
+  },
+  {
+    "id": "roman-concrete",
+    "category": "Engineering & Technology",
+    "title": "The white specks in Roman concrete",
+    "question": "Could specks in Roman concrete {help explain why it lasts?}",
+    "tease": "Small white chunks in Roman concrete were once put down to sloppy mixing. Lab tests suggest that lumps like these can help cracks seal themselves.",
+    "hook": "Many modern concrete structures have crumbled within a few decades. Rome’s Pantheon, dedicated in 128 C.E., is still intact, and so is its unreinforced concrete dome.",
+    "core": [
+      "Roman concrete often contains bright white specks of lime, on the scale of millimeters. They are called lime clasts, and they used to be dismissed as signs of careless mixing or poor raw materials. In 2023, a team from MIT, Harvard and laboratories in Italy and Switzerland proposed that the specks helped the concrete heal itself.",
+      "When tiny cracks form, they can preferentially run through the lime clasts. Water that gets in can react with the lime to make a solution saturated with calcium. That solution can then recrystallize as calcium carbonate and fill the crack."
+    ],
+    "deep": [
+      "The way the concrete was mixed may be the key. It had been assumed that Roman builders first combined their lime with water, a step known as slaking. The study found evidence that they used quicklime, a more reactive form, either alongside slaked lime or in its place. The team calls this hot mixing: quicklime gives off heat as it reacts. That heat speeds up the chemistry, so the concrete takes less time to cure and set.",
+      "To test the idea, the team made new hot-mixed samples, cracked them on purpose and ran water through the gaps. The cracks healed and the water stopped flowing. In a matching piece made without quicklime, the water kept running.",
+      "Lime was not the only important ingredient. Builders also used volcanic ash from around Pozzuoli, on the Bay of Naples, which was shipped across the empire. As of January 2023, the team was working to bring a modified cement to market."
+    ],
+    "sources": [
+      {
+        "label": "MIT News — Riddle solved: Why was Roman concrete so durable?",
+        "url": "https://news.mit.edu/2023/roman-concrete-durability-lime-casts-0106"
+      },
+      {
+        "label": "Science Advances, via DSpace@MIT — Hot mixing: Mechanistic insights into the durability of ancient Roman concrete (abstract)",
+        "url": "https://dspace.mit.edu/handle/1721.1/147056"
+      }
+    ],
+    "recall": {
+      "prompt": "How might lime clasts help Roman concrete heal its cracks?",
+      "reveal": "Water in a crack reacts with the lime to make a calcium-rich solution. It can recrystallize as calcium carbonate and fill the gap."
+    }
   }
 ];

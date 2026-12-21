@@ -272,3 +272,9 @@ Exactly one optional prompt and response per card. Responses synthesize the exis
 - ID: `tube-map`
 - Prompt: What did Harry Beck's Tube map show instead of real distances?
 - Response: The order of stations, the direction of each line and where lines cross, drawn only with horizontal, vertical and 45-degree lines.
+
+## The white specks in Roman concrete
+
+- ID: `roman-concrete`
+- Prompt: How might lime clasts help Roman concrete heal its cracks?
+- Response: Water in a crack reacts with the lime to make a calcium-rich solution. It can recrystallize as calcium carbonate and fill the gap.
