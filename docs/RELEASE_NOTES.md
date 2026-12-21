@@ -10,7 +10,7 @@ This is the stable, public baseline that Phase 2 content work builds on. Authori
 - **Today's Curiosity:** a card chosen by date from a fixed permutation in `SRC/daily.js`, starting at the 2026-10-22 epoch. The same date always shows the same card.
 - **Explore More:** five native category buttons (four categories plus Surprise Me). Categories cycle their cards without an immediate repeat. Explore is independent of Today.
 - **Card interaction:** Hook → Core Insight → Deep Dive & Sources → optional recall, all native `details` disclosures that start closed.
-- **Library:** 43 cards: the original 20 (five per category) plus 23 Phase 2 cards (issues #17, #19, #86, #88, #97, #98, #107, #106, #96, #109, #105, #112, #111, #123, #102, #114, #89, #116, #124, #129 and #131), with 96 source links and six explanatory visuals (Venus bars, woodcut mirror, since issue #27 the GPS orbit plate with its numbers strip and cover drawing, since issue #79 the bicycle-gears chain-drive plate, since issue #83 the heat-pump refrigerant-loop plate, and since issue #84 the suspension-bridge load-path plate). Registers: [CONTENT.md](CONTENT.md) for content and sources, [RECALL.md](RECALL.md) for recall prompts and responses.
+- **Library:** 44 cards: the original 20 (five per category) plus 24 Phase 2 cards (issues #17, #19, #86, #88, #97, #98, #107, #106, #96, #109, #105, #112, #111, #123, #102, #114, #89, #116, #124, #129, #131 and #103), with 98 source links and six explanatory visuals (Venus bars, woodcut mirror, since issue #27 the GPS orbit plate with its numbers strip and cover drawing, since issue #79 the bicycle-gears chain-drive plate, since issue #83 the heat-pump refrigerant-loop plate, and since issue #84 the suspension-bridge load-path plate). Registers: [CONTENT.md](CONTENT.md) for content and sources, [RECALL.md](RECALL.md) for recall prompts and responses.
 - **Safeguards:** CI runs syntax checks, the regression suite and a secret guard on every pull request. `tests/baseline/` pins the original fields of all 20 cards and `SRC/daily.js`.
 
 ## Changes since the git import
@@ -71,13 +71,14 @@ The v7 baseline was imported from Dropbox on 10 November 2026, with the old `sna
 | (this PR) | #124 | Phase 2 card: `painted-statues` (why ancient marbles look white today: the paint, gilding, silvering and inlay they once had, how it was lost, and how traces are found), dual-approved register draft v2 (original wording under the 10-word verbatim cap), text only (visual deferred while cards come first), with its card page. Sources 90 → 92. |
 | (this PR) | #129 | Phase 2 card: `meter-survey` (why the first platinum meter bar came out 0.2 millimeters short: the pole-to-equator definition, the Dunkirk–Barcelona survey of Méchain and Delambre, and the 1960 and 1983 redefinitions), dual-approved register draft v1 (original wording under the 10-word verbatim cap), text only (visual deferred while cards come first), with its card page. Sources 92 → 94. |
 | (this PR) | #131 | Phase 2 card: `flat-clouds` (why cumulus clouds have level bases: rising air cools to its dew point at much the same height, the lifting condensation level, while condensation heat builds the billowing top), dual-approved register draft v1 (original wording under the 10-word verbatim cap), text only (visual deferred while cards come first), with its card page. Sources 94 → 96. |
+| (this PR) | #103 | Phase 2 card: `star-compass` (how a Polynesian wayfinder finds an island with no instruments: Nainoa Thompson’s 32-house star compass, the sun and waves, the 400-mile target box, and land-based terns that point home), dual-approved register draft v3 (original wording under the 10-word verbatim cap), text only (visual deferred), with its card page. Sources 96 → 98. |
 
-Original card text has changed only through approved fixes: the recall wording fix in issue #5 and the 23 register-approved cards above.
+Original card text has changed only through approved fixes: the recall wording fix in issue #5 and the 24 register-approved cards above.
 
 ## Known limitations
 
 - The daily card follows the local date when the tab is shown again (issue #66), but not while the page stays on screen past midnight; timezone or system-clock changes can repeat or skip a card.
-- The library repeats every 43 days. This length grows as Phase 2 adds cards: since issue #13 the rotation length equals the library size, and new cards are appended after the original 20.
+- The library repeats every 44 days. This length grows as Phase 2 adds cards: since issue #13 the rotation length equals the library size, and new cards are appended after the original 20.
 - Recall is ephemeral and unevaluated by design; nothing is recorded.
 - Source links are external and can break; existing link issues are noted in CONTENT.md.
 

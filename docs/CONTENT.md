@@ -105,6 +105,7 @@ A visual must explain something the prose cannot do as well (rule 1). Reuse a pl
 | 41 | Arts & Culture | The color missing from marble statues | Ancient sculpture / polychromy | White marble, then its lost paint, gilding and inlay; how the color went and how traces are found; wall paintings and texts, a terracotta head with Egyptian blue, Roman taste for white and colored marble |
 | 42 | History & Society | The first meter came up short | Measurement history / geodesy | A platinum bar that missed its target, then where the target came from: a ten-millionth of the pole-to-equator distance, surveyed from Dunkirk to Barcelona; the two sectors, arrests and dismissal, the 1960 and 1983 definitions |
 | 43 | Science & Nature | The flat floor under a puffy cloud | Weather / cloud formation | A lumpy cloud with a level base, then what draws the line: rising air cools to its dew point at much the same height; ways air is lifted, condensation nuclei and droplet fall, heat that builds the billowing top, the soft edge of the base |
+| 44 | History & Society | Steering by stars, waves and birds | Navigation / Polynesian wayfinding | Wayfinding with no instruments, then the star compass: 32 houses of 11.25 degrees and about 220 stars; the sun when low, the waves when it is high or cloudy; dead reckoning, the 400-mile target box, land-based terns and wave patterns near land, Mau Piailug |
 
 ## Source register and per-card visual decisions
 
@@ -576,9 +577,22 @@ Topic from the Gemini research inbox (Topic Candidates 2026-12-18, candidate 2);
 - [National Weather Service training page — Cloud Development](https://www.weather.gov/source/zhu/ZHU_Training_Page/clouds/cloud_development/clouds.htm): the cauliflower shape of large cumulus; ways air is lifted; condensation nuclei; droplet size and fall time; latent heat, buoyancy and the billowing columns.
 - Register-approved v1 (Draft Hash `62d26451ccf96f7602629fb010c3f5db34b917cb14df026fbb7fe9b2d565b609`; Claude PASS 18 December and ChatGPT PASS 20 December 2026), coded in issue #131.
 
+### Phase 2 additions (issue #103, December 2026)
+
+Topic from the Gemini research inbox (Topic Candidates 2026-12-04, candidate 4); drafted by the build agent (Claude) and approved by both reviewers in the Editorial Review Register before coding. The ID is placed in `DAILY_CARD_IDS` between `pressure-cooker` and `flat-clouds` (Engineering → History → Science) rather than at the end, because `meter-survey`, the last ID, is also History; no two consecutive cards share a category. Category counts are now 11 Arts & Culture, 10 Engineering & Technology, 12 Science & Nature and 11 History & Society.
+
+### 44. Steering by stars, waves and birds
+
+- ID: `star-compass`; category: History & Society.
+- Subject: Navigation and Polynesian wayfinding, as described by navigator Nainoa Thompson. The star compass is a mental construct dividing the horizon into 32 houses of 11.25 degrees; about 220 stars memorized by where they rise and set; the low sun, then the waves, when the sun is high or hidden. Deep Dive: the compass gives direction, not position, so speed, direction and time must be tracked; the 400-mile target box around Tahiti; the noio and manu o ku, land-based terns that sleep on islands at night; wave patterns near land; the star compass credited to Mau Piailug.
+- Visual: Deferred (drafted while cards came first): the 32-house star compass with a star rising and setting in matching houses, plus the 400-mile target box, may be added later as its own register-approved draft version.
+- [Polynesian Voyaging Society — The Star Compass, by Nainoa Thompson](https://worldwidevoyage.hokulea.com/education-at-sea/polynesian-navigation/the-star-compass/): the star compass as a mental construct; 32 houses and 11.25 degrees; about 220 stars; the sun when low, the waves; dead reckoning; the target box; the noio and manu o ku as land-based birds; Mau Piailug.
+- [PBS Wayfinders — Wayfinding, by Nainoa Thompson](https://www.pbs.org/wayfinders/wayfinding2.html): no speedometer, compass or watch; navigation done in the head; the manu o ku flying home at sunset; wave patterns near land. Reviewers used the owner’s saved copy in Drive `04_Fact_Check_Sources`.
+- Register-approved v3 (Draft Hash `e7acce0b23452459445d6e76461491017520b3731edd11dac9fee8a55ba596b8`; Claude PASS 17 December and ChatGPT PASS 20 December 2026), coded in issue #103.
+
 ## Visual scope
 
-Two retained local HTML/CSS explanatory visuals, both inside the optional Deep Dive: Venus duration bars (117, 225, 243 Earth days on one zero-based scale) and woodcut reversal (reversed block R, normal paper R). Both retain relationship-based text alternatives and captions. Since issue #27, `gps-relativity` adds a third: a register-approved orbit plate in The idea, with a numbers strip and a cover drawing. Since issue #79, `bicycle-gears` adds a fourth: a register-approved chain-drive plate in Look closer. Since issue #83, `heat-pump` adds a fifth: a register-approved refrigerant-loop plate in Look closer (not to scale). Since issue #84, `suspension-bridge` adds a sixth: a register-approved load-path plate in Look closer (not to scale). No new visual assets, stock images, AI images, decorative diagrams, or external image requests. The other 37 cards intentionally omit visuals for the reasons above.
+Two retained local HTML/CSS explanatory visuals, both inside the optional Deep Dive: Venus duration bars (117, 225, 243 Earth days on one zero-based scale) and woodcut reversal (reversed block R, normal paper R). Both retain relationship-based text alternatives and captions. Since issue #27, `gps-relativity` adds a third: a register-approved orbit plate in The idea, with a numbers strip and a cover drawing. Since issue #79, `bicycle-gears` adds a fourth: a register-approved chain-drive plate in Look closer. Since issue #83, `heat-pump` adds a fifth: a register-approved refrigerant-loop plate in Look closer (not to scale). Since issue #84, `suspension-bridge` adds a sixth: a register-approved load-path plate in Look closer (not to scale). No new visual assets, stock images, AI images, decorative diagrams, or external image requests. The other 38 cards intentionally omit visuals for the reasons above.
 
 ## Source-read limitations and independent checks
 

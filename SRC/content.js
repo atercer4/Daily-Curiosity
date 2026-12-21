@@ -2136,5 +2136,36 @@ const DAILY_CURIOSITIES = [
       "prompt": "Why do many cumulus clouds have flat bases?",
       "reveal": "Rising air expands and cools. Where it reaches its dew point, water vapor condenses into cloud. That height varies little nearby, so the bases look level."
     }
+  },
+  {
+    "id": "star-compass",
+    "category": "History & Society",
+    "title": "Steering by stars, waves and birds",
+    "question": "How does a wayfinder {find an island with no instruments?}",
+    "tease": "No compass, no watch, no speedometer. On a wayfinding voyage, the navigation all has to be done in the navigator's head.",
+    "hook": "Navigator Nainoa Thompson describes wayfinding with no speedometer, no compass and no watch. Everything, he says, has to be done in your head.",
+    "core": [
+      "His main tool is the star compass, a mental construct and not physical like a western compass. It divides the visual horizon into 32 houses, each separated by 11.25 degrees of arc. Thompson says he uses about 220 stars, memorizing where they come up and where they go down.",
+      "The sun is used when it is low on the horizon, when its path is narrow. When the sun gets too high, he steers by the waves. When it is cloudy and the sun and stars are hidden, all he can do is rely on the ocean waves."
+    ],
+    "deep": [
+      "The star compass gives direction, not position. You only know where you are by memorizing where you sailed from, which means keeping constant track of speed, direction and time. Thompson calls the memorization process very difficult.",
+      "Tahiti is a hard target to hit from 2,500 miles away, so the target is a box four hundred miles wide that holds many islands. Find one of them, and Tahiti is only about 170 to 180 miles away.",
+      "Near land, birds help. The noio, or brown tern, and the manu o ku, or white tern, are land-based birds that fish at sea by day and sleep on islands at night. When the sun gets low, the manu o ku flies straight home, and its path points toward the island. Wave patterns also change when an island is near. Thompson credits the star compass, with its Hawaiian names, to his mentor, Mau Piailug."
+    ],
+    "sources": [
+      {
+        "label": "Polynesian Voyaging Society — The Star Compass, by Nainoa Thompson",
+        "url": "https://worldwidevoyage.hokulea.com/education-at-sea/polynesian-navigation/the-star-compass/"
+      },
+      {
+        "label": "PBS Wayfinders — Wayfinding, by Nainoa Thompson",
+        "url": "https://www.pbs.org/wayfinders/wayfinding2.html"
+      }
+    ],
+    "recall": {
+      "prompt": "What does a wayfinder's star compass divide the horizon into?",
+      "reveal": "32 houses, each 11.25 degrees apart. Thompson memorizes where about 220 stars come up and go down."
+    }
   }
 ];

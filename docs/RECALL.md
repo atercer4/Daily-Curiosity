@@ -260,3 +260,9 @@ Exactly one optional prompt and response per card. Responses synthesize the exis
 - ID: `flat-clouds`
 - Prompt: Why do many cumulus clouds have flat bases?
 - Response: Rising air expands and cools. Where it reaches its dew point, water vapor condenses into cloud. That height varies little nearby, so the bases look level.
+
+## Steering by stars, waves and birds
+
+- ID: `star-compass`
+- Prompt: What does a wayfinder's star compass divide the horizon into?
+- Response: 32 houses, each 11.25 degrees apart. Thompson memorizes where about 220 stars come up and go down.
