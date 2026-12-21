@@ -2167,5 +2167,36 @@ const DAILY_CURIOSITIES = [
       "prompt": "What does a wayfinder's star compass divide the horizon into?",
       "reveal": "32 houses, each 11.25 degrees apart. Thompson memorizes where about 220 stars come up and go down."
     }
+  },
+  {
+    "id": "tube-map",
+    "category": "Engineering & Technology",
+    "title": "The Tube map that set geography aside",
+    "question": "Why does the London Tube map {ignore real distances?}",
+    "tease": "On the London Tube map, the city center is blown up and the outer reaches are squeezed. That distortion is deliberate.",
+    "hook": "The London Underground map does not follow the geography of the city. Since Harry Beck's 1933 design, lines have largely run horizontally, vertically or at 45 degrees, with the center magnified and outer reaches compressed.",
+    "core": [
+      "London's first maps showing the whole Underground as one system appeared in 1908, as posters and folding pocket maps. Later designers began to bend geography, enlarging the dense central area and straightening the lines. Harry Beck had been a draughtsman for the Underground since 1924.",
+      "During a spell out of work in 1931, Beck worked on a diagram built on the order of stations, the direction of each line and the places where lines cross, not on real distances. He used only horizontal, vertical and 45-degree lines and spaced the station dots evenly, enlarging the center and squeezing the outer reaches."
+    ],
+    "deep": [
+      "The Underground's publicity office turned down his unsolicited design in 1931. Beck tried again the next year, and in 1932 the design was accepted, though with some lingering doubts. Beck himself was an outsider, coming from a technical rather than a creative background.",
+      "The first pocket map came out in January 1933, with a note on the cover inviting comments from users. Maps were usually printed in batches of 10,000 to 20,000 at the time, but 750,000 copies of Beck's map were printed in the first run. The map was an instant success.",
+      "Transport for London describes the result as a template for transport maps around the world. Beck stayed the map's main designer from 1933 to 1959. In a 2006 national contest, it was voted the second-favourite British design of the 20th century. Today's map still largely keeps Beck's principles."
+    ],
+    "sources": [
+      {
+        "label": "London Transport Museum — Transforming the Tube map: Harry Beck’s iconic design",
+        "url": "https://www.ltmuseum.co.uk/collections/stories/design/transforming-tube-map-harry-becks-iconic-design"
+      },
+      {
+        "label": "Transport for London — Original 1933 Tube map",
+        "url": "https://tfl.gov.uk/corporate/about-tfl/culture-and-heritage/art-and-design/harry-becks-tube-map"
+      }
+    ],
+    "recall": {
+      "prompt": "What did Harry Beck's Tube map show instead of real distances?",
+      "reveal": "The order of stations, the direction of each line and where lines cross, drawn only with horizontal, vertical and 45-degree lines."
+    }
   }
 ];

@@ -266,3 +266,9 @@ Exactly one optional prompt and response per card. Responses synthesize the exis
 - ID: `star-compass`
 - Prompt: What does a wayfinder's star compass divide the horizon into?
 - Response: 32 houses, each 11.25 degrees apart. Thompson memorizes where about 220 stars come up and go down.
+
+## The Tube map that set geography aside
+
+- ID: `tube-map`
+- Prompt: What did Harry Beck's Tube map show instead of real distances?
+- Response: The order of stations, the direction of each line and where lines cross, drawn only with horizontal, vertical and 45-degree lines.
