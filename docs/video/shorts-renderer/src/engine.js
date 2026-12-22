@@ -736,8 +736,11 @@ var DCENGINE = (function () {
       writeIn(ctx, fg.f, pg.title, 36, fg.y, EP(t, pg.at + 0.6, pg.at + 1.3), C.ink, fg.w);
     }
     // the figure starts drawing with the page's first caption; on the hot open it starts at 0:00, so the
-    // topic is on screen within the first 2 s
-    function figA(pg) { return TL.hot && pg === PAGES[0] ? Math.min(pg.a, 0.1) : pg.a; }
+    // topic is on screen within the first 2 s. opts.opening { page, tpl, figStart, flag } is a detailed opening
+    // (src/opening.js) made for one first figure: it is used only on the hot open when the Short's first page is
+    // that page with that figure template, and then the figure starts at figStart, after the opening hands over.
+    function openingOn() { var o = opts.opening; return !!(o && TL.hot && PAGES[0] && PAGES[0].key === o.page && PAGES[0].tpl === o.tpl && typeof o.figStart === 'number' && isFinite(o.figStart)); }
+    function figA(pg) { return TL.hot && pg === PAGES[0] ? (openingOn() ? Math.max(0, opts.opening.figStart) : Math.min(pg.a, 0.1)) : pg.a; }
     function figLayer(ctx, S) { ST(ctx, S); ctx.transform(FS, 0, 0, FS, 270 * (1 - FS), 152 - 150 * FS); }
     function figure(ctx, S, i, t) {
       var pg = PAGES[i], lay = L.pageLayouts[i], a = figA(pg), b = pg.b, span = Math.max(2, b - a), W = 1 / FS;
@@ -1042,6 +1045,10 @@ var DCENGINE = (function () {
         try { SCENES[k - 1].fn(ctx, S, t); } finally { OX = 0; }
         ctx.restore();
       }
+      // opts.beforeCaptions: an extra layer drawn over the page and under the captions (src/opening.js uses it
+      // for paper texture, light and the richer opening's figure). It gets this Short's colours and end time.
+      if (typeof opts.beforeCaptions === 'function') { ctx.save(); var on = openingOn(), ly0 = on && L && L.pageLayouts[0];
+        opts.beforeCaptions(ctx, t, S, { C: C, end: TL.end, hot: TL.hot, opening: on, stepEnds: ly0 && ly0.times ? ly0.times.steps.map(function (s) { return s.en; }) : null }); ctx.restore(); ST(ctx, S); }
       captions(ctx, S, t);
       ctx.letterSpacing = '0px';
       if (grain) {
@@ -1052,6 +1059,8 @@ var DCENGINE = (function () {
     }
 
     // What on screen is not the card's approved hook/core/deep text, for the two-reviewer gate.
+    // a detailed opening in use says what it draws
+    if (openingOn() && opts.opening.flag) flags.push(String(opts.opening.flag));
     flags.push('End card: “READ THE FULL CARD” and the card’s page address, ' + SITE + '/cards/' + card.id + '. Check the address opens this card before publishing.');
     PAGES.forEach(function (pg, i) {
       flags.push('Figure title ' + (i + 1) + ': “' + pg.title + '”' + (pg.title !== pg.defTitle ? ' (typed on this page, new framing words)' : pg.titleSource === 'card' ? ' (the card’s title)' : ' (new framing words)') + '.');

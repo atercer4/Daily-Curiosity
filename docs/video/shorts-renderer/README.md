@@ -9,6 +9,7 @@ Open `index.html` in a desktop Chrome or Edge (it needs WebCodecs). Pick a card,
 - **Cards:** the 25 cards that are live on the site, each checked against its register Draft Hash before it renders. A card approved later can be pasted in as JSON with its hash, and it loads only if the hash matches.
 - **Cuts:** long (60–75 s) and short (30–45 s). Captions are the card's own sentences, word for word. Framing words that the card doesn't contain are flagged for the two-reviewer check in `../VIDEO_PROCESS.md`.
 - **Opening:** the first figure is on screen from 0:00, with the cover question writing in as its title. The cover is still made, as the thumbnail still (the first file in the stills zip). "Open on the cover for 3 seconds" brings back the old opening.
+- **Richer look (on by default):** soft paper texture, faint fibres, a slow drifting light and a light vignette on every frame, under the captions. A card with a detailed opening (`src/opening.js`, now only tree rings) draws a richer version of its first figure from the first frame, with an ink wash, then shrinks it into the plain figure at about 3 s; its first figure starts that much later, and captions, timing and length don't change. Cards without one keep the usual opening, and the cover opening never uses it. Untick "Richer look" (or `--plain` in `tools/render.cjs`) for the plain look. The bespoke shadow-puppetry scenes don't use it.
 - **Captions:** a few words at a time (the default) or whole sentences, in a box from 62% of the height, kept clear of the Shorts buttons on the right. With a voiceover loaded, the word being spoken turns gold.
 - **Figures:** each card's coded visual, or a hand-drawn scene (`src/drawings.js`) for cards without one. A gold retrace keeps something moving at least every 4 seconds.
 - **Sound (optional):** a voiceover file, a music file or a generated ambient bed. Caption starts can be pinned to the voiceover. With sound, the MP4 carries AAC (or Opus where AAC isn't available). Without it, the render is silent.
@@ -22,6 +23,7 @@ Open `index.html` in a desktop Chrome or Edge (it needs WebCodecs). Pick a card,
 | `page.tpl.html` | The page template that `build.py` fills in. |
 | `src/engine.js` | Builds the timeline (cover, pages, captions, end card) from a card. |
 | `src/drawings.js` | Hand-drawn figure scenes for cards without a coded visual. |
+| `src/opening.js` | The richer look: paper texture and light for every card, and detailed openings for the cards that have one. |
 | `src/audio.js` | Ambient music and the voice/music mix. |
 | `src/scene.js` | Shared drawing helpers and paper grain. |
 | `src/short-full.js`, `src/short.js` | The bespoke shadow-puppetry Short, long and short cuts. |
@@ -53,8 +55,13 @@ The card, caption and voiceover checks run without the packages; the layout and 
 node tools/render.cjs heat-pump                       # the long cut, written to out/
 node tools/render.cjs heat-pump --cut short --stills  # the short cut, plus the thumbnail and stills as PNGs
 node tools/render.cjs heat-pump --captions sentences --open cover --no-video --stills
+node tools/render.cjs tree-ring-calendar --cut short --plain   # without the richer look
 node tools/render.cjs shadow-puppetry --template      # the template Short instead of the puppet scenes
 ```
+
+## A detailed opening for another card
+
+Add an entry to `HEROES` in `src/opening.js`, keyed by the card id: `{ page, end, lastStep, figStart, flag, draw(ctx, t, C, FS, stepEnds) }`, where `page` is the drawn scene it hands over to (usually `core0`), `stepEnds` gives when each step of that scene finishes (keep each part of the opening until the step that replaces it is drawn; `lastStep` is the last such step) and `flag` says what the drawing shows, for the review check list. The engine uses it only when the Short's first page is that drawn scene, so a changed first figure or a cut that starts later keeps the usual opening. `draw` works in the same 540×960 design space as `src/drawings.js` (before the figure layer's 0.86 scale) and should end exactly where the card's first figure begins, so the hand-over is seamless. Keep it between the question and the captions (the tests check y 150–586), draw something on the first frame, and add no words. The texture and the helpers (`washBloom`, `wobbly`, `inkOn`) are shared. Each drawing is roughly 100 lines and is hand work per card; it shows only what the card's approved text and first figure already show.
 
 ## A newly approved card
 

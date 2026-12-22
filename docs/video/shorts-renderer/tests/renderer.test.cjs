@@ -14,6 +14,7 @@ const HERE = path.resolve(__dirname, '..');
 const REPO = path.resolve(HERE, '..', '..', '..');
 const E = require(path.join(HERE, 'src', 'engine.js'));
 require(path.join(HERE, 'src', 'drawings.js'));
+const RICH = require(path.join(HERE, 'src', 'opening.js'));
 const LIB = JSON.parse(fs.readFileSync(path.join(HERE, 'cards', 'approved-cards.json'), 'utf8'));
 const NM = process.env.SHORTS_NODE_MODULES || path.join(HERE, 'tools', 'node_modules');
 const hasPkgs = ['@napi-rs/canvas', '@fontsource/source-sans-3', '@fontsource/playfair-display', 'mp4-muxer'].every((p) => fs.existsSync(path.join(NM, p)));
@@ -107,5 +108,67 @@ test('layout: something moves at least every 5 s; captions and labels stay clear
       assert.ok(c.top >= 576 && c.top + c.h <= 700, card.id + ' caption box outside y 576-700 of 960');
       assert.ok(c.lines.length <= 2, card.id + ' phrase caption over two lines');
     }));
+  }
+});
+
+test('richer look: a detailed opening is used only on the hot open, and only when its own drawn figure comes first', () => {
+  const noCanvas = () => { throw new Error('no canvas needed to build'); };
+  for (const { card } of LIB) {
+    const hot = RICH.options(card.id, noCanvas, 'hot'), cover = RICH.options(card.id, noCanvas, 'cover');
+    assert.equal(typeof hot.beforeCaptions, 'function');
+    assert.equal(cover.opening, undefined, card.id + ': the cover opening never uses a detailed opening');
+    const flagged = (M) => M.flags.some((f) => /^Opening /.test(f));
+    if (!RICH.hasOpening(card.id)) { assert.equal(hot.opening, undefined, card.id); continue; }
+    assert.ok(hot.opening.figStart > 0 && hot.opening.figStart <= 4, card.id);
+    assert.ok(flagged(E.build(card, opts(card, 'short', hot))), card.id + ': the detailed opening must be on the review check list');
+    // first figure switched to a template, or a cut that starts on a later paragraph: no opening, no flag
+    const k = hot.opening.page;
+    assert.ok(!flagged(E.build(card, opts(card, 'short', Object.assign({ figs: { [k]: 'phrase' } }, hot)))), card.id + ': opening kept with a template first figure');
+    const later = E.units(card).list.filter((u) => u.sec !== 'hook' && u.sec !== k).map((u) => u.id);
+    assert.ok(!flagged(E.build(card, Object.assign({ cut: 'short', select: later }, hot))), card.id + ': opening kept when the Short starts on another page');
+  }
+  assert.ok(RICH.hasOpening('tree-ring-calendar'));
+});
+
+test('richer look leaves every caption, its timing and the length unchanged', () => {
+  const noCanvas = () => { throw new Error('no canvas needed to build'); };
+  for (const { card } of LIB) for (const cut of ['long', 'short']) {
+    const plain = E.build(card, opts(card, cut)), rich = E.build(card, opts(card, cut, RICH.options(card.id, noCanvas, 'hot')));
+    assert.equal(rich.TL.duration, plain.TL.duration, card.id);
+    assert.deepEqual(rich.TL.beats.map((b) => [b.text, b.a, b.b]), plain.TL.beats.map((b) => [b.text, b.a, b.b]), card.id);
+  }
+});
+
+test('detailed openings stay between the question and the captions, and every card draws with the richer look', { skip: SKIP }, () => {
+  const T = require(path.join(HERE, 'tools', 'lib.cjs'));
+  const C = { ink: '#1F1E1A', ivory: '#F9F5E8', gold: '#B8893D', wood: '#E9DABA' };
+  for (const id of Object.keys(RICH.HEROES)) {
+    const hero = RICH.HEROES[id], cv = T.canvas.createCanvas(540, 960), ctx = cv.getContext('2d');
+    for (let t = 0; t <= hero.end + 3; t += 0.2) {
+      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, 540, 960);
+      ctx.setTransform(0.86, 0, 0, 0.86, 270 * 0.14, 152 - 150 * 0.86);
+      hero.draw(ctx, t, C, 0.86, null);
+      const d = ctx.getImageData(0, 0, 540, 960).data;
+      let top = 960, bot = -1;
+      for (let y = 0; y < 960; y++) for (let x = 0; x < 540; x++) if (d[(y * 540 + x) * 4 + 3] > 8) { top = Math.min(top, y); bot = Math.max(bot, y); }
+      if (t === 0) assert.ok(bot >= 0, id + ': nothing drawn on the first frame');
+      if (bot >= 0) assert.ok(top >= 150 && bot <= 586, id + ' at ' + t.toFixed(1) + ' s draws outside y 150-586 (' + top + '-' + bot + ')');
+    }
+  }
+  // the opening's last part stays until the figure step that replaces it has finished drawing
+  for (const id of Object.keys(RICH.HEROES)) for (const cut of ['short', 'long']) {
+    const hero = RICH.HEROES[id], { M } = T.build(id, { cut });
+    M.layout(T.canvas.createCanvas(1080, 1920).getContext('2d'));
+    const ends = M._L().pageLayouts[0].times.steps.map((s) => s.en), cv = T.canvas.createCanvas(540, 960), ctx = cv.getContext('2d');
+    const t = ends[hero.lastStep] - 0.05;
+    ctx.setTransform(0.86, 0, 0, 0.86, 270 * 0.14, 152 - 150 * 0.86); hero.draw(ctx, t, C, 0.86, ends);
+    const d = ctx.getImageData(0, 0, 540, 960).data; let n = 0; for (let k = 3; k < d.length; k += 4) if (d[k] > 8) n++;
+    assert.ok(n > 500, id + ' ' + cut + ': the opening is gone before Figure 1 step ' + hero.lastStep + ' is drawn (' + t.toFixed(2) + ' s)');
+  }
+  for (const { card } of LIB) {
+    const { M } = T.build(card.id, { cut: 'short', template: true });
+    const ctx = T.canvas.createCanvas(1080, 1920).getContext('2d');
+    M.layout(ctx);
+    [0, 1.5, 3.5, M.TL.duration - 0.3].forEach((t) => M.draw(ctx, t, 2, null));
   }
 });
