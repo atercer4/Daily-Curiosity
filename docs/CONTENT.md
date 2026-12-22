@@ -105,6 +105,9 @@ A visual must explain something the prose cannot do as well (rule 1). Reuse a pl
 | 41 | Arts & Culture | The color missing from marble statues | Ancient sculpture / polychromy | White marble, then its lost paint, gilding and inlay; how the color went and how traces are found; wall paintings and texts, a terracotta head with Egyptian blue, Roman taste for white and colored marble |
 | 42 | History & Society | The first meter came up short | Measurement history / geodesy | A platinum bar that missed its target, then where the target came from: a ten-millionth of the pole-to-equator distance, surveyed from Dunkirk to Barcelona; the two sectors, arrests and dismissal, the 1960 and 1983 definitions |
 | 43 | Science & Nature | The flat floor under a puffy cloud | Weather / cloud formation | A lumpy cloud with a level base, then what draws the line: rising air cools to its dew point at much the same height; ways air is lifted, condensation nuclei and droplet fall, heat that builds the billowing top, the soft edge of the base |
+| 44 | History & Society | Steering by stars, waves and birds | Navigation / Polynesian wayfinding | Wayfinding with no instruments, then the star compass: 32 houses of 11.25 degrees and about 220 stars; the sun when low, the waves when it is high or cloudy; dead reckoning, the 400-mile target box, land-based terns and wave patterns near land, Mau Piailug |
+| 45 | Engineering & Technology | The Tube map that set geography aside | Information design / transit maps | A map that ignores the city’s geography, then why: Harry Beck’s 1931 diagram built on station order, line direction and interchanges, with horizontal, vertical and 45-degree lines; its rejection and 1932 acceptance, the 1933 pocket map and its 750,000-copy first run, its legacy |
+| 46 | Engineering & Technology | The white specks in Roman concrete | Materials / ancient concrete | A dome still intact after nearly 1,900 years, then the white specks once dismissed as poor mixing: lime clasts that can feed calcium into cracks and seal them; hot mixing with quicklime, the cracked-sample test, Pozzuoli ash |
 
 ## Source register and per-card visual decisions
 
@@ -576,9 +579,48 @@ Topic from the Gemini research inbox (Topic Candidates 2026-12-18, candidate 2);
 - [National Weather Service training page — Cloud Development](https://www.weather.gov/source/zhu/ZHU_Training_Page/clouds/cloud_development/clouds.htm): the cauliflower shape of large cumulus; ways air is lifted; condensation nuclei; droplet size and fall time; latent heat, buoyancy and the billowing columns.
 - Register-approved v1 (Draft Hash `62d26451ccf96f7602629fb010c3f5db34b917cb14df026fbb7fe9b2d565b609`; Claude PASS 18 December and ChatGPT PASS 20 December 2026), coded in issue #131.
 
+### Phase 2 additions (issue #103, December 2026)
+
+Topic from the Gemini research inbox (Topic Candidates 2026-12-04, candidate 4); drafted by the build agent (Claude) and approved by both reviewers in the Editorial Review Register before coding. The ID is placed in `DAILY_CARD_IDS` between `pressure-cooker` and `flat-clouds` (Engineering → History → Science) rather than at the end, because `meter-survey`, the last ID, is also History; no two consecutive cards share a category. Category counts are now 11 Arts & Culture, 10 Engineering & Technology, 12 Science & Nature and 11 History & Society.
+
+### 44. Steering by stars, waves and birds
+
+- ID: `star-compass`; category: History & Society.
+- Subject: Navigation and Polynesian wayfinding, as described by navigator Nainoa Thompson. The star compass is a mental construct dividing the horizon into 32 houses of 11.25 degrees; about 220 stars memorized by where they rise and set; the low sun, then the waves, when the sun is high or hidden. Deep Dive: the compass gives direction, not position, so speed, direction and time must be tracked; the 400-mile target box around Tahiti; the noio and manu o ku, land-based terns that sleep on islands at night; wave patterns near land; the star compass credited to Mau Piailug.
+- Visual: Deferred (drafted while cards came first): the 32-house star compass with a star rising and setting in matching houses, plus the 400-mile target box, may be added later as its own register-approved draft version.
+- [Polynesian Voyaging Society — The Star Compass, by Nainoa Thompson](https://worldwidevoyage.hokulea.com/education-at-sea/polynesian-navigation/the-star-compass/): the star compass as a mental construct; 32 houses and 11.25 degrees; about 220 stars; the sun when low, the waves; dead reckoning; the target box; the noio and manu o ku as land-based birds; Mau Piailug.
+- [PBS Wayfinders — Wayfinding, by Nainoa Thompson](https://www.pbs.org/wayfinders/wayfinding2.html): no speedometer, compass or watch; navigation done in the head; the manu o ku flying home at sunset; wave patterns near land. Reviewers used the owner’s saved copy in Drive `04_Fact_Check_Sources`.
+- Register-approved v3 (Draft Hash `e7acce0b23452459445d6e76461491017520b3731edd11dac9fee8a55ba596b8`; Claude PASS 17 December and ChatGPT PASS 20 December 2026), coded in issue #103.
+
+### Phase 2 additions (issue #121, December 2026)
+
+Topic from the Gemini research inbox (Topic Candidates 2026-12-11, candidate 5); drafted by the build agent (Claude) and approved by both reviewers in the Editorial Review Register before coding. The ID is appended to `DAILY_CARD_IDS` after `meter-survey` (History → Engineering → wrap to `venus-clocks`, Science), so no two consecutive cards share a category. Category counts are now 11 Arts & Culture, 11 Engineering & Technology, 12 Science & Nature and 11 History & Society.
+
+### 45. The Tube map that set geography aside
+
+- ID: `tube-map`; category: Engineering & Technology.
+- Subject: Information design and the London Underground map. The first whole-system maps of 1908; later designers enlarging the centre; Harry Beck, an Underground draughtsman since 1924, drawing in 1931 a diagram based on station order, line direction and interchanges rather than distance, with only horizontal, vertical and 45-degree lines and evenly spaced stations. Deep Dive: the 1931 rejection and 1932 acceptance; the January 1933 pocket map and its 750,000-copy first run; a template for transport maps; Beck as main designer to 1959; second place in a 2006 design vote.
+- Visual: Deferred (drafted while cards came first): a geographic 1920s-style map beside Beck’s diagram, showing straightened 45-degree lines and the magnified centre, may be added later as its own register-approved draft version.
+- [London Transport Museum — Transforming the Tube map: Harry Beck’s iconic design](https://www.ltmuseum.co.uk/collections/stories/design/transforming-tube-map-harry-becks-iconic-design): the 1908 maps; earlier distortions; Beck’s background and 1924 start; the 1931 diagram and its rules; the rejection, retry and 1932 acceptance; the 1933 pocket map, print runs and success; Beck’s years as designer; the 2006 vote; today’s map. Reviewers used the owner’s saved copy in Drive `04_Fact_Check_Sources`.
+- [Transport for London — Original 1933 Tube map](https://tfl.gov.uk/corporate/about-tfl/culture-and-heritage/art-and-design/harry-becks-tube-map): the map as a template for transport maps the world over. ChatGPT used the owner’s saved copy in Drive `04_Fact_Check_Sources`.
+- Register-approved v2 (Draft Hash `01f8c5513c577247ccb648d9d879a6b404512148981cefb66c99d5b7165cfe47`; Claude PASS 15 December and ChatGPT PASS 20 December 2026), coded in issue #121.
+
+### Phase 2 additions (issue #130, December 2026)
+
+Topic from the Gemini research inbox (Topic Candidates 2026-12-16, candidate 5); drafted by the build agent (Claude) and approved by both reviewers in the Editorial Review Register before coding. The ID is placed in `DAILY_CARD_IDS` between `star-compass` and `flat-clouds` (History → Engineering → Science) rather than at the end, because `tube-map`, the last ID, is also Engineering; no two consecutive cards share a category. Category counts are now 11 Arts & Culture, 12 Engineering & Technology, 12 Science & Nature and 11 History & Society.
+
+### 46. The white specks in Roman concrete
+
+- ID: `roman-concrete`; category: Engineering & Technology.
+- Subject: Materials science and Roman concrete. The Pantheon’s unreinforced dome, dedicated in 128 C.E.; millimetre-scale lime clasts, once dismissed as careless mixing; the 2023 MIT-led proposal that they let the concrete heal: cracks run through the clasts, water makes a calcium-saturated solution, and calcium carbonate fills the crack. Deep Dive: hot mixing with quicklime and faster curing; deliberately cracked hot-mixed samples that sealed while a quicklime-free control kept leaking; Pozzuoli volcanic ash; the team’s work, as of January 2023, to commercialize a modified cement.
+- Visual: Deferred (drafted while cards came first): a crack passing through a lime clast, water entering, and calcium carbonate filling the gap may be added later as its own register-approved draft version.
+- [MIT News — Riddle solved: Why was Roman concrete so durable?](https://news.mit.edu/2023/roman-concrete-durability-lime-casts-0106): modern concrete crumbling; the Pantheon; lime clasts and their earlier dismissal; the MIT, Harvard, Italy and Switzerland team; cracks through the clasts; the calcium-saturated solution and calcium carbonate; slaking, quicklime and hot mixing; curing times; the cracked-sample test and control; Pozzuoli ash; commercialization.
+- [Science Advances, via DSpace@MIT — Hot mixing: Mechanistic insights into the durability of ancient Roman concrete (abstract)](https://dspace.mit.edu/handle/1721.1/147056): the paper’s title, its January 2023 publication, quicklime with or instead of slaked lime, and the self-healing potential of lime clast–containing mixtures (abstract only).
+- Register-approved v3 (Draft Hash `5414d81f202600db6508833bc2096cf3d95407f88974f4d3a02d3ea1b2a52a1e`; Claude PASS 20 December and ChatGPT PASS 21 December 2026), coded in issue #130.
+
 ## Visual scope
 
-Two retained local HTML/CSS explanatory visuals, both inside the optional Deep Dive: Venus duration bars (117, 225, 243 Earth days on one zero-based scale) and woodcut reversal (reversed block R, normal paper R). Both retain relationship-based text alternatives and captions. Since issue #27, `gps-relativity` adds a third: a register-approved orbit plate in The idea, with a numbers strip and a cover drawing. Since issue #79, `bicycle-gears` adds a fourth: a register-approved chain-drive plate in Look closer. Since issue #83, `heat-pump` adds a fifth: a register-approved refrigerant-loop plate in Look closer (not to scale). Since issue #84, `suspension-bridge` adds a sixth: a register-approved load-path plate in Look closer (not to scale). No new visual assets, stock images, AI images, decorative diagrams, or external image requests. The other 37 cards intentionally omit visuals for the reasons above.
+Two retained local HTML/CSS explanatory visuals, both inside the optional Deep Dive: Venus duration bars (117, 225, 243 Earth days on one zero-based scale) and woodcut reversal (reversed block R, normal paper R). Both retain relationship-based text alternatives and captions. Since issue #27, `gps-relativity` adds a third: a register-approved orbit plate in The idea, with a numbers strip and a cover drawing. Since issue #79, `bicycle-gears` adds a fourth: a register-approved chain-drive plate in Look closer. Since issue #83, `heat-pump` adds a fifth: a register-approved refrigerant-loop plate in Look closer (not to scale). Since issue #84, `suspension-bridge` adds a sixth: a register-approved load-path plate in Look closer (not to scale). No new visual assets, stock images, AI images, decorative diagrams, or external image requests. The other 40 cards intentionally omit visuals for the reasons above.
 
 ## Source-read limitations and independent checks
 

@@ -2136,5 +2136,98 @@ const DAILY_CURIOSITIES = [
       "prompt": "Why do many cumulus clouds have flat bases?",
       "reveal": "Rising air expands and cools. Where it reaches its dew point, water vapor condenses into cloud. That height varies little nearby, so the bases look level."
     }
+  },
+  {
+    "id": "star-compass",
+    "category": "History & Society",
+    "title": "Steering by stars, waves and birds",
+    "question": "How does a wayfinder {find an island with no instruments?}",
+    "tease": "No compass, no watch, no speedometer. On a wayfinding voyage, the navigation all has to be done in the navigator's head.",
+    "hook": "Navigator Nainoa Thompson describes wayfinding with no speedometer, no compass and no watch. Everything, he says, has to be done in your head.",
+    "core": [
+      "His main tool is the star compass, a mental construct and not physical like a western compass. It divides the visual horizon into 32 houses, each separated by 11.25 degrees of arc. Thompson says he uses about 220 stars, memorizing where they come up and where they go down.",
+      "The sun is used when it is low on the horizon, when its path is narrow. When the sun gets too high, he steers by the waves. When it is cloudy and the sun and stars are hidden, all he can do is rely on the ocean waves."
+    ],
+    "deep": [
+      "The star compass gives direction, not position. You only know where you are by memorizing where you sailed from, which means keeping constant track of speed, direction and time. Thompson calls the memorization process very difficult.",
+      "Tahiti is a hard target to hit from 2,500 miles away, so the target is a box four hundred miles wide that holds many islands. Find one of them, and Tahiti is only about 170 to 180 miles away.",
+      "Near land, birds help. The noio, or brown tern, and the manu o ku, or white tern, are land-based birds that fish at sea by day and sleep on islands at night. When the sun gets low, the manu o ku flies straight home, and its path points toward the island. Wave patterns also change when an island is near. Thompson credits the star compass, with its Hawaiian names, to his mentor, Mau Piailug."
+    ],
+    "sources": [
+      {
+        "label": "Polynesian Voyaging Society — The Star Compass, by Nainoa Thompson",
+        "url": "https://worldwidevoyage.hokulea.com/education-at-sea/polynesian-navigation/the-star-compass/"
+      },
+      {
+        "label": "PBS Wayfinders — Wayfinding, by Nainoa Thompson",
+        "url": "https://www.pbs.org/wayfinders/wayfinding2.html"
+      }
+    ],
+    "recall": {
+      "prompt": "What does a wayfinder's star compass divide the horizon into?",
+      "reveal": "32 houses, each 11.25 degrees apart. Thompson memorizes where about 220 stars come up and go down."
+    }
+  },
+  {
+    "id": "tube-map",
+    "category": "Engineering & Technology",
+    "title": "The Tube map that set geography aside",
+    "question": "Why does the London Tube map {ignore real distances?}",
+    "tease": "On the London Tube map, the city center is blown up and the outer reaches are squeezed. That distortion is deliberate.",
+    "hook": "The London Underground map does not follow the geography of the city. Since Harry Beck's 1933 design, lines have largely run horizontally, vertically or at 45 degrees, with the center magnified and outer reaches compressed.",
+    "core": [
+      "London's first maps showing the whole Underground as one system appeared in 1908, as posters and folding pocket maps. Later designers began to bend geography, enlarging the dense central area and straightening the lines. Harry Beck had been a draughtsman for the Underground since 1924.",
+      "During a spell out of work in 1931, Beck worked on a diagram built on the order of stations, the direction of each line and the places where lines cross, not on real distances. He used only horizontal, vertical and 45-degree lines and spaced the station dots evenly, enlarging the center and squeezing the outer reaches."
+    ],
+    "deep": [
+      "The Underground's publicity office turned down his unsolicited design in 1931. Beck tried again the next year, and in 1932 the design was accepted, though with some lingering doubts. Beck himself was an outsider, coming from a technical rather than a creative background.",
+      "The first pocket map came out in January 1933, with a note on the cover inviting comments from users. Maps were usually printed in batches of 10,000 to 20,000 at the time, but 750,000 copies of Beck's map were printed in the first run. The map was an instant success.",
+      "Transport for London describes the result as a template for transport maps around the world. Beck stayed the map's main designer from 1933 to 1959. In a 2006 national contest, it was voted the second-favourite British design of the 20th century. Today's map still largely keeps Beck's principles."
+    ],
+    "sources": [
+      {
+        "label": "London Transport Museum — Transforming the Tube map: Harry Beck’s iconic design",
+        "url": "https://www.ltmuseum.co.uk/collections/stories/design/transforming-tube-map-harry-becks-iconic-design"
+      },
+      {
+        "label": "Transport for London — Original 1933 Tube map",
+        "url": "https://tfl.gov.uk/corporate/about-tfl/culture-and-heritage/art-and-design/harry-becks-tube-map"
+      }
+    ],
+    "recall": {
+      "prompt": "What did Harry Beck's Tube map show instead of real distances?",
+      "reveal": "The order of stations, the direction of each line and where lines cross, drawn only with horizontal, vertical and 45-degree lines."
+    }
+  },
+  {
+    "id": "roman-concrete",
+    "category": "Engineering & Technology",
+    "title": "The white specks in Roman concrete",
+    "question": "Could specks in Roman concrete {help explain why it lasts?}",
+    "tease": "Small white chunks in Roman concrete were once put down to sloppy mixing. Lab tests suggest that lumps like these can help cracks seal themselves.",
+    "hook": "Many modern concrete structures have crumbled within a few decades. Rome’s Pantheon, dedicated in 128 C.E., is still intact, and so is its unreinforced concrete dome.",
+    "core": [
+      "Roman concrete often contains bright white specks of lime, on the scale of millimeters. They are called lime clasts, and they used to be dismissed as signs of careless mixing or poor raw materials. In 2023, a team from MIT, Harvard and laboratories in Italy and Switzerland proposed that the specks helped the concrete heal itself.",
+      "When tiny cracks form, they can preferentially run through the lime clasts. Water that gets in can react with the lime to make a solution saturated with calcium. That solution can then recrystallize as calcium carbonate and fill the crack."
+    ],
+    "deep": [
+      "The way the concrete was mixed may be the key. It had been assumed that Roman builders first combined their lime with water, a step known as slaking. The study found evidence that they used quicklime, a more reactive form, either alongside slaked lime or in its place. The team calls this hot mixing: quicklime gives off heat as it reacts. That heat speeds up the chemistry, so the concrete takes less time to cure and set.",
+      "To test the idea, the team made new hot-mixed samples, cracked them on purpose and ran water through the gaps. The cracks healed and the water stopped flowing. In a matching piece made without quicklime, the water kept running.",
+      "Lime was not the only important ingredient. Builders also used volcanic ash from around Pozzuoli, on the Bay of Naples, which was shipped across the empire. As of January 2023, the team was working to bring a modified cement to market."
+    ],
+    "sources": [
+      {
+        "label": "MIT News — Riddle solved: Why was Roman concrete so durable?",
+        "url": "https://news.mit.edu/2023/roman-concrete-durability-lime-casts-0106"
+      },
+      {
+        "label": "Science Advances, via DSpace@MIT — Hot mixing: Mechanistic insights into the durability of ancient Roman concrete (abstract)",
+        "url": "https://dspace.mit.edu/handle/1721.1/147056"
+      }
+    ],
+    "recall": {
+      "prompt": "How might lime clasts help Roman concrete heal its cracks?",
+      "reveal": "Water in a crack reacts with the lime to make a calcium-rich solution. It can recrystallize as calcium carbonate and fill the gap."
+    }
   }
 ];
