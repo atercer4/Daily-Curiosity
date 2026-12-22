@@ -1622,5 +1622,664 @@
     "reveal": "Bole, a red earth usually mixed with gypsum, gave the thin gold leaf a firm ground. Applying several layers of it could make the gold look thick."
    }
   }
+ },
+ {
+  "hash": "2ab4245ed57a61e6fec81c878c733c59e1e859d3fc5e2b6f99126d3274e708f0",
+  "card": {
+   "id": "fresnel-lens",
+   "category": "Engineering & Technology",
+   "title": "Glass that sent a light to the horizon",
+   "question": "How did glass prisms help {lighthouse beams reach the horizon?}",
+   "tease": "An open flame loses nearly 97% of its light. A Fresnel lens, with its hundreds of glass prisms, loses a maximum of 20%.",
+   "hook": "An open flame loses nearly 97% of its light. In 1822, Augustin Fresnel completed a lens design whose light could shine all the way to the horizon.",
+   "core": [
+    "Early lighthouse lenses were thick, excessively heavy, and of poor quality glass. A light with a reflector placed behind it loses 60–80% of its light. Before Fresnel’s lens, the brightest lighthouse beams could be seen only from 8–12 miles away.",
+    "Fresnel’s lens resembles a giant beehive: multi-faceted glass prisms mounted in a brass framework. Most Fresnel lenses contain hundreds of glass prisms. The prisms reflect and refract, or bend, the light, and his design refracted it both horizontally and vertically, producing a much stronger beam. A Fresnel lens loses a maximum of 20% of its light, and its beam could reach more than 20 miles."
+   ],
+   "deep": [
+    "The lens also changed what a light could do. Before the Fresnel lens, most lighthouses had only solid, steady lights. A Fresnel lens may be fixed, showing a steady light all around the horizon, or revolving, producing a flash. The number of flashes per minute depends on the number of flash panels and the speed at which the lens revolves.",
+    "Originally, a clockwork type mechanism rotated the lens, and before automation it had to be wound by hand every few hours. The lens could produce an almost unlimited combination of patterns. The first order lens at Bodie Island Lighthouse is on for 2.5 seconds, off for 2.5, on for 2.5, then off for 22.5.",
+    "Lenses came in sizes called orders. A first order lens can be 12 feet in height and more than 6 feet in diameter. A sixth order lens is only about one foot wide and was used in harbors and channels."
+   ],
+   "sources": [
+    {
+     "label": "National Park Service, Cape Hatteras National Seashore — The Fresnel lens",
+     "url": "https://www.nps.gov/caha/learn/historyculture/fresnellens.htm?pagewanted=all"
+    },
+    {
+     "label": "National Park Service — Fresnel lens",
+     "url": "https://www.nps.gov/articles/fresnel-lens.htm"
+    }
+   ],
+   "recall": {
+    "prompt": "How does a Fresnel lens make a lighthouse beam stronger?",
+    "reveal": "Its glass prisms reflect and refract the lamp’s light, focusing it into a single beam. It loses at most 20% of the light, compared with 60–80% for a light with a reflector."
+   }
+  }
+ },
+ {
+  "hash": "177bc3a8ed46c389080d48990d8b87c43fa37f35417efef3cb5603d740bb1452",
+  "card": {
+   "id": "jacquard-cards",
+   "category": "History & Society",
+   "title": "The loom that read punched cards",
+   "question": "How did a silk loom {follow a pattern punched into cards?}",
+   "tease": "Jacquard's loom read its patterns from a chain of punch cards. Whether each hole was punched decided whether a hook was raised or lowered.",
+   "hook": "In 1801, Joseph Marie Jacquard demonstrated a loom that enabled unskilled workers to weave complex patterns in silk. It followed patterns coded on large punched cards.",
+   "core": [
+    "At that time, two people were needed on each loom. Jacquard did not invent a whole new loom but a head that attaches to the loom. It was controlled by a chain of punch cards laced together in a sequence, with one complete card corresponding to one row of the design.",
+    "Each hole position in the card corresponded to a hook, which could either be raised or lowered, depending on whether the hole was punched. The hook raised or lowered the harness that carried and guided the thread. The sequence of raised and lowered threads created the pattern. The draw boy was no longer needed."
+   ],
+   "deep": [
+    "A complex pattern woven by the loom needed tens of thousands of individually punched cards. But once made, the cards could be used many times to create identical fabric. One silk Jacquard portrait from 1839 was woven with 24,000 punched cards.",
+    "After the 1801 demonstration, it took Jacquard several more years to perfect the device and make it commercially successful. The loom was fiercely opposed by silk-weavers in Paris, who rightly saw it would put many of them out of work. It became standard throughout the industrializing world for weaving luxury fabrics.",
+    "Charles Babbage's un-built Analytical Engine was envisioned in 1837. Babbage decided that its input would be stored on punch cards, modeled after Jacquard's system. Later, Herman Hollerith built an electro-mechanical tabulator to analyze statistical information stored on punched cards for the U.S. Census of 1890."
+   ],
+   "sources": [
+    {
+     "label": "Computer History Museum — The Punched Card's Pedigree",
+     "url": "https://www.computerhistory.org/revolution/story/4"
+    },
+    {
+     "label": "Computer History Museum, The Storage Engine — 1801: Punched cards control Jacquard loom",
+     "url": "https://www.computerhistory.org/storageengine/punched-cards-control-jacquard-loom/"
+    },
+    {
+     "label": "IEEE Spectrum — The Jacquard Loom: A Driver of the Industrial Revolution",
+     "url": "https://spectrum.ieee.org/the-jacquard-loom-a-driver-of-the-industrial-revolution"
+    }
+   ],
+   "recall": {
+    "prompt": "In a Jacquard loom, what did one punched card stand for?",
+    "reveal": "One complete card corresponded to one row of the design. Each hole position matched a hook that was raised or lowered depending on whether the hole was punched."
+   }
+  }
+ },
+ {
+  "hash": "d6bfbb7f87f16150896ab31cd54cfaf66d70254460f8750e473aaaad307567c5",
+  "card": {
+   "id": "train-wheel-cones",
+   "category": "Engineering & Technology",
+   "title": "Wheels shaped to take a curve",
+   "question": "How do train wheels {get around curves without a differential?}",
+   "tease": "Both wheels on a train axle turn together, yet the outer rail of a curve is longer. The answer is in the shape of the wheels.",
+   "hook": "Most railway cars use solid axles attached to both wheels, called a wheelset. A solid axle means both wheels turn at the same rate, even where the track curves.",
+   "core": [
+    "When a train track curves, the inner rail of the track is shorter than the outer rail. Solid-axled wheelsets with cylindrical wheels would always experience some degree of slipping around a turn.",
+    "The wheels are actually conical: wider on the inside next to the flange, and gently narrowing toward the outside. In a curve, the outer wheel rides on the thicker part of its tread, while the inner wheel rides toward its edge, which has a smaller circumference. Turning at the same rate, the outer wheel travels further with each rotation. When a train is turning, it is momentarily running on wheels that are effectively two different sizes."
+   ],
+   "deep": [
+    "A wheelset with conical wheels will naturally tend to self-center itself between two rails. In a Science Buddies activity, two cups taped with their tops facing each other, so each cup is widest on the inside, should stay on a sloped track even when off-centered, automatically correcting its course toward the center.",
+    "Flanges, the lip on the inside of each wheel, can keep a train from derailing even if one wheel lifts off the track. But a flange is a big surface that creates a lot of friction around every curve.",
+    "The tapered wheels also give a wheelset a gentle sinusoidal side-to-side motion. When speed amplifies that motion, it is called hunting behavior. It's worst with empty cars, and usually only happens at higher speeds. One standard in the US uses a 1:20 taper, so the outside diameter is roughly a quarter inch, or 6 millimeters, less than the inside diameter. Most vehicles have a differential gearbox to deal with this challenge of navigating curves; train cars just use some clever geometry."
+   ],
+   "sources": [
+    {
+     "label": "Practical Engineering — Why Are Rails Shaped Like That?",
+     "url": "https://practical.engineering/blog/2023/10/3/why-are-rails-shaped-like-that"
+    },
+    {
+     "label": "Science Buddies — Train Wheel Science",
+     "url": "https://www.sciencebuddies.org/stem-activities/train-wheel-science"
+    }
+   ],
+   "recall": {
+    "prompt": "On a curve, why does the outer train wheel travel further than the inner one?",
+    "reveal": "The wheels are conical. The outer wheel rides on the thicker part of its tread and the inner wheel on a smaller circumference, so turning at the same rate, the outer one goes further."
+   }
+  }
+ },
+ {
+  "hash": "3fb2ea4e04ec32ea77a5016782217a108bf9d7ea3cd0d72c6baa91427de3fcc2",
+  "card": {
+   "id": "antikythera-gears",
+   "category": "History & Society",
+   "title": "Bronze gears that modeled the sky",
+   "question": "What was a {2,000-year-old set of bronze gears} built to show?",
+   "tease": "Greek sponge divers found it in a shipwreck. Inside its fragments were gears that tracked the Sun, the Moon and the planets.",
+   "hook": "The Antikythera mechanism was discovered in a Roman-era shipwreck in 1901 by Greek sponge divers near the small Mediterranean island of Antikythera. It is a hand-powered device built around bronze gears.",
+   "core": [
+    "Only about a third of the mechanism has survived, split into 82 fragments that include 30 surviving bronze gears. Bits of wood found on the fragments suggest it was housed in a wooden case, similar in size to a mantel clock, with a knob or handle on the side for winding it.",
+    "Trains of interlocking gearwheels drove at least seven hands: one for the Sun, one for the Moon and one for each of the five planets visible to the naked eye. A rotating black and silver ball showed the phase of the Moon. Another dial showed the timing of lunar and solar eclipses."
+   ],
+   "deep": [
+    "X-ray data from 2005 revealed thousands of text characters hidden inside the fragments, unread for nearly 2,000 years. Inscriptions on the back cover include a description of the cosmos display.",
+    "Like a clock, the case would’ve had a large circular face with rotating hands. Two numbers in the X-rays of the front cover, 462 years and 442 years, accurately represent cycles of Venus and Saturn. A dial also displayed the timing of major athletic festivals, including the Olympics.",
+    "Researchers at University College London call it the most complex piece of engineering to have survived from the ancient world. Smithsonian magazine puts it more strongly: nothing else like this has ever been discovered from antiquity, and nothing as sophisticated, or even close, appears again for more than a thousand years. The device is kept at the National Archaeological Museum in Athens."
+   ],
+   "sources": [
+    {
+     "label": "UCL News (2021) — Experts recreate a mechanical Cosmos for the world's first computer",
+     "url": "https://www.ucl.ac.uk/news/2021/mar/experts-recreate-mechanical-cosmos-worlds-first-computer"
+    },
+    {
+     "label": "Smithsonian Magazine — Decoding the Antikythera Mechanism, the First Computer",
+     "url": "https://www.smithsonianmag.com/history/decoding-antikythera-mechanism-first-computer-180953979"
+    }
+   ],
+   "recall": {
+    "prompt": "What did the hands of the Antikythera mechanism show?",
+    "reveal": "Gear trains drove at least seven hands: one for the Sun, one for the Moon and one for each of the five planets visible to the naked eye."
+   }
+  }
+ },
+ {
+  "hash": "156c402e2d26a1057f86f86fc93ad7920988de6444820df370ad9039498806a0",
+  "card": {
+   "id": "atkins-cyanotypes",
+   "category": "Arts & Culture",
+   "title": "Seaweed pictures printed by the sun",
+   "question": "How did a botanical artist {illustrate a book with sunlight?}",
+   "tease": "Anna Atkins placed algae directly on light-sensitive paper and let sunlight make the picture.",
+   "hook": "In 1843, Anna Atkins self-published Photographs of British Algae: Cyanotype Impressions. It was the first book ever to be printed and illustrated by photography, and she made every print herself.",
+   "core": [
+    "Her method was the cyanotype, a process invented in 1842 by Sir John Herschel, who was also a family acquaintance. It uses paper coated with a light-sensitive solution produced with ferric salts.",
+    "Atkins made her plates by placing algae directly on light-sensitized paper and exposing the paper to sunlight. A print is exposed to light for between 10 and 40 minutes. Exposure to daylight produces a Prussian blue image that is insoluble. The image is then fixed by washing in water, appearing as a white negative on a cyan blue background."
+   ],
+   "deep": [
+    "Her plates follow the names in William Harvey's unillustrated Manual of British Algae (1841), and she labeled each plate in her own hand. The book was distributed in parts to selected recipients between 1843 and 1853. The Natural History Museum's volumes have 411 plates each. There are thought to be only 20 known copies of the book, 15 of which are substantially complete.",
+    "Women were restricted from professionally practising science for most of the nineteenth century. Botany, however, was a subject that was accessible to all. Compared to the then-new field of photography, cyanotypes were a much lower-cost method for creating printed impressions.",
+    "The same process was long used by architects to duplicate their line drawings as blueprints. The Metropolitan Museum of Art describes Atkins's book as uniting rational science with art."
+   ],
+   "sources": [
+    {
+     "label": "Natural History Museum — Anna Atkins's cyanotypes: The first book of photographs",
+     "url": "https://www.nhm.ac.uk/discover/anna-atkins-cyanotypes-the-first-book-of-photographs"
+    },
+    {
+     "label": "The Met — Anna Atkins, Photographs of British Algae: Cyanotype Impressions",
+     "url": "https://www.metmuseum.org/art/collection/search/286656"
+    },
+    {
+     "label": "V&A Blog — A blueprint for the future: Cyanotypes by Anna Atkins",
+     "url": "https://www.vam.ac.uk/blog/caring-for-our-collections/a-blueprint-for-the-future-cyanotypes-by-anna-atkins"
+    }
+   ],
+   "recall": {
+    "prompt": "What made the background of Anna Atkins's algae prints blue?",
+    "reveal": "Her paper was coated with a light-sensitive solution made with iron salts. Daylight produced an insoluble Prussian blue image, and washing in water left each specimen as a white negative."
+   }
+  }
+ },
+ {
+  "hash": "169a1ad796fd67a9b55286be08b8b2ca9f9506038f5600e17ec01205188e774e",
+  "card": {
+   "id": "gas-filled-bulb",
+   "category": "Engineering & Technology",
+   "title": "Why light bulbs were filled with gas",
+   "question": "Why were light bulbs {filled with gas?}",
+   "tease": "Tungsten bulbs would blacken as evaporated tungsten coated the inside of the bulb. Irving Langmuir's fix was to add gas and coil the filament.",
+   "hook": "General Electric's new tungsten filament light bulbs had a problem: the lamps would blacken or grow dim as the inside of the bulb became coated with evaporated tungsten.",
+   "core": [
+    "An incandescent bulb's filament produces light when heated by an electrical current. Since the 1830s, scientists working on the lamp had tinkered with the filament and with the bulb's atmosphere: whether air is vacuumed out of the bulb or it is filled with an inert gas to prevent the filament from oxidizing and burning out.",
+    "Irving Langmuir, a researcher at General Electric, found that the presence of nitrogen slowed the evaporation process. He suggested filling the bulbs with nitrogen, and later argon, and twisting the filament into a spiral form to inhibit the vaporization of tungsten."
+   ],
+   "deep": [
+    "Langmuir's investigations of the hot tungsten filament also showed that thin filaments radiated heat faster than thick filaments, while coiled tungsten wire radiated heat as if it were a solid rod.",
+    "The U.S. Department of Energy says that in 1913, Irving Langmuir figured out that placing an inert gas like nitrogen inside the bulb doubled its efficiency. His improved device was patented on April 18, 1916. The American Physical Society writes that it soon made the Nernst lamp and others like it virtually obsolete, and is the basis for the design still used today.",
+    "Langmuir was awarded the Nobel Prize in chemistry in 1932, the first nonacademic chemist to be so honored. By the 1950s, researchers had only figured out how to convert about 10 percent of the energy the incandescent bulb used into light, and began to focus on other lighting solutions."
+   ],
+   "sources": [
+    {
+     "label": "APS News — This Month in Physics History: April 18, 1916: Langmuir Patents the Incandescent Lamp",
+     "url": "https://www.aps.org/apsnews/2003/04/this-month-in-physics-history"
+    },
+    {
+     "label": "U.S. Department of Energy — The History of the Light Bulb",
+     "url": "https://www.energy.gov/articles/history-light-bulb"
+    }
+   ],
+   "recall": {
+    "prompt": "What two changes did Irving Langmuir suggest to stop tungsten bulbs from blackening?",
+    "reveal": "Filling the bulbs with nitrogen, and later argon, and twisting the filament into a spiral form to inhibit the vaporization of tungsten."
+   }
+  }
+ },
+ {
+  "hash": "76b65f8503031bd876514072d1d15359a34332311259a4393c056368a5badd8d",
+  "card": {
+   "id": "thunder-rumble",
+   "category": "Science & Nature",
+   "title": "Why thunder rolls instead of snapping",
+   "question": "Why does thunder {rumble instead of just snapping?}",
+   "tease": "A nearby lightning strike sounds like a sharp crack. Then the sound rolls on as a continuous rumble.",
+   "hook": "Thunder is the acoustic shock wave resulting from the extreme heat generated by a lightning flash. Close by, it sounds like a loud bang, crack or snap. Then it rolls into a rumble.",
+   "core": [
+    "Lightning can be as hot as 54,000°F (30,000°C), and it heats the air around its channel to that temperature in a fraction of a second. The air expands so rapidly that it compresses the air in front of it, forming a shock wave similar to a sonic boom.",
+    "A shock wave is generated at each point along the path of the lightning bolt. With a nearby strike, the thunder's duration is very short. Then shock waves from more distant points along the bolt arrive, and the combination gives thunder its continuous rumble."
+   ],
+   "deep": [
+    "NOAA's National Severe Storms Laboratory describes the same process in more detail. The air in the channel is heated to above 50,000°F in only a few millionths of a second. That air has no time to expand, so it is at very high pressure. It then expands outward, compressing the air around it. The disturbance is a shock wave for the first 10 yards, after which it becomes an ordinary sound wave.",
+    "Each point along the channel produces its own shock wave and sound wave, so what you hear as thunder is an accumulation of many sound waves.",
+    "Temperature matters too. Sound waves move faster in warm air than in cool air. Typically, air temperature decreases with height, and thunder will normally have an audible range of up to 10 miles (16 km). When the air temperature instead increases with height, called an inversion, sound waves are refracted, bent back toward the earth. This is more common in winter, when thunderstorms develop in warm air above a cooler surface air mass."
+   ],
+   "sources": [
+    {
+     "label": "National Weather Service JetStream — The Sound of Thunder",
+     "url": "https://www.weather.gov/source/zhu/ZHU_Training_Page/lightning_stuff/lightning2/thunder.html"
+    },
+    {
+     "label": "NOAA National Severe Storms Laboratory — Severe Weather 101: Lightning FAQ",
+     "url": "https://nssl.noaa.gov/education/svrwx101/lightning/faq"
+    }
+   ],
+   "recall": {
+    "prompt": "Why does thunder become a long rumble rather than a single crack?",
+    "reveal": "A shock wave forms at each point along the lightning bolt. Waves from more distant parts of the bolt arrive later, and together they make the continuous rumble."
+   }
+  }
+ },
+ {
+  "hash": "d8bdc9adfcf1dffe2f5ad148dfcaf2787ce582473ad4f43bf90b8f975e874030",
+  "card": {
+   "id": "mezzotint",
+   "category": "Arts & Culture",
+   "title": "A print that begins as solid black",
+   "question": "How does a mezzotint {make a picture without lines?}",
+   "tease": "A roughened mezzotint plate first prints solid black. The artist then smooths parts of it so they hold less ink and print lighter.",
+   "hook": "In a mezzotint, subtle gradations of light and shade, rather than lines, form the image. The work starts from a copperplate that would print solid black.",
+   "core": [
+    "First, the artist (or an assistant) roughens (or “grounds”) the copperplate using a rocker, a broad, semi-circular, serrated-edged, chisel-like tool specific to mezzotint. If printed at this stage, the plate yields a solid field of rich, velvety black.",
+    "Then, using a scraper and a burnisher, the artist smoothes selected passages of the burr, reducing or removing its ink-catching capacity. Smoother and more polished areas hold less ink, so they appear lighter in the print. The name comes from the Italian mezzo (“half”) and tinta (“tone”): a mezzotint presents halftones."
+   ],
+   "deep": [
+    "Mezzotint is a kind of intaglio print. Moved rhythmically and repeatedly across the plate, the rocker yields an overall texture, or burr, that will catch the ink. Finally, the artist or a specialist printer inks the plate and transfers the design to a sheet of dampened paper by running it through an intaglio press.",
+    "The technique was first developed in the printmaking center of Amsterdam in the second quarter of the seventeenth century. Two amateur artists, the German lieutenant-colonel Ludwig von Siegen and the exiled Bohemian prince Rupert of the Rhine, arrived at it virtually simultaneously, but apparently independently.",
+    "Mezzotints found a notably appreciative audience in London, where the technique had a golden age in the middle and later years of the eighteenth century. The mezzotint served primarily to translate oil paintings into printed form. But a plate’s roughened surface deteriorates rapidly from repeated printing, so each plate gives only a small number of truly first-rate impressions."
+   ],
+   "sources": [
+    {
+     "label": "The Metropolitan Museum of Art — The Printed Image in the West: Mezzotint",
+     "url": "https://www.metmuseum.org/essays/the-printed-image-in-the-west-mezzotint"
+    },
+    {
+     "label": "Victoria and Albert Museum — What is print?",
+     "url": "https://www.vam.ac.uk/articles/what-is-print"
+    }
+   ],
+   "recall": {
+    "prompt": "Why do the smoothed parts of a mezzotint plate print lighter?",
+    "reveal": "Smoother and more polished areas hold less ink, so they appear lighter in the print."
+   }
+  }
+ },
+ {
+  "hash": "eb6d21bc371bc8b0ae71a020545e44dbeb0b9695b2f2db60f911bf6b814861fd",
+  "card": {
+   "id": "khipu-cords",
+   "category": "History & Society",
+   "title": "Records kept in knotted string",
+   "question": "How did the Inca {keep records without an alphabet?}",
+   "tease": "The Inca kept their records on colored cords. A knot's meaning came from its kind and its place on the cord, with numbers written in base ten.",
+   "hook": "The Inca had no alphabet. In its place, they tied knots in colored cords, and those cords kept count of censuses and of the tribute communities sent to Cuzco.",
+   "core": [
+    "Harvard Library describes the quipu (khipu in Quechua) as a way of keeping information that Incan and Andean mountain peoples used for centuries. By the 9th century at the latest, they were using the cords for numerical records, such as farmstock, debts, and taxes owed or paid.",
+    "Each quipu has a main strand at the top with colored cords hanging down from it. A knot's meaning depended on its kind and its position, and numbers followed a base-ten system. With these cords, the empire tallied censuses and the tribute that distant communities sent to the capital, Cuzco."
+   ],
+   "deep": [
+    "The cords were made of cotton or animal fiber and dyed many colors. In Incan quipus, knots tied at intervals along a cord marked decimal places. Specialists known as khipu kamayuq, or Quipucamayoc, both made the cords and read them.",
+    "An NEH article calls quipus essential tools for the empire's officials and clerks, a record-keeping language of the state. Anthropologist Gary Urton and others think some quipus may hold even more complex codes.",
+    "During Spanish colonization of the Incan and Andean homelands in the mid-1500s, thousands of quipus were destroyed. Only a handful of quipu readings were written down by the Spanish. Scholars still debate whether quipus recorded only numbers. Many have never been translated, and some may have told stories or preserved history. Urton calls the hoped-for key a “Rosetta quipu,” and the search for one continues."
+   ],
+   "sources": [
+    {
+     "label": "Harvard Library — Long Before the W-2, There Was the Quipu: Accounting Systems of Incan and Andean Peoples",
+     "url": "https://library.harvard.edu/about/news/2023-04-12/long-w-2-there-was-quipu-accounting-systems-incan-and-andean-peoples"
+    },
+    {
+     "label": "National Endowment for the Humanities — Quipus, The Inca Language of Knots",
+     "url": "https://www.neh.gov/project/quipus-inca-language-knots"
+    }
+   ],
+   "recall": {
+    "prompt": "What two things about a knot let a quipu encode information?",
+    "reveal": "Its kind and where it sat on the cord. Read together, they could record numbers in a base-ten system."
+   }
+  }
+ },
+ {
+  "hash": "37644af1303e5248b7fc9a8b7f6e5dfdda29ceb5b8ac99fe6ab5de57d6902605",
+  "card": {
+   "id": "ocean-blue",
+   "category": "Science & Nature",
+   "title": "A blue the sea makes itself",
+   "question": "Why does the ocean {stay blue beneath the surface?}",
+   "tease": "The sea's surface can mirror the sky. Dive below it, where the water is no longer reflecting the sky, and the blue is still there.",
+   "hook": "The sea's surface does reflect the sky, and it can turn gray in a storm or pink at sunrise. Below the surface, that explanation fails, yet the blue remains.",
+   "core": [
+    "The color comes from the water itself. Sunlight holds the whole range of visible colors, and each has its own wavelength. Red light's waves are long, while blue and violet have the shortest of all.",
+    "Water acts as a filter on that mixture. It absorbs the longest wavelengths first, so most red and orange light is gone once you are more than a few meters down. Yellow and green disappear next. Blue and violet reach the deepest, and particles in the water scatter them, so the water itself seems to be blue."
+   ],
+   "deep": [
+    "Not all seawater looks blue. Silt and sand, washed in from land or lifted off the seafloor by waves, send back more of the longer wavelengths and tint the water brown. Where phytoplankton are plentiful, the sea can look green or even red. These tiny algae carry molecules such as chlorophyll, which absorb some wavelengths and reflect others.",
+    "Clear shallows often look turquoise, because light gets all the way to the bottom and bounces off the sand. Where the water is very shallow, some green light is left too, giving the blue-green seen around islands and reefs.",
+    "Farther down, the light itself runs out. NOAA says hardly any gets past 656 feet (200 meters), and none goes beyond 3,280 feet (1,000 meters). Many deep-sea creatures are black or red. A red surface absorbs blue light, so in the faint light from above, these animals are effectively invisible."
+   ],
+   "sources": [
+    {
+     "label": "Woods Hole Oceanographic Institution — Why is the ocean blue?",
+     "url": "https://www.whoi.edu/ocean-learning-hub/ocean-facts/why-is-the-ocean-blue/"
+    },
+    {
+     "label": "NOAA National Ocean Service — Why is the ocean blue?",
+     "url": "https://oceanservice.noaa.gov/facts/oceanblue.html"
+    }
+   ],
+   "recall": {
+    "prompt": "Why does the ocean still look blue when you are underwater?",
+    "reveal": "Water absorbs the longest wavelengths first, so red and orange fade near the surface. Blue light reaches deeper and is scattered by particles, so the water itself seems blue."
+   }
+  }
+ },
+ {
+  "hash": "a037a9c402e8b9e5c6b31b6d27acd5f7bace929ae0655ca4d845444a78798140",
+  "card": {
+   "id": "seurat-dots",
+   "category": "Arts & Culture",
+   "title": "Colors meant to mix in the eye",
+   "question": "Why did Seurat paint {in separate dots of color?}",
+   "tease": "Up close, Seurat's La Grande Jatte breaks into dots and dashes of color. He and his circle believed the eye, not the palette, should do the mixing.",
+   "hook": "Stand close to Georges Seurat's A Sunday on La Grande Jatte—1884 and its figures come apart into dots and dashes, with complementary colors placed next to one another.",
+   "core": [
+    "Seurat set the example for a circle of painters known as the Neo-Impressionists. They gave up the spontaneity of Impressionism for a measured way of painting based on science and optics. Writers on color theory, among them Charles Henry and Eugène Chevreul, encouraged them. The painters came to believe that separate, interwoven touches of pigment would look more vibrant to a viewer than colors blended beforehand on a palette.",
+    "The approach was known as mélange optique, or optical mixture. The painters felt that such careful work would make light seem to shimmer on the canvas. Two terms came into use: Divisionism, for separating color into individual strokes, and Pointillism, for applying precise dots."
+   ],
+   "deep": [
+    "The critic Félix Fénéon first used the name Neo-Impressionism in Paris in 1886, at the eighth and final Impressionist exhibition. He was describing paintings by Seurat, Paul Signac, Camille Pissarro and Camille's son Lucien. The Met calls La Grande Jatte a virtual manifesto for the technique.",
+    "The painting is about ten feet wide. Seurat prepared for it with many smaller sketches, painted and drawn, and several larger canvases. Two years after starting, he went back to it, building up the silhouettes of some figures and putting in new ones. The Art Institute of Chicago dates the work 1884–86 and its added border 1888–89.",
+    "Seurat died early, in 1891, and Signac took up the cause. Signac said the separated elements would come back together as brilliantly colored lights. Others borrowed the method later. In the early twentieth century, Fauve artists turned to it for purity of color, and the abstract painters Mondrian and Kandinsky practiced Pointillism too."
+   ],
+   "sources": [
+    {
+     "label": "The Met, Heilbrunn Timeline of Art History — Georges Seurat (1859–1891) and Neo-Impressionism",
+     "url": "https://www.metmuseum.org/essays/georges-seurat-1859-1891-and-neo-impressionism"
+    },
+    {
+     "label": "Art Institute of Chicago — A Sunday on La Grande Jatte — 1884",
+     "url": "https://www.artic.edu/artworks/27992/a-sunday-on-la-grande-jatte-1884"
+    }
+   ],
+   "recall": {
+    "prompt": "What did Seurat and the Neo-Impressionists expect separate touches of color to do?",
+    "reveal": "Mix in the observer's eye (mélange optique, or optical mixture), giving a greater vibrancy of color than mixing pigments on the palette."
+   }
+  }
+ },
+ {
+  "hash": "362f05498ea033b1ffb43c89d2b0e26e6360da7bc41fb29b01c85e54eb3f2574",
+  "card": {
+   "id": "gecko-feet",
+   "category": "Science & Nature",
+   "title": "Feet that stick without glue",
+   "question": "How can a gecko {stick without any glue?}",
+   "tease": "Gecko feet have no glue, no suction and no sticky glands. Their grip comes from the shape of millions of tiny hairs.",
+   "hook": "Geckos stick to surfaces without suction, glue or static electricity. And they lack glands on the surfaces of their feet. So what holds them on?",
+   "core": [
+    "A gecko’s toes are lined with millions of tiny hairs called setae, with up to 500,000 on a single foot. Each seta has hundreds of tips, called spatulae, each only 200 billionths of a meter wide.",
+    "In 2002, researchers reported the first direct experimental evidence that gecko setae stick by van der Waals forces, which are weak molecular attractions. Live gecko toes stuck equally well to strongly hydrophobic and strongly hydrophilic surfaces. That led the team to rule out explanations that depend on a highly polar surface, including capillary adhesion."
+   ],
+   "deep": [
+    "Weak forces can still add up. A UC Berkeley news release about the work offered two comparisons: one seta can lift an ant’s weight, and a million setae, a patch that would easily fit on a dime, could lift a 45-pound child.",
+    "Letting go matters as much as holding on. A UC Berkeley history of the research notes that a seta is non-adhesive unless first dragged parallel to the surface, and that it detaches at angles greater than 30 degrees.",
+    "The researchers concluded that evolution’s central design principle for sticky hairs is geometry, not surface chemistry: the size and shape of the tips determine the stickiness. In the news release, one of them credited geometry with letting a gecko hold up its whole body by one toe. The team’s preliminary physical models, minute artificial hair tips that were still rudimentary, provided proof of concept that humans can fabricate dry, adhesive microstructures."
+   ],
+   "sources": [
+    {
+     "label": "Autumn et al. (2002), PNAS — Evidence for van der Waals adhesion in gecko setae (PubMed Central)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC129431"
+    },
+    {
+     "label": "UC Berkeley News (2002) — Gecko feet and van der Waals forces",
+     "url": "https://newsarchive.berkeley.edu/news/media/releases/2002/08/26_gecko.html"
+    },
+    {
+     "label": "UC Berkeley EECS — History of Synthetic Gecko Adhesive Research",
+     "url": "https://people.eecs.berkeley.edu/~ronf/Gecko/gecko-history.html"
+    }
+   ],
+   "recall": {
+    "prompt": "What holds a gecko’s foot to a surface?",
+    "reveal": "Van der Waals forces, weak molecular attractions, acting through millions of tiny hairs called setae and their hundreds of tips. Geckos use no glue, suction or foot glands."
+   }
+  }
+ },
+ {
+  "hash": "acfa8c539881b43fba1a77c1a18c37de976f03d1bcd1295b03bb41d8cadee9a6",
+  "card": {
+   "id": "wet-sand-footprint",
+   "category": "Science & Nature",
+   "title": "Why wet sand dries under your foot",
+   "question": "Why does wet beach sand {turn dry when you step on it?}",
+   "tease": "Wet sand around your foot dries out as you put weight on it. The pressure makes the sand expand and lets the water drain away.",
+   "hook": "You can observe a strange property of sand when walking on a beach. The wet sand around your foot dries out as you put your weight on it.",
+   "core": [
+    "The effect is called dilatancy, and it happens in granular materials such as sand. Osborne Reynolds first described it in 1885: densely packed grains have to spread apart before they can flow or change shape. The grains need that extra room to move past one another. There is a minimum packing density at which this spreading becomes necessary.",
+    "On the beach, the pressure of your foot deforms the sand, and that makes the sand expand. That allows the water to drain away, so the sand around your foot looks dry."
+   ],
+   "deep": [
+    "Reynolds, an engineer, came to dilatancy through research on the luminiferous ether, which he pictured as a mass of rigid grains touching one another.",
+    "In February 1886 he demonstrated the effect before the Royal Society of Great Britain. He filled a rubber balloon with buckshot, filled the voids with water, and connected the balloon to a water-filled glass tube. When he squeezed the balloon, the buckshot shifted into a looser arrangement, so the empty spaces between the pellets grew. That drew water into the balloon and lowered the water level in the tube.",
+    "In a modified test, the balloon could neither take in nor expel water. When Reynolds attempted to squeeze it, the balloon quickly became so rigid that he could squeeze it no further. In modern geotechnical terms, dilatancy in the dense buckshot made the pore water pressure drop. Wet beach sand under a visitor's heel behaves the same way."
+   ],
+   "sources": [
+    {
+     "label": "H. M. Jaeger and Sidney R. Nagel — Physics of the Granular State (Science, 1992)",
+     "url": "https://pdodds.w3.uvm.edu/teaching/courses/2009-08UVM-300/docs/others/1992/jaeger1992a.pdf"
+    },
+    {
+     "label": "ASCE Geo-Institute — An ethereal discovery: the connection between soil mechanics and the dawn of relativity in physics",
+     "url": "https://www.geoinstitute.org/news/ethereal-discovery-connection-between-soil-mechanics-and-dawn-relativity-physics"
+    }
+   ],
+   "recall": {
+    "prompt": "Why does wet sand around your foot dry out when you step on it?",
+    "reveal": "The pressure of your foot makes the sand expand, which lets the water drain away. A densely packed material has to spread for its grains to move."
+   }
+  }
+ },
+ {
+  "hash": "93ed30469535cdaa5149d98f4535085997d72c2b004b9e450e09e2127e6ddb38",
+  "card": {
+   "id": "painted-statues",
+   "category": "Arts & Culture",
+   "title": "The color missing from marble statues",
+   "question": "Were ancient marble statues {meant to look white?}",
+   "tease": "Greek and Roman sculpture was once bright with paint, gold and silver. Time and cleaning took most of it, but traces can still be found.",
+   "hook": "Greek and Roman sculpture was once rich with paint, gilding, silvering and inlay. By the time Roman marbles were rediscovered in the Renaissance, long burial had left them almost bare of color.",
+   "core": [
+    "Getty says ancient statues were typically painted. On some marbles, paint and gilding covered the whole figure and hid the stone. On others, color was used sparingly, to pick out details such as hair, eyes and lips.",
+    "Why does so little survive? Burial, aging and harsh cleaning all wore the color away, and so did early modern restoration. Yet many works still hold evidence of it. Researchers look with microscopes, take ultraviolet and infrared photographs, and analyze the materials. What they find is fragmentary and has changed over time, so nobody can be certain exactly how a statue looked."
+   ],
+   "deep": [
+    "Other clues come from outside the statues. Ancient wall paintings and vessels show sculptures in vivid color, and Greek and Latin texts mention the art of painting figures. Paint was not the only decoration, either: Greek and Roman sculpture was also gilded, silvered and inlaid.",
+    "One painted head shown in a 2008 Getty exhibition is terracotta, not marble. It keeps traces of bright blue on its beard, reddish brown on its hair, and pink on its lips and face. Getty experts identified the blue as Egyptian blue, one of the earliest pigments made by people. The unusual coloring suggests a supernatural figure, probably a god.",
+    "White stone had admirers too. Romans prized white marble for its translucency, its uniformity and the fine detail it could take. They also quarried colored marbles from across the Roman world."
+   ],
+   "sources": [
+    {
+     "label": "The Metropolitan Museum of Art — Polychromy of Roman Marble Sculpture",
+     "url": "https://www.metmuseum.org/essays/polychromy-of-roman-marble-sculpture"
+    },
+    {
+     "label": "J. Paul Getty Museum — The Color of Life (Getty Villa Exhibitions)",
+     "url": "https://www.getty.edu/art/exhibitions/color_of_life/"
+    }
+   ],
+   "recall": {
+    "prompt": "Why do ancient marble statues look white today?",
+    "reveal": "Most of their color is gone. Burial, aging, restoration and cleaning wore away the paint and gilding, though many works still keep traces."
+   }
+  }
+ },
+ {
+  "hash": "81d7e120f5725ce78c447b1b3132a1a4073109baba7247dc59081f3af09d0a72",
+  "card": {
+   "id": "meter-survey",
+   "category": "History & Society",
+   "title": "The first meter came up short",
+   "question": "What if the first meter {missed its own target?}",
+   "tease": "To create a new unit of length, France set out to measure the Earth. The bar that fixed the meter missed its mark, and was kept anyway.",
+   "hook": "In 1792, two astronomers set out to survey the distance from Dunkirk to Barcelona. Their work led to the meter, and to a platinum bar that was 0.2 millimeters too short.",
+   "core": [
+    "France wanted measures that would last for all times and all peoples, so the meter was taken from the Earth itself. It was to be one ten-millionth of the distance from the North Pole to the equator, on a line through Paris. Pierre Méchain and Jean-Baptiste Delambre were sent to survey between Dunkirk and Barcelona.",
+    "About seven years later, the result became a bar of platinum. Only afterward did it emerge that scientists had miscalculated the curvature of the Earth, leaving the bar slightly short. Its length was kept as the meter anyway, and later definitions were chosen to stay close to it."
+   ],
+   "deep": [
+    "The route was split into two unequal parts. Delambre took the longer northern one, from Dunkirk to Rodez, and Méchain went from Rodez to Barcelona. They worked by triangulation, taking sightings with a very accurate new instrument, the Borda repeating circle.",
+    "Revolution and war made the task harder than expected. Delambre was arrested in September 1792, because his authorization came from a king who had himself been arrested. Soon he was arrested again, when his instruments made him look like a spy. In December 1793 the Committee of Public Safety removed him from the project, and he was not reinstated until May 1795. By June 1799, both men had reported and the platinum bar was made.",
+    "The meter no longer depends on a metal bar. In 1960 it was redefined by counting wavelengths of radiation. Since 1983 it has been the distance light travels in a vacuum in 1/299,792,458 of a second."
+   ],
+   "sources": [
+    {
+     "label": "National Institute of Standards and Technology — Meter (SI Redefinition)",
+     "url": "https://www.nist.gov/si-redefinition/meter"
+    },
+    {
+     "label": "MacTutor History of Mathematics, University of St Andrews — Jean Baptiste Joseph Delambre",
+     "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Delambre/"
+    }
+   ],
+   "recall": {
+    "prompt": "Why was the platinum bar that set the meter too short?",
+    "reveal": "Scientists had miscalculated the curvature of the Earth. The bar was 0.2 millimeters short, but its length was kept as the meter."
+   }
+  }
+ },
+ {
+  "hash": "62d26451ccf96f7602629fb010c3f5db34b917cb14df026fbb7fe9b2d565b609",
+  "card": {
+   "id": "flat-clouds",
+   "category": "Science & Nature",
+   "title": "The flat floor under a puffy cloud",
+   "question": "Why do so many puffy clouds {have flat bottoms?}",
+   "tease": "The top of a cumulus cloud billows. Its base often looks level, because rising air starts to condense at nearly the same height.",
+   "hook": "Large cumulus clouds can look like cauliflowers: lumpy on top, yet flat underneath. Nothing solid is holding up that level base. So what draws the line?",
+   "core": [
+    "These clouds form when air near the ground rises. Pressure drops with height, so the climbing air expands, and expanding cools it. As it cools, its relative humidity goes up.",
+    "At a certain height, the air has cooled to its dew point. Its relative humidity is now 100 percent, and invisible water vapor begins to condense into tiny droplets. Meteorologists call that height the lifting condensation level. Temperature and dew point near the ground tend to be fairly even. So the rising air reaches this level at much the same height, and the cloud bases look level."
+   ],
+   "deep": [
+    "Air can start rising for several reasons. Sunlight warms the ground, which warms the air touching it. Air can also be pushed up over hills, or lifted when a cold air mass wedges beneath a warmer one.",
+    "Water vapor also needs something to condense on. Tiny particles of salt, dust and smoke, called condensation nuclei, do that job. The droplets are so small that they fall very slowly. In still air, an average droplet from a cloud base at 1,650 feet (500 meters) would need more than 10 hours to reach the ground.",
+    "Above the base, condensation gives off heat. That warms the rising air and makes it more buoyant than its surroundings, so it keeps climbing. More vapor condenses on the way up, building the billowing top.",
+    "The flat base isn’t a hard edge, though. It looks very flat from the ground. Fly through it during takeoff or landing, and you can see that the boundary isn’t sharp."
+   ],
+   "sources": [
+    {
+     "label": "The Weather Guys, University of Wisconsin–Madison — Why are clouds relatively flat on the bottom?",
+     "url": "https://wxguys.ssec.wisc.edu/2025/01/07/flat-bottom-clouds"
+    },
+    {
+     "label": "National Weather Service training page — Cloud Development",
+     "url": "https://www.weather.gov/source/zhu/ZHU_Training_Page/clouds/cloud_development/clouds.htm"
+    }
+   ],
+   "recall": {
+    "prompt": "Why do many cumulus clouds have flat bases?",
+    "reveal": "Rising air expands and cools. Where it reaches its dew point, water vapor condenses into cloud. That height varies little nearby, so the bases look level."
+   }
+  }
+ },
+ {
+  "hash": "e7acce0b23452459445d6e76461491017520b3731edd11dac9fee8a55ba596b8",
+  "card": {
+   "id": "star-compass",
+   "category": "History & Society",
+   "title": "Steering by stars, waves and birds",
+   "question": "How does a wayfinder {find an island with no instruments?}",
+   "tease": "No compass, no watch, no speedometer. On a wayfinding voyage, the navigation all has to be done in the navigator's head.",
+   "hook": "Navigator Nainoa Thompson describes wayfinding with no speedometer, no compass and no watch. Everything, he says, has to be done in your head.",
+   "core": [
+    "His main tool is the star compass, a mental construct and not physical like a western compass. It divides the visual horizon into 32 houses, each separated by 11.25 degrees of arc. Thompson says he uses about 220 stars, memorizing where they come up and where they go down.",
+    "The sun is used when it is low on the horizon, when its path is narrow. When the sun gets too high, he steers by the waves. When it is cloudy and the sun and stars are hidden, all he can do is rely on the ocean waves."
+   ],
+   "deep": [
+    "The star compass gives direction, not position. You only know where you are by memorizing where you sailed from, which means keeping constant track of speed, direction and time. Thompson calls the memorization process very difficult.",
+    "Tahiti is a hard target to hit from 2,500 miles away, so the target is a box four hundred miles wide that holds many islands. Find one of them, and Tahiti is only about 170 to 180 miles away.",
+    "Near land, birds help. The noio, or brown tern, and the manu o ku, or white tern, are land-based birds that fish at sea by day and sleep on islands at night. When the sun gets low, the manu o ku flies straight home, and its path points toward the island. Wave patterns also change when an island is near. Thompson credits the star compass, with its Hawaiian names, to his mentor, Mau Piailug."
+   ],
+   "sources": [
+    {
+     "label": "Polynesian Voyaging Society — The Star Compass, by Nainoa Thompson",
+     "url": "https://worldwidevoyage.hokulea.com/education-at-sea/polynesian-navigation/the-star-compass/"
+    },
+    {
+     "label": "PBS Wayfinders — Wayfinding, by Nainoa Thompson",
+     "url": "https://www.pbs.org/wayfinders/wayfinding2.html"
+    }
+   ],
+   "recall": {
+    "prompt": "What does a wayfinder's star compass divide the horizon into?",
+    "reveal": "32 houses, each 11.25 degrees apart. Thompson memorizes where about 220 stars come up and go down."
+   }
+  }
+ },
+ {
+  "hash": "01f8c5513c577247ccb648d9d879a6b404512148981cefb66c99d5b7165cfe47",
+  "card": {
+   "id": "tube-map",
+   "category": "Engineering & Technology",
+   "title": "The Tube map that set geography aside",
+   "question": "Why does the London Tube map {ignore real distances?}",
+   "tease": "On the London Tube map, the city center is blown up and the outer reaches are squeezed. That distortion is deliberate.",
+   "hook": "The London Underground map does not follow the geography of the city. Since Harry Beck's 1933 design, lines have largely run horizontally, vertically or at 45 degrees, with the center magnified and outer reaches compressed.",
+   "core": [
+    "London's first maps showing the whole Underground as one system appeared in 1908, as posters and folding pocket maps. Later designers began to bend geography, enlarging the dense central area and straightening the lines. Harry Beck had been a draughtsman for the Underground since 1924.",
+    "During a spell out of work in 1931, Beck worked on a diagram built on the order of stations, the direction of each line and the places where lines cross, not on real distances. He used only horizontal, vertical and 45-degree lines and spaced the station dots evenly, enlarging the center and squeezing the outer reaches."
+   ],
+   "deep": [
+    "The Underground's publicity office turned down his unsolicited design in 1931. Beck tried again the next year, and in 1932 the design was accepted, though with some lingering doubts. Beck himself was an outsider, coming from a technical rather than a creative background.",
+    "The first pocket map came out in January 1933, with a note on the cover inviting comments from users. Maps were usually printed in batches of 10,000 to 20,000 at the time, but 750,000 copies of Beck's map were printed in the first run. The map was an instant success.",
+    "Transport for London describes the result as a template for transport maps around the world. Beck stayed the map's main designer from 1933 to 1959. In a 2006 national contest, it was voted the second-favourite British design of the 20th century. Today's map still largely keeps Beck's principles."
+   ],
+   "sources": [
+    {
+     "label": "London Transport Museum — Transforming the Tube map: Harry Beck’s iconic design",
+     "url": "https://www.ltmuseum.co.uk/collections/stories/design/transforming-tube-map-harry-becks-iconic-design"
+    },
+    {
+     "label": "Transport for London — Original 1933 Tube map",
+     "url": "https://tfl.gov.uk/corporate/about-tfl/culture-and-heritage/art-and-design/harry-becks-tube-map"
+    }
+   ],
+   "recall": {
+    "prompt": "What did Harry Beck's Tube map show instead of real distances?",
+    "reveal": "The order of stations, the direction of each line and where lines cross, drawn only with horizontal, vertical and 45-degree lines."
+   }
+  }
+ },
+ {
+  "hash": "5414d81f202600db6508833bc2096cf3d95407f88974f4d3a02d3ea1b2a52a1e",
+  "card": {
+   "id": "roman-concrete",
+   "category": "Engineering & Technology",
+   "title": "The white specks in Roman concrete",
+   "question": "Could specks in Roman concrete {help explain why it lasts?}",
+   "tease": "Small white chunks in Roman concrete were once put down to sloppy mixing. Lab tests suggest that lumps like these can help cracks seal themselves.",
+   "hook": "Many modern concrete structures have crumbled within a few decades. Rome’s Pantheon, dedicated in 128 C.E., is still intact, and so is its unreinforced concrete dome.",
+   "core": [
+    "Roman concrete often contains bright white specks of lime, on the scale of millimeters. They are called lime clasts, and they used to be dismissed as signs of careless mixing or poor raw materials. In 2023, a team from MIT, Harvard and laboratories in Italy and Switzerland proposed that the specks helped the concrete heal itself.",
+    "When tiny cracks form, they can preferentially run through the lime clasts. Water that gets in can react with the lime to make a solution saturated with calcium. That solution can then recrystallize as calcium carbonate and fill the crack."
+   ],
+   "deep": [
+    "The way the concrete was mixed may be the key. It had been assumed that Roman builders first combined their lime with water, a step known as slaking. The study found evidence that they used quicklime, a more reactive form, either alongside slaked lime or in its place. The team calls this hot mixing: quicklime gives off heat as it reacts. That heat speeds up the chemistry, so the concrete takes less time to cure and set.",
+    "To test the idea, the team made new hot-mixed samples, cracked them on purpose and ran water through the gaps. The cracks healed and the water stopped flowing. In a matching piece made without quicklime, the water kept running.",
+    "Lime was not the only important ingredient. Builders also used volcanic ash from around Pozzuoli, on the Bay of Naples, which was shipped across the empire. As of January 2023, the team was working to bring a modified cement to market."
+   ],
+   "sources": [
+    {
+     "label": "MIT News — Riddle solved: Why was Roman concrete so durable?",
+     "url": "https://news.mit.edu/2023/roman-concrete-durability-lime-casts-0106"
+    },
+    {
+     "label": "Science Advances, via DSpace@MIT — Hot mixing: Mechanistic insights into the durability of ancient Roman concrete (abstract)",
+     "url": "https://dspace.mit.edu/handle/1721.1/147056"
+    }
+   ],
+   "recall": {
+    "prompt": "How might lime clasts help Roman concrete heal its cracks?",
+    "reveal": "Water in a crack reacts with the lime to make a calcium-rich solution. It can recrystallize as calcium carbonate and fill the gap."
+   }
+  }
  }
 ]
