@@ -14,6 +14,7 @@ const HERE = path.resolve(__dirname, '..');
 const REPO = path.resolve(HERE, '..', '..', '..');
 const E = require(path.join(HERE, 'src', 'engine.js'));
 require(path.join(HERE, 'src', 'drawings.js'));
+const RICH = require(path.join(HERE, 'src', 'opening.js'));
 const LIB = JSON.parse(fs.readFileSync(path.join(HERE, 'cards', 'approved-cards.json'), 'utf8'));
 const NM = process.env.SHORTS_NODE_MODULES || path.join(HERE, 'tools', 'node_modules');
 const hasPkgs = ['@napi-rs/canvas', '@fontsource/source-sans-3', '@fontsource/playfair-display', 'mp4-muxer'].every((p) => fs.existsSync(path.join(NM, p)));
@@ -107,5 +108,53 @@ test('layout: something moves at least every 5 s; captions and labels stay clear
       assert.ok(c.top >= 576 && c.top + c.h <= 700, card.id + ' caption box outside y 576-700 of 960');
       assert.ok(c.lines.length <= 2, card.id + ' phrase caption over two lines');
     }));
+  }
+});
+
+test('richer look: only cards with a detailed opening start their first figure later, and only on the hot open', () => {
+  const noCanvas = () => { throw new Error('no canvas needed to build'); };
+  for (const { card } of LIB) {
+    const hot = RICH.options(card.id, noCanvas, 'hot'), cover = RICH.options(card.id, noCanvas, 'cover');
+    assert.equal(typeof hot.beforeCaptions, 'function');
+    assert.equal(cover.figStart, undefined, card.id + ': the cover opening never uses a detailed opening');
+    if (RICH.hasOpening(card.id)) {
+      assert.ok(hot.figStart > 0 && hot.figStart <= 4, card.id);
+      assert.ok(E.build(card, opts(card, 'short', hot)).flags.some((f) => /^Opening /.test(f)), card.id + ': the detailed opening must be on the review check list');
+    }
+    else assert.equal(hot.figStart, undefined, card.id);
+  }
+  assert.ok(RICH.hasOpening('tree-ring-calendar'));
+});
+
+test('richer look leaves every caption, its timing and the length unchanged', () => {
+  const noCanvas = () => { throw new Error('no canvas needed to build'); };
+  for (const { card } of LIB) for (const cut of ['long', 'short']) {
+    const plain = E.build(card, opts(card, cut)), rich = E.build(card, opts(card, cut, RICH.options(card.id, noCanvas, 'hot')));
+    assert.equal(rich.TL.duration, plain.TL.duration, card.id);
+    assert.deepEqual(rich.TL.beats.map((b) => [b.text, b.a, b.b]), plain.TL.beats.map((b) => [b.text, b.a, b.b]), card.id);
+  }
+});
+
+test('detailed openings stay between the question and the captions, and every card draws with the richer look', { skip: SKIP }, () => {
+  const T = require(path.join(HERE, 'tools', 'lib.cjs'));
+  const C = { ink: '#1F1E1A', ivory: '#F9F5E8', gold: '#B8893D', wood: '#E9DABA' };
+  for (const id of Object.keys(RICH.HEROES)) {
+    const hero = RICH.HEROES[id], cv = T.canvas.createCanvas(540, 960), ctx = cv.getContext('2d');
+    for (let t = 0; t <= hero.end; t += 0.2) {
+      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, 540, 960);
+      ctx.setTransform(0.86, 0, 0, 0.86, 270 * 0.14, 152 - 150 * 0.86);
+      hero.draw(ctx, t, C, 0.86);
+      const d = ctx.getImageData(0, 0, 540, 960).data;
+      let top = 960, bot = -1;
+      for (let y = 0; y < 960; y++) for (let x = 0; x < 540; x++) if (d[(y * 540 + x) * 4 + 3] > 8) { top = Math.min(top, y); bot = Math.max(bot, y); }
+      if (t === 0) assert.ok(bot >= 0, id + ': nothing drawn on the first frame');
+      if (bot >= 0) assert.ok(top >= 150 && bot <= 586, id + ' at ' + t.toFixed(1) + ' s draws outside y 150-586 (' + top + '-' + bot + ')');
+    }
+  }
+  for (const { card } of LIB) {
+    const { M } = T.build(card.id, { cut: 'short', template: true });
+    const ctx = T.canvas.createCanvas(1080, 1920).getContext('2d');
+    M.layout(ctx);
+    [0, 1.5, 3.5, M.TL.duration - 0.3].forEach((t) => M.draw(ctx, t, 2, null));
   }
 });

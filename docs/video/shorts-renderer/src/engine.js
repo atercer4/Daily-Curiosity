@@ -736,8 +736,9 @@ var DCENGINE = (function () {
       writeIn(ctx, fg.f, pg.title, 36, fg.y, EP(t, pg.at + 0.6, pg.at + 1.3), C.ink, fg.w);
     }
     // the figure starts drawing with the page's first caption; on the hot open it starts at 0:00, so the
-    // topic is on screen within the first 2 s
-    function figA(pg) { return TL.hot && pg === PAGES[0] ? Math.min(pg.a, 0.1) : pg.a; }
+    // topic is on screen within the first 2 s. opts.figStart moves that start later, for a richer opening
+    // (src/opening.js) that draws its own detailed figure first and then hands over to this one.
+    function figA(pg) { return TL.hot && pg === PAGES[0] ? (typeof opts.figStart === 'number' && isFinite(opts.figStart) ? Math.max(0, opts.figStart) : Math.min(pg.a, 0.1)) : pg.a; }
     function figLayer(ctx, S) { ST(ctx, S); ctx.transform(FS, 0, 0, FS, 270 * (1 - FS), 152 - 150 * FS); }
     function figure(ctx, S, i, t) {
       var pg = PAGES[i], lay = L.pageLayouts[i], a = figA(pg), b = pg.b, span = Math.max(2, b - a), W = 1 / FS;
@@ -1042,6 +1043,9 @@ var DCENGINE = (function () {
         try { SCENES[k - 1].fn(ctx, S, t); } finally { OX = 0; }
         ctx.restore();
       }
+      // opts.beforeCaptions: an extra layer drawn over the page and under the captions (src/opening.js uses it
+      // for paper texture, light and the richer opening's figure). It gets this Short's colours and end time.
+      if (typeof opts.beforeCaptions === 'function') { ctx.save(); opts.beforeCaptions(ctx, t, S, { C: C, end: TL.end, hot: TL.hot }); ctx.restore(); ST(ctx, S); }
       captions(ctx, S, t);
       ctx.letterSpacing = '0px';
       if (grain) {
@@ -1052,6 +1056,8 @@ var DCENGINE = (function () {
     }
 
     // What on screen is not the card's approved hook/core/deep text, for the two-reviewer gate.
+    // opts.extraFlags: lines from an optional layer (src/opening.js) about what it draws.
+    (opts.extraFlags || []).forEach(function (f) { flags.push(String(f)); });
     flags.push('End card: “READ THE FULL CARD” and the card’s page address, ' + SITE + '/cards/' + card.id + '. Check the address opens this card before publishing.');
     PAGES.forEach(function (pg, i) {
       flags.push('Figure title ' + (i + 1) + ': “' + pg.title + '”' + (pg.title !== pg.defTitle ? ' (typed on this page, new framing words)' : pg.titleSource === 'card' ? ' (the card’s title)' : ' (new framing words)') + '.');

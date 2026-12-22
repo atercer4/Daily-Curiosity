@@ -3,11 +3,12 @@
 // canvas and encoded with the system ffmpeg (H.264, 1080x1920, 30 fps, silent).
 //
 //   node tools/render.cjs <card-id> [--cut long|short] [--captions phrases|sentences] [--open hot|cover]
-//                         [--template] [--stills] [--no-video] [--out DIR]
+//                         [--template] [--plain] [--stills] [--no-video] [--out DIR]
 //
 // Writes into DIR (default ./out): <id>-short-<N>s.mp4, and with --stills the cover/thumbnail still and the
 // stills the page puts in its zip (two points on each page and the end card) as PNGs.
 // --template uses the template Short for a card that also has a bespoke one (shadow-puppetry).
+// --plain leaves out the richer look (paper texture, light, and the detailed opening where a card has one).
 // Sound (voiceover, music) is mixed only in the page.
 'use strict';
 const fs = require('fs');
@@ -16,7 +17,7 @@ const { spawn } = require('child_process');
 const T = require('./lib.cjs');
 
 function args(argv) {
-  const o = { cut: 'long', captions: 'phrases', open: 'hot', out: 'out', video: true, stills: false, template: false };
+  const o = { cut: 'long', captions: 'phrases', open: 'hot', out: 'out', video: true, stills: false, template: false, look: 'rich' };
   const rest = [];
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
@@ -27,12 +28,13 @@ function args(argv) {
     else if (a === '--stills') o.stills = true;
     else if (a === '--no-video') o.video = false;
     else if (a === '--template') o.template = true;
+    else if (a === '--plain') o.look = 'plain';
     else if (a === '-h' || a === '--help') { o.help = true; }
     else rest.push(a);
   }
   o.id = rest[0];
   if (o.help || !o.id || !/^(long|short)$/.test(o.cut) || !/^(phrases|sentences)$/.test(o.captions) || !/^(hot|cover)$/.test(o.open)) {
-    console.error(fs.readFileSync(__filename, 'utf8').split('\n').slice(1, 12).join('\n').replace(/^\/\/ ?/gm, ''));
+    console.error(fs.readFileSync(__filename, 'utf8').split('\n').slice(1, 13).join('\n').replace(/^\/\/ ?/gm, ''));
     process.exit(o.help ? 0 : 1);
   }
   return o;
@@ -52,7 +54,7 @@ function stillTimes(M, bespoke, cut) {
 
 async function main() {
   const o = args(process.argv.slice(2));
-  const { M, card, bespoke } = T.build(o.id, { cut: o.cut, captionMode: o.captions, open: o.open, template: o.template });
+  const { M, card, bespoke } = T.build(o.id, { cut: o.cut, captionMode: o.captions, open: o.open, template: o.template, look: o.look });
   const cv = T.canvas.createCanvas(T.W, T.H), ctx = cv.getContext('2d');
   M.layout(ctx);
   const grain = T.makeGrain();
