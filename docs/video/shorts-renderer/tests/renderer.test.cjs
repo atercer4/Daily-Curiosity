@@ -111,17 +111,21 @@ test('layout: something moves at least every 5 s; captions and labels stay clear
   }
 });
 
-test('richer look: only cards with a detailed opening start their first figure later, and only on the hot open', () => {
+test('richer look: a detailed opening is used only on the hot open, and only when its own drawn figure comes first', () => {
   const noCanvas = () => { throw new Error('no canvas needed to build'); };
   for (const { card } of LIB) {
     const hot = RICH.options(card.id, noCanvas, 'hot'), cover = RICH.options(card.id, noCanvas, 'cover');
     assert.equal(typeof hot.beforeCaptions, 'function');
-    assert.equal(cover.figStart, undefined, card.id + ': the cover opening never uses a detailed opening');
-    if (RICH.hasOpening(card.id)) {
-      assert.ok(hot.figStart > 0 && hot.figStart <= 4, card.id);
-      assert.ok(E.build(card, opts(card, 'short', hot)).flags.some((f) => /^Opening /.test(f)), card.id + ': the detailed opening must be on the review check list');
-    }
-    else assert.equal(hot.figStart, undefined, card.id);
+    assert.equal(cover.opening, undefined, card.id + ': the cover opening never uses a detailed opening');
+    const flagged = (M) => M.flags.some((f) => /^Opening /.test(f));
+    if (!RICH.hasOpening(card.id)) { assert.equal(hot.opening, undefined, card.id); continue; }
+    assert.ok(hot.opening.figStart > 0 && hot.opening.figStart <= 4, card.id);
+    assert.ok(flagged(E.build(card, opts(card, 'short', hot))), card.id + ': the detailed opening must be on the review check list');
+    // first figure switched to a template, or a cut that starts on a later paragraph: no opening, no flag
+    const k = hot.opening.page;
+    assert.ok(!flagged(E.build(card, opts(card, 'short', Object.assign({ figs: { [k]: 'phrase' } }, hot)))), card.id + ': opening kept with a template first figure');
+    const later = E.units(card).list.filter((u) => u.sec !== 'hook' && u.sec !== k).map((u) => u.id);
+    assert.ok(!flagged(E.build(card, Object.assign({ cut: 'short', select: later }, hot))), card.id + ': opening kept when the Short starts on another page');
   }
   assert.ok(RICH.hasOpening('tree-ring-calendar'));
 });

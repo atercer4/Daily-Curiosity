@@ -101,7 +101,8 @@ var DCRICH = (function () {
   }
 
   // ---- per-card heroes ----------------------------------------------------------------------
-  // Each hero: { end: s, figStart: s, flag: text for the review check list, draw(ctx, t, C, FS) } in the figure's design space
+  // Each hero: { page: the drawn page it hands over to (its first figure), end: s, figStart: s, flag: text for the
+  // review check list, draw(ctx, t, C, FS) } in the figure's design space
   // (the renderer's 540x960 drawing coordinates, before its 0.86 figure scale).
   var HEROES = {};
 
@@ -207,7 +208,7 @@ var DCRICH = (function () {
       ctx.restore();
     }
     return {
-      end: 4.4, figStart: 3.0, draw: draw,
+      page: 'core0', end: 4.4, figStart: 3.0, draw: draw,
       flag: 'Opening (0–4 s): a detailed drawing of a log slice (original line art: the same nine rings as Figure 1, a wood-coloured wash, darker bands, faint rays, bark and two drying cracks) draws in and then shrinks into Figure 1’s first slice. No words.'
     };
   })();
@@ -221,7 +222,7 @@ var DCRICH = (function () {
     var o = {
       beforeCaptions: function (ctx, t, S, info) {
         if (!PAPER) PAPER = makePaper(createCanvas);
-        if (hero && info.hot && t <= hero.end) {
+        if (hero && info.opening && t <= hero.end) {
           ctx.save(); ctx.setTransform(S * FS, 0, 0, S * FS, S * 270 * (1 - FS), S * (152 - 150 * FS));
           hero.draw(ctx, t, info.C, FS); ctx.restore();
         }
@@ -229,7 +230,8 @@ var DCRICH = (function () {
         texture(ctx, t, S, PAPER, t >= info.end + 0.35);
       }
     };
-    if (hero) { o.figStart = hero.figStart; o.extraFlags = [hero.flag]; }
+    // the engine uses the opening only if the Short's first page is still the figure it was drawn for
+    if (hero) o.opening = { page: hero.page, tpl: 'drawn', figStart: hero.figStart, flag: hero.flag };
     return o;
   }
   function hasOpening(cardId) { return Object.prototype.hasOwnProperty.call(HEROES, cardId); }
