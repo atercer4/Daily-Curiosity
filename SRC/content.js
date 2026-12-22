@@ -1729,12 +1729,12 @@ const DAILY_CURIOSITIES = [
     "hook": "You need the sun to your back and the rain in front of you. The rainbow forms a circular arc around the anti-solar point, located at the shadow of your head.",
     "core": [
       "Inside a raindrop, the light path involves refraction and a single reflection. Of all the rays that can enter the raindrop, one has the smallest angle of deviation. Rays near this minimum-deviation path form a concentrated, strong beam about 42° from the anti-solar point.",
-      "The colors run from blue along the inner portion of the bow to red on the outside edge. The primary rainbow forms between about 40° and 42° from the anti-solar point. With the sun more than 42° up, the whole rainbow circle is below the horizon. At sunset, an observer would see a full semi-circle of the rainbow, with the top of the arch 42° above the horizon."
+      "The colors run from blue along the inner portion of the bow to red on the outside edge. The primary rainbow forms between about 40° and 42° from the anti-solar point. With the sun more than 42° up, the whole rainbow circle is below the horizon. Near sunset, the bow can make a complete half-circle, its highest point standing 42° above the horizon."
     ],
     "deep": [
-      "The anti-solar point is the point on the celestial sphere that lies directly opposite the Sun from the observer. It is 180° away from the Sun. If the Sun is in the sky, the anti-solar point is below the horizon. If the Sun has set, the anti-solar point is above the horizon.",
-      "The secondary rainbow involves two reflections inside the falling droplets. It is about 10° further out from the anti-solar point than the primary bow, is about twice as wide, and has its colors reversed.",
-      "The region between the two rainbows should be a bit darker than the sky just outside the secondary rainbow. This dark region is called Alexander's dark band. It is named after Alexander of Aphrodisias, the first person known to have commented upon it. He was the head of the Lyceum from 198 to 211 A.D."
+      "Seen from the observer, the anti-solar point is the spot on the celestial sphere exactly opposite the Sun. It is 180° away from the Sun. While the Sun is up, this point lies below the horizon; once the Sun has set, it rises above it.",
+      "The secondary rainbow involves two reflections inside the falling droplets. It sits roughly 10° farther from the anti-solar point than the primary bow, is about double its width, and shows its colors in the opposite order.",
+      "Between the two bows, the sky should look slightly darker than it does just beyond the secondary bow. This dark region is called Alexander's dark band. The name honors Alexander of Aphrodisias, the earliest person known to have commented on it. He was the head of the Lyceum from 198 to 211 A.D."
     ],
     "sources": [
       {
@@ -1754,6 +1754,156 @@ const DAILY_CURIOSITIES = [
         "url": "https://glossary.ametsoc.org/wiki/Alexander%27s_dark_band"
       }
     ],
+    "visual": {
+      "type": "plate",
+      "viewBox": "0 0 400 320",
+      "placement": "idea",
+      "alt": "Simplified view looking away from a low sun, toward rain. The horizon runs across the picture, and just below it, at the shadow of the viewer's head, is the anti-solar point. The drawing shows the right half of each bow. The primary rainbow is an arc centred on that point, about 40° to 42° out, with red on its outside edge and blue on its inside. About 10° further out is a wider secondary bow with its colors reversed. The band of sky between the two bows is Alexander's dark band.",
+      "caption": "Looking away from a low sun; right half of each bow shown. Each bow is part of a circle around the anti-solar point; below the horizon, the rest of the circle is hidden. Simplified: angles approximate, colors not shown.",
+      "shapes": [
+        {
+          "el": "line",
+          "x1": 10,
+          "y1": 230,
+          "x2": 390,
+          "y2": 230,
+          "tone": "ink"
+        },
+        {
+          "el": "path",
+          "d": "M 40,104.2 A 145.8 145.8 0 0 1 184.4,230",
+          "tone": "muted"
+        },
+        {
+          "el": "path",
+          "d": "M 40,115 A 135 135 0 0 1 173.5,230",
+          "tone": "muted"
+        },
+        {
+          "el": "path",
+          "d": "M 40,136.6 A 113.4 113.4 0 0 1 151.6,230",
+          "tone": "accent"
+        },
+        {
+          "el": "path",
+          "d": "M 40,142 A 108 108 0 0 1 146.1,230",
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 40,
+          "y1": 250,
+          "x2": 96.7,
+          "y2": 151.8,
+          "tone": "muted",
+          "dash": true
+        },
+        {
+          "el": "circle",
+          "cx": 40,
+          "cy": 250,
+          "r": 5,
+          "tone": "ink",
+          "fill": true
+        },
+        {
+          "el": "line",
+          "x1": 192,
+          "y1": 40,
+          "x2": 88,
+          "y2": 118.1,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 192,
+          "y1": 122,
+          "x2": 127.8,
+          "y2": 162.2,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 192,
+          "y1": 180,
+          "x2": 135.9,
+          "y2": 194.7,
+          "tone": "muted"
+        }
+      ],
+      "labels": [
+        {
+          "x": 198,
+          "y": 44,
+          "text": "Secondary bow"
+        },
+        {
+          "x": 198,
+          "y": 66,
+          "text": "about 10° further out",
+          "note": true
+        },
+        {
+          "x": 198,
+          "y": 88,
+          "text": "colors reversed",
+          "note": true
+        },
+        {
+          "x": 198,
+          "y": 122,
+          "text": "Alexander's",
+          "note": true
+        },
+        {
+          "x": 198,
+          "y": 144,
+          "text": "dark band",
+          "note": true
+        },
+        {
+          "x": 198,
+          "y": 178,
+          "text": "Primary bow, 40°–42°"
+        },
+        {
+          "x": 198,
+          "y": 200,
+          "text": "red outside,",
+          "note": true
+        },
+        {
+          "x": 198,
+          "y": 222,
+          "text": "blue inside",
+          "note": true
+        },
+        {
+          "x": 84,
+          "y": 212,
+          "text": "≈ 42°",
+          "note": true
+        },
+        {
+          "x": 390,
+          "y": 254,
+          "text": "Horizon",
+          "anchor": "end",
+          "note": true
+        },
+        {
+          "x": 20,
+          "y": 284,
+          "text": "Anti-solar point"
+        },
+        {
+          "x": 20,
+          "y": 306,
+          "text": "the shadow of your head",
+          "note": true
+        }
+      ]
+    },
     "recall": {
       "prompt": "Why can't you see a rainbow when the sun is high in the sky?",
       "reveal": "The primary rainbow forms about 42° from the anti-solar point, at the shadow of your head. With the sun more than 42° up, the whole rainbow circle is below the horizon."
