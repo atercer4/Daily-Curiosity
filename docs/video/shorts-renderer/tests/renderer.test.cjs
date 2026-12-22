@@ -144,16 +144,26 @@ test('detailed openings stay between the question and the captions, and every ca
   const C = { ink: '#1F1E1A', ivory: '#F9F5E8', gold: '#B8893D', wood: '#E9DABA' };
   for (const id of Object.keys(RICH.HEROES)) {
     const hero = RICH.HEROES[id], cv = T.canvas.createCanvas(540, 960), ctx = cv.getContext('2d');
-    for (let t = 0; t <= hero.end; t += 0.2) {
+    for (let t = 0; t <= hero.end + 3; t += 0.2) {
       ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, 540, 960);
       ctx.setTransform(0.86, 0, 0, 0.86, 270 * 0.14, 152 - 150 * 0.86);
-      hero.draw(ctx, t, C, 0.86);
+      hero.draw(ctx, t, C, 0.86, null);
       const d = ctx.getImageData(0, 0, 540, 960).data;
       let top = 960, bot = -1;
       for (let y = 0; y < 960; y++) for (let x = 0; x < 540; x++) if (d[(y * 540 + x) * 4 + 3] > 8) { top = Math.min(top, y); bot = Math.max(bot, y); }
       if (t === 0) assert.ok(bot >= 0, id + ': nothing drawn on the first frame');
       if (bot >= 0) assert.ok(top >= 150 && bot <= 586, id + ' at ' + t.toFixed(1) + ' s draws outside y 150-586 (' + top + '-' + bot + ')');
     }
+  }
+  // the opening's last part stays until the figure step that replaces it has finished drawing
+  for (const id of Object.keys(RICH.HEROES)) for (const cut of ['short', 'long']) {
+    const hero = RICH.HEROES[id], { M } = T.build(id, { cut });
+    M.layout(T.canvas.createCanvas(1080, 1920).getContext('2d'));
+    const ends = M._L().pageLayouts[0].times.steps.map((s) => s.en), cv = T.canvas.createCanvas(540, 960), ctx = cv.getContext('2d');
+    const t = ends[hero.lastStep] - 0.05;
+    ctx.setTransform(0.86, 0, 0, 0.86, 270 * 0.14, 152 - 150 * 0.86); hero.draw(ctx, t, C, 0.86, ends);
+    const d = ctx.getImageData(0, 0, 540, 960).data; let n = 0; for (let k = 3; k < d.length; k += 4) if (d[k] > 8) n++;
+    assert.ok(n > 500, id + ' ' + cut + ': the opening is gone before Figure 1 step ' + hero.lastStep + ' is drawn (' + t.toFixed(2) + ' s)');
   }
   for (const { card } of LIB) {
     const { M } = T.build(card.id, { cut: 'short', template: true });

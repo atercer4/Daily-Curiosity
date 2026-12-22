@@ -101,8 +101,9 @@ var DCRICH = (function () {
   }
 
   // ---- per-card heroes ----------------------------------------------------------------------
-  // Each hero: { page: the drawn page it hands over to (its first figure), end: s, figStart: s, flag: text for the
-  // review check list, draw(ctx, t, C, FS) } in the figure's design space
+  // Each hero: { page: the drawn page it hands over to (its first figure), end: s, lastStep: the last step of that
+  // figure it stands in for (it stays until that step is drawn), figStart: s, flag: text for the review check list,
+  // draw(ctx, t, C, FS, stepEnds) } in the figure's design space
   // (the renderer's 540x960 drawing coordinates, before its 0.86 figure scale).
   var HEROES = {};
 
@@ -127,12 +128,17 @@ var DCRICH = (function () {
     crackA = polar(crackA); crackB = polar(crackB);
     var S0 = { x: 270, y: 432, s: 186 / (RO + 9) }, S1 = { x: 150, y: 280, s: 1 };
     var H0 = 2.35, H1 = 3.25; // shrink into place
-    function draw(ctx, t, C, FSc) {
+    // ends: when each step of Figure 1 finishes drawing (from the engine); the hero's rings stay until Figure 1's
+    // nine rings (steps 0-8) are drawn, and its outer line until Figure 1's outer line (step 9) is drawn.
+    function draw(ctx, t, C, FSc, ends) {
+      var ringsDone = ends && ends.length > 9 ? Math.max.apply(null, ends.slice(0, 9)) : 3.9;
+      var outerDone = ends && ends.length > 9 ? ends[9] : 3.9;
       var m = EP(t, H0, H1), push = 1 + 0.035 * EP(t, 0, H0);
       var cx = lerp(S0.x, S1.x, m), cy = lerp(S0.y, S1.y, m), sc = lerp(S0.s * push, S1.s, m);
       var px = 1 / (FSc * sc);                               // one screen design pixel in local units
       var rich = 1 - EP(t, 3.0, 3.8);                       // wash, bark, cracks, shadow, light fade out
-      var inkA = 1 - P(t, 3.9, 4.4);                        // hero ink hands over to the plain rings
+      var inkA = 1 - P(t, ringsDone, ringsDone + 0.5);      // hero rings hand over to the plain rings
+      var outerA = 1 - P(t, outerDone, outerDone + 0.5);    // and the outer line to the plain outer line
       var wob = 1 - m;
       ctx.save(); ctx.translate(cx, cy); ctx.scale(sc, sc);
       if (rich > 0) {
@@ -192,7 +198,7 @@ var DCRICH = (function () {
         }
         ctx.restore();
       }
-      if (inkA > 0) {
+      if (inkA > 0 || outerA > 0) {
         // pith: visible from frame one
         ctx.save(); ctx.globalAlpha = inkA; ctx.fillStyle = C.ink; ctx.beginPath(); ctx.ellipse(0, 0, 2.6 * px, 2.6 * px * SQ, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
         // fine earlywood lines between the rings (fade with the rich layers)
@@ -203,12 +209,12 @@ var DCRICH = (function () {
           inkOn(ctx, pts, (i * 0.23 + 0.6) % 1, EP(t, 0.0 + i * 0.12, 0.45 + i * 0.12), 2 * px, C.ink, inkA);
         });
         var op = outerPts.map(function (q, j) { var pl = outerPlain[j]; return [lerp(pl[0], q[0], wob), lerp(pl[1], q[1], wob)]; });
-        inkOn(ctx, op, 0.75, EP(t, 1.15, 1.75), 4 * px, C.ink, inkA);
+        inkOn(ctx, op, 0.75, EP(t, 1.15, 1.75), 4 * px, C.ink, outerA);
       }
       ctx.restore();
     }
     return {
-      page: 'core0', end: 4.4, figStart: 3.0, draw: draw,
+      page: 'core0', end: 4.4, lastStep: 9, figStart: 3.0, draw: draw,
       flag: 'Opening (0–4 s): a detailed drawing of a log slice (original line art: the same nine rings as Figure 1, a wood-coloured wash, darker bands, faint rays, bark and two drying cracks) draws in and then shrinks into Figure 1’s first slice. No words.'
     };
   })();
@@ -222,9 +228,11 @@ var DCRICH = (function () {
     var o = {
       beforeCaptions: function (ctx, t, S, info) {
         if (!PAPER) PAPER = makePaper(createCanvas);
-        if (hero && info.opening && t <= hero.end) {
+        var ends = info.stepEnds || null, until = hero ? hero.end : 0;
+        if (hero && ends && hero.lastStep !== undefined && ends[hero.lastStep] !== undefined) until = Math.max(until, ends[hero.lastStep] + 0.5);
+        if (hero && info.opening && t <= until) {
           ctx.save(); ctx.setTransform(S * FS, 0, 0, S * FS, S * 270 * (1 - FS), S * (152 - 150 * FS));
-          hero.draw(ctx, t, info.C, FS); ctx.restore();
+          hero.draw(ctx, t, info.C, FS, ends); ctx.restore();
         }
         // the end card sits on the dark cover colour: the texture is lighter there
         texture(ctx, t, S, PAPER, t >= info.end + 0.35);

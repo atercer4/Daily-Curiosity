@@ -1047,7 +1047,8 @@ var DCENGINE = (function () {
       }
       // opts.beforeCaptions: an extra layer drawn over the page and under the captions (src/opening.js uses it
       // for paper texture, light and the richer opening's figure). It gets this Short's colours and end time.
-      if (typeof opts.beforeCaptions === 'function') { ctx.save(); opts.beforeCaptions(ctx, t, S, { C: C, end: TL.end, hot: TL.hot, opening: openingOn() }); ctx.restore(); ST(ctx, S); }
+      if (typeof opts.beforeCaptions === 'function') { ctx.save(); var on = openingOn(), ly0 = on && L && L.pageLayouts[0];
+        opts.beforeCaptions(ctx, t, S, { C: C, end: TL.end, hot: TL.hot, opening: on, stepEnds: ly0 && ly0.times ? ly0.times.steps.map(function (s) { return s.en; }) : null }); ctx.restore(); ST(ctx, S); }
       captions(ctx, S, t);
       ctx.letterSpacing = '0px';
       if (grain) {
