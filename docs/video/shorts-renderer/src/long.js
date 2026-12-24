@@ -11,7 +11,8 @@
 //   end       the card's address, with one line saying the sources and more cards are on the site
 //
 // Every sentence on the right page is the card's own text, word for word. The section names are the
-// headings the site itself uses for those parts of a card (SRC/app.js). The sources stay on the card's page
+// headings the site itself uses for those parts of a card (SRC/app.js). Each figure is scaled to fill the left
+// page and kept centred there while it draws in. The sources stay on the card's page
 // (owner's decision, 24 Dec 2026: the deep dive tells the story, the site keeps the sources). Nothing here changes a Short.
 // build(card, opts) returns the same interface the page and the headless tools use for a Short:
 // { C, CARD, TL, W, H, layout(ctx), draw(ctx, t, S, grain), drawCover(ctx, S), pages, flags, srt() }.
@@ -139,7 +140,36 @@ var DCLONG = (function () {
       }
       if (!(b[2] > b[0])) b = [28, 150, 512, 586];
       var bw = b[2] - b[0], bh = b[3] - b[1], k = Math.min(BOX.w / bw, BOX.h / bh, FIGMAX);
-      return { k: k, x: BOX.x + (BOX.w - bw * k) / 2 - b[0] * k, y: BOX.y + (BOX.h - bh * k) / 2 - b[1] * k, box: b };
+      var pl = { k: k, x: BOX.x + (BOX.w - bw * k) / 2 - b[0] * k, y: BOX.y + (BOX.h - bh * k) / 2 - b[1] * k, box: b, ev: [] };
+      // While a figure draws in, its later parts (lower down, usually) aren't there yet, so centring the finished
+      // figure would leave the page half empty for most of the paragraph. So the figure glides, at its final size,
+      // to keep what has been drawn so far centred on the page, settling where the finished figure is centred.
+      if (ly && ly.drawn && ly.times) {
+        var items = [];
+        ly.steps.forEach(function (st, k2) {
+          var q = [1e9, 1e9, -1e9, -1e9], pad = (st.lw || 0) / 2;
+          st.sh.subs.forEach(function (sub) { sub.pts.forEach(function (pt) { var X = 270 + FS0 * (pt[0] - 270), Y = 152 + FS0 * (pt[1] - 150); q[0] = Math.min(q[0], X - pad); q[1] = Math.min(q[1], Y - pad); q[2] = Math.max(q[2], X + pad); q[3] = Math.max(q[3], Y + pad); }); });
+          items.push({ t: ly.times.steps[k2].st, b: q });
+        });
+        ly.labels.forEach(function (lb, k2) { items.push({ t: ly.times.labels[k2], b: [lb.x, lb.top, lb.x + lb.w, lb.bot] }); });
+        items.sort(function (p, q) { return p.t - q.t; });
+        var u = null, lastY = null;
+        items.forEach(function (it, j) {
+          u = u ? [Math.min(u[0], it.b[0]), Math.min(u[1], it.b[1]), Math.max(u[2], it.b[2]), Math.max(u[3], it.b[3])] : it.b.slice();
+          if (items[j + 1] && items[j + 1].t - it.t < 0.35) return;          // parts that start together move once
+          var y = BOX.y + (BOX.h - (u[3] - u[1]) * k) / 2 - u[1] * k;
+          if (lastY === null || Math.abs(y - lastY) >= 3) { pl.ev.push({ t: it.t, y: y }); lastY = y; }
+        });
+        if (pl.ev.length) pl.ev[pl.ev.length - 1].y = pl.y;                // ends exactly where the finished figure is centred
+      }
+      return pl;
+    }
+    // the figure's vertical place at time t (see placeFigure): eased glides between the targets
+    function figY(pl, t) {
+      if (!pl.ev.length) return pl.y;
+      var y = pl.ev[0].y;
+      for (var j = 1; j < pl.ev.length; j++) y += (pl.ev[j].y - pl.ev[j - 1].y) * EP(t, pl.ev[j].t - 0.2, pl.ev[j].t + 1.0);
+      return y;
     }
     var PL = [];
 
@@ -284,14 +314,14 @@ var DCLONG = (function () {
       var pg = PAGES[i], fg = L.figs[i], ta = i === 0 ? 0.3 : pg.at + 0.6;
       ST(ctx, S, dx); writeIn(ctx, fg.f, pg.title, 40, 84, EP(t, ta, ta + 0.7), C.ink);
       // the figure, from the Shorts engine, placed on the left page
-      var pl = PL[i];
-      M.figurePage(ctx, S * pl.k, i, t, S * (pl.x + (dx || 0)), S * pl.y);
+      var pl = PL[i], py = figY(pl, t);
+      M.figurePage(ctx, S * pl.k, i, t, S * (pl.x + (dx || 0)), S * py);
       if (i === 0 && hero && M.openingOn()) {
         var ly0 = M._L().pageLayouts[0], ends = ly0 && ly0.times ? ly0.times.steps.map(function (s) { return s.en; }) : null;
         var until = hero.end; if (ends && hero.lastStep !== undefined && ends[hero.lastStep] !== undefined) until = Math.max(until, ends[hero.lastStep] + 0.5);
         if (t <= until) {
           var s = S * pl.k, FS = FS0;
-          ctx.save(); ctx.setTransform(s * FS, 0, 0, s * FS, S * (pl.x + (dx || 0)) + s * 270 * (1 - FS), S * pl.y + s * (152 - 150 * FS));
+          ctx.save(); ctx.setTransform(s * FS, 0, 0, s * FS, S * (pl.x + (dx || 0)) + s * 270 * (1 - FS), S * py + s * (152 - 150 * FS));
           hero.draw(ctx, t, C, FS, ends); ctx.restore();
         }
       }
@@ -438,7 +468,7 @@ var DCLONG = (function () {
         out.push(TL.duration - 0.3);
         return out;
       },
-      figPlace: function (i) { return PL[i]; }, BOX: BOX,
+      figPlace: function (i) { return PL[i]; }, figY: function (i, t) { return figY(PL[i], t); }, BOX: BOX,
       _L: function () { return L; }
     };
   }
