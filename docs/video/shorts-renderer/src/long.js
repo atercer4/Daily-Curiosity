@@ -24,8 +24,9 @@ var DCLONG = (function () {
   // are on the right page until then. THINK: the pause between the recall prompt and its reveal. END_HOLD: how
   // long the end card holds after its page turn, long enough to read the address and the closing line.
   var INTRO = 5.0, THINK = 2.2, END_HOLD = 5.0;
-  // Where the Shorts figure layer (540x960 design space, labels x 28-512, y 150-586) sits on the left page.
-  var FIGK = 438 / 484, FIGX = 28 - 28 * FIGK, FIGY = 104 - 150 * FIGK;
+  // The left page's figure box, below the figure title. Each page's figure (drawn in the Shorts' 540x960 design
+  // space) is scaled to fill this box and centred in it; FIGMAX caps the scale so labels don't grow too large.
+  var BOX = { x: 40, y: 104, w: 420, h: 404 }, FIGMAX = 1.3, FS0 = 0.86;
   var SECTION = { core: 'THE IDEA', deep: 'LOOK CLOSER' };
 
   var clamp = function (x, a, b) { return Math.max(a, Math.min(b, x)); };
@@ -126,9 +127,26 @@ var DCLONG = (function () {
       return out;
     }
 
+    // Where page i's figure sits: the bounding box of its strokes (at rest) and labels, in the Shorts' screen space,
+    // scaled to fill the left page's box and centred in it. A page whose template isn't a drawn scene keeps the
+    // Shorts' whole figure area (x 28-512, y 150-586) as its box.
+    function placeFigure(i) {
+      var ly = M._L().pageLayouts[i], b = [1e9, 1e9, -1e9, -1e9];
+      var add = function (x, y) { b[0] = Math.min(b[0], x); b[1] = Math.min(b[1], y); b[2] = Math.max(b[2], x); b[3] = Math.max(b[3], y); };
+      if (ly && ly.drawn) {
+        ly.steps.forEach(function (st) { var pad = (st.lw || 0) / 2; st.sh.subs.forEach(function (sub) { sub.pts.forEach(function (q) { add(270 + FS0 * (q[0] - pad - 270), 152 + FS0 * (q[1] - pad - 150)); add(270 + FS0 * (q[0] + pad - 270), 152 + FS0 * (q[1] + pad - 150)); }); }); });
+        ly.labels.forEach(function (lb) { add(lb.x, lb.top); add(lb.x + lb.w, lb.bot); });
+      }
+      if (!(b[2] > b[0])) b = [28, 150, 512, 586];
+      var bw = b[2] - b[0], bh = b[3] - b[1], k = Math.min(BOX.w / bw, BOX.h / bh, FIGMAX);
+      return { k: k, x: BOX.x + (BOX.w - bw * k) / 2 - b[0] * k, y: BOX.y + (BOX.h - bh * k) / 2 - b[1] * k, box: b };
+    }
+    var PL = [];
+
     function layout(ctx) {
       ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
       M.layout(ctx);
+      PL = PAGES.map(function (pg, i) { return placeFigure(i); });
       L = {};
       // masthead, shrunk to fit
       var fn = 'FIELD NOTES · ' + CARD.category, ms = 13;
@@ -266,13 +284,14 @@ var DCLONG = (function () {
       var pg = PAGES[i], fg = L.figs[i], ta = i === 0 ? 0.3 : pg.at + 0.6;
       ST(ctx, S, dx); writeIn(ctx, fg.f, pg.title, 40, 84, EP(t, ta, ta + 0.7), C.ink);
       // the figure, from the Shorts engine, placed on the left page
-      M.figurePage(ctx, S * FIGK, i, t, S * (FIGX + (dx || 0)), S * FIGY);
+      var pl = PL[i];
+      M.figurePage(ctx, S * pl.k, i, t, S * (pl.x + (dx || 0)), S * pl.y);
       if (i === 0 && hero && M.openingOn()) {
         var ly0 = M._L().pageLayouts[0], ends = ly0 && ly0.times ? ly0.times.steps.map(function (s) { return s.en; }) : null;
         var until = hero.end; if (ends && hero.lastStep !== undefined && ends[hero.lastStep] !== undefined) until = Math.max(until, ends[hero.lastStep] + 0.5);
         if (t <= until) {
-          var s = S * FIGK, FS = 0.86;
-          ctx.save(); ctx.setTransform(s * FS, 0, 0, s * FS, S * (FIGX + (dx || 0)) + s * 270 * (1 - FS), S * FIGY + s * (152 - 150 * FS));
+          var s = S * pl.k, FS = FS0;
+          ctx.save(); ctx.setTransform(s * FS, 0, 0, s * FS, S * (pl.x + (dx || 0)) + s * 270 * (1 - FS), S * pl.y + s * (152 - 150 * FS));
           hero.draw(ctx, t, C, FS, ends); ctx.restore();
         }
       }
@@ -419,6 +438,7 @@ var DCLONG = (function () {
         out.push(TL.duration - 0.3);
         return out;
       },
+      figPlace: function (i) { return PL[i]; }, BOX: BOX,
       _L: function () { return L; }
     };
   }

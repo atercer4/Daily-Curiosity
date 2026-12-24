@@ -406,11 +406,12 @@
           { sh: H.rect(x0, 344, wb, 46), tone: 'ink', fill: 'wood', lw: 3, at: 0.2, tf: slide(-70, 0, 0.2, 0.36) },
           { sh: beam.d, tone: 'ink', lw: 1.8, at: 0.22, tf: slide(-70, 0, 0.2, 0.36) },
           { sh: [H.rect(xt, 207, ws, 53), H.rect(xt, 340, ws, 54)], tone: 'gold', lw: 3, dash: [8, 6], at: 0.4 },
-          { sh: 'M' + f1(xt + ws / 2) + ' 276 L' + f1(xt + ws / 2) + ' 336', tone: 'gold', lw: 2.5, dash: [4, 5], at: 0.46 },
+          { sh: 'M' + f1(xt + ws / 2) + ' 276 L' + f1(xt + ws / 2) + ' 308', tone: 'gold', lw: 2.5, dash: [4, 5], at: 0.46 },
           { sh: older, tone: 'accent', lw: 2, at: 0.52 },
           { sh: 'M' + x0 + ' 414 L' + f1(x0 + wo) + ' 414', tone: 'accent', lw: 2.5, at: 0.54 },
           { sh: arrow(f1(x0 + wo + 30), 440, 70, 440, 12), tone: 'gold', lw: 3, at: 0.66 },
-          { sh: bldg, tone: 'ink', lw: 3.5, at: 0.76 },
+          { sh: bldg, tone: 'ink', fill: 'wood', fillAlpha: 0.5, lw: 3.5, at: 0.76 },
+          { sh: 'M' + (bx + 16) + ' 536 L' + (bx + 40) + ' 536 L' + (bx + 40) + ' 558 L' + (bx + 16) + ' 558 Z M' + (bx + 28) + ' 536 L' + (bx + 28) + ' 558 M' + (bx + 16) + ' 547 L' + (bx + 40) + ' 547 M' + (bx + 100) + ' 536 L' + (bx + 124) + ' 536 L' + (bx + 124) + ' 558 L' + (bx + 100) + ' 558 Z M' + (bx + 112) + ' 536 L' + (bx + 112) + ' 558 M' + (bx + 100) + ' 547 L' + (bx + 124) + ' 547 M' + (bx - 16) + ' 602 L' + (bx + 156) + ' 602', tone: 'ink', lw: 2, at: 0.8 },
           { sh: roof, tone: 'ink', lw: 3.5, at: 0.78 },
           { sh: 'M' + (bx - 4) + ' 516 L' + (bx + 144) + ' 516', tone: 'accent', lw: 6, at: 0.84 }
         ],
@@ -431,7 +432,11 @@
     deep2: function (H) {
       var sl = rings(H, 118, 262, 0, 7, 1.0), so = 12 + stripW(0, 7, 1.0);
       var hx = 236, hy = 206;
-      var pot = 'M406 214 L442 214 M410 214 Q406 228 416 236 Q376 262 386 308 Q396 338 424 338 Q452 338 462 308 Q472 262 432 236 Q442 228 438 214 M394 276 L454 276 M390 292 L458 292';
+      var pot = 'M410 214 Q406 228 416 236 Q376 262 386 308 Q396 338 424 338 Q452 338 462 308 Q472 262 432 236 Q442 228 438 214 Z';
+      // rim, neck ring, two bands and a zigzag between them, and a line under the shoulder
+      var potBand = 'M404 214 L444 214 M414 236 L434 236 M390 276 L458 276 M388 294 L460 294 M392 315 Q424 324 456 315', zz = 'M394 290';
+      for (var zx = 394, zi = 0; zx <= 454; zx += 6, zi++) zz += ' L' + zx + ' ' + (zi % 2 ? 280 : 290);
+      potBand += ' ' + zz;
       var span = 196, y1 = 470, y2 = 576, xs = 150;
       var bracket = function (x, y) { return 'M' + x + ' ' + (y - 12) + ' L' + x + ' ' + (y + 12) + ' M' + (x + span) + ' ' + (y - 12) + ' L' + (x + span) + ' ' + (y + 12) + ' ' + arrow(x + span / 2, y, x + 4, y, 10) + ' ' + arrow(x + span / 2, y, x + span - 4, y, 10); };
       var axis = 'M60 ' + y2 + ' L480 ' + y2, axTicks = '';
@@ -442,8 +447,14 @@
         steps: [
           { sh: sl, tone: 'ink', lw: 2 },
           { sh: H.ell(118, 262, so, so * 0.94), tone: 'ink', fill: 'wood', fillAlpha: 0.5, lw: 4 },
-          { sh: house(hx, hy, 1.5), tone: 'ink', lw: 4, at: 0.16 },
-          { sh: pot, tone: 'ink', lw: 4, at: 0.2 },
+          // a timber-framed house and a clay pot, drawn with the same wood wash and fine lines as the slice
+          { sh: house(hx, hy, 1.5), tone: 'ink', fill: 'wood', fillAlpha: 0.5, lw: 4, at: 0.16 },
+          { sh: 'M266 219 L296 219 M251 232 L311 232 M246 252 L326 252 M244 256 L260 256 L260 272 L244 272 Z M252 256 L252 272 M244 264 L260 264 M300 256 L316 256 L316 272 L300 272 Z M308 256 L308 272 M300 264 L316 264', tone: 'ink', lw: 2, at: 0.18 },
+          { sh: 'M302 228 L302 210 L312 210 L312 236', tone: 'ink', lw: 3, at: 0.19 },
+          { sh: 'M222 298 L340 298', tone: 'muted', lw: 2, at: 0.19 },
+          { sh: pot, tone: 'ink', fill: 'wood', fillAlpha: 0.5, lw: 4, at: 0.2 },
+          { sh: potBand, tone: 'ink', lw: 2, at: 0.22 },
+          { sh: 'M410 337 L413 345 L435 345 L438 337', tone: 'ink', lw: 3, at: 0.23 },
           { sh: bracket(xs, y1), tone: 'ink', lw: 3, at: 0.62 },
           { sh: axis, tone: 'ink', lw: 3, at: 0.74 },
           { sh: axTicks, tone: 'muted', lw: 2, at: 0.76 },

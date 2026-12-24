@@ -220,8 +220,14 @@ test('deep dive draws every frame for every card, and its figure labels stay on 
     const cv = T.canvas.createCanvas(M.W, M.H), ctx = cv.getContext('2d');
     M.layout(ctx);
     M.stillTimes().forEach((s) => { if (s < 0) M.drawCover(ctx, 2); else M.draw(ctx, s, 2, null); });
-    // figure labels: portrait x 28-512 scaled onto the left page must end before the fold at x 480
-    const L = M.engine._L();
-    L.pageLayouts.forEach((ly) => (ly.labels || []).forEach((lb) => assert.ok(28 + (lb.x + lb.w - 28) * (438 / 484) <= 470, card.id + ' label ' + lb.s)));
+    // every figure, labels included, sits inside the left page's box: below the title, before the fold at x 480
+    const L = M.engine._L(), B = M.BOX;
+    L.pageLayouts.forEach((ly, i) => {
+      const pl = M.figPlace(i);
+      (ly.labels || []).forEach((lb) => {
+        const x0 = pl.x + lb.x * pl.k, x1 = pl.x + (lb.x + lb.w) * pl.k, y0 = pl.y + lb.top * pl.k, y1 = pl.y + lb.bot * pl.k;
+        assert.ok(x0 >= B.x - 1 && x1 <= B.x + B.w + 1 && y0 >= B.y - 1 && y1 <= B.y + B.h + 1, card.id + ' page ' + (i + 1) + ' label ' + lb.s);
+      });
+    });
   }
 });

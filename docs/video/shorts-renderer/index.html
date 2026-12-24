@@ -3836,11 +3836,12 @@ if (false && typeof module !== 'undefined' && module.exports) module.exports = D
           { sh: H.rect(x0, 344, wb, 46), tone: 'ink', fill: 'wood', lw: 3, at: 0.2, tf: slide(-70, 0, 0.2, 0.36) },
           { sh: beam.d, tone: 'ink', lw: 1.8, at: 0.22, tf: slide(-70, 0, 0.2, 0.36) },
           { sh: [H.rect(xt, 207, ws, 53), H.rect(xt, 340, ws, 54)], tone: 'gold', lw: 3, dash: [8, 6], at: 0.4 },
-          { sh: 'M' + f1(xt + ws / 2) + ' 276 L' + f1(xt + ws / 2) + ' 336', tone: 'gold', lw: 2.5, dash: [4, 5], at: 0.46 },
+          { sh: 'M' + f1(xt + ws / 2) + ' 276 L' + f1(xt + ws / 2) + ' 308', tone: 'gold', lw: 2.5, dash: [4, 5], at: 0.46 },
           { sh: older, tone: 'accent', lw: 2, at: 0.52 },
           { sh: 'M' + x0 + ' 414 L' + f1(x0 + wo) + ' 414', tone: 'accent', lw: 2.5, at: 0.54 },
           { sh: arrow(f1(x0 + wo + 30), 440, 70, 440, 12), tone: 'gold', lw: 3, at: 0.66 },
-          { sh: bldg, tone: 'ink', lw: 3.5, at: 0.76 },
+          { sh: bldg, tone: 'ink', fill: 'wood', fillAlpha: 0.5, lw: 3.5, at: 0.76 },
+          { sh: 'M' + (bx + 16) + ' 536 L' + (bx + 40) + ' 536 L' + (bx + 40) + ' 558 L' + (bx + 16) + ' 558 Z M' + (bx + 28) + ' 536 L' + (bx + 28) + ' 558 M' + (bx + 16) + ' 547 L' + (bx + 40) + ' 547 M' + (bx + 100) + ' 536 L' + (bx + 124) + ' 536 L' + (bx + 124) + ' 558 L' + (bx + 100) + ' 558 Z M' + (bx + 112) + ' 536 L' + (bx + 112) + ' 558 M' + (bx + 100) + ' 547 L' + (bx + 124) + ' 547 M' + (bx - 16) + ' 602 L' + (bx + 156) + ' 602', tone: 'ink', lw: 2, at: 0.8 },
           { sh: roof, tone: 'ink', lw: 3.5, at: 0.78 },
           { sh: 'M' + (bx - 4) + ' 516 L' + (bx + 144) + ' 516', tone: 'accent', lw: 6, at: 0.84 }
         ],
@@ -3861,7 +3862,11 @@ if (false && typeof module !== 'undefined' && module.exports) module.exports = D
     deep2: function (H) {
       var sl = rings(H, 118, 262, 0, 7, 1.0), so = 12 + stripW(0, 7, 1.0);
       var hx = 236, hy = 206;
-      var pot = 'M406 214 L442 214 M410 214 Q406 228 416 236 Q376 262 386 308 Q396 338 424 338 Q452 338 462 308 Q472 262 432 236 Q442 228 438 214 M394 276 L454 276 M390 292 L458 292';
+      var pot = 'M410 214 Q406 228 416 236 Q376 262 386 308 Q396 338 424 338 Q452 338 462 308 Q472 262 432 236 Q442 228 438 214 Z';
+      // rim, neck ring, two bands and a zigzag between them, and a line under the shoulder
+      var potBand = 'M404 214 L444 214 M414 236 L434 236 M390 276 L458 276 M388 294 L460 294 M392 315 Q424 324 456 315', zz = 'M394 290';
+      for (var zx = 394, zi = 0; zx <= 454; zx += 6, zi++) zz += ' L' + zx + ' ' + (zi % 2 ? 280 : 290);
+      potBand += ' ' + zz;
       var span = 196, y1 = 470, y2 = 576, xs = 150;
       var bracket = function (x, y) { return 'M' + x + ' ' + (y - 12) + ' L' + x + ' ' + (y + 12) + ' M' + (x + span) + ' ' + (y - 12) + ' L' + (x + span) + ' ' + (y + 12) + ' ' + arrow(x + span / 2, y, x + 4, y, 10) + ' ' + arrow(x + span / 2, y, x + span - 4, y, 10); };
       var axis = 'M60 ' + y2 + ' L480 ' + y2, axTicks = '';
@@ -3872,8 +3877,14 @@ if (false && typeof module !== 'undefined' && module.exports) module.exports = D
         steps: [
           { sh: sl, tone: 'ink', lw: 2 },
           { sh: H.ell(118, 262, so, so * 0.94), tone: 'ink', fill: 'wood', fillAlpha: 0.5, lw: 4 },
-          { sh: house(hx, hy, 1.5), tone: 'ink', lw: 4, at: 0.16 },
-          { sh: pot, tone: 'ink', lw: 4, at: 0.2 },
+          // a timber-framed house and a clay pot, drawn with the same wood wash and fine lines as the slice
+          { sh: house(hx, hy, 1.5), tone: 'ink', fill: 'wood', fillAlpha: 0.5, lw: 4, at: 0.16 },
+          { sh: 'M266 219 L296 219 M251 232 L311 232 M246 252 L326 252 M244 256 L260 256 L260 272 L244 272 Z M252 256 L252 272 M244 264 L260 264 M300 256 L316 256 L316 272 L300 272 Z M308 256 L308 272 M300 264 L316 264', tone: 'ink', lw: 2, at: 0.18 },
+          { sh: 'M302 228 L302 210 L312 210 L312 236', tone: 'ink', lw: 3, at: 0.19 },
+          { sh: 'M222 298 L340 298', tone: 'muted', lw: 2, at: 0.19 },
+          { sh: pot, tone: 'ink', fill: 'wood', fillAlpha: 0.5, lw: 4, at: 0.2 },
+          { sh: potBand, tone: 'ink', lw: 2, at: 0.22 },
+          { sh: 'M410 337 L413 345 L435 345 L438 337', tone: 'ink', lw: 3, at: 0.23 },
           { sh: bracket(xs, y1), tone: 'ink', lw: 3, at: 0.62 },
           { sh: axis, tone: 'ink', lw: 3, at: 0.74 },
           { sh: axTicks, tone: 'muted', lw: 2, at: 0.76 },
@@ -6034,8 +6045,9 @@ var DCLONG = (function () {
   // are on the right page until then. THINK: the pause between the recall prompt and its reveal. END_HOLD: how
   // long the end card holds after its page turn, long enough to read the address and the closing line.
   var INTRO = 5.0, THINK = 2.2, END_HOLD = 5.0;
-  // Where the Shorts figure layer (540x960 design space, labels x 28-512, y 150-586) sits on the left page.
-  var FIGK = 438 / 484, FIGX = 28 - 28 * FIGK, FIGY = 104 - 150 * FIGK;
+  // The left page's figure box, below the figure title. Each page's figure (drawn in the Shorts' 540x960 design
+  // space) is scaled to fill this box and centred in it; FIGMAX caps the scale so labels don't grow too large.
+  var BOX = { x: 40, y: 104, w: 420, h: 404 }, FIGMAX = 1.3, FS0 = 0.86;
   var SECTION = { core: 'THE IDEA', deep: 'LOOK CLOSER' };
 
   var clamp = function (x, a, b) { return Math.max(a, Math.min(b, x)); };
@@ -6136,9 +6148,26 @@ var DCLONG = (function () {
       return out;
     }
 
+    // Where page i's figure sits: the bounding box of its strokes (at rest) and labels, in the Shorts' screen space,
+    // scaled to fill the left page's box and centred in it. A page whose template isn't a drawn scene keeps the
+    // Shorts' whole figure area (x 28-512, y 150-586) as its box.
+    function placeFigure(i) {
+      var ly = M._L().pageLayouts[i], b = [1e9, 1e9, -1e9, -1e9];
+      var add = function (x, y) { b[0] = Math.min(b[0], x); b[1] = Math.min(b[1], y); b[2] = Math.max(b[2], x); b[3] = Math.max(b[3], y); };
+      if (ly && ly.drawn) {
+        ly.steps.forEach(function (st) { var pad = (st.lw || 0) / 2; st.sh.subs.forEach(function (sub) { sub.pts.forEach(function (q) { add(270 + FS0 * (q[0] - pad - 270), 152 + FS0 * (q[1] - pad - 150)); add(270 + FS0 * (q[0] + pad - 270), 152 + FS0 * (q[1] + pad - 150)); }); }); });
+        ly.labels.forEach(function (lb) { add(lb.x, lb.top); add(lb.x + lb.w, lb.bot); });
+      }
+      if (!(b[2] > b[0])) b = [28, 150, 512, 586];
+      var bw = b[2] - b[0], bh = b[3] - b[1], k = Math.min(BOX.w / bw, BOX.h / bh, FIGMAX);
+      return { k: k, x: BOX.x + (BOX.w - bw * k) / 2 - b[0] * k, y: BOX.y + (BOX.h - bh * k) / 2 - b[1] * k, box: b };
+    }
+    var PL = [];
+
     function layout(ctx) {
       ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
       M.layout(ctx);
+      PL = PAGES.map(function (pg, i) { return placeFigure(i); });
       L = {};
       // masthead, shrunk to fit
       var fn = 'FIELD NOTES · ' + CARD.category, ms = 13;
@@ -6276,13 +6305,14 @@ var DCLONG = (function () {
       var pg = PAGES[i], fg = L.figs[i], ta = i === 0 ? 0.3 : pg.at + 0.6;
       ST(ctx, S, dx); writeIn(ctx, fg.f, pg.title, 40, 84, EP(t, ta, ta + 0.7), C.ink);
       // the figure, from the Shorts engine, placed on the left page
-      M.figurePage(ctx, S * FIGK, i, t, S * (FIGX + (dx || 0)), S * FIGY);
+      var pl = PL[i];
+      M.figurePage(ctx, S * pl.k, i, t, S * (pl.x + (dx || 0)), S * pl.y);
       if (i === 0 && hero && M.openingOn()) {
         var ly0 = M._L().pageLayouts[0], ends = ly0 && ly0.times ? ly0.times.steps.map(function (s) { return s.en; }) : null;
         var until = hero.end; if (ends && hero.lastStep !== undefined && ends[hero.lastStep] !== undefined) until = Math.max(until, ends[hero.lastStep] + 0.5);
         if (t <= until) {
-          var s = S * FIGK, FS = 0.86;
-          ctx.save(); ctx.setTransform(s * FS, 0, 0, s * FS, S * (FIGX + (dx || 0)) + s * 270 * (1 - FS), S * FIGY + s * (152 - 150 * FS));
+          var s = S * pl.k, FS = FS0;
+          ctx.save(); ctx.setTransform(s * FS, 0, 0, s * FS, S * (pl.x + (dx || 0)) + s * 270 * (1 - FS), S * pl.y + s * (152 - 150 * FS));
           hero.draw(ctx, t, C, FS, ends); ctx.restore();
         }
       }
@@ -6429,6 +6459,7 @@ var DCLONG = (function () {
         out.push(TL.duration - 0.3);
         return out;
       },
+      figPlace: function (i) { return PL[i]; }, BOX: BOX,
       _L: function () { return L; }
     };
   }
