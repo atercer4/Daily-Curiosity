@@ -2421,7 +2421,8 @@ var DCENGINE = (function () {
   function defaults(card, cut, start, lead) {
     // a prefix of the card in reading order: hook, core, then deep (long cut) or hook, core (short cut)
     if (lead && lead.cover) start = LEAD_CAP;
-    var all = units(card, lead).list, sel = [];
+    var skip = lead && Array.isArray(lead.skip) ? lead.skip : [];
+    var all = units(card, lead).list.filter(function (u) { return skip.indexOf(u.id) < 0; }), sel = [];
     var lo = cut === 'long' ? 60 : 30, hi = cut === 'long' ? 75 : 45;
     var order = cut === 'long' ? all : all.filter(function (u) { return u.sec === 'hook' || /^core/.test(u.sec); });
     var reg = DRAWN[String(card.id || '')];
@@ -6070,6 +6071,7 @@ if (false && typeof module !== 'undefined' && module.exports) module.exports = D
 // the thumbnail), and its first captions are the new hook in place of the card's own hook. Every fact comes from
 // the card's own text; the words are new framing, so the engine lists them for the two-reviewer gate.
 // A {key phrase} in a cover line is underlined in gold, like the cover question. The other cards are unchanged.
+// skip lists card sentences (unit ids) that the new hook already says, so a Short doesn't say them twice.
 // Use: buildOpts.lead = DCLEADS.get(card.id) (null for a card without one).
 var DCLEADS = (function () {
   var LEADS = {
@@ -6091,7 +6093,9 @@ var DCLEADS = (function () {
     },
     'petrichor': {
       cover: 'Rain’s smell {starts underfoot}',
-      hook: 'That earthy smell after the first light rain comes from the ground. Your nose can notice one of its ingredients, geosmin, at just a few parts per trillion.'
+      hook: 'That earthy smell after the first light rain comes from the ground. Your nose can notice one of its ingredients, geosmin, at just a few parts per trillion.',
+      // the hook already says it, so the card's own parts-per-trillion sentence is left out (owner, 24 Dec: "Fix the rain repeat")
+      skip: ['core1.1']
     }
   };
   function get(id) { return Object.prototype.hasOwnProperty.call(LEADS, id) ? LEADS[id] : null; }

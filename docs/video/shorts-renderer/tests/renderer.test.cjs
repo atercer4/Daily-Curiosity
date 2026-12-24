@@ -247,6 +247,7 @@ test('hook test: each cover line and new hook belongs to an approved card, and i
       const beats = M.TL.beats;
       assert.deepEqual(beats.slice(0, hook.length).map((b) => b.text), hook, id + ' ' + cut + ': the Short should open on the new hook');
       for (const b of beats.slice(hook.length)) assert.ok(own.includes(b.text), id + ': caption not in the card: ' + b.text);
+      for (const sk of lead.skip || []) assert.ok(!beats.some((b) => b.id === sk), id + ' ' + cut + ': ' + sk + ' repeats the hook and should be left out');
       assert.ok(!beats.some((b) => card.hook.includes(b.text) && !own.includes(b.text)), id + ': the card’s own hook should give way to the new one');
       // every new word on screen is on the check list
       assert.ok(M.flags.some((f) => f.startsWith('Cover line') && f.includes(E.parseQuestion(lead.cover).text)), id + ': cover line not flagged');

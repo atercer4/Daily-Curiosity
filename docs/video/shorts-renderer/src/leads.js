@@ -3,6 +3,7 @@
 // the thumbnail), and its first captions are the new hook in place of the card's own hook. Every fact comes from
 // the card's own text; the words are new framing, so the engine lists them for the two-reviewer gate.
 // A {key phrase} in a cover line is underlined in gold, like the cover question. The other cards are unchanged.
+// skip lists card sentences (unit ids) that the new hook already says, so a Short doesn't say them twice.
 // Use: buildOpts.lead = DCLEADS.get(card.id) (null for a card without one).
 var DCLEADS = (function () {
   var LEADS = {
@@ -24,7 +25,9 @@ var DCLEADS = (function () {
     },
     'petrichor': {
       cover: 'Rain’s smell {starts underfoot}',
-      hook: 'That earthy smell after the first light rain comes from the ground. Your nose can notice one of its ingredients, geosmin, at just a few parts per trillion.'
+      hook: 'That earthy smell after the first light rain comes from the ground. Your nose can notice one of its ingredients, geosmin, at just a few parts per trillion.',
+      // the hook already says it, so the card's own parts-per-trillion sentence is left out (owner, 24 Dec: "Fix the rain repeat")
+      skip: ['core1.1']
     }
   };
   function get(id) { return Object.prototype.hasOwnProperty.call(LEADS, id) ? LEADS[id] : null; }

@@ -93,7 +93,8 @@ var DCENGINE = (function () {
   function defaults(card, cut, start, lead) {
     // a prefix of the card in reading order: hook, core, then deep (long cut) or hook, core (short cut)
     if (lead && lead.cover) start = LEAD_CAP;
-    var all = units(card, lead).list, sel = [];
+    var skip = lead && Array.isArray(lead.skip) ? lead.skip : [];
+    var all = units(card, lead).list.filter(function (u) { return skip.indexOf(u.id) < 0; }), sel = [];
     var lo = cut === 'long' ? 60 : 30, hi = cut === 'long' ? 75 : 45;
     var order = cut === 'long' ? all : all.filter(function (u) { return u.sec === 'hook' || /^core/.test(u.sec); });
     var reg = DRAWN[String(card.id || '')];
