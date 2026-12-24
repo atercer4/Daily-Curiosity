@@ -35,6 +35,7 @@ Video-specific rules, sized for a 540×960 design canvas rendered at 2× (1080×
 
 - **Short:** 9:16, 1080×1920, 30 fps, 60–75 s, about 150–180 words.
 - **Explainer:** 16:9, 1920×1080, 30 fps, about 2–3 min, about 280–420 words. Same drawings, relaid out for landscape.
+- **Deep dive (24 Dec 2026, owner):** the Explainer above, now built by the Shorts renderer's "Deep dive" option (`shorts-renderer/src/long.js`). Every card gets a Short; a deep dive follows only for a card whose Short does well. The deep dive tells the card's story (question, tease, hook, The idea, Look closer, Remember this?) and ends on the card's address with a line pointing to the site; the sources stay on the card's page. The first test is tree rings.
 
 ## 3. Sound (owner uses Suno, 27 Nov)
 

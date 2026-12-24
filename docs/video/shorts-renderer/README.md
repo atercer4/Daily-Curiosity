@@ -1,6 +1,6 @@
 # Shorts renderer
 
-A single-page tool that turns an approved Daily Curiosity card into a Style C Short (9:16, 1080×1920, 30 fps, H.264 MP4). It runs entirely in the browser and makes no network calls. Like the rest of `docs/video/`, it is not part of the website.
+A single-page tool that turns an approved Daily Curiosity card into a Style C Short (9:16, 1080×1920, 30 fps, H.264 MP4), or into the card's deep dive, the longer 16:9 companion video (1920×1080). It runs entirely in the browser and makes no network calls. Like the rest of `docs/video/`, it is not part of the website.
 
 Open `index.html` in a desktop Chrome or Edge (it needs WebCodecs). Pick a card, choose the cut, and press Render.
 
@@ -15,6 +15,18 @@ Open `index.html` in a desktop Chrome or Edge (it needs WebCodecs). Pick a card,
 - **Sound (optional):** a voiceover file, a music file or a generated ambient bed. Caption starts can be pinned to the voiceover. With sound, the MP4 carries AAC (or Opus where AAC isn't available). Without it, the render is silent.
 - **Output:** the MP4, a zip of still frames, and a list of this session's renders.
 
+## The deep dive (16:9)
+
+Pick **Deep dive** under Length. The plan (owner, 24 Dec 2026): every card gets a Short, and a deep dive follows only for a card whose Short does well. The deep dive tells the card's story; the sources (and later the book links and related cards) stay on the card's page, so the video ends by pointing there.
+
+- **Layout:** an open notebook spread. The figure is on the left page (the same drawn scenes as the Shorts, each scaled up to fill the page below its title; while a figure draws in, it glides at that size to keep what's drawn so far centred, and settles centred when finished), and the card's paragraph builds on the right page one sentence at a time: the current sentence in full ink, earlier ones lighter. With a voiceover loaded, the spoken word turns the category colour.
+- **Order:** the category, cover question and tease while Figure 1 draws in (5 s, with the richer opening where a card has one); the title and hook; each "The idea" paragraph; each "Look closer" paragraph; "Remember this?" with the recall prompt, a pause and the reveal; then the card's address with the line "The sources and more cards are on the site." The section names are the site's own headings. Every sentence is the card's own text, word for word.
+- **Figures:** one per paragraph. A paragraph the Shorts never reach can have a scene drawn for the deep dive only (`E.registerExtra` in `src/drawings.js`; tree rings has two, for its second and third "Look closer" paragraphs). These are never used by a Short, so no Short's default sentences or figures change.
+- **Length:** reading speed (about 156 words a minute), so a card of about 330 words runs about 2.5 minutes. A voiceover can pin each sentence's start, the recall prompt and the reveal included, under "Time the captions to a voiceover".
+- **Captions file:** "Save the captions (.srt)" writes the question and every sentence, timed like the video, for the YouTube upload.
+- **Thumbnail:** the first still is the site's cover in 16:9: the category, the question with its key phrase underlined, and the tease.
+- Headless: `node tools/render.cjs tree-ring-calendar --cut deep --stills` writes `tree-ring-calendar-deep-dive-<N>s.mp4`, its `.srt` and the stills.
+
 ## Files
 
 | File | What it is |
@@ -24,6 +36,7 @@ Open `index.html` in a desktop Chrome or Edge (it needs WebCodecs). Pick a card,
 | `src/engine.js` | Builds the timeline (cover, pages, captions, end card) from a card. |
 | `src/drawings.js` | Hand-drawn figure scenes for cards without a coded visual. |
 | `src/opening.js` | The richer look: paper texture and light for every card, and detailed openings for the cards that have one. |
+| `src/long.js` | The deep dive: the 16:9 notebook spread, its timeline (sentences, recall, end card), thumbnail and captions file. |
 | `src/audio.js` | Ambient music and the voice/music mix. |
 | `src/scene.js` | Shared drawing helpers and paper grain. |
 | `src/short-full.js`, `src/short.js` | The bespoke shadow-puppetry Short, long and short cuts. |
@@ -49,7 +62,7 @@ The card, caption and voiceover checks run without the packages; the layout and 
 
 ## Rendering without a browser
 
-`tools/render.cjs` draws the same frames as the page on a node canvas and encodes them with ffmpeg (H.264, 1080×1920, 30 fps, silent; sound is mixed only in the page). It needs ffmpeg on the PATH.
+`tools/render.cjs` draws the same frames as the page on a node canvas and encodes them with ffmpeg (H.264, 1080×1920 or 1920×1080 for a deep dive, 30 fps, silent; sound is mixed only in the page). The node canvas draws every Source Sans 3 weight with one face, so body text there looks a little heavier than in Chrome. It needs ffmpeg on the PATH.
 
 ```sh
 node tools/render.cjs heat-pump                       # the long cut, written to out/
@@ -57,6 +70,7 @@ node tools/render.cjs heat-pump --cut short --stills  # the short cut, plus the 
 node tools/render.cjs heat-pump --captions sentences --open cover --no-video --stills
 node tools/render.cjs tree-ring-calendar --cut short --plain   # without the richer look
 node tools/render.cjs shadow-puppetry --template      # the template Short instead of the puppet scenes
+node tools/render.cjs tree-ring-calendar --cut deep --stills   # the card's 16:9 deep dive, its captions file and stills
 ```
 
 ## A detailed opening for another card

@@ -28,15 +28,17 @@ const SS = path.join(NM, '@fontsource', 'source-sans-3', 'files');
 const E = require(path.join(ROOT, 'src', 'engine.js'));
 require(path.join(ROOT, 'src', 'drawings.js'));
 const RICH = require(path.join(ROOT, 'src', 'opening.js'));
+const LONG = require(path.join(ROOT, 'src', 'long.js'));
 const DC = require(path.join(ROOT, 'src', 'scene.js'));
 const BESPOKE = { 'shadow-puppetry': { long: require(path.join(ROOT, 'src', 'short-full.js')), short: require(path.join(ROOT, 'src', 'short.js')) } };
 const LIB = JSON.parse(fs.readFileSync(path.join(ROOT, 'cards', 'approved-cards.json'), 'utf8'));
 
 const W = 1080, H = 1920, S = 2, FPS = 30;
 
-function makeGrain() {
-  const g = canvas.createCanvas(W, H), gx = g.getContext('2d');
-  const img = gx.createImageData(W, H); img.data.set(DC.makeGrain(W, H, 2)); gx.putImageData(img, 0, 0);
+function makeGrain(w, h) {
+  w = w || W; h = h || H;
+  const g = canvas.createCanvas(w, h), gx = g.getContext('2d');
+  const img = gx.createImageData(w, h); img.data.set(DC.makeGrain(w, h, 2)); gx.putImageData(img, 0, 0);
   return g;
 }
 
@@ -47,6 +49,11 @@ function build(id, o) {
   const entry = LIB.find((e) => e.card.id === id);
   if (!entry) throw new Error('No approved card with id "' + id + '". Known: ' + LIB.map((e) => e.card.id).join(', '));
   const cut = o.cut || 'long';
+  // the card's deep dive: a 16:9 video of the whole card (src/long.js)
+  if (cut === 'deep') {
+    const M = LONG.build(entry.card, { starts: o.starts || {}, highlight: !!o.highlight, minDuration: o.minDuration, rich: o.look !== 'plain', createCanvas: (w, h) => canvas.createCanvas(w, h) });
+    return { M, card: entry.card, bespoke: false, deep: true };
+  }
   const bes = BESPOKE[id];
   if (bes && !o.template) return { M: bes[cut], card: entry.card, bespoke: true };
   const cover = o.open === 'cover';
@@ -60,4 +67,4 @@ function build(id, o) {
   return { M, card: entry.card, bespoke: false };
 }
 
-module.exports = { canvas, E, DC, RICH, LIB, BESPOKE, build, makeGrain, W, H, S, FPS, ROOT };
+module.exports = { canvas, E, DC, RICH, LONG, LIB, BESPOKE, build, makeGrain, W, H, S, FPS, ROOT };

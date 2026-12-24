@@ -172,3 +172,62 @@ test('detailed openings stay between the question and the captions, and every ca
     [0, 1.5, 3.5, M.TL.duration - 0.3].forEach((t) => M.draw(ctx, t, 2, null));
   }
 });
+
+// ---- the deep dive (src/long.js): the 16:9 companion video of a whole card ----
+const LONG = require(path.join(HERE, 'src', 'long.js'));
+
+test('deep dive: every hook, core and deep sentence plus the recall prompt and reveal, word for word, in card order', () => {
+  for (const { card } of LIB) {
+    const M = LONG.build(card, { rich: false });
+    const want = E.units(card).list.map((u) => u.text).concat([card.recall.prompt, card.recall.reveal]);
+    assert.deepEqual(M.TL.beats.map((b) => b.text), want, card.id);
+    M.TL.beats.forEach((b, i) => { if (i) assert.ok(b.a >= M.TL.beats[i - 1].a, card.id + ' order'); });
+    assert.ok(M.TL.beats[0].a >= LONG.INTRO - 1e-9, card.id + ' leaves the opening to the question');
+    assert.ok(M.TL.duration > 60 && M.TL.duration < 300, card.id + ' ' + M.TL.duration);
+    assert.equal(M.W, 1920); assert.equal(M.H, 1080);
+    assert.ok(M.flags.some((f) => /sources aren’t shown in the video/.test(f)), card.id + ' flags that the sources stay on the site');
+  }
+});
+
+test('deep dive: voiceover pins move its sentences and the recall beats', () => {
+  const card = LIB.find((e) => e.card.id === 'tree-ring-calendar').card;
+  const M0 = LONG.build(card, { rich: false });
+  const ids = M0.TL.beats.map((b) => b.id);
+  const base = { [ids[0]]: 6, [ids[3]]: 30 };
+  const M1 = LONG.build(card, { rich: false, starts: base }), n = M1.TL.beats.length;
+  const starts = Object.assign({}, base, { 'recall.0': M1.TL.beats[n - 2].a + 4, 'recall.1': M1.TL.beats[n - 1].a + 5 });
+  const M = LONG.build(card, { rich: false, starts });
+  Object.keys(starts).forEach((k) => assert.equal(M.TL.beats.find((b) => b.id === k).a, starts[k], k));
+  const srt = M.srt();
+  assert.match(srt, /^1\n00:00:00,200 --> /);
+  M.TL.beats.forEach((b) => assert.ok(srt.includes('\n' + b.text + '\n'), 'srt has ' + b.id));
+});
+
+test('deep-dive extra scenes never change a Short', () => {
+  const card = LIB.find((e) => e.card.id === 'tree-ring-calendar').card;
+  for (const cut of ['long', 'short']) {
+    const M = E.build(card, opts(card, cut));
+    M.pages.forEach((pg) => assert.ok(E.drawnFor(card.id)[pg.key] || pg.tpl !== 'drawn', cut + ' ' + pg.key));
+  }
+  const D = LONG.build(card, { rich: false });
+  assert.deepEqual(D.pages.map((p) => p.tpl), ['drawn', 'drawn', 'drawn', 'drawn', 'drawn']);
+});
+
+test('deep dive draws every frame for every card, and its figure labels stay on the left page', { skip: SKIP }, () => {
+  const T = require(path.join(HERE, 'tools', 'lib.cjs'));
+  for (const { card } of LIB) {
+    const { M } = T.build(card.id, { cut: 'deep' });
+    const cv = T.canvas.createCanvas(M.W, M.H), ctx = cv.getContext('2d');
+    M.layout(ctx);
+    M.stillTimes().forEach((s) => { if (s < 0) M.drawCover(ctx, 2); else M.draw(ctx, s, 2, null); });
+    // every figure, labels included, sits inside the left page's box: below the title, before the fold at x 480
+    const L = M.engine._L(), B = M.BOX;
+    L.pageLayouts.forEach((ly, i) => {
+      const pl = M.figPlace(i);
+      (ly.labels || []).forEach((lb) => {
+        const x0 = pl.x + lb.x * pl.k, x1 = pl.x + (lb.x + lb.w) * pl.k, y0 = pl.y + lb.top * pl.k, y1 = pl.y + lb.bot * pl.k;
+        assert.ok(x0 >= B.x - 1 && x1 <= B.x + B.w + 1 && y0 >= B.y - 1 && y1 <= B.y + B.h + 1, card.id + ' page ' + (i + 1) + ' label ' + lb.s);
+      });
+    });
+  }
+});
