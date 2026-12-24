@@ -287,12 +287,13 @@
     return out;
   }
   R('tree-ring-calendar', {
-    // Ring widths form patterns; two trees share a run of wider and narrower rings.
+    // Ring widths form patterns; two trees share a run of wider and narrower rings. The strips sit 10 px lower
+    // (24 Dec 2026) so the label between them and the slices touches neither.
     core0: function (H) {
       var a0 = 0, a1 = 20, b0 = 8, b1 = 28, k = 420 / stripW(0, 28, 1), xa = 60, wa = stripW(a0, a1, k), xb = xa + stripW(a0, b0, k), wb = stripW(b0, b1, k);
-      var la = ringLines(xa, 420, 50, a0, a1, k), lb = ringLines(xb, 520, 50, b0, b1, k);
+      var la = ringLines(xa, 430, 50, a0, a1, k), lb = ringLines(xb, 530, 50, b0, b1, k);
       var ink = [];
-      for (var i = b0; i < a1; i++) { var xx = xa + stripW(a0, i + 1, k); ink.push('M' + f1(xx) + ' 470 L' + f1(xx) + ' 520'); }
+      for (var i = b0; i < a1; i++) { var xx = xa + stripW(a0, i + 1, k); ink.push('M' + f1(xx) + ' 480 L' + f1(xx) + ' 530'); }
       return {
         title: 'Matching ring patterns',
         steps: [
@@ -300,15 +301,15 @@
           { sh: H.ell(150, 280, 12 + stripW(0, 9, 1.1), 0.94 * (12 + stripW(0, 9, 1.1))), tone: 'ink', lw: 4 },
           { sh: rings(H, 390, 280, 4, 13, 1.1), tone: 'ink', lw: 2 },
           { sh: H.ell(390, 280, 12 + stripW(4, 13, 1.1), 0.94 * (12 + stripW(4, 13, 1.1))), tone: 'ink', lw: 4 },
-          { sh: H.rect(xa, 420, wa, 50), tone: 'ink', fill: 'wood', lw: 3, at: 0.3 },
+          { sh: H.rect(xa, 430, wa, 50), tone: 'ink', fill: 'wood', lw: 3, at: 0.3 },
           { sh: la.d, tone: 'ink', lw: 2, at: 0.34 },
-          { sh: H.rect(xb, 520, wb, 50), tone: 'ink', fill: 'wood', lw: 3, at: 0.42, tf: slide(80, 0, 0.42, 0.62) },
+          { sh: H.rect(xb, 530, wb, 50), tone: 'ink', fill: 'wood', lw: 3, at: 0.42, tf: slide(80, 0, 0.42, 0.62) },
           { sh: lb.d, tone: 'ink', lw: 2, at: 0.44, tf: slide(80, 0, 0.42, 0.62) },
           { sh: ink, tone: 'accent', lw: 2, dash: [4, 4], at: 0.66 }
         ],
         labels: [
-          { text: 'Wider and narrower rings', x: 270, y: 408, anchor: 'middle', at: 0.36 },
-          { text: 'Matching sequences', x: 270, y: 604, anchor: 'middle', at: 0.72 },
+          { text: 'Wider and narrower rings', x: 270, y: 418, anchor: 'middle', at: 0.36 },
+          { text: 'Matching sequences', x: 270, y: 614, anchor: 'middle', at: 0.72 },
           { text: 'simplified', x: 36, y: 640, note: true, at: 0.8 }
         ]
       };
