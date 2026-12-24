@@ -15,6 +15,15 @@ Open `index.html` in a desktop Chrome or Edge (it needs WebCodecs). Pick a card,
 - **Sound (optional):** a voiceover file, a music file or a generated ambient bed. Caption starts can be pinned to the voiceover. With sound, the MP4 carries AAC (or Opus where AAC isn't available). Without it, the render is silent.
 - **Output:** the MP4, a zip of still frames, and a list of this session's renders.
 
+## The hook test: cover lines and new hooks
+
+The owner's plan (24 Dec 2026): after studying a similar Shorts channel, give each Short more feeling, either through a real person from the card or by tying the fact to the viewer. Five Shorts test it first, to compare with the plain Shorts before any others change: the receipts that burned Parliament, the first meter, the Tube map, wet sand under your foot and the smell of rain (`src/leads.js`).
+
+- **Cover line:** the Short opens on the dark category cover with a 3–6 word line, in full from the first frame, its {key phrase} underlined in gold, and the cover question writing in under it. At 1.8 s the page turns to Figure 1. The same frame is the thumbnail.
+- **New hook:** its sentences replace the card's own hook as the first captions (from 2.7 s); the rest is the card's own text, word for word.
+- Every fact comes from the card's own text and sources, but the words are new framing, so the cover line and each hook sentence are on the check list for the two-reviewer gate.
+- Untick "Cover line and new hook" (or `--no-lead` in `tools/render.cjs`) for the plain Short. Other cards don't have one, and their Shorts don't change.
+
 ## The deep dive (16:9)
 
 Pick **Deep dive** under Length. The plan (owner, 24 Dec 2026): every card gets a Short, and a deep dive follows only for a card whose Short does well. The deep dive tells the card's story; the sources (and later the book links and related cards) stay on the card's page, so the video ends by pointing there.
@@ -36,6 +45,7 @@ Pick **Deep dive** under Length. The plan (owner, 24 Dec 2026): every card gets 
 | `src/engine.js` | Builds the timeline (cover, pages, captions, end card) from a card. |
 | `src/drawings.js` | Hand-drawn figure scenes for cards without a coded visual. |
 | `src/opening.js` | The richer look: paper texture and light for every card, and detailed openings for the cards that have one. |
+| `src/leads.js` | Cover lines and new hooks for the five Shorts in the hook test. |
 | `src/long.js` | The deep dive: the 16:9 notebook spread, its timeline (sentences, recall, end card), thumbnail and captions file. |
 | `src/audio.js` | Ambient music and the voice/music mix. |
 | `src/scene.js` | Shared drawing helpers and paper grain. |
@@ -69,6 +79,7 @@ node tools/render.cjs heat-pump                       # the long cut, written to
 node tools/render.cjs heat-pump --cut short --stills  # the short cut, plus the thumbnail and stills as PNGs
 node tools/render.cjs heat-pump --captions sentences --open cover --no-video --stills
 node tools/render.cjs tree-ring-calendar --cut short --plain   # without the richer look
+node tools/render.cjs petrichor --no-lead                      # the plain Short, without the hook test's cover line and new hook
 node tools/render.cjs shadow-puppetry --template      # the template Short instead of the puppet scenes
 node tools/render.cjs tree-ring-calendar --cut deep --stills   # the card's 16:9 deep dive, its captions file and stills
 ```
