@@ -23,6 +23,7 @@ h2,legend.h{font:700 20px/1.2 "Playfair Display",Georgia,serif;margin:0 0 10px;p
 .grid{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:clamp(20px,4vw,44px);align-items:start}
 .left{position:sticky;top:20px}
 .stage{position:relative;height:min(78vh,760px);aspect-ratio:9/16;border-radius:14px;overflow:hidden;box-shadow:0 30px 60px #0008,0 0 0 1px #ffffff14}
+.stage.wide{height:auto;width:min(56vw,640px);aspect-ratio:16/9}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .under{margin-top:12px}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
@@ -44,6 +45,7 @@ input[type=range]{width:100%;accent-color:var(--gold);min-height:44px}
 .bad{color:var(--bad)!important}.warn{color:var(--warn)!important}.ok{color:#BFD8A8!important}
 dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;margin:18px 0 0}
 dt{color:var(--muted)}dd{margin:0;font-variant-numeric:tabular-nums;text-align:right;overflow-wrap:anywhere}
+video.wide{max-width:100%;aspect-ratio:16/9}
 video{display:block;width:100%;max-width:240px;aspect-ratio:9/16;border-radius:10px;background:#000;margin-top:16px}
 .note{color:var(--muted);font-size:15px;margin:12px 0 0}
 hr{border:0;border-top:1px solid var(--line);margin:20px 0}
@@ -91,11 +93,11 @@ ol.renders .nm{font-weight:600;overflow-wrap:anywhere}
 ol.renders .meta{color:var(--muted);font-size:15px;font-variant-numeric:tabular-nums}
 ol.renders .msg{color:var(--muted);font-size:15px;margin:0}
 ol.renders .msg:empty{display:none}
-@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.left{position:static}.stage{height:auto;width:min(100%,380px);margin:0 auto}}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.left{position:static}.stage{height:auto;width:min(100%,380px);margin:0 auto}.stage.wide{width:100%}}
 </style></head><body>
 <div class="wrap">
   <h1>Daily Curiosity Shorts renderer</h1>
-  <p class="sub">Pick an approved card and this page builds its Style C Short: a silent animatic at 1080×1920, 30 fps, H.264 mp4, rendered frame by frame in this browser. Every caption is a whole sentence from the card, word for word. Anything else on screen that isn’t the card’s approved text is listed under “Needs your two-reviewer check”.</p>
+  <p class="sub">Pick an approved card and this page builds its Style C Short (1080×1920) or its deep dive, a 16:9 video of the whole card (1920×1080): 30 fps, H.264 mp4, rendered frame by frame in this browser. Every caption is a whole sentence from the card, word for word. Anything else on screen that isn’t the card’s approved text is listed under “Needs your two-reviewer check”.</p>
   <div class="grid">
     <div class="left">
       <div class="stage"><canvas id="cv" width="1080" height="1920" aria-label="Preview of the Short"></canvas></div>
@@ -138,6 +140,7 @@ ol.renders .msg:empty{display:none}
           <div class="opts">
             <label class="opt"><input class="ctl" type="radio" name="cut" value="long" checked> <span><b id="lLong">Long cut</b><br><span id="lLongD">60 to 75 seconds, the full card</span></span></label>
             <label class="opt"><input class="ctl" type="radio" name="cut" value="short"> <span><b id="lShort">Short cut</b><br><span id="lShortD">30 to 45 seconds, the hook and core</span></span></label>
+            <label class="opt"><input class="ctl" type="radio" name="cut" value="deep"> <span><b id="lDeep">Deep dive</b><br><span id="lDeepD">The companion to the Short: a 16:9 video of the whole card</span></span></label>
           </div>
         </fieldset>
         <details id="sentBox" style="margin-top:14px">
@@ -153,11 +156,12 @@ ol.renders .msg:empty{display:none}
         </details>
         <details id="capBox" style="margin-top:6px">
           <summary>Captions and opening</summary>
-          <div class="opts" style="margin-top:4px">
+          <p class="note" id="deepCapNote" hidden style="margin-top:0">The deep dive shows each paragraph on the right page, sentence by sentence, so it has no caption style or cover option. It always opens on the question while Figure 1 draws.</p>
+          <div class="opts" id="capModes" style="margin-top:4px">
             <label class="opt"><input class="ctl" type="radio" name="capmode" value="phrases" checked> <span><b>A few words at a time</b><br>Each sentence in short phrases, word for word; the spoken word turns gold when a voiceover is loaded</span></label>
             <label class="opt"><input class="ctl" type="radio" name="capmode" value="sentences"> <span><b>Whole sentences</b><br>One full sentence on screen at a time, in a smaller size</span></label>
           </div>
-          <label class="opt" style="margin-top:8px"><input id="coverOpen" class="ctl" type="checkbox"> <span><b>Open on the cover for 3 seconds</b><br>Off: the first figure is on screen from 0:00 with the cover question as its title, and the cover is still made as the thumbnail still</span></label>
+          <label class="opt" id="coverOpenRow" style="margin-top:8px"><input id="coverOpen" class="ctl" type="checkbox"> <span><b>Open on the cover for 3 seconds</b><br>Off: the first figure is on screen from 0:00 with the cover question as its title, and the cover is still made as the thumbnail still</span></label>
           <label class="opt" style="margin-top:8px"><input id="richLook" class="ctl" type="checkbox" checked> <span><b>Richer look</b><br>Paper texture and a slow drifting light on every frame. Cards with a detailed opening (now: tree rings) draw it in the first 3 seconds, then hand over to the usual figure. Off: the plain look</span></label>
         </details>
         <details id="timeBox" style="margin-top:6px">
@@ -210,6 +214,7 @@ ol.renders .msg:empty{display:none}
         <div class="row">
           <button id="render" class="primary ctl" type="button" disabled>Render the Short</button>
           <button id="stills" class="ctl" type="button" disabled>Make the stills zip</button>
+          <button id="srt" class="ctl" type="button" hidden>Save the captions (.srt)</button>
         </div>
         <div class="bar" aria-hidden="true"><i id="bar"></i></div>
         <p id="status" role="status" aria-live="polite">Loading fonts…</p>
@@ -2332,6 +2337,9 @@ var DCENGINE = (function () {
   // Hand-drawn scenes per card, keyed by card id then page key (core0, core1, deep0...). Each entry is a
   // function(H) returning { steps, labels, anim }. Registered by drawings.js with DCENGINE.register.
   var DRAWN = {};
+  // Extra scenes for the deep dive only (the 16:9 video of a whole card, src/long.js), keyed the same way. A Short never uses them,
+  // so adding one doesn't change any Short's default sentences or figures.
+  var EXTRA = {};
   var CAT = {
     'Arts & Culture': { accent: '#9A3E24', cov1: '#571812', cov2: '#3E150D' },
     'History & Society': { accent: '#64466A', cov1: '#37273A', cov2: '#281C2A' },
@@ -2579,6 +2587,9 @@ var DCENGINE = (function () {
     var beatsU = U.list.filter(function (u) { return sel.indexOf(u.id) >= 0; });
     var vk = visualKind(card);
     var flags = [];
+    // the drawn scene for a page: the card's own, or (only when opts.extraScenes is set) a deep-dive extra
+    var scene = function (key) { return sceneFn(card.id, key) || (opts.extraScenes ? extraFn(card.id, key) : null); };
+    var titlesReg = function () { return (DRAWN[card.id] && DRAWN[card.id].titles) || null; };
     if (!cat) flags.push('The category "' + card.category + '" has no site colour here, so the page used render.html’s plum.');
     U.problems.forEach(function (p) { flags.push(p + '.'); });
 
@@ -2590,15 +2601,14 @@ var DCENGINE = (function () {
       PAGES[PAGES.length - 1].units.push(u);
     });
     function sceneTitleFor(key, tp) {
-      var reg = DRAWN[card.id];
-      if (!reg) return '';
-      if (tp === 'drawn') { var sp = reg[key](HELP, C) || {}; return typeof sp.title === 'string' ? sp.title : ''; }
-      if (tp === 'visual' && reg.titles && typeof reg.titles[key] === 'string') return reg.titles[key];
+      if (tp === 'drawn') { var fn = scene(key); if (!fn) return ''; var sp = fn(HELP, C) || {}; return typeof sp.title === 'string' ? sp.title : ''; }
+      var tr = titlesReg();
+      if (tp === 'visual' && tr && typeof tr[key] === 'string') return tr[key];
       return '';
     }
     var phraseN = 0, LATER = ['A closer look', 'Looking again', 'One more detail', 'Another angle', 'In practice'];
     PAGES.forEach(function (pg, i) {
-      var hasDrawn = typeof sceneFn(card.id, pg.key) === 'function';
+      var hasDrawn = typeof scene(pg.key) === 'function';
       var tplDefault = hasDrawn ? 'drawn' : vk ? (i === 0 ? 'visual' : (i % 2 ? 'emblem' : 'phrase')) : (i % 2 ? 'emblem' : 'phrase');
       var tp = (opts.figs && opts.figs[pg.key]) || tplDefault;
       if (tp === 'visual' && !vk) tp = 'phrase';
@@ -2967,7 +2977,7 @@ var DCENGINE = (function () {
     var TONES = { ink: 'ink', accent: 'accent', muted: 'muted', gold: 'gold', wood: 'wood', ivory: 'ivory', cgold: 'cgold' };
     function tone(n) { return n && C[TONES[n] || ''] ? C[TONES[n]] : (typeof n === 'string' && /^#|^rgba?\(/.test(n) ? n : C.ink); }
     function layoutDrawn(ctx, pg) {
-      var spec = DRAWN[card.id][pg.key](HELP, C) || {};
+      var spec = scene(pg.key)(HELP, C) || {};
       var steps = [];
       (spec.steps || []).forEach(function (st) {
         var list = Array.isArray(st.sh) ? st.sh : [st.sh];
@@ -3021,8 +3031,10 @@ var DCENGINE = (function () {
     }
 
     // ---- scenes ----------------------------------------------------------------------
-    var OX = 0;
-    function ST(ctx, S) { ctx.setTransform(S, 0, 0, S, OX * S, 0); }
+    // OX: the page-turn slide, in design pixels. TX, TY: an extra offset in device pixels, set only while the
+    // deep dive (src/long.js) draws a page's figure into its left page (figurePage); 0 for every Short.
+    var OX = 0, TX = 0, TY = 0;
+    function ST(ctx, S) { ctx.setTransform(S, 0, 0, S, OX * S + TX, TY); }
     // halo: figure labels get a thin paper-coloured outline, so a label that crosses a line stays readable
     function writeIn(ctx, f, text, x, y, p, col, w, halo) {
       if (p <= 0) return;
@@ -3064,6 +3076,9 @@ var DCENGINE = (function () {
     function openingOn() { var o = opts.opening; return !!(o && TL.hot && PAGES[0] && PAGES[0].key === o.page && PAGES[0].tpl === o.tpl && typeof o.figStart === 'number' && isFinite(o.figStart)); }
     function figA(pg) { return TL.hot && pg === PAGES[0] ? (openingOn() ? Math.max(0, opts.opening.figStart) : Math.min(pg.a, 0.1)) : pg.a; }
     function figLayer(ctx, S) { ST(ctx, S); ctx.transform(FS, 0, 0, FS, 270 * (1 - FS), 152 - 150 * FS); }
+    // Draw one page's figure (drawing, labels, re-traces) with no page, title or captions, at scale S and offset
+    // (tx, ty) in device pixels. Used by the deep dive (src/long.js); layout(ctx) must have run.
+    function figurePage(ctx, S, i, t, tx, ty) { TX = tx || 0; TY = ty || 0; try { figure(ctx, S, i, t); } finally { TX = 0; TY = 0; ST(ctx, S); } }
     function figure(ctx, S, i, t) {
       var pg = PAGES[i], lay = L.pageLayouts[i], a = figA(pg), b = pg.b, span = Math.max(2, b - a), W = 1 / FS;
       if (pg.tpl === 'drawn') { drawnFigure(ctx, S, pg, lay, t); return; }
@@ -3387,7 +3402,7 @@ var DCENGINE = (function () {
     PAGES.forEach(function (pg, i) {
       flags.push('Figure title ' + (i + 1) + ': “' + pg.title + '”' + (pg.title !== pg.defTitle ? ' (typed on this page, new framing words)' : pg.titleSource === 'card' ? ' (the card’s title)' : ' (new framing words)') + '.');
       if (pg.tpl === 'drawn') {
-        var spec_ = DRAWN[card.id][pg.key](HELP, C) || {};
+        var spec_ = scene(pg.key)(HELP, C) || {};
         var dl = (spec_.labels || []).map(function (l) { return '“' + (l.note ? String(l.text) : String(l.text).toUpperCase()) + '”'; });
         flags.push('Figure ' + (i + 1) + ' is a hand-drawn scene for this card (original simplified line art)' + (dl.length ? '. New label words: ' + dl.join(', ') + '.' : ', with no label words.'));
         (spec_.words || []).forEach(function (w) { flags.push('Figure ' + (i + 1) + ' also draws ' + w + '.'); });
@@ -3397,7 +3412,7 @@ var DCENGINE = (function () {
       if (pg.tpl === 'visual') flags.push('Figure ' + (i + 1) + ' redraws the card’s approved ' + vk + ' visual and its labels for video (labels shown in capitals; layout rescaled).');
     });
 
-    return { C: C, CARD: CARD, TL: TL, F: F, layout: layout, draw: draw, _L: function () { return L; }, drawCover: function (ctx, S) { ctx.save(); ST(ctx, S); cover(ctx, S, 4); ctx.restore(); }, motion: function () { return L ? L.pageLayouts.map(function (ly, i) { return { a: PAGES[i].at, b: PAGES[i].b, times: ly.motion }; }) : null; }, chunks: chunks, pages: PAGES, flags: flags, visualKind: vk, drawnKeys: Object.keys(DRAWN[card.id] || {}).filter(function (k) { return sceneFn(card.id, k); }) };
+    return { C: C, CARD: CARD, TL: TL, F: F, layout: layout, draw: draw, figurePage: figurePage, openingOn: openingOn, _L: function () { return L; }, drawCover: function (ctx, S) { ctx.save(); ST(ctx, S); cover(ctx, S, 4); ctx.restore(); }, motion: function () { return L ? L.pageLayouts.map(function (ly, i) { return { a: PAGES[i].at, b: PAGES[i].b, times: ly.motion }; }) : null; }, chunks: chunks, pages: PAGES, flags: flags, visualKind: vk, drawnKeys: Object.keys(DRAWN[card.id] || {}).filter(function (k) { return sceneFn(card.id, k); }) };
   }
 
   // geometry helpers handed to drawings.js scene functions
@@ -3405,9 +3420,11 @@ var DCENGINE = (function () {
   function merge() { var o = { subs: [], len: 0 }; for (var i = 0; i < arguments.length; i++) { var s = arguments[i]; if (typeof s === 'string') s = shape(s); o.subs = o.subs.concat(s.subs); o.len += s.len; } return o; }
   var HELP = { shape: shape, circle: circle, rect: rectS, line: lineS, poly: polyS, ell: ell, merge: merge, strokeOn: strokeOn, fillWipe: fillWipe, trace: trace, carve: carve, clamp: clamp, ease: ease, EP: EP, P: P };
   function register(id, pages) { DRAWN[id] = pages; }
+  function registerExtra(id, pages) { EXTRA[id] = pages; }
+  function extraFn(id, key) { var r = EXTRA[id]; return r && typeof r[key] === 'function' ? r[key] : null; }
   function sceneFn(id, key) { var r = DRAWN[id]; return r && key !== 'titles' && typeof r[key] === 'function' ? r[key] : null; }
   function drawnFor(id) { return DRAWN[id] || null; }
-  return { build: build, register: register, drawnFor: drawnFor, HELP: HELP, units: units, defaults: defaults, estDuration: estDuration, canonical: canonical, visualKind: visualKind, parseQuestion: parseQuestion, CAT: CAT, sentences: sentences };
+  return { build: build, register: register, registerExtra: registerExtra, extraFor: function (id) { return EXTRA[id] || null; }, drawnFor: drawnFor, HELP: HELP, units: units, defaults: defaults, estDuration: estDuration, canonical: canonical, visualKind: visualKind, parseQuestion: parseQuestion, CAT: CAT, sentences: sentences };
 })();
 if (false && typeof module !== 'undefined' && module.exports) module.exports = DCENGINE;
 
@@ -3783,6 +3800,96 @@ if (false && typeof module !== 'undefined' && module.exports) module.exports = D
         ],
         labels: [
           { text: 'Shared section', x: xB + (pos[14] - pos[9] + 14) / 2, y: 488, anchor: 'middle', at: 0.62 }
+        ]
+      };
+    }
+  });
+
+  // Deep dive only (src/long.js): figures for the two "Look closer" paragraphs the Shorts don't reach.
+  // Registered as extra scenes, so no Short's default sentences or figures change.
+  if (E.registerExtra) E.registerExtra('tree-ring-calendar', {
+    // A living tree's dated rings; an older beam shares part of the pattern; matching places the beam's older
+    // rings on the calendar too; more overlapping samples reach further back; wood in old buildings helps.
+    deep1: function (H) {
+      var t0 = 22, t1 = 50, b0 = 6, b1 = 32, k = 420 / stripW(b0, t1, 1), x0 = 60;
+      var xt = x0 + stripW(b0, t0, k), wt = stripW(t0, t1, k), wb = stripW(b0, b1, k), ws = stripW(t0, b1, k), wo = stripW(b0, t0, k);
+      var tree = ringLines(xt, 214, 46, t0, t1, k), beam = ringLines(x0, 344, 46, b0, b1, k);
+      // dated rings: a short tick under each of the living tree's rings
+      var ticks = '', xx = xt;
+      for (var i = t0; i < t1; i++) { xx += RW[i] * k; ticks += 'M' + f1(xx) + ' 262 L' + f1(xx) + ' 272 '; }
+      var known = 'M' + xt + ' 278 L' + f1(xt + wt) + ' 278';
+      // the beam's older rings, now on the same calendar: the tick row carried on to the left
+      var older = '', xo = x0;
+      for (var j = b0; j < t0; j++) { xo += RW[j] * k; older += 'M' + f1(xo) + ' 398 L' + f1(xo) + ' 408 '; }
+      // an old building with its roof beam picked out
+      var bx = 330, by = 470;
+      var bldg = 'M' + bx + ' 600 L' + bx + ' 520 L' + (bx + 140) + ' 520 L' + (bx + 140) + ' 600 Z M' + (bx + 54) + ' 600 L' + (bx + 54) + ' 556 L' + (bx + 86) + ' 556 L' + (bx + 86) + ' 600';
+      var roof = 'M' + (bx - 14) + ' 522 L' + (bx + 70) + ' ' + by + ' L' + (bx + 154) + ' 522';
+      return {
+        title: 'Placing an older beam',
+        steps: [
+          { sh: H.rect(xt, 214, wt, 46), tone: 'ink', fill: 'wood', lw: 3 },
+          { sh: tree.d, tone: 'ink', lw: 1.8 },
+          { sh: 'M' + f1(xt + wt) + ' 206 Q' + f1(xt + wt + 10) + ' 237 ' + f1(xt + wt) + ' 268', tone: 'ink', lw: 4 },
+          { sh: ticks, tone: 'accent', lw: 2, at: 0.08 },
+          { sh: known, tone: 'accent', lw: 2.5, at: 0.1 },
+          { sh: H.rect(x0, 344, wb, 46), tone: 'ink', fill: 'wood', lw: 3, at: 0.2, tf: slide(-70, 0, 0.2, 0.36) },
+          { sh: beam.d, tone: 'ink', lw: 1.8, at: 0.22, tf: slide(-70, 0, 0.2, 0.36) },
+          { sh: [H.rect(xt, 207, ws, 53), H.rect(xt, 340, ws, 54)], tone: 'gold', lw: 3, dash: [8, 6], at: 0.4 },
+          { sh: 'M' + f1(xt + ws / 2) + ' 276 L' + f1(xt + ws / 2) + ' 336', tone: 'gold', lw: 2.5, dash: [4, 5], at: 0.46 },
+          { sh: older, tone: 'accent', lw: 2, at: 0.52 },
+          { sh: 'M' + x0 + ' 414 L' + f1(x0 + wo) + ' 414', tone: 'accent', lw: 2.5, at: 0.54 },
+          { sh: arrow(f1(x0 + wo + 30), 440, 70, 440, 12), tone: 'gold', lw: 3, at: 0.66 },
+          { sh: bldg, tone: 'ink', lw: 3.5, at: 0.76 },
+          { sh: roof, tone: 'ink', lw: 3.5, at: 0.78 },
+          { sh: 'M' + (bx - 4) + ' 516 L' + (bx + 144) + ' 516', tone: 'accent', lw: 6, at: 0.84 }
+        ],
+        labels: [
+          { text: 'Living tree', x: xt - 12, y: 244, anchor: 'end', at: 0.04 },
+          { text: 'known dates', x: xt + wt / 2, y: 304, anchor: 'middle', note: true, at: 0.14 },
+          { text: 'Older wooden beam', x: x0, y: 330, at: 0.3 },
+          { text: 'Shared rings', x: xt + ws / 2, y: 192, anchor: 'middle', at: 0.44 },
+          { text: 'on a calendar too', x: x0, y: 470, note: true, at: 0.6 },
+          { text: 'further into the past', x: x0, y: 498, note: true, at: 0.7 },
+          { text: 'Old buildings', x: bx + 70, y: 632, anchor: 'middle', at: 0.86 },
+          { text: 'simplified', x: 36, y: 640, note: true, at: 0.9 }
+        ]
+      };
+    },
+    // Rings answer when the wood grew; buildings and objects such as pottery help explain how people used it.
+    // A ring count gives a length of time; a matching pattern helps locate that time in history.
+    deep2: function (H) {
+      var sl = rings(H, 118, 262, 0, 7, 1.0), so = 12 + stripW(0, 7, 1.0);
+      var hx = 236, hy = 206;
+      var pot = 'M406 214 L442 214 M410 214 Q406 228 416 236 Q376 262 386 308 Q396 338 424 338 Q452 338 462 308 Q472 262 432 236 Q442 228 438 214 M394 276 L454 276 M390 292 L458 292';
+      var span = 196, y1 = 470, y2 = 576, xs = 150;
+      var bracket = function (x, y) { return 'M' + x + ' ' + (y - 12) + ' L' + x + ' ' + (y + 12) + ' M' + (x + span) + ' ' + (y - 12) + ' L' + (x + span) + ' ' + (y + 12) + ' ' + arrow(x + span / 2, y, x + 4, y, 10) + ' ' + arrow(x + span / 2, y, x + span - 4, y, 10); };
+      var axis = 'M60 ' + y2 + ' L480 ' + y2, axTicks = '';
+      for (var ax = 80; ax <= 460; ax += 38) axTicks += 'M' + ax + ' ' + (y2 - 7) + ' L' + ax + ' ' + (y2 + 7) + ' ';
+      var placed = 'M' + (xs + 72) + ' ' + y2 + ' L' + (xs + 72 + span) + ' ' + y2;
+      return {
+        title: 'When, and how it was used',
+        steps: [
+          { sh: sl, tone: 'ink', lw: 2 },
+          { sh: H.ell(118, 262, so, so * 0.94), tone: 'ink', fill: 'wood', fillAlpha: 0.5, lw: 4 },
+          { sh: house(hx, hy, 1.5), tone: 'ink', lw: 4, at: 0.16 },
+          { sh: pot, tone: 'ink', lw: 4, at: 0.2 },
+          { sh: bracket(xs, y1), tone: 'ink', lw: 3, at: 0.62 },
+          { sh: axis, tone: 'ink', lw: 3, at: 0.74 },
+          { sh: axTicks, tone: 'muted', lw: 2, at: 0.76 },
+          { sh: bracket(xs, y1), tone: 'gold', lw: 3, at: 0.8, tf: function (L) { var k = L.EP(L.t, L.T(0.8), L.T(0.9)); return { x: 72 * k, y: (y2 - y1) * k }; } },
+          { sh: placed, tone: 'accent', lw: 6, at: 0.9 }
+        ],
+        labels: [
+          { text: 'Rings', x: 118, y: 366, anchor: 'middle', at: 0.1 },
+          { text: 'when the wood grew', x: 118, y: 394, anchor: 'middle', note: true, at: 0.42 },
+          { text: 'Buildings', x: hx + 45, y: 366, anchor: 'middle', at: 0.2 },
+          { text: 'Pottery', x: 424, y: 366, anchor: 'middle', at: 0.24 },
+          { text: 'how people used it', x: 352, y: 394, anchor: 'middle', note: true, at: 0.5 },
+          { text: 'Ring count', x: 60, y: 440, at: 0.62 },
+          { text: 'a length of time', x: xs + span + 14, y: y1 + 6, note: true, at: 0.66 },
+          { text: 'Matching pattern', x: 60, y: y2 - 28, at: 0.84 },
+          { text: 'located in history', x: 270, y: y2 + 44, anchor: 'middle', note: true, at: 0.92 }
         ]
       };
     }
@@ -5901,6 +6008,434 @@ var DCRICH = (function () {
 })();
 if (false && typeof module !== 'undefined' && module.exports) module.exports = DCRICH;
 
+// Daily Curiosity deep dive: one whole card as a 16:9 YouTube video (1920x1080, 30 fps), Style C, the
+// companion to the card's Short (Short first, then the deep dive).
+// It reuses the Shorts engine for the timeline and the figures, and lays every frame out as an open
+// notebook spread: the figure on the left page, the card's text on the right page, sentence by sentence.
+//
+//   intro     the category, the cover question and the tease (the site's cover), while Figure 1 draws in
+//   hook      the card's title and hook
+//   core      "The idea" paragraphs, one spread each
+//   deep      "Look closer" paragraphs, one spread each
+//   recall    "Remember this?": the prompt, a pause, then the reveal
+//   end       the card's address, with one line saying the sources and more cards are on the site
+//
+// Every sentence on the right page is the card's own text, word for word. The section names are the
+// headings the site itself uses for those parts of a card (SRC/app.js). The sources stay on the card's page
+// (owner's decision, 24 Dec 2026: the deep dive tells the story, the site keeps the sources). Nothing here changes a Short.
+// build(card, opts) returns the same interface the page and the headless tools use for a Short:
+// { C, CARD, TL, W, H, layout(ctx), draw(ctx, t, S, grain), drawCover(ctx, S), pages, flags, srt() }.
+// Design space 960x540, drawn at scale S (2 for 1920x1080).
+var DCLONG = (function () {
+  var E = typeof DCENGINE !== 'undefined' ? DCENGINE : require('./engine.js');
+  var RICH = typeof DCRICH !== 'undefined' ? DCRICH : (typeof require !== 'undefined' ? require('./opening.js') : null);
+  var W = 960, H = 540, WPS = 2.6, PAD = 0.35, TURN = 0.7, GAP = TURN + 0.2;
+  // INTRO: the hook's first sentence starts here unless a voiceover time is set for it; the question and the tease
+  // are on the right page until then. THINK: the pause between the recall prompt and its reveal. END_HOLD: how
+  // long the end card holds after its page turn, long enough to read the address and the closing line.
+  var INTRO = 5.0, THINK = 2.2, END_HOLD = 5.0;
+  // Where the Shorts figure layer (540x960 design space, labels x 28-512, y 150-586) sits on the left page.
+  var FIGK = 438 / 484, FIGX = 28 - 28 * FIGK, FIGY = 104 - 150 * FIGK;
+  var SECTION = { core: 'THE IDEA', deep: 'LOOK CLOSER' };
+
+  var clamp = function (x, a, b) { return Math.max(a, Math.min(b, x)); };
+  var P = function (t, a, b) { return b <= a ? (t >= b ? 1 : 0) : clamp((t - a) / (b - a), 0, 1); };
+  var ease = function (x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+  var EP = function (t, a, b) { return ease(P(t, a, b)); };
+  var words = function (s) { return String(s || '').split(/\s+/).filter(Boolean).length; };
+  function font(spec, size) { return spec.replace('#', size); }
+  function use(ctx, f, ls) { ctx.font = f; ctx.letterSpacing = (ls || 0) + 'px'; }
+
+  function build(card, opts) {
+    opts = opts || {};
+    var starts = opts.starts || {}, HL = !!opts.highlight;
+    var U = E.units(card).list;
+    var eStarts = {}; Object.keys(starts).forEach(function (k) { if (!/^recall\./.test(k)) eStarts[k] = starts[k]; });
+    if (U.length && !(typeof eStarts[U[0].id] === 'number' && isFinite(eStarts[U[0].id]))) eStarts[U[0].id] = INTRO;
+    var eo = { select: U.map(function (u) { return u.id; }), captionMode: 'sentences', open: 'hot', starts: eStarts, extraScenes: true, figs: opts.figs || {}, titles: opts.titles || {} };
+    var hero = null;
+    if (opts.rich !== false && RICH && RICH.HEROES && Object.prototype.hasOwnProperty.call(RICH.HEROES, card.id)) {
+      hero = RICH.HEROES[card.id];
+      eo.opening = { page: hero.page, tpl: 'drawn', figStart: hero.figStart, flag: hero.flag };
+    }
+    var M = E.build(card, eo);
+    var C = M.C, CARD = M.CARD, PAGES = M.pages, Q = E.parseQuestion(card.question);
+
+    // ---- timeline: the engine's sentences, then the recall prompt and reveal, then the end card ----
+    var beats = M.TL.beats.map(function (b) { var o = {}; for (var k in b) o[k] = b[k]; o.sec = b.id.split('.')[0]; return o; });
+    var recall = card.recall && typeof card.recall.prompt === 'string' && typeof card.recall.reveal === 'string' ? card.recall : null;
+    var lastEnd = M.TL.end, recallAt = null, endAt = lastEnd;
+    if (recall) {
+      recallAt = lastEnd;
+      var pin = function (id) { return typeof starts[id] === 'number' && isFinite(starts[id]) ? starts[id] : null; };
+      var pw = words(recall.prompt), rw = words(recall.reveal);
+      var pa = Math.max(recallAt + GAP, pin('recall.0') === null ? recallAt + GAP : pin('recall.0'));
+      var pb = pa + PAD + pw / WPS;
+      var ra = Math.max(pa + 0.5, pin('recall.1') === null ? pb + THINK : pin('recall.1'));
+      var rb = ra + PAD + rw / WPS + 1.2;
+      var sc = PAGES.length;
+      beats.push({ scene: sc, sec: 'recall', id: 'recall.0', text: recall.prompt, words: pw, a: pa, b: ra, pinned: pin('recall.0') !== null, natural: PAD + pw / WPS });
+      beats.push({ scene: sc, sec: 'recall', id: 'recall.1', text: recall.reveal, words: rw, a: ra, b: rb, pinned: pin('recall.1') !== null, natural: PAD + rw / WPS });
+      endAt = rb;
+    }
+    var TL = { beats: beats, pages: PAGES, end: endAt, hot: true, cap0: beats.length ? beats[0].a : INTRO };
+    var dur = endAt + TURN + END_HOLD;
+    if (typeof opts.minDuration === 'number' && isFinite(opts.minDuration)) dur = Math.max(dur, opts.minDuration);
+    TL.duration = Math.ceil(dur * 30) / 30;
+    TL.words = beats.reduce(function (s, b) { return s + b.words; }, 0);
+    // spoken-word timing inside a sentence (the highlight follows it when a voiceover is loaded)
+    beats.forEach(function (b) { b.speak = b.chunks && b.chunks.length ? b.chunks[b.chunks.length - 1].e - b.a : b.b - b.a; });
+    beats.filter(function (b) { return b.sec === 'recall'; }).forEach(function (b) { b.speak = b.natural; });
+
+    // spreads: one per engine page, then the recall spread, then the end card
+    var SPREADS = PAGES.map(function (pg, i) { return { kind: 'page', i: i, at: i === 0 ? -1 : pg.at }; });
+    if (recall) SPREADS.push({ kind: 'recall', at: recallAt });
+    SPREADS.push({ kind: 'end', at: endAt });
+
+    // right-page sections: the hook shares page 1 with the first core paragraph, so it gets its own section
+    var SECS = [];
+    beats.forEach(function (b, i) {
+      if (b.sec === 'recall') return;
+      var last = SECS[SECS.length - 1];
+      if (!last || last.sec !== b.sec) SECS.push({ sec: b.sec, scene: b.scene, beats: [] });
+      SECS[SECS.length - 1].beats.push(i);
+    });
+
+    // ---- fonts and layout ----
+    var F = {
+      mast: '600 #px "Source Sans 3"', kick: '600 #px "Source Sans 3"', fig: 'italic 400 #px "Playfair Display"',
+      q: 'italic 400 #px "Playfair Display"', body: '400 #px "Source Sans 3"', brand: '700 #px "Playfair Display"',
+      src: '600 #px "Source Sans 3"', reveal: '600 #px "Source Sans 3"'
+    };
+    var RX = 520, RW = 396, RTOP = 76, RBOT = 504;
+    var L = null;
+    function wrapWords(ctx, f, list, maxW) {
+      use(ctx, f);
+      var sp = ctx.measureText(' ').width, lines = [], cur = null;
+      list.forEach(function (w) {
+        var ww = ctx.measureText(w.s).width;
+        if (!cur || (cur.items.length && cur.w + sp + ww > maxW)) { cur = { items: [], w: 0 }; lines.push(cur); }
+        var x = cur.items.length ? cur.w + sp : 0;
+        cur.items.push({ s: w.s, x: x, w: ww, k: w.k, key: w.key }); cur.w = x + ww;
+      });
+      return lines;
+    }
+    function wrapText(ctx, f, text, maxW) { return wrapWords(ctx, f, String(text).split(' ').filter(Boolean).map(function (s) { return { s: s }; }), maxW); }
+    function asc(ctx, f) { use(ctx, f); var m = ctx.measureText('Hg'); return m.fontBoundingBoxAscent || 0.8 * parseFloat(/(\d+)px/.exec(f)[1]); }
+    function underlines(lines, x0, y0, lh, f, ctx, dy) {
+      var out = [];
+      use(ctx, f);
+      lines.forEach(function (ln, li) {
+        ln.items.forEach(function (w) {
+          if (!w.key) return;
+          var trimmed = w.s.replace(/[?.!,;:]+$/, ''), ww = trimmed !== w.s ? ctx.measureText(trimmed).width : w.w;
+          var y = y0 + li * lh + dy, last = out[out.length - 1];
+          if (last && last.y === y) last.x2 = x0 + w.x + ww; else out.push({ x1: x0 + w.x, x2: x0 + w.x + ww, y: y });
+        });
+      });
+      return out;
+    }
+
+    function layout(ctx) {
+      ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+      M.layout(ctx);
+      L = {};
+      // masthead, shrunk to fit
+      var fn = 'FIELD NOTES · ' + CARD.category, ms = 13;
+      L.mf = font(F.mast, ms);
+      use(ctx, L.mf, ms * 0.16); L.fnw = ctx.measureText(fn).width; L.fn = fn; L.mastY = 30 + asc(ctx, L.mf) * 0.5;
+      // figure titles, shrunk to fit the left page
+      L.figs = PAGES.map(function (pg) {
+        for (var s = 22; s >= 15; s--) { var f = font(F.fig, s); use(ctx, f); var w = ctx.measureText(pg.title).width; if (w <= 420) return { f: f, w: w }; }
+        return { f: font(F.fig, 15), w: ctx.measureText(pg.title).width };
+      });
+      // intro: the category, the question (key phrase underlined) and the tease
+      var qw = Q.words.map(function (w) { return { s: w.w, key: w.key }; }), qs = 38, ql;
+      for (; qs >= 26; qs -= 2) { ql = wrapWords(ctx, font(F.q, qs), qw, RW); if (ql.length <= 4) break; }
+      var qlh = qs * 1.2, qa = asc(ctx, font(F.q, qs)), qy = 150 + qa;
+      L.q = { f: font(F.q, qs), lines: ql, lh: qlh, y: qy, under: underlines(ql, RX, qy, qlh, font(F.q, qs), ctx, 8) };
+      var tease = String(card.tease || ''), tf = font(F.q, 20), tl = wrapText(ctx, tf, tease, RW);
+      L.tease = { f: tf, lines: tl, lh: 28, y: qy + (ql.length - 1) * qlh + 46 };
+      // sections of body text: every sentence of the section in one paragraph, sized to fit the page
+      L.secs = SECS.map(function (sc) {
+        var head = sc.sec === 'hook' ? String(card.title || '') : '';
+        var kick = sc.sec === 'hook' ? CARD.category : (SECTION[sc.sec.replace(/\d+$/, '')] || '');
+        var top = RTOP + 24, hf = null, hl = [], hlh = 0;
+        if (head) {
+          hf = font(F.q, 30); hl = wrapText(ctx, hf, head, RW); hlh = 36;
+          top += asc(ctx, hf) + (hl.length - 1) * hlh + 22;
+        }
+        var list = [];
+        sc.beats.forEach(function (bi) { beats[bi].text.split(' ').filter(Boolean).forEach(function (s, wi) { list.push({ s: s, k: bi, wi: wi }); }); });
+        var size = sc.sec === 'hook' ? 26 : 23, lines, lh;
+        for (; size >= 16; size -= 1) {
+          lh = size * 1.42; lines = wrapWords(ctx, font(F.body, size), list, RW);
+          if (top + 14 + lines.length * lh <= RBOT) break;
+        }
+        var ba = asc(ctx, font(F.body, size));
+        // word positions per sentence, for the spoken-word highlight
+        var per = {};
+        lines.forEach(function (ln, li) { ln.items.forEach(function (w) { (per[w.k] = per[w.k] || []).push({ s: w.s, x: RX + w.x, y: top + 14 + ba + li * lh, w: w.w }); }); });
+        return { kick: kick, head: head, hf: hf, hl: hl, hlh: hlh, headY: RTOP + 24 + (hf ? asc(ctx, hf) : 0), f: font(F.body, size), per: per, size: size };
+      });
+      // recall spread
+      if (recall) {
+        var pf, pl, ps = 40;
+        for (; ps >= 28; ps -= 2) { pf = font(F.q, ps); pl = wrapText(ctx, pf, recall.prompt, 760); if (pl.length <= 3) break; }
+        var py = 140 + asc(ctx, pf), plh = ps * 1.22;
+        var rf = font(F.reveal, 24), rl = wrapText(ctx, rf, recall.reveal, 740), rs = 24;
+        while (rl.length > 3 && rs > 18) { rs -= 2; rf = font(F.reveal, rs); rl = wrapText(ctx, rf, recall.reveal, 740); }
+        var ruleY = py + (pl.length - 1) * plh + 34;
+        L.recall = { pf: pf, pl: pl, py: py, plh: plh, rf: rf, rl: rl, rlh: rs * 1.4, ruleY: ruleY, ry: ruleY + 24 + asc(ctx, rf) };
+      }
+      ctx.restore();
+      return L;
+    }
+
+    // ---- drawing helpers ----
+    function ST(ctx, S, dx) { ctx.setTransform(S, 0, 0, S, (dx || 0) * S, 0); }
+    function writeIn(ctx, f, text, x, y, p, col, ls) {
+      if (p <= 0) return;
+      use(ctx, f, ls); var w = ctx.measureText(text).width;
+      ctx.save(); ctx.beginPath(); ctx.rect(x - 20, y - 80, (w + 20) * p + 20, 120); ctx.clip();
+      ctx.fillStyle = col; ctx.fillText(text, x, y); ctx.restore();
+    }
+    function goldLines(ctx, list, p, col, lw) {
+      var tot = 0; list.forEach(function (u) { tot += u.x2 - u.x1; });
+      var left = tot * p; if (left <= 0) return;
+      ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.lineCap = 'butt';
+      list.forEach(function (u) { if (left <= 0) return; var w = Math.min(left, u.x2 - u.x1); left -= w; ctx.beginPath(); ctx.moveTo(u.x1, u.y); ctx.lineTo(u.x1 + w, u.y); ctx.stroke(); });
+      ctx.restore();
+    }
+    function darkBg(ctx) {
+      var g = ctx.createRadialGradient(380, 230, 0, 380, 230, 720); g.addColorStop(0, C.cov1); g.addColorStop(1, C.cov2);
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    }
+    function brand(ctx, a) { ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = C.ivory; use(ctx, font(F.brand, 18), 0.72); ctx.fillText('Daily Curiosity', 96, 486); ctx.restore(); }
+
+    // paper texture, drifting light and vignette over the whole frame (the Shorts' richer look, laid out for 16:9)
+    var PAPER = null;
+    function texture(ctx, t, S, dark) {
+      if (!RICH || opts.rich === false || !opts.createCanvas) return;
+      if (!PAPER) PAPER = RICH.makePaper(opts.createCanvas);
+      ctx.save(); ctx.setTransform(S, 0, 0, S, 0, 0);
+      ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha = dark ? 0.3 : 0.5;
+      ctx.save(); ctx.translate(W, 0); ctx.rotate(Math.PI / 2); ctx.drawImage(PAPER, 0, 0, 540, 960); ctx.restore();
+      var lx = 480 + 300 * Math.sin(t * 0.17 + 0.6), ly = 210 + 50 * Math.sin(t * 0.11);
+      var g = ctx.createRadialGradient(lx, ly, 0, lx, ly, 520);
+      // softer than the Shorts' light, so the right page's text keeps its full ink colour
+      g.addColorStop(0, dark ? 'rgba(226,184,103,0.12)' : 'rgba(255,246,222,0.24)'); g.addColorStop(1, 'rgba(255,246,222,0)');
+      ctx.globalCompositeOperation = 'screen'; ctx.globalAlpha = 1; ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      var v = ctx.createRadialGradient(480, 270, 300, 480, 270, 640);
+      v.addColorStop(0, 'rgba(255,255,255,1)'); v.addColorStop(1, 'rgba(226,212,186,1)');
+      ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha = dark ? 0.35 : 0.45; ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+      ctx.restore();
+    }
+
+    // the spread's paper: masthead across both pages, a soft fold down the middle
+    function paper(ctx, S, dx) {
+      ST(ctx, S, dx);
+      ctx.fillStyle = C.ivory; ctx.fillRect(0, 0, W, H);
+      var g = ctx.createLinearGradient(456, 0, 504, 0);
+      g.addColorStop(0, 'rgba(120,95,60,0)'); g.addColorStop(0.5, 'rgba(120,95,60,0.10)'); g.addColorStop(1, 'rgba(120,95,60,0)');
+      ctx.fillStyle = g; ctx.fillRect(456, 0, 48, H);
+      ctx.fillStyle = 'rgba(31,30,26,0.14)'; ctx.fillRect(479.5, 64, 1, 446);
+      ctx.fillStyle = C.accent; use(ctx, L.mf, 13 * 0.16); ctx.textAlign = 'left';
+      ctx.fillText('DAILY CURIOSITY', 40, L.mastY);
+      ctx.fillText(L.fn, 920 - L.fnw + 13 * 0.16, L.mastY);
+      ctx.fillStyle = 'rgba(31,30,26,0.2)'; ctx.fillRect(40, L.mastY + 10, 880, 1);
+    }
+
+    // the right page for one section at time t
+    function sectionText(ctx, S, dx, si, t, alpha) {
+      var sc = SECS[si], ly = L.secs[si];
+      if (!sc || alpha <= 0) return;
+      ST(ctx, S, dx); ctx.save(); ctx.globalAlpha = alpha;
+      var t0 = beats[sc.beats[0]].a;
+      if (ly.kick) writeIn(ctx, font(F.kick, 13), ly.kick, RX, RTOP + 6, EP(t, t0 - 0.6, t0 - 0.1), C.accent, 2.3);
+      if (ly.head) ly.hl.forEach(function (l, k) { writeIn(ctx, ly.hf, l.items.map(function (w) { return w.s; }).join(' '), RX, ly.headY + k * ly.hlh, EP(t, t0 - 0.5 + k * 0.2, t0 + 0.2 + k * 0.2), C.ink); });
+      use(ctx, ly.f);
+      sc.beats.forEach(function (bi) {
+        var b = beats[bi], ws = ly.per[bi];
+        if (!ws || t < b.a) return;
+        var on = P(t, b.a, b.a + 0.3), cur = t < b.b, a = cur ? on : 0.42 + 0.58 * (1 - P(t, b.b, b.b + 0.4));
+        var tot = 0; ws.forEach(function (w) { tot += w.s.length + 1; });
+        var acc = 0;
+        ws.forEach(function (w) {
+          var wa = b.a + b.speak * acc / tot; acc += w.s.length + 1; var wb = b.a + b.speak * acc / tot;
+          ctx.globalAlpha = alpha * (cur ? on : a);
+          ctx.fillStyle = HL && cur && t >= wa && t < wb ? C.accent : C.ink;
+          ctx.fillText(w.s, w.x, w.y);
+        });
+      });
+      ctx.restore();
+    }
+
+    function spreadPage(ctx, S, i, t, dx) {
+      paper(ctx, S, dx);
+      var pg = PAGES[i], fg = L.figs[i], ta = i === 0 ? 0.3 : pg.at + 0.6;
+      ST(ctx, S, dx); writeIn(ctx, fg.f, pg.title, 40, 84, EP(t, ta, ta + 0.7), C.ink);
+      // the figure, from the Shorts engine, placed on the left page
+      M.figurePage(ctx, S * FIGK, i, t, S * (FIGX + (dx || 0)), S * FIGY);
+      if (i === 0 && hero && M.openingOn()) {
+        var ly0 = M._L().pageLayouts[0], ends = ly0 && ly0.times ? ly0.times.steps.map(function (s) { return s.en; }) : null;
+        var until = hero.end; if (ends && hero.lastStep !== undefined && ends[hero.lastStep] !== undefined) until = Math.max(until, ends[hero.lastStep] + 0.5);
+        if (t <= until) {
+          var s = S * FIGK, FS = 0.86;
+          ctx.save(); ctx.setTransform(s * FS, 0, 0, s * FS, S * (FIGX + (dx || 0)) + s * 270 * (1 - FS), S * FIGY + s * (152 - 150 * FS));
+          hero.draw(ctx, t, C, FS, ends); ctx.restore();
+        }
+      }
+      // the right page: on page 1 the intro, then the hook, then the first core paragraph
+      var mine = []; SECS.forEach(function (sc, k) { if (sc.scene === i) mine.push(k); });
+      if (i === 0) {
+        var h0 = beats.length ? beats[0].a : INTRO, out = 1 - P(t, h0 - 0.5, h0 - 0.1);
+        if (out > 0) intro(ctx, S, dx, t, out);
+      }
+      mine.forEach(function (k, j) {
+        var t0 = beats[SECS[k].beats[0]].a, nx = mine[j + 1] !== undefined ? beats[SECS[mine[j + 1]].beats[0]].a : Infinity;
+        var a = (j === 0 && i > 0 ? 1 : P(t, t0 - 0.6, t0 - 0.2)) * (1 - P(t, nx - 0.55, nx - 0.15));
+        sectionText(ctx, S, dx, k, t, a);
+      });
+    }
+    function intro(ctx, S, dx, t, alpha) {
+      ST(ctx, S, dx); ctx.save(); ctx.globalAlpha = alpha;
+      writeIn(ctx, font(F.kick, 13), CARD.category, RX, RTOP + 6, EP(t, 0.1, 0.6), C.accent, 2.3);
+      var q = L.q, n = 0;
+      q.lines.forEach(function (ln, li) {
+        ln.items.forEach(function (w) {
+          var p = EP(t, 0.2 + n * 0.08, 0.5 + n * 0.08); n++;
+          if (p <= 0) return;
+          use(ctx, q.f); ctx.globalAlpha = alpha * p; ctx.fillStyle = C.ink; ctx.fillText(w.s, RX + w.x, q.y + li * q.lh + (1 - p) * 10);
+        });
+      });
+      ctx.globalAlpha = alpha;
+      var ue = 0.5 + n * 0.08;
+      goldLines(ctx, q.under, EP(t, ue, ue + 0.6), C.gold, 3);
+      L.tease.lines.forEach(function (ln, k) { writeIn(ctx, L.tease.f, ln.items.map(function (w) { return w.s; }).join(' '), RX, L.tease.y + k * L.tease.lh, EP(t, ue + 0.4 + k * 0.25, ue + 1.1 + k * 0.25), 'rgba(31,30,26,0.72)'); });
+      ctx.restore();
+    }
+    function recallSpread(ctx, S, t, dx) {
+      ST(ctx, S, dx); darkBg(ctx);
+      var R = L.recall, b0 = beats[beats.length - 2], b1 = beats[beats.length - 1];
+      writeIn(ctx, font(F.kick, 15), 'REMEMBER THIS?', 96, 104, EP(t, b0.a - 0.6, b0.a - 0.1), C.cgold, 2.7);
+      R.pl.forEach(function (l, k) { writeIn(ctx, R.pf, l.items.map(function (w) { return w.s; }).join(' '), 96, R.py + k * R.plh, EP(t, b0.a + k * 0.35, b0.a + 0.8 + k * 0.35), C.ivory); });
+      goldLines(ctx, [{ x1: 96, x2: 216, y: R.ruleY }], EP(t, b1.a - 0.3, b1.a + 0.3), C.cgold, 3);
+      R.rl.forEach(function (l, k) { writeIn(ctx, R.rf, l.items.map(function (w) { return w.s; }).join(' '), 96, R.ry + k * R.rlh, EP(t, b1.a + k * 0.4, b1.a + 0.9 + k * 0.4), 'rgba(249,245,232,0.88)'); });
+      brand(ctx, 0.85);
+    }
+    var SITE = 'atercer4.github.io/Daily-Curiosity';
+    // the closing line: the sources (and the rest of the cards) are on the site, not in the video
+    var END_LINE = 'The sources and more cards are on the site.';
+    function endSpread(ctx, S, t, dx) {
+      ST(ctx, S, dx); darkBg(ctx);
+      var t0 = endAt + TURN * 0.6;
+      ctx.save(); ctx.globalAlpha = 0.55; ctx.strokeStyle = C.cgold; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(96, 150); ctx.lineTo(96 + 330 * EP(t, t0, t0 + 0.4), 150); ctx.stroke(); ctx.restore();
+      writeIn(ctx, font(F.kick, 15), 'READ THE FULL CARD', 96, 186, EP(t, t0 + 0.05, t0 + 0.5), C.cgold, 2.7);
+      var hf = font(F.src, 24), pf = font(F.src, 30), path = '/cards/' + card.id;
+      use(ctx, pf); var pw = ctx.measureText(path).width;
+      if (pw > 360) { pf = font(F.src, Math.floor(30 * 360 / pw)); use(ctx, pf); pw = ctx.measureText(path).width; }
+      use(ctx, hf); if (ctx.measureText(SITE).width > 360) hf = font(F.src, 20);
+      ctx.save(); ctx.globalAlpha = 0.8; writeIn(ctx, hf, SITE, 96, 232, EP(t, t0 + 0.1, t0 + 0.6), C.ivory); ctx.restore();
+      writeIn(ctx, pf, path, 96, 276, EP(t, t0 + 0.25, t0 + 0.8), C.ivory);
+      goldLines(ctx, [{ x1: 96, x2: 96 + pw, y: 290 }], EP(t, t0 + 0.7, t0 + 1.1), C.cgold, 3);
+      writeIn(ctx, font(F.q, 26), END_LINE, 96, 352, EP(t, t0 + 1.1, t0 + 1.9), 'rgba(249,245,232,0.82)');
+      brand(ctx, 0.85);
+    }
+    function drawSpread(ctx, S, k, t, dx) {
+      var sp = SPREADS[k];
+      if (sp.kind === 'page') spreadPage(ctx, S, sp.i, t, dx);
+      else if (sp.kind === 'recall') recallSpread(ctx, S, t, dx);
+      else endSpread(ctx, S, t, dx);
+    }
+    function isDark(k) { return SPREADS[k].kind !== 'page'; }
+
+    function draw(ctx, t, S, grain) {
+      ctx.save();
+      ST(ctx, S); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; ctx.setLineDash([]);
+      var k = 0;
+      for (var i = 1; i < SPREADS.length; i++) if (t >= SPREADS[i].at) k = i;
+      var out = k > 0 ? P(t, SPREADS[k].at, SPREADS[k].at + TURN) : 1;
+      drawSpread(ctx, S, k, t, 0);
+      texture(ctx, t, S, isDark(k));
+      if (out < 1) {
+        // the old spread slides off to the left with a soft shadow (Style C page turn)
+        var dx = -ease(out) * W;
+        ctx.save(); ctx.setTransform(S, 0, 0, S, dx * S, 0);
+        if (out > 0) { ctx.shadowColor = 'rgba(0,0,0,0.4)'; ctx.shadowOffsetX = 20 * S; ctx.shadowBlur = 40 * S; }
+        ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); ctx.restore();
+        ctx.save(); ctx.beginPath(); ctx.setTransform(S, 0, 0, S, 0, 0); ctx.rect(0, 0, Math.max(0, W + dx), H); ctx.clip();
+        drawSpread(ctx, S, k - 1, t, dx);
+        texture(ctx, t, S, isDark(k - 1));
+        ctx.restore();
+      }
+      ctx.letterSpacing = '0px';
+      if (grain) {
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.globalAlpha = 0.22; ctx.globalCompositeOperation = 'multiply'; ctx.drawImage(grain, 0, 0);
+      }
+      ctx.restore();
+    }
+
+    // the thumbnail: the site's cover (category, question, tease) on the category's dark colour
+    function drawCover(ctx, S) {
+      ctx.save(); ST(ctx, S); darkBg(ctx);
+      var f = font(F.kick, 18), qs = 66, ql, qf;
+      writeIn(ctx, f, CARD.category, 96, 132, 1, C.cgold, 3.2);
+      var qw = Q.words.map(function (w) { return { s: w.w, key: w.key }; });
+      for (; qs >= 44; qs -= 2) { qf = font(F.q, qs); ql = wrapWords(ctx, qf, qw, 780); if (ql.length <= 3) break; }
+      var lh = qs * 1.16, y = 156 + asc(ctx, qf);
+      ctx.fillStyle = C.ivory; use(ctx, qf);
+      ql.forEach(function (ln, li) { ctx.fillText(ln.items.map(function (w) { return w.s; }).join(' '), 96, y + li * lh); });
+      goldLines(ctx, underlines(ql, 96, y, lh, qf, ctx, 12), 1, C.cgold, 4);
+      var tf = font(F.q, 24), tl = wrapText(ctx, tf, String(card.tease || ''), 700), ty = y + (ql.length - 1) * lh + 62;
+      ctx.fillStyle = 'rgba(249,245,232,0.8)'; use(ctx, tf);
+      tl.forEach(function (ln, k) { ctx.fillText(ln.items.map(function (w) { return w.s; }).join(' '), 96, ty + k * 32); });
+      brand(ctx, 0.85);
+      ctx.restore();
+      texture(ctx, 0, S, true);
+    }
+
+    // captions for the YouTube upload: the question and tease on the intro, then every sentence, word for word
+    function srt() {
+      var ts = function (s) { s = Math.max(0, s); var h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = s % 60, ms = Math.round((x - Math.floor(x)) * 1000); if (ms === 1000) { ms = 0; x += 1; } return [h, m, Math.floor(x)].map(function (v) { return String(v).padStart(2, '0'); }).join(':') + ',' + String(ms).padStart(3, '0'); };
+      var cues = [], h0 = beats.length ? beats[0].a : INTRO;
+      cues.push({ a: 0.2, b: h0 - 0.1, text: Q.text });
+      beats.forEach(function (b) { cues.push({ a: b.a, b: Math.max(b.a + 0.8, Math.min(b.b, b.a + b.natural + 2.5)), text: b.text }); });
+      return cues.map(function (c, i) { return (i + 1) + '\n' + ts(c.a) + ' --> ' + ts(c.b) + '\n' + c.text + '\n'; }).join('\n');
+    }
+
+    // what on screen isn't the card's approved text, for the two-reviewer gate
+    var flags = M.flags.filter(function (f) { return !/^End card:/.test(f); });
+    flags.unshift('Format: the deep dive, a 16:9 video (1920×1080), laid out as an open notebook: figure on the left page, the card’s sentences on the right page.');
+    flags.push('Section headings “THE IDEA”, “LOOK CLOSER” and “REMEMBER THIS?” are the headings the site uses for those parts of a card.');
+    if (recall) flags.push('“Remember this?” spread: the card’s recall prompt, a ' + THINK.toFixed(1) + ' s pause, then its reveal (both approved card text).');
+    flags.push('End card: “READ THE FULL CARD”, the card’s page address ' + SITE + '/cards/' + card.id + ' and the line “' + END_LINE + '” (new framing words). The sources aren’t shown in the video; they stay on the card’s page. Check the address opens this card before publishing.');
+    PAGES.forEach(function (pg, i) {
+      var ex = E.extraFor(card.id);
+      if (pg.tpl === 'drawn' && ex && typeof ex[pg.key] === 'function' && !(E.drawnFor(card.id) || {})[pg.key]) flags.push('Figure ' + (i + 1) + ' was drawn for the deep dive only; the Shorts don’t use it.');
+    });
+
+    return {
+      C: C, CARD: CARD, TL: TL, W: W * 2, H: H * 2, format: 'deep-dive', layout: layout, draw: draw, drawCover: drawCover,
+      pages: PAGES, flags: flags, visualKind: M.visualKind, srt: srt, engine: M,
+      spreads: function () { return SPREADS.map(function (s) { return { kind: s.kind, at: s.at }; }); },
+      // still frames for review: the thumbnail, the opening, two points on each figure page, the recall prompt and reveal, the end card
+      stillTimes: function () {
+        var out = [-1, Math.min(3.8, (beats[0] || { a: INTRO }).a - 1.2)];
+        PAGES.forEach(function (p) { var a = Math.max(p.at + 0.9, 0.3); out.push(a + (p.b - a) * 0.45, p.b - 0.4); });
+        if (recall) { out.push(beats[beats.length - 2].a + 2.5, beats[beats.length - 1].b - 0.4); }
+        out.push(TL.duration - 0.3);
+        return out;
+      },
+      _L: function () { return L; }
+    };
+  }
+  return { build: build, INTRO: INTRO, W: W, H: H };
+})();
+if (false && typeof module !== 'undefined' && module.exports) module.exports = DCLONG;
+
 var SHORT_LONG = (function () {
 // Daily Curiosity Short, Style C, silent animatic: shadow-puppetry (card hash 022abbda…a2f1).
 // Every caption is a verbatim sentence from the approved card JSON. Drawn on a 2D canvas
@@ -7167,10 +7702,11 @@ if (false && typeof module !== 'undefined' && module.exports) module.exports = D
 <script>
 {
   const $ = (id) => document.getElementById(id);
-  const W = 1080, H = 1920, FPS = 30, S = 2;
+  let W = 1080, H = 1920; const FPS = 30, S = 2;
   const E = DCENGINE;
   const NOENC = 'This browser can’t encode H.264 video with WebCodecs, so it can’t make the mp4. The stills still work. Open this page in a current Chrome or Edge on a computer to render.';
   const RANGE = { long: [60, 75], short: [30, 45] };
+  const GRAINS = {}, CFGS = {};    // per frame size: the paper grain and the H.264 encoder settings
   const CATS = ['Science & Nature', 'Engineering & Technology', 'History & Society', 'Arts & Culture'];
   const BESPOKE = { 'shadow-puppetry': { long: SHORT_LONG, short: SHORT_SHORT } };
   const LIB = JSON.parse($('lib').textContent);
@@ -7196,6 +7732,7 @@ if (false && typeof module !== 'undefined' && module.exports) module.exports = D
   const mmss = (s) => Math.floor(s / 60) + ':' + (s % 60).toFixed(1).padStart(4, '0');
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
   const key = () => cur.card.id + '|' + cut;
+  const deep = () => cut === 'deep';
 
   async function sha256(s) {
     if (!(window.crypto && crypto.subtle)) return null;
@@ -7263,17 +7800,21 @@ if (false && typeof module !== 'undefined' && module.exports) module.exports = D
   function rebuild(resetT) {
     if (!cur) return;
     const bes = BESPOKE[cur.card.id];
-    if (mode === 'bespoke' && bes) M = bes[cut];
+    if (deep()) {
+      M = DCLONG.build(cur.card, { starts: pins.get(key()) || {}, highlight: !!AU.voice, minDuration: voiceEnd(), figs: figs.get(cur.card.id) || {}, titles: titles.get(cur.card.id) || {}, rich: richLook, createCanvas: mkCanvas });
+    } else if (mode === 'bespoke' && bes) M = bes[cut];
     else {
       const k = key();
       if (!sel.has(k)) sel.set(k, E.defaults(cur.card, cut, coverOpen ? 3.9 : undefined));
       M = E.build(cur.card, Object.assign({ cut, select: sel.get(k), figs: figs.get(cur.card.id) || {}, titles: titles.get(cur.card.id) || {}, starts: pins.get(k) || {}, minDuration: voiceEnd() }, look()));
     }
+    setSize(M.W || 1080, M.H || 1920);
     M.layout(ctx);
     DUR = M.TL.duration; N = Math.round(DUR * FPS);
-    NAME = M.CARD.id + '-short-' + Math.round(DUR) + 's' + (mode === 'bespoke' && bes ? '-puppets' : '') + '.mp4';
+    NAME = deep() ? M.CARD.id + '-deep-dive-' + Math.round(DUR) + 's.mp4' : M.CARD.id + '-short-' + Math.round(DUR) + 's' + (mode === 'bespoke' && bes ? '-puppets' : '') + '.mp4';
     const bt = M.TL.beats;
-    if (mode === 'bespoke' && bes) {
+    if (M.stillTimes) STILLS = M.stillTimes();
+    else if (mode === 'bespoke' && bes) {
       STILLS = cut === 'long'
         ? [2.9, bt[2].b - 0.5, bt[4].b - 0.5, bt[6].b - 0.5, bt[10].b - 0.5, DUR - 0.3]
         : [2.9, bt[1].a + 1.0, bt[2].b - 0.5, bt[3].b - 0.5, bt[4].b - 0.5, DUR - 0.3];
@@ -7288,7 +7829,8 @@ if (false && typeof module !== 'undefined' && module.exports) module.exports = D
     stillsZip = null;
     $('stillNote').textContent = '';
     $('stills').textContent = 'Make the stills zip (' + STILLS.length + ')'; $('bar').style.width = '0';
-    $('render').textContent = 'Render the ' + Math.round(DUR) + '-second Short';
+    $('render').textContent = deep() ? 'Render the deep dive (' + mmss(DUR).replace(/\.\d$/, '') + ')' : 'Render the ' + Math.round(DUR) + '-second Short';
+    $('srt').hidden = !M.srt;
     $('scrub').max = Math.max(0, DUR - 0.05).toFixed(2);
     drawLengths(); drawSentences(); drawFigs(); drawTimes(); drawFlags(); drawScript(); drawSound();
     stopSound(); if (playing) startSound();
@@ -7298,6 +7840,9 @@ if (false && typeof module !== 'undefined' && module.exports) module.exports = D
 
   function drawLengths() {
     const bes = BESPOKE[cur.card.id];
+    const dd = DCLONG.build(cur.card, { starts: pins.get(cur.card.id + '|deep') || {}, minDuration: voiceEnd(), rich: richLook, createCanvas: mkCanvas }).TL;
+    $('lDeep').textContent = 'Deep dive, ' + mmss(dd.duration).replace(/\.\d$/, '');
+    $('lDeepD').textContent = 'The companion to the Short: a 16:9 video (1920×1080) of the card’s story, ' + dd.words + ' words, from the question to the card’s address';
     ['long', 'short'].forEach((c) => {
       let d;
       if (mode === 'bespoke' && bes) d = bes[c].TL.duration;
@@ -7310,9 +7855,11 @@ if (false && typeof module !== 'undefined' && module.exports) module.exports = D
   }
 
   function drawSentences() {
-    const bes = BESPOKE[cur.card.id] && mode === 'bespoke';
-    $('sentBox').hidden = bes; $('figBox').hidden = bes; $('timeBox').hidden = bes; $('capBox').hidden = bes; $('bespokeNote').hidden = !bes;
-    if (bes) return;
+    const bes = BESPOKE[cur.card.id] && mode === 'bespoke' && !deep();
+    $('sentBox').hidden = bes || deep(); $('figBox').hidden = bes; $('timeBox').hidden = bes; $('capBox').hidden = bes; $('bespokeNote').hidden = !bes;
+    $('modeBox').hidden = !BESPOKE[cur.card.id] || deep();
+    $('capModes').hidden = deep(); $('coverOpenRow').hidden = deep(); $('deepCapNote').hidden = !deep();
+    if (bes || deep()) return;
     const U = E.units(cur.card), s = sel.get(key()), box = $('sents');
     box.replaceChildren();
     let sec = null, wrap = null;
@@ -7337,7 +7884,7 @@ if (false && typeof module !== 'undefined' && module.exports) module.exports = D
   }
 
   function drawFigs() {
-    if (BESPOKE[cur.card.id] && mode === 'bespoke') return;
+    if (BESPOKE[cur.card.id] && mode === 'bespoke' && !deep()) return;
     const box = $('figs'); box.replaceChildren();
     const vk = M.visualKind;
     M.pages.forEach((pg, i) => {
@@ -7363,18 +7910,25 @@ if (false && typeof module !== 'undefined' && module.exports) module.exports = D
   function drawFlags() {
     const ul = $('flags'); ul.replaceChildren();
     let list;
-    if (BESPOKE[cur.card.id] && mode === 'bespoke') {
+    if (BESPOKE[cur.card.id] && mode === 'bespoke' && !deep()) {
       list = ['Figure titles “Fig. 1 — An illuminated screen”, “Fig. 2 — A boundary” and “Fig. 3 — One part of the craft”, written for the puppet scenes.',
         'Puppet labels such as “THE SCREEN · illuminated” and “RODS · moved by performers”, written for the puppet scenes.',
         'The puppet drawings are original simplified line art, not copied from a source.'];
     } else list = M.flags.slice();
     list.push('Masthead “DAILY CURIOSITY / FIELD NOTES · ' + M.CARD.category + '” and the gold kicker, standard Style C framing.');
     list.push('Timing is rough reading speed for a silent cut, before any voice.');
+    if (deep()) list.push('Captions file (.srt): the cover question over the opening, then every sentence word for word, timed like the video.');
     list.forEach((f) => ul.append(el('li', '', f)));
   }
 
   function drawScript() {
-    const bt = M.TL.beats, bes = mode === 'bespoke' && BESPOKE[cur.card.id];
+    const bt = M.TL.beats, bes = mode === 'bespoke' && BESPOKE[cur.card.id] && !deep();
+    if (deep()) {
+      $('scriptMeta').textContent = bt.length + ' sentences, ' + M.TL.words + ' words, ' + mmss(DUR) + '. The question and tease are on screen from 0:00 while Figure 1 draws; then the title and hook, “The idea”, “Look closer”, “Remember this?”, and the card’s address with a line pointing to the site for the sources.';
+      $('script').replaceChildren();
+      bt.forEach((b) => { const li = document.createElement('li'); li.append(el('span', 't', mmss(b.a)), el('span', '', b.text)); $('script').append(li); });
+      return;
+    }
     $('scriptMeta').textContent = bt.length + ' captions, ' + M.TL.words + ' words, ' + DUR.toFixed(1) + ' s. ' + (bes || coverOpen ? 'The cover question is on screen from 0:00' : 'The first figure is on screen from 0:00 with the cover question as its title (the cover is the thumbnail still)') + ', and the card’s address and sources close the Short.';
     $('script').replaceChildren();
     bt.forEach((b) => { const li = document.createElement('li'); li.append(el('span', 't', mmss(b.a)), el('span', '', b.text)); $('script').append(li); });
@@ -7396,7 +7950,7 @@ if (false && typeof module !== 'undefined' && module.exports) module.exports = D
   // ---- caption timing ----------------------------------------------------------------
   function drawTimes() {
     const box = $('times'); box.replaceChildren(); $('timeWarn').hidden = true;
-    if (BESPOKE[cur.card.id] && mode === 'bespoke') return;
+    if (BESPOKE[cur.card.id] && mode === 'bespoke' && !deep()) return;
     const pm = pins.get(key()) || {};
     let squeezed = 0;
     M.TL.beats.forEach((b, i) => {
@@ -7517,16 +8071,16 @@ if (false && typeof module !== 'undefined' && module.exports) module.exports = D
     $('mVolBox').hidden = AU.music === 'none';
     $('vVolL').textContent = Math.round(AU.vGain * 100) + '%';
     $('mVolL').textContent = Math.round(AU.mGain * 100) + '%';
-    const bes = BESPOKE[cur.card.id] && mode === 'bespoke';
-    const out = []; let warn = false;
-    if (!hasSound()) out.push('This Short will be silent.');
+    const bes = BESPOKE[cur.card.id] && mode === 'bespoke' && !deep();
+    const out = []; let warn = false, what = deep() ? 'deep dive' : 'Short';
+    if (!hasSound()) out.push('This ' + what + ' will be silent.');
     else {
-      out.push('This Short will have ' + soundLabel() + '.');
+      out.push('This ' + what + ' will have ' + soundLabel() + '.');
       if (AU.voice) {
         const ve = AU.vStart + AU.voice.dur;
         out.push('The voiceover runs from ' + AU.vStart.toFixed(1) + ' s to ' + ve.toFixed(1) + ' s.');
-        if (ve > DUR) { warn = true; out.push('The Short is ' + DUR.toFixed(1) + ' s, so the voiceover is cut off there.'); }
-        else if (!bes && voiceEnd() > M.TL.end + 0.7 + 3.0 + 0.05) out.push('The end card holds until ' + DUR.toFixed(1) + ' s so the voiceover can finish.');
+        if (ve > DUR) { warn = true; out.push('The ' + what + ' is ' + DUR.toFixed(1) + ' s, so the voiceover is cut off there.'); }
+        else if (!bes && !deep() && voiceEnd() > M.TL.end + 0.7 + 3.0 + 0.05) out.push('The end card holds until ' + DUR.toFixed(1) + ' s so the voiceover can finish.');
       }
       if (AU.music === 'file' && AU.mfile && AU.mfile.dur < DUR - 0.05) out.push('Your music file is ' + AU.mfile.dur.toFixed(1) + ' s, so the last ' + (DUR - AU.mfile.dur).toFixed(1) + ' s have no music.');
     }
@@ -7557,6 +8111,26 @@ if (false && typeof module !== 'undefined' && module.exports) module.exports = D
     requestAnimationFrame(loop);
   }
 
+  // the frame size follows the current build: 1080x1920 for a Short, 1920x1080 for a deep dive
+  function setSize(w, h) {
+    if (w === W && h === H && cv.width === w) return;
+    W = w; H = h; cv.width = w; cv.height = h;
+    document.querySelector('.stage').classList.toggle('wide', w > h);
+    cv.setAttribute('aria-label', w > h ? 'Preview of the deep dive' : 'Preview of the Short');
+    grain = GRAINS[w + 'x' + h] || null;
+    cfg = CFGS[w + 'x' + h] || null;
+    if (ready && !grain) makeGrain().then(() => { if (ready) show(); });
+    if (ready && !(w + 'x' + h in CFGS)) pickConfig().then((c) => { CFGS[w + 'x' + h] = c; if (W === w && H === h) { cfg = c; updateButtons(); } });
+  }
+  async function makeGrain() {
+    const k = W + 'x' + H;
+    if (GRAINS[k]) { grain = GRAINS[k]; return; }
+    await new Promise((r) => setTimeout(r, 30));
+    const g = document.createElement('canvas'); g.width = W; g.height = H;
+    const gx = g.getContext('2d'); const img = gx.createImageData(W, H);
+    img.data.set(DC_GRAIN(W, H, 2)); gx.putImageData(img, 0, 0);
+    GRAINS[k] = g; if (W + 'x' + H === k) grain = g;
+  }
   async function pickConfig() {
     if (typeof VideoEncoder === 'undefined' || typeof VideoFrame === 'undefined') return null;
     for (const codec of ['avc1.640028', 'avc1.4d0028', 'avc1.42e028']) {
@@ -7572,15 +8146,12 @@ if (false && typeof module !== 'undefined' && module.exports) module.exports = D
     try { await Promise.all(fonts.map((f) => document.fonts.load(f, 'Hg'))); } catch (e) {}
     const missing = fonts.filter((f) => !document.fonts.check(f, 'Hg'));
     status('Building the paper grain…');
-    await new Promise((r) => setTimeout(r, 30));
-    const g = document.createElement('canvas'); g.width = W; g.height = H;
-    const gx = g.getContext('2d'); const img = gx.createImageData(W, H);
-    img.data.set(DC_GRAIN(W, H, 2)); gx.putImageData(img, 0, 0); grain = g;
+    await makeGrain();
     if (M) M.layout(ctx);
     ready = true; show();
     requestAnimationFrame(loop);
     if (missing.length) { status('The fonts did not load, so the text would not match. Reload the page and try again.', 'bad'); return; }
-    cfg = await pickConfig();
+    cfg = await pickConfig(); CFGS[W + 'x' + H] = cfg;
     updateButtons();
     if (!cfg) status(NOENC, 'bad');
   }
@@ -7592,7 +8163,8 @@ if (false && typeof module !== 'undefined' && module.exports) module.exports = D
     lockUi(true);
     const started = performance.now(), thisDur = DUR, thisSound = hasSound() ? soundLabel() : '';
     const thisName = uniqueName(NAME), thisTitle = String(cur.card.title || cur.card.id), thisN = N;
-    const thisLen = (cut === 'long' ? 'Long cut' : 'Short cut') + (mode === 'bespoke' && BESPOKE[cur.card.id] ? ', puppet scenes' : '');
+    const thisLen = deep() ? 'Deep dive, 16:9' : (cut === 'long' ? 'Long cut' : 'Short cut') + (mode === 'bespoke' && BESPOKE[cur.card.id] ? ', puppet scenes' : '');
+    const thisW = W, thisH = H, thisCfg = cfg;
     let fail = null;
     try {
       let abuf = null, acfg = null;
@@ -7601,11 +8173,11 @@ if (false && typeof module !== 'undefined' && module.exports) module.exports = D
         abuf = await ensureMix();
         if (abuf) {
           acfg = await pickAudioConfig();
-          if (!acfg) throw new Error('this browser can’t encode audio. Turn the voiceover and music off to make a silent Short, or use a current Chrome or Edge on a computer.');
+          if (!acfg) throw new Error('this browser can’t encode audio. Turn the voiceover and music off to make a silent video, or use a current Chrome or Edge on a computer.');
         }
       }
       const target = new Mp4Muxer.ArrayBufferTarget();
-      const mopts = { target, video: { codec: 'avc', width: W, height: H, frameRate: FPS }, fastStart: 'in-memory', firstTimestampBehavior: 'offset' };
+      const mopts = { target, video: { codec: 'avc', width: thisW, height: thisH, frameRate: FPS }, fastStart: 'in-memory', firstTimestampBehavior: 'offset' };
       if (acfg) mopts.audio = { codec: acfg.codec === 'opus' ? 'opus' : 'aac', numberOfChannels: 2, sampleRate: DCAUDIO.SR };
       const muxer = new Mp4Muxer.Muxer(mopts);
       if (abuf) {
@@ -7627,7 +8199,7 @@ if (false && typeof module !== 'undefined' && module.exports) module.exports = D
         if (afail) throw afail;
       }
       const enc = new VideoEncoder({ output: (chunk, meta) => muxer.addVideoChunk(chunk, meta), error: (e) => { fail = e; } });
-      enc.configure(cfg);
+      enc.configure(thisCfg);
       for (let i = 0; i < N; i++) {
         if (fail) throw fail;
         t = i / FPS; M.draw(ctx, t, S, grain);
@@ -7648,7 +8220,7 @@ if (false && typeof module !== 'undefined' && module.exports) module.exports = D
       muxer.finalize();
       const blob = new Blob([target.buffer], { type: 'video/mp4' });
       const secs = (performance.now() - started) / 1000;
-      const rec = { id: ++rseq, name: thisName, title: thisTitle, len: thisLen, frames: thisN, codec: cfg.codec, secs, blob, url: URL.createObjectURL(blob), dur: null, res: null, msg: '', sound: acfg ? thisSound : '', acodec: acfg ? (acfg.codec === 'opus' ? 'Opus' : 'AAC') : '' };
+      const rec = { id: ++rseq, name: thisName, title: thisTitle, len: thisLen, frames: thisN, codec: thisCfg.codec, secs, w: thisW, h: thisH, blob, url: URL.createObjectURL(blob), dur: null, res: null, msg: '', sound: acfg ? thisSound : '', acodec: acfg ? (acfg.codec === 'opus' ? 'Opus' : 'AAC') : '' };
       const probe = await readBack(rec.url);
       rec.dur = probe.dur; rec.res = probe.res;
       renders.unshift(rec);
@@ -7730,7 +8302,7 @@ if (false && typeof module !== 'undefined' && module.exports) module.exports = D
   function showRender(rec) {
     shown = rec;
     const v = $('vid');
-    if (rec) { v.src = rec.url; v.hidden = false; $('vidNote').hidden = false; $('vidNote').textContent = 'Playing: ' + rec.name; }
+    if (rec) { v.classList.toggle('wide', rec.w > rec.h); v.src = rec.url; v.hidden = false; $('vidNote').hidden = false; $('vidNote').textContent = 'Playing: ' + rec.name; }
     else { v.pause(); v.removeAttribute('src'); v.load(); v.hidden = true; $('vidNote').hidden = true; }
     drawRenders();
   }
@@ -7740,7 +8312,7 @@ if (false && typeof module !== 'undefined' && module.exports) module.exports = D
     renders.forEach((r) => {
       const li = el('li', r === shown ? 'on' : '');
       const meta = r.title + ' · ' + r.len + ' · ' + (r.acodec ? 'with sound' : 'silent') + ' · ' + (r.dur !== null ? r.dur.toFixed(1) + ' s' : (r.frames / FPS).toFixed(1) + ' s (not read back)') +
-        ' · ' + (r.blob.size / 1048576).toFixed(1) + ' MB · ' + (r.res || W + ' × ' + H) + ', ' + r.frames.toLocaleString() + ' frames, H.264 ' + r.codec + (r.acodec ? ' · sound: ' + r.sound + ' (' + r.acodec + ')' : ' · silent') + ' · rendered in ' + r.secs.toFixed(0) + ' s';
+        ' · ' + (r.blob.size / 1048576).toFixed(1) + ' MB · ' + (r.res || r.w + ' × ' + r.h) + ', ' + r.frames.toLocaleString() + ' frames, H.264 ' + r.codec + (r.acodec ? ' · sound: ' + r.sound + ' (' + r.acodec + ')' : ' · silent') + ' · rendered in ' + r.secs.toFixed(0) + ' s';
       const row = el('div', 'row');
       const sv = el('button', 'small ctl' + (r.saved ? '' : ' primary'), r.saved ? 'Save again' : 'Save'); sv.type = 'button';
       sv.setAttribute('aria-label', 'Save ' + r.name);
@@ -7805,6 +8377,13 @@ if (false && typeof module !== 'undefined' && module.exports) module.exports = D
   $('scrub').addEventListener('input', (e) => { setPlay(false); t = parseFloat(e.target.value) || 0; if (ready) show(); });
   $('render').addEventListener('click', render);
   $('stills').addEventListener('click', stills);
+  $('srt').addEventListener('click', async () => {
+    if (!M || !M.srt) return;
+    const name = NAME.replace(/\.mp4$/, '.srt');
+    if (!downloads) { $('stillNote').textContent = 'Saving files isn’t available in this view. Open this page in a desktop browser.'; return; }
+    try { await downloads.save({ filename: name, data: new Blob([M.srt()], { type: 'text/plain' }) }); $('stillNote').textContent = 'Saved ' + name + '.'; }
+    catch (e) { $('stillNote').textContent = saveErr(e); }
+  });
   if (reduce) setPlay(false);
   if (window.claude && typeof window.claude.use === 'function') {
     window.claude.use('downloads').then((d) => { downloads = d || null; }).catch(() => {});

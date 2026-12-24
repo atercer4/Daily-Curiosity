@@ -60,6 +60,7 @@ scene = (noexp(read(SRC, 'scene.js')) + '\nvar DC_GRAIN = DC.makeGrain;\n'
          + noexp(read(SRC, 'engine.js')) + '\n'
          + noexp(read(SRC, 'drawings.js')).replace("require('./engine.js')", 'null') + '\n'
          + noexp(read(SRC, 'opening.js')) + '\n'
+         + noexp(read(SRC, 'long.js')) + '\n'
          + 'var SHORT_LONG = (function () {\n' + noexp(read(SRC, 'short-full.js')) + '\nreturn SHORT;\n})();\n'
          + 'var SHORT_SHORT = (function () {\n' + noexp(read(SRC, 'short.js')) + '\nreturn SHORT;\n})();\n')
 aud = noexp(read(SRC, 'audio.js'))

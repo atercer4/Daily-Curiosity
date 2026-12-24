@@ -375,6 +375,96 @@
     }
   });
 
+  // Deep dive only (src/long.js): figures for the two "Look closer" paragraphs the Shorts don't reach.
+  // Registered as extra scenes, so no Short's default sentences or figures change.
+  if (E.registerExtra) E.registerExtra('tree-ring-calendar', {
+    // A living tree's dated rings; an older beam shares part of the pattern; matching places the beam's older
+    // rings on the calendar too; more overlapping samples reach further back; wood in old buildings helps.
+    deep1: function (H) {
+      var t0 = 22, t1 = 50, b0 = 6, b1 = 32, k = 420 / stripW(b0, t1, 1), x0 = 60;
+      var xt = x0 + stripW(b0, t0, k), wt = stripW(t0, t1, k), wb = stripW(b0, b1, k), ws = stripW(t0, b1, k), wo = stripW(b0, t0, k);
+      var tree = ringLines(xt, 214, 46, t0, t1, k), beam = ringLines(x0, 344, 46, b0, b1, k);
+      // dated rings: a short tick under each of the living tree's rings
+      var ticks = '', xx = xt;
+      for (var i = t0; i < t1; i++) { xx += RW[i] * k; ticks += 'M' + f1(xx) + ' 262 L' + f1(xx) + ' 272 '; }
+      var known = 'M' + xt + ' 278 L' + f1(xt + wt) + ' 278';
+      // the beam's older rings, now on the same calendar: the tick row carried on to the left
+      var older = '', xo = x0;
+      for (var j = b0; j < t0; j++) { xo += RW[j] * k; older += 'M' + f1(xo) + ' 398 L' + f1(xo) + ' 408 '; }
+      // an old building with its roof beam picked out
+      var bx = 330, by = 470;
+      var bldg = 'M' + bx + ' 600 L' + bx + ' 520 L' + (bx + 140) + ' 520 L' + (bx + 140) + ' 600 Z M' + (bx + 54) + ' 600 L' + (bx + 54) + ' 556 L' + (bx + 86) + ' 556 L' + (bx + 86) + ' 600';
+      var roof = 'M' + (bx - 14) + ' 522 L' + (bx + 70) + ' ' + by + ' L' + (bx + 154) + ' 522';
+      return {
+        title: 'Placing an older beam',
+        steps: [
+          { sh: H.rect(xt, 214, wt, 46), tone: 'ink', fill: 'wood', lw: 3 },
+          { sh: tree.d, tone: 'ink', lw: 1.8 },
+          { sh: 'M' + f1(xt + wt) + ' 206 Q' + f1(xt + wt + 10) + ' 237 ' + f1(xt + wt) + ' 268', tone: 'ink', lw: 4 },
+          { sh: ticks, tone: 'accent', lw: 2, at: 0.08 },
+          { sh: known, tone: 'accent', lw: 2.5, at: 0.1 },
+          { sh: H.rect(x0, 344, wb, 46), tone: 'ink', fill: 'wood', lw: 3, at: 0.2, tf: slide(-70, 0, 0.2, 0.36) },
+          { sh: beam.d, tone: 'ink', lw: 1.8, at: 0.22, tf: slide(-70, 0, 0.2, 0.36) },
+          { sh: [H.rect(xt, 207, ws, 53), H.rect(xt, 340, ws, 54)], tone: 'gold', lw: 3, dash: [8, 6], at: 0.4 },
+          { sh: 'M' + f1(xt + ws / 2) + ' 276 L' + f1(xt + ws / 2) + ' 336', tone: 'gold', lw: 2.5, dash: [4, 5], at: 0.46 },
+          { sh: older, tone: 'accent', lw: 2, at: 0.52 },
+          { sh: 'M' + x0 + ' 414 L' + f1(x0 + wo) + ' 414', tone: 'accent', lw: 2.5, at: 0.54 },
+          { sh: arrow(f1(x0 + wo + 30), 440, 70, 440, 12), tone: 'gold', lw: 3, at: 0.66 },
+          { sh: bldg, tone: 'ink', lw: 3.5, at: 0.76 },
+          { sh: roof, tone: 'ink', lw: 3.5, at: 0.78 },
+          { sh: 'M' + (bx - 4) + ' 516 L' + (bx + 144) + ' 516', tone: 'accent', lw: 6, at: 0.84 }
+        ],
+        labels: [
+          { text: 'Living tree', x: xt - 12, y: 244, anchor: 'end', at: 0.04 },
+          { text: 'known dates', x: xt + wt / 2, y: 304, anchor: 'middle', note: true, at: 0.14 },
+          { text: 'Older wooden beam', x: x0, y: 330, at: 0.3 },
+          { text: 'Shared rings', x: xt + ws / 2, y: 192, anchor: 'middle', at: 0.44 },
+          { text: 'on a calendar too', x: x0, y: 470, note: true, at: 0.6 },
+          { text: 'further into the past', x: x0, y: 498, note: true, at: 0.7 },
+          { text: 'Old buildings', x: bx + 70, y: 632, anchor: 'middle', at: 0.86 },
+          { text: 'simplified', x: 36, y: 640, note: true, at: 0.9 }
+        ]
+      };
+    },
+    // Rings answer when the wood grew; buildings and objects such as pottery help explain how people used it.
+    // A ring count gives a length of time; a matching pattern helps locate that time in history.
+    deep2: function (H) {
+      var sl = rings(H, 118, 262, 0, 7, 1.0), so = 12 + stripW(0, 7, 1.0);
+      var hx = 236, hy = 206;
+      var pot = 'M406 214 L442 214 M410 214 Q406 228 416 236 Q376 262 386 308 Q396 338 424 338 Q452 338 462 308 Q472 262 432 236 Q442 228 438 214 M394 276 L454 276 M390 292 L458 292';
+      var span = 196, y1 = 470, y2 = 576, xs = 150;
+      var bracket = function (x, y) { return 'M' + x + ' ' + (y - 12) + ' L' + x + ' ' + (y + 12) + ' M' + (x + span) + ' ' + (y - 12) + ' L' + (x + span) + ' ' + (y + 12) + ' ' + arrow(x + span / 2, y, x + 4, y, 10) + ' ' + arrow(x + span / 2, y, x + span - 4, y, 10); };
+      var axis = 'M60 ' + y2 + ' L480 ' + y2, axTicks = '';
+      for (var ax = 80; ax <= 460; ax += 38) axTicks += 'M' + ax + ' ' + (y2 - 7) + ' L' + ax + ' ' + (y2 + 7) + ' ';
+      var placed = 'M' + (xs + 72) + ' ' + y2 + ' L' + (xs + 72 + span) + ' ' + y2;
+      return {
+        title: 'When, and how it was used',
+        steps: [
+          { sh: sl, tone: 'ink', lw: 2 },
+          { sh: H.ell(118, 262, so, so * 0.94), tone: 'ink', fill: 'wood', fillAlpha: 0.5, lw: 4 },
+          { sh: house(hx, hy, 1.5), tone: 'ink', lw: 4, at: 0.16 },
+          { sh: pot, tone: 'ink', lw: 4, at: 0.2 },
+          { sh: bracket(xs, y1), tone: 'ink', lw: 3, at: 0.62 },
+          { sh: axis, tone: 'ink', lw: 3, at: 0.74 },
+          { sh: axTicks, tone: 'muted', lw: 2, at: 0.76 },
+          { sh: bracket(xs, y1), tone: 'gold', lw: 3, at: 0.8, tf: function (L) { var k = L.EP(L.t, L.T(0.8), L.T(0.9)); return { x: 72 * k, y: (y2 - y1) * k }; } },
+          { sh: placed, tone: 'accent', lw: 6, at: 0.9 }
+        ],
+        labels: [
+          { text: 'Rings', x: 118, y: 366, anchor: 'middle', at: 0.1 },
+          { text: 'when the wood grew', x: 118, y: 394, anchor: 'middle', note: true, at: 0.42 },
+          { text: 'Buildings', x: hx + 45, y: 366, anchor: 'middle', at: 0.2 },
+          { text: 'Pottery', x: 424, y: 366, anchor: 'middle', at: 0.24 },
+          { text: 'how people used it', x: 352, y: 394, anchor: 'middle', note: true, at: 0.5 },
+          { text: 'Ring count', x: 60, y: 440, at: 0.62 },
+          { text: 'a length of time', x: xs + span + 14, y: y1 + 6, note: true, at: 0.66 },
+          { text: 'Matching pattern', x: 60, y: y2 - 28, at: 0.84 },
+          { text: 'located in history', x: 270, y: y2 + 44, anchor: 'middle', note: true, at: 0.92 }
+        ]
+      };
+    }
+  });
+
   // ===================================================================== batch 2
   // ---- coral-partners: a polyp in section, simplified and not to scale
   function polyp(H, cx, base, w, h) {
