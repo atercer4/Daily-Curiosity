@@ -13,15 +13,21 @@ var DCLEADS = (function () {
     },
     'meter-survey': {
       cover: 'The meter {came up short}',
-      hook: 'In 1792, Jean-Baptiste Delambre set out to measure the Earth for a new unit of length. He was arrested twice, once because his instruments made him look like a spy.'
+      hook: 'In 1792, Jean-Baptiste Delambre set out to measure the Earth for a new unit of length. He was arrested twice, once because his instruments made him look like a spy.',
+      // the hook already names Delambre's survey and his arrests (owner, 24 Dec: no repeats)
+      skip: ['core0.2', 'deep1.1', 'deep1.2']
     },
     'tube-map': {
       cover: 'Drawn {while out of work}',
-      hook: 'Harry Beck worked on the Tube map during a spell out of work in 1931. The Underground turned it down, then printed 750,000 copies in the first run in 1933.'
+      hook: 'Harry Beck worked on the Tube map during a spell out of work in 1931. The Underground turned it down, then printed 750,000 copies in the first run in 1933.',
+      // the hook already says the design was turned down and the first run was 750,000 copies
+      skip: ['deep0.0', 'deep1.1']
     },
     'wet-sand-footprint': {
       cover: '{Your step} dries the sand',
-      hook: 'Step on wet sand and it dries around your foot. In 1886, the engineer Osborne Reynolds showed the Royal Society why, by squeezing a rubber balloon full of buckshot and water.'
+      hook: 'Step on wet sand and it dries around your foot. In 1886, the engineer Osborne Reynolds showed the Royal Society why, by squeezing a rubber balloon full of buckshot and water.',
+      // the hook already says he showed the Royal Society in 1886
+      skip: ['deep1.0']
     },
     'petrichor': {
       cover: 'Rain’s smell {starts underfoot}',
