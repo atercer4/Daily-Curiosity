@@ -161,6 +161,7 @@ ol.renders .msg:empty{display:none}
             <label class="opt"><input class="ctl" type="radio" name="capmode" value="phrases" checked> <span><b>A few words at a time</b><br>Each sentence in short phrases, word for word; the spoken word turns gold when a voiceover is loaded</span></label>
             <label class="opt"><input class="ctl" type="radio" name="capmode" value="sentences"> <span><b>Whole sentences</b><br>One full sentence on screen at a time, in a smaller size</span></label>
           </div>
+          <label class="opt" id="leadRow" style="margin-top:8px" hidden><input id="leadOn" class="ctl" type="checkbox" checked> <span><b>Cover line and new hook</b><br>For the five Shorts in the hook test: its cover line fills the first frame, then the question writes in as usual (the line is also on the thumbnail), and the new hook replaces the card’s hook as the first captions. Both are new framing words, listed for the check. Off: the plain Short</span></label>
           <label class="opt" id="coverOpenRow" style="margin-top:8px"><input id="coverOpen" class="ctl" type="checkbox"> <span><b>Open on the cover for 3 seconds</b><br>Off: the first figure is on screen from 0:00 with the cover question as its title, and the cover is still made as the thumbnail still</span></label>
           <label class="opt" style="margin-top:8px"><input id="richLook" class="ctl" type="checkbox" checked> <span><b>Richer look</b><br>Paper texture and a slow drifting light on every frame. Cards with a detailed opening (now: tree rings) draw it in the first 3 seconds, then hand over to the usual figure. Off: the plain look</span></label>
         </details>
@@ -276,7 +277,7 @@ __AUDIO__
   const sel = new Map(), figs = new Map(), titles = new Map();
   let ready = false, grain = null, playing = !reduce, t = 0, last = 0, busy = false;
   let cfg = null, downloads = null, stillsZip = null, STILLS = [];
-  let capMode = 'phrases', coverOpen = false, richLook = true;
+  let capMode = 'phrases', coverOpen = false, richLook = true, leadOn = true;
   const renders = []; let shown = null, rseq = 0;
   const pins = new Map();               // card|cut -> { beatId: start seconds }
   const AU = { voice: null, vGain: 1, vStart: 0, music: 'none', mfile: null, mGain: 0.35 };
@@ -354,7 +355,9 @@ __AUDIO__
   // ---- build the Short from the current choices ---------------------------------
   // caption style, opening, and the gold spoken-word highlight (on whenever a voiceover is loaded)
   const mkCanvas = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
-  const look = () => { const o = { captionMode: capMode, open: coverOpen ? 'cover' : 'hot', highlight: !!AU.voice }; if (richLook && cur) Object.assign(o, DCRICH.options(cur.card.id, mkCanvas, o.open)); return o; };
+  // the cover line and new hook of a card in the hook test (src/leads.js), unless switched off
+  const leadFor = () => (leadOn && cur ? DCLEADS.get(cur.card.id) : null);
+  const look = () => { const lead = leadFor(); const o = { captionMode: capMode, open: coverOpen ? 'cover' : 'hot', highlight: !!AU.voice, lead }; if (richLook && cur) Object.assign(o, DCRICH.options(cur.card.id, mkCanvas, o.open)); return o; };
   function rebuild(resetT) {
     if (!cur) return;
     const bes = BESPOKE[cur.card.id];
@@ -363,7 +366,7 @@ __AUDIO__
     } else if (mode === 'bespoke' && bes) M = bes[cut];
     else {
       const k = key();
-      if (!sel.has(k)) sel.set(k, E.defaults(cur.card, cut, coverOpen ? 3.9 : undefined));
+      if (!sel.has(k)) sel.set(k, E.defaults(cur.card, cut, coverOpen ? 3.9 : undefined, leadFor()));
       M = E.build(cur.card, Object.assign({ cut, select: sel.get(k), figs: figs.get(cur.card.id) || {}, titles: titles.get(cur.card.id) || {}, starts: pins.get(k) || {}, minDuration: voiceEnd() }, look()));
     }
     setSize(M.W || 1080, M.H || 1920);
@@ -404,7 +407,7 @@ __AUDIO__
     ['long', 'short'].forEach((c) => {
       let d;
       if (mode === 'bespoke' && bes) d = bes[c].TL.duration;
-      else { const k = cur.card.id + '|' + c; const s = sel.get(k) || E.defaults(cur.card, c, coverOpen ? 3.9 : undefined); d = E.build(cur.card, Object.assign({ cut: c, select: s, starts: pins.get(k) || {}, minDuration: voiceEnd() }, look())).TL.duration; }
+      else { const k = cur.card.id + '|' + c; const s = sel.get(k) || E.defaults(cur.card, c, coverOpen ? 3.9 : undefined, leadFor()); d = E.build(cur.card, Object.assign({ cut: c, select: s, starts: pins.get(k) || {}, minDuration: voiceEnd() }, look())).TL.duration; }
       $(c === 'long' ? 'lLong' : 'lShort').textContent = (c === 'long' ? 'Long cut, ' : 'Short cut, ') + Math.round(d) + ' seconds';
       $(c === 'long' ? 'lLongD' : 'lShortD').textContent = mode === 'bespoke' && bes
         ? (c === 'long' ? 'Three puppet figures: the screen, the boundary, the craft' : 'The hook and the first puppet figure only')
@@ -416,9 +419,9 @@ __AUDIO__
     const bes = BESPOKE[cur.card.id] && mode === 'bespoke' && !deep();
     $('sentBox').hidden = bes || deep(); $('figBox').hidden = bes; $('timeBox').hidden = bes; $('capBox').hidden = bes; $('bespokeNote').hidden = !bes;
     $('modeBox').hidden = !BESPOKE[cur.card.id] || deep();
-    $('capModes').hidden = deep(); $('coverOpenRow').hidden = deep(); $('deepCapNote').hidden = !deep();
+    $('capModes').hidden = deep(); $('coverOpenRow').hidden = deep(); $('deepCapNote').hidden = !deep(); $('leadRow').hidden = deep() || !DCLEADS.get(cur.card.id);
     if (bes || deep()) return;
-    const U = E.units(cur.card), s = sel.get(key()), box = $('sents');
+    const U = E.units(cur.card, leadFor()), s = sel.get(key()), box = $('sents');
     box.replaceChildren();
     let sec = null, wrap = null;
     U.list.forEach((u) => {
@@ -909,16 +912,24 @@ __AUDIO__
   $('pick').addEventListener('change', () => { if (!busy) chooseCard(parseInt($('pick').value, 10)); });
   document.querySelectorAll('input[name=cut]').forEach((r) => r.addEventListener('change', () => { if (r.checked && !busy) { cut = r.value; rebuild(true); } }));
   document.querySelectorAll('input[name=mode]').forEach((r) => r.addEventListener('change', () => { if (r.checked && !busy) { mode = r.value; rebuild(true); } }));
-  $('resetSel').addEventListener('click', () => { sel.set(key(), E.defaults(cur.card, cut, coverOpen ? 3.9 : undefined)); rebuild(false); });
+  $('resetSel').addEventListener('click', () => { sel.set(key(), E.defaults(cur.card, cut, coverOpen ? 3.9 : undefined, leadFor())); rebuild(false); });
   document.querySelectorAll('input[name=capmode]').forEach((r) => r.addEventListener('change', () => { if (r.checked && !busy) { capMode = r.value; rebuild(false); } }));
   $('richLook').addEventListener('change', (e) => { if (busy) return; richLook = !!e.target.checked; rebuild(false); });
+  $('leadOn').addEventListener('change', (e) => {
+    if (busy) return;
+    const was = leadFor();
+    leadOn = !!e.target.checked;
+    // the hook's sentences and the opening change, so drop selections that are still the defaults
+    if (cur) ['long', 'short'].forEach((c) => { const k = cur.card.id + '|' + c, s = sel.get(k); if (s && s.join('\n') === E.defaults(cur.card, c, coverOpen ? 3.9 : undefined, was).join('\n')) sel.delete(k); });
+    rebuild(true);
+  });
   $('coverOpen').addEventListener('change', (e) => {
     if (busy) return;
     const was = coverOpen ? 3.9 : undefined;
     coverOpen = !!e.target.checked;
     // the opening changes how much time the default paragraphs fill, so recompute only selections that are
     // still the defaults; a selection with sentences ticked or unticked by hand is kept as it is
-    if (cur) ['long', 'short'].forEach((c) => { const k = cur.card.id + '|' + c, s = sel.get(k); if (s && s.join('\n') === E.defaults(cur.card, c, was).join('\n')) sel.delete(k); });
+    if (cur) ['long', 'short'].forEach((c) => { const k = cur.card.id + '|' + c, s = sel.get(k); if (s && s.join('\n') === E.defaults(cur.card, c, was, leadFor()).join('\n')) sel.delete(k); });
     rebuild(true);
   });
   $('pasteGo').addEventListener('click', () => { pasteLoad().catch((e) => { $('pasteNote').className = 'note bad'; $('pasteNote').textContent = 'Could not load it: ' + (e && e.message ? e.message : String(e)); }); });

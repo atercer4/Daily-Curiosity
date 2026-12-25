@@ -26,6 +26,10 @@ var DCENGINE = (function () {
   // cover is still drawn for the thumbnail and the stills (drawCover). opts.open = 'cover' keeps the old
   // 3 s cover at the start. END_HOLD: time the end card holds after the page turn.
   var OPEN_CAP = 1.0, COVER_CAP = 3.9, END_HOLD = 3.0;
+  // A Short with a cover line (opts.lead.cover, src/leads.js) keeps the hot open, but the line fills the page in
+  // large ink from the first frame and fades out between LEAD_FADE[0] and LEAD_FADE[1] while the cover question
+  // writes in as usual; the figure starts at LEAD_FIG and the first caption at LEAD_CAP.
+  var LEAD_FADE = [0.9, 1.4], LEAD_FIG = 1.3, LEAD_CAP = 1.6;
   // The figure layer is scaled down so drawings end above the captions (FS about the top of the area).
   var FS = 0.86, FX = function (x) { return 270 + FS * (x - 270); }, FY = function (y) { return 152 + FS * (y - 150); };
   var ORDER = ['id', 'category', 'title', 'question', 'tease', 'hook', 'core', 'deep', 'sources', 'visual', 'recall'];
@@ -56,8 +60,10 @@ var DCENGINE = (function () {
     out = out.filter(function (s) { return s.length; });
     return out.join(' ') === text ? out : null;
   }
-  // All caption units of a card, in card order: hook, core[0..], deep[0..].
-  function units(card) {
+  // All caption units of a card, in card order: hook, core[0..], deep[0..]. With a lead whose hook is set
+  // (opts.lead, src/leads.js), that hook's sentences take the card hook's place; they are new framing words
+  // (unit.lead is true), so they join the check list for the two-reviewer gate.
+  function units(card, lead) {
     var u = [], problems = [];
     var add = function (sec, label, text) {
       if (typeof text !== 'string' || !text.trim()) return;
@@ -65,7 +71,10 @@ var DCENGINE = (function () {
       if (!ss) { problems.push(label + ' could not be split cleanly, so it is one caption'); ss = [text]; }
       ss.forEach(function (s, i) { u.push({ id: sec + '.' + i, sec: sec, label: label, n: i + 1, text: s, words: s.split(/\s+/).length }); });
     };
-    add('hook', 'Hook', card.hook);
+    if (lead && typeof lead.hook === 'string' && lead.hook.trim()) {
+      add('hook', 'New hook', lead.hook);
+      u.forEach(function (x) { x.lead = true; });
+    } else add('hook', 'Hook', card.hook);
     (card.core || []).forEach(function (p, i) { add('core' + i, 'Core ' + (i + 1), p); });
     (card.deep || []).forEach(function (p, i) { add('deep' + i, 'Deep ' + (i + 1), p); });
     return { list: u, problems: problems };
@@ -82,9 +91,11 @@ var DCENGINE = (function () {
   }
   function pageKey(sec) { return sec === 'hook' ? 'core0' : sec; }
   // Default selection for a cut: long = 60 to 75 s (process doc v1.0), short = 30 to 45 s.
-  function defaults(card, cut, start) {
+  function defaults(card, cut, start, lead) {
     // a prefix of the card in reading order: hook, core, then deep (long cut) or hook, core (short cut)
-    var all = units(card).list, sel = [];
+    if (lead && lead.cover) start = LEAD_CAP;
+    var skip = lead && Array.isArray(lead.skip) ? lead.skip : [];
+    var all = units(card, lead).list.filter(function (u) { return skip.indexOf(u.id) < 0; }), sel = [];
     var lo = cut === 'long' ? 60 : 30, hi = cut === 'long' ? 75 : 45;
     var order = cut === 'long' ? all : all.filter(function (u) { return u.sec === 'hook' || /^core/.test(u.sec); });
     var reg = DRAWN[String(card.id || '')];
@@ -253,10 +264,12 @@ var DCENGINE = (function () {
       question: Q.text, key: Q.key,
       sources: (card.sources || []).map(function (s) { return typeof s === 'string' ? s : String(s.label || s.url || ''); }).filter(Boolean)
     };
-    var U = units(card);
-    var HOT = opts.open !== 'cover', CAP0 = HOT ? OPEN_CAP : COVER_CAP;
+    var LEAD = opts.lead && (opts.lead.cover || opts.lead.hook) ? opts.lead : null;
+    var LQ = LEAD && LEAD.cover ? parseQuestion(LEAD.cover) : null;
+    var U = units(card, LEAD);
+    var HOT = opts.open !== 'cover' || !!LQ, CAP0 = LQ ? LEAD_CAP : HOT ? OPEN_CAP : COVER_CAP;
     var MODE = opts.captionMode === 'sentences' ? 'sentences' : 'phrases', HL = !!opts.highlight;
-    var sel = opts.select || defaults(card, opts.cut || 'long', CAP0);
+    var sel = opts.select || defaults(card, opts.cut || 'long', CAP0, LEAD);
     var beatsU = U.list.filter(function (u) { return sel.indexOf(u.id) >= 0; });
     var vk = visualKind(card);
     var flags = [];
@@ -432,6 +445,22 @@ var DCENGINE = (function () {
         if (last && last.y === w.y + 9) last.x2 = w.x + ww; else L.under.push({ x1: w.x, x2: w.x + ww, y: w.y + 9 });
       });
       m = met(ctx, F.brand); L.brand = { x: 48, y: 870 - m.desc };
+      // the cover line: large, up to three lines, its {key phrase} underlined; the cover question small below it
+      if (LQ) {
+        var lf, lsz = 64, ll, llh;
+        for (; lsz >= 40; lsz -= 4) { lf = fontAt(F.big, lsz); ll = wrapWords(ctx, lf, LQ.words.map(function (w) { return w.w; }), 444); if (ll.length <= 3) break; }
+        llh = lsz * 1.14; var lm = met(ctx, lf), ly0 = L.kicker.y + 30 + lm.asc;
+        L.lead = { f: lf, words: [], under: [] };
+        ll.forEach(function (ln, li) { ln.words.forEach(function (w) { var src = LQ.words[L.lead.words.length]; L.lead.words.push({ w: w.s, x: 48 + w.x, y: ly0 + li * llh, ww: w.w, key: src && src.key }); }); });
+        L.lead.words.forEach(function (w) {
+          if (!w.key) return;
+          use(ctx, lf); var tr = w.w.replace(/[?.!,;:]+$/, ''), ww = tr !== w.w ? ctx.measureText(tr).width : w.ww;
+          var last = L.lead.under[L.lead.under.length - 1];
+          if (last && last.y === w.y + 12) last.x2 = w.x + ww; else L.lead.under.push({ x1: w.x, x2: w.x + ww, y: w.y + 12 });
+        });
+        var lqf = F.qs, lql = wrap(ctx, lqf, Q.text, 444), lqm = met(ctx, lqf);
+        L.lead.q = { f: lqf, lines: lql, y: ly0 + (ll.length - 1) * llh + lm.desc + 44 + lqm.asc, lh: 24 * 1.3 };
+      }
       // masthead, shrunk to fit one line
       var mf = F.mast, fn = 'FIELD NOTES · ' + CARD.category;
       for (var ms = 13; ms >= 10; ms -= 0.5) {
@@ -747,7 +776,7 @@ var DCENGINE = (function () {
     // (src/opening.js) made for one first figure: it is used only on the hot open when the Short's first page is
     // that page with that figure template, and then the figure starts at figStart, after the opening hands over.
     function openingOn() { var o = opts.opening; return !!(o && TL.hot && PAGES[0] && PAGES[0].key === o.page && PAGES[0].tpl === o.tpl && typeof o.figStart === 'number' && isFinite(o.figStart)); }
-    function figA(pg) { return TL.hot && pg === PAGES[0] ? (openingOn() ? Math.max(0, opts.opening.figStart) : Math.min(pg.a, 0.1)) : pg.a; }
+    function figA(pg) { return TL.hot && pg === PAGES[0] ? (openingOn() ? Math.max(0, opts.opening.figStart) : Math.min(pg.a, LQ ? LEAD_FIG : 0.1)) : pg.a; }
     function figLayer(ctx, S) { ST(ctx, S); ctx.transform(FS, 0, 0, FS, 270 * (1 - FS), 152 - 150 * FS); }
     // Draw one page's figure (drawing, labels, re-traces) with no page, title or captions, at scale S and offset
     // (tx, ty) in device pixels. Used by the deep dive (src/long.js); layout(ctx) must have run.
@@ -930,7 +959,20 @@ var DCENGINE = (function () {
       var g = ctx.createRadialGradient(0, 0, 0, 0, 0, 648); g.addColorStop(0, C.cov1); g.addColorStop(1, C.cov2);
       ctx.fillStyle = g; ctx.fillRect(-1200, -1200, 2400, 2400); ctx.restore();
     }
+    // the thumbnail of a Short with a cover line: the dark category cover with the line large and the question small
+    function leadCover(ctx, S, t) {
+      ST(ctx, S); coverBg(ctx);
+      ctx.fillStyle = C.cgold; use(ctx, F.kicker); ctx.fillText(CARD.kicker, L.kicker.x, L.kicker.y);
+      ctx.fillStyle = C.ivory; use(ctx, L.lead.f);
+      L.lead.words.forEach(function (w) { ctx.fillText(w.w, w.x, w.y); });
+      ctx.strokeStyle = C.cgold; ctx.lineWidth = 4; ctx.lineCap = 'butt';
+      L.lead.under.forEach(function (u) { ctx.beginPath(); ctx.moveTo(u.x1, u.y); ctx.lineTo(u.x2, u.y); ctx.stroke(); });
+      var q = L.lead.q;
+      q.lines.forEach(function (l, i) { ctx.save(); ctx.globalAlpha = 0.8; writeIn(ctx, q.f, l.s, 48, q.y + i * q.lh, EP(t, 0.25 + i * 0.3, 0.85 + i * 0.3), C.ivory, l.w); ctx.restore(); });
+      ctx.globalAlpha = 0.85; ctx.fillStyle = C.ivory; use(ctx, F.brand); ctx.fillText('Daily Curiosity', L.brand.x, L.brand.y); ctx.globalAlpha = 1;
+    }
     function cover(ctx, S, t) {
+      if (LQ && L.lead) { leadCover(ctx, S, t); return; }
       ST(ctx, S); coverBg(ctx);
       var a = P(t, 0.1, 0.6);
       if (a > 0) { ctx.globalAlpha = a; ctx.fillStyle = C.cgold; use(ctx, F.kicker); ctx.fillText(CARD.kicker, L.kicker.x, L.kicker.y); }
@@ -1051,9 +1093,20 @@ var DCENGINE = (function () {
         ctx.save(); ctx.setTransform(S, 0, 0, S, dx * S, 0);
         if (out > 0) { ctx.shadowColor = 'rgba(0,0,0,0.4)'; ctx.shadowOffsetX = 20 * S; ctx.shadowBlur = 40 * S; }
         ctx.fillStyle = '#000'; ctx.fillRect(0, 0, 540, 960); ctx.restore();
-        ctx.save(); OX = dx;
+        // an outgoing cover stays inside its own sliding frame (its background would otherwise fill the frame)
+        ctx.save(); if (SCENES[k - 1].fn === cover) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.beginPath(); ctx.rect(dx * S, 0, 540 * S, 960 * S); ctx.clip(); } OX = dx;
         try { SCENES[k - 1].fn(ctx, S, t); } finally { OX = 0; }
         ctx.restore();
+      }
+      // the cover line over the first page: large ink on the paper, in full from the first frame, then fading out
+      if (LQ && L.lead && TL.hot && t < LEAD_FADE[1]) {
+        ST(ctx, S); ctx.save(); ctx.globalAlpha = 1 - P(t, LEAD_FADE[0], LEAD_FADE[1]);
+        ctx.fillStyle = C.ivory; ctx.fillRect(0, 160, 540, 470);
+        ctx.fillStyle = C.accent; use(ctx, F.kicker); ctx.fillText(CARD.kicker, L.kicker.x, L.kicker.y);
+        ctx.fillStyle = C.ink; use(ctx, L.lead.f); L.lead.words.forEach(function (w) { ctx.fillText(w.w, w.x, w.y); });
+        ctx.strokeStyle = C.gold; ctx.lineWidth = 4; ctx.lineCap = 'butt';
+        L.lead.under.forEach(function (u) { ctx.beginPath(); ctx.moveTo(u.x1, u.y); ctx.lineTo(u.x2, u.y); ctx.stroke(); });
+        ctx.restore(); ctx.letterSpacing = '0px';
       }
       // opts.beforeCaptions: an extra layer drawn over the page and under the captions (src/opening.js uses it
       // for paper texture, light and the richer opening's figure). It gets this Short's colours and end time.
@@ -1071,6 +1124,8 @@ var DCENGINE = (function () {
     // What on screen is not the card's approved hook/core/deep text, for the two-reviewer gate.
     // a detailed opening in use says what it draws
     if (openingOn() && opts.opening.flag) flags.push(String(opts.opening.flag));
+    if (LQ) flags.push('Cover line (new framing words, over the first page until 1.4 s and on the thumbnail): “' + LQ.text + '”' + (LQ.key ? ', with “' + LQ.key + '” underlined' : '') + '.');
+    TL.beats.forEach(function (bt) { var u = U.list.filter(function (x) { return x.id === bt.id; })[0]; if (u && u.lead) flags.push('New hook sentence (new framing words, in place of the card’s hook): “' + bt.text + '”.'); });
     flags.push('End card: “READ THE FULL CARD” and the card’s page address, ' + SITE + '/cards/' + card.id + '. Check the address opens this card before publishing.');
     PAGES.forEach(function (pg, i) {
       flags.push('Figure title ' + (i + 1) + ': “' + pg.title + '”' + (pg.title !== pg.defTitle ? ' (typed on this page, new framing words)' : pg.titleSource === 'card' ? ' (the card’s title)' : ' (new framing words)') + '.');
@@ -1085,7 +1140,7 @@ var DCENGINE = (function () {
       if (pg.tpl === 'visual') flags.push('Figure ' + (i + 1) + ' redraws the card’s approved ' + vk + ' visual and its labels for video (labels shown in capitals; layout rescaled).');
     });
 
-    return { C: C, CARD: CARD, TL: TL, F: F, layout: layout, draw: draw, figurePage: figurePage, openingOn: openingOn, _L: function () { return L; }, drawCover: function (ctx, S) { ctx.save(); ST(ctx, S); cover(ctx, S, 4); ctx.restore(); }, motion: function () { return L ? L.pageLayouts.map(function (ly, i) { return { a: PAGES[i].at, b: PAGES[i].b, times: ly.motion }; }) : null; }, chunks: chunks, pages: PAGES, flags: flags, visualKind: vk, drawnKeys: Object.keys(DRAWN[card.id] || {}).filter(function (k) { return sceneFn(card.id, k); }) };
+    return { C: C, CARD: CARD, TL: TL, F: F, lead: LEAD, layout: layout, draw: draw, figurePage: figurePage, openingOn: openingOn, _L: function () { return L; }, drawCover: function (ctx, S) { ctx.save(); ST(ctx, S); cover(ctx, S, 4); ctx.restore(); }, motion: function () { return L ? L.pageLayouts.map(function (ly, i) { return { a: PAGES[i].at, b: PAGES[i].b, times: ly.motion }; }) : null; }, chunks: chunks, pages: PAGES, flags: flags, visualKind: vk, drawnKeys: Object.keys(DRAWN[card.id] || {}).filter(function (k) { return sceneFn(card.id, k); }) };
   }
 
   // geometry helpers handed to drawings.js scene functions
