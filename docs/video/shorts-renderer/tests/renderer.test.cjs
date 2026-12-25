@@ -252,8 +252,8 @@ test('hook test: each cover line and new hook belongs to an approved card, and i
       // every new word on screen is on the check list
       assert.ok(M.flags.some((f) => f.startsWith('Cover line') && f.includes(E.parseQuestion(lead.cover).text)), id + ': cover line not flagged');
       hook.forEach((s) => assert.ok(M.flags.some((f) => f.startsWith('New hook sentence') && f.includes(s)), id + ': new hook sentence not flagged'));
-      // the cover holds the line, then the first page turns in and the hook starts
-      assert.equal(M.pages[0].at, 1.8); assert.equal(beats[0].a, 2.7); assert.equal(M.TL.hot, false);
+      // the hot open stays: the line sits over the first page, then the hook starts at 1.6 s
+      assert.equal(M.pages[0].at, -1); assert.equal(beats[0].a, 1.6); assert.equal(M.TL.hot, true);
       const d = M.TL.duration;
       assert.ok(cut === 'long' ? d >= 60 && d <= 75.5 : d >= 30 && d <= 45.5, id + ' ' + cut + ' ' + d);
     }
@@ -272,6 +272,6 @@ test('hook test: the cover line is in full on the first frame and stays clear of
     assert.ok(qb <= 700, id + ': cover question runs into the Shorts overlay (' + qb + ')');
     assert.ok(q.lines.every((l) => l.w <= 444), id);
     // the plain Short is still there with --no-lead
-    assert.equal(T.build(id, { cut: 'long', lead: false }).M.TL.hot, true);
+    assert.equal(T.build(id, { cut: 'long', lead: false }).M.TL.beats[0].a, 1.0);
   }
 });

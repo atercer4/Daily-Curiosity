@@ -19,8 +19,8 @@ Open `index.html` in a desktop Chrome or Edge (it needs WebCodecs). Pick a card,
 
 The owner's plan (24 Dec 2026): after studying a similar Shorts channel, give each Short more feeling, either through a real person from the card or by tying the fact to the viewer. Five Shorts test it first, to compare with the plain Shorts before any others change: the receipts that burned Parliament, the first meter, the Tube map, wet sand under your foot and the smell of rain (`src/leads.js`).
 
-- **Cover line:** the Short opens on the dark category cover with a 3–6 word line, in full from the first frame, its {key phrase} underlined in gold, and the cover question writing in under it. At 1.8 s the page turns to Figure 1. The same frame is the thumbnail.
-- **New hook:** its sentences replace the card's own hook as the first captions (from 2.7 s); the rest is the card's own text, word for word.
+- **Cover line:** a 3–6 word line fills the first page in large ink from the first frame, its {key phrase} underlined in gold, and fades out by 1.4 s while the cover question writes in at the top as usual (owner's pick, 24 Dec, after a dark-cover version looked odd). The thumbnail is the dark category cover with the line large and the question small.
+- **New hook:** its sentences replace the card's own hook as the first captions (from 1.6 s); the rest is the card's own text, word for word. A lead can also leave out a card sentence that the hook already says (`skip`, used by the rain Short).
 - Every fact comes from the card's own text and sources, but the words are new framing, so the cover line and each hook sentence are on the check list for the two-reviewer gate.
 - Untick "Cover line and new hook" (or `--no-lead` in `tools/render.cjs`) for the plain Short. Other cards don't have one, and their Shorts don't change.
 

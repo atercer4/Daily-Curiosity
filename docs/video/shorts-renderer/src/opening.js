@@ -234,8 +234,8 @@ var DCRICH = (function () {
           ctx.save(); ctx.setTransform(S * FS, 0, 0, S * FS, S * 270 * (1 - FS), S * (152 - 150 * FS));
           hero.draw(ctx, t, info.C, FS, ends); ctx.restore();
         }
-        // the end card (and a cover line's opening cover) sits on the dark cover colour: the texture is lighter there
-        texture(ctx, t, S, PAPER, info.dark !== undefined ? info.dark : t >= info.end + 0.35);
+        // the end card sits on the dark cover colour: the texture is lighter there
+        texture(ctx, t, S, PAPER, t >= info.end + 0.35);
       }
     };
     // the engine uses the opening only if the Short's first page is still the figure it was drawn for

@@ -65,7 +65,7 @@ function build(id, o) {
     open: cover ? 'cover' : 'hot', captionMode: o.captionMode || 'phrases', highlight: !!o.highlight,
     starts: o.starts || {}, minDuration: o.minDuration
   };
-  if (o.look !== 'plain') Object.assign(bo, RICH.options(id, (w, h) => canvas.createCanvas(w, h), lead && lead.cover ? 'cover' : bo.open));
+  if (o.look !== 'plain') Object.assign(bo, RICH.options(id, (w, h) => canvas.createCanvas(w, h), bo.open));
   const M = E.build(entry.card, bo);
   return { M, card: entry.card, bespoke: false };
 }

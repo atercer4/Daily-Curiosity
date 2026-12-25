@@ -26,9 +26,10 @@ var DCENGINE = (function () {
   // cover is still drawn for the thumbnail and the stills (drawCover). opts.open = 'cover' keeps the old
   // 3 s cover at the start. END_HOLD: time the end card holds after the page turn.
   var OPEN_CAP = 1.0, COVER_CAP = 3.9, END_HOLD = 3.0;
-  // A Short with a cover line (opts.lead.cover, src/leads.js) opens on the dark category cover showing that line,
-  // in full from the first frame, and turns to the first page at LEAD_HOLD; its first caption starts at LEAD_CAP.
-  var LEAD_HOLD = 1.8, LEAD_CAP = 2.7;
+  // A Short with a cover line (opts.lead.cover, src/leads.js) keeps the hot open, but the line fills the page in
+  // large ink from the first frame and fades out between LEAD_FADE[0] and LEAD_FADE[1] while the cover question
+  // writes in as usual; the figure starts at LEAD_FIG and the first caption at LEAD_CAP.
+  var LEAD_FADE = [0.9, 1.4], LEAD_FIG = 1.3, LEAD_CAP = 1.6;
   // The figure layer is scaled down so drawings end above the captions (FS about the top of the area).
   var FS = 0.86, FX = function (x) { return 270 + FS * (x - 270); }, FY = function (y) { return 152 + FS * (y - 150); };
   var ORDER = ['id', 'category', 'title', 'question', 'tease', 'hook', 'core', 'deep', 'sources', 'visual', 'recall'];
@@ -266,7 +267,7 @@ var DCENGINE = (function () {
     var LEAD = opts.lead && (opts.lead.cover || opts.lead.hook) ? opts.lead : null;
     var LQ = LEAD && LEAD.cover ? parseQuestion(LEAD.cover) : null;
     var U = units(card, LEAD);
-    var HOT = opts.open !== 'cover' && !LQ, CAP0 = HOT ? OPEN_CAP : LQ ? LEAD_CAP : COVER_CAP;
+    var HOT = opts.open !== 'cover' || !!LQ, CAP0 = LQ ? LEAD_CAP : HOT ? OPEN_CAP : COVER_CAP;
     var MODE = opts.captionMode === 'sentences' ? 'sentences' : 'phrases', HL = !!opts.highlight;
     var sel = opts.select || defaults(card, opts.cut || 'long', CAP0, LEAD);
     var beatsU = U.list.filter(function (u) { return sel.indexOf(u.id) >= 0; });
@@ -328,7 +329,7 @@ var DCENGINE = (function () {
           var pin = typeof starts[u.id] === 'number' && isFinite(starts[u.id]);
           var a = Math.max(lo, pin ? starts[u.id] : nat);
           TL.beats.push({ scene: i, text: u.text, words: u.words, a: a, b: a + d, id: u.id, pinned: pin, natural: d });
-          if (newPage) { pg.a = a; pg.at = i === 0 ? (HOT ? -1 : LQ ? LEAD_HOLD : 3.0) : a - GAP; }
+          if (newPage) { pg.a = a; pg.at = i === 0 ? (HOT ? -1 : 3.0) : a - GAP; }
           t = a + d; prevA = a; prevPage = i;
         });
       });
@@ -775,7 +776,7 @@ var DCENGINE = (function () {
     // (src/opening.js) made for one first figure: it is used only on the hot open when the Short's first page is
     // that page with that figure template, and then the figure starts at figStart, after the opening hands over.
     function openingOn() { var o = opts.opening; return !!(o && TL.hot && PAGES[0] && PAGES[0].key === o.page && PAGES[0].tpl === o.tpl && typeof o.figStart === 'number' && isFinite(o.figStart)); }
-    function figA(pg) { return TL.hot && pg === PAGES[0] ? (openingOn() ? Math.max(0, opts.opening.figStart) : Math.min(pg.a, 0.1)) : pg.a; }
+    function figA(pg) { return TL.hot && pg === PAGES[0] ? (openingOn() ? Math.max(0, opts.opening.figStart) : Math.min(pg.a, LQ ? LEAD_FIG : 0.1)) : pg.a; }
     function figLayer(ctx, S) { ST(ctx, S); ctx.transform(FS, 0, 0, FS, 270 * (1 - FS), 152 - 150 * FS); }
     // Draw one page's figure (drawing, labels, re-traces) with no page, title or captions, at scale S and offset
     // (tx, ty) in device pixels. Used by the deep dive (src/long.js); layout(ctx) must have run.
@@ -958,8 +959,7 @@ var DCENGINE = (function () {
       var g = ctx.createRadialGradient(0, 0, 0, 0, 0, 648); g.addColorStop(0, C.cov1); g.addColorStop(1, C.cov2);
       ctx.fillStyle = g; ctx.fillRect(-1200, -1200, 2400, 2400); ctx.restore();
     }
-    // the cover line's cover: everything but the small question is in full from the first frame, so the first
-    // frame (and the thumbnail) carries the line; the question writes in under it
+    // the thumbnail of a Short with a cover line: the dark category cover with the line large and the question small
     function leadCover(ctx, S, t) {
       ST(ctx, S); coverBg(ctx);
       ctx.fillStyle = C.cgold; use(ctx, F.kicker); ctx.fillText(CARD.kicker, L.kicker.x, L.kicker.y);
@@ -1098,10 +1098,20 @@ var DCENGINE = (function () {
         try { SCENES[k - 1].fn(ctx, S, t); } finally { OX = 0; }
         ctx.restore();
       }
+      // the cover line over the first page: large ink on the paper, in full from the first frame, then fading out
+      if (LQ && L.lead && TL.hot && t < LEAD_FADE[1]) {
+        ST(ctx, S); ctx.save(); ctx.globalAlpha = 1 - P(t, LEAD_FADE[0], LEAD_FADE[1]);
+        ctx.fillStyle = C.ivory; ctx.fillRect(0, 160, 540, 470);
+        ctx.fillStyle = C.accent; use(ctx, F.kicker); ctx.fillText(CARD.kicker, L.kicker.x, L.kicker.y);
+        ctx.fillStyle = C.ink; use(ctx, L.lead.f); L.lead.words.forEach(function (w) { ctx.fillText(w.w, w.x, w.y); });
+        ctx.strokeStyle = C.gold; ctx.lineWidth = 4; ctx.lineCap = 'butt';
+        L.lead.under.forEach(function (u) { ctx.beginPath(); ctx.moveTo(u.x1, u.y); ctx.lineTo(u.x2, u.y); ctx.stroke(); });
+        ctx.restore(); ctx.letterSpacing = '0px';
+      }
       // opts.beforeCaptions: an extra layer drawn over the page and under the captions (src/opening.js uses it
       // for paper texture, light and the richer opening's figure). It gets this Short's colours and end time.
       if (typeof opts.beforeCaptions === 'function') { ctx.save(); var on = openingOn(), ly0 = on && L && L.pageLayouts[0];
-        opts.beforeCaptions(ctx, t, S, { C: C, end: TL.end, hot: TL.hot, opening: on, dark: t >= TL.end + 0.35 || (!!LQ && t < PAGES[0].at + TURN * 0.5), stepEnds: ly0 && ly0.times ? ly0.times.steps.map(function (s) { return s.en; }) : null }); ctx.restore(); ST(ctx, S); }
+        opts.beforeCaptions(ctx, t, S, { C: C, end: TL.end, hot: TL.hot, opening: on, stepEnds: ly0 && ly0.times ? ly0.times.steps.map(function (s) { return s.en; }) : null }); ctx.restore(); ST(ctx, S); }
       captions(ctx, S, t);
       ctx.letterSpacing = '0px';
       if (grain) {
@@ -1114,7 +1124,7 @@ var DCENGINE = (function () {
     // What on screen is not the card's approved hook/core/deep text, for the two-reviewer gate.
     // a detailed opening in use says what it draws
     if (openingOn() && opts.opening.flag) flags.push(String(opts.opening.flag));
-    if (LQ) flags.push('Cover line (new framing words, on the opening cover and the thumbnail): “' + LQ.text + '”' + (LQ.key ? ', with “' + LQ.key + '” underlined' : '') + '.');
+    if (LQ) flags.push('Cover line (new framing words, over the first page until 1.4 s and on the thumbnail): “' + LQ.text + '”' + (LQ.key ? ', with “' + LQ.key + '” underlined' : '') + '.');
     TL.beats.forEach(function (bt) { var u = U.list.filter(function (x) { return x.id === bt.id; })[0]; if (u && u.lead) flags.push('New hook sentence (new framing words, in place of the card’s hook): “' + bt.text + '”.'); });
     flags.push('End card: “READ THE FULL CARD” and the card’s page address, ' + SITE + '/cards/' + card.id + '. Check the address opens this card before publishing.');
     PAGES.forEach(function (pg, i) {
