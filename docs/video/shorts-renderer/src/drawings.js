@@ -2339,4 +2339,257 @@
       };
     }
   });
+
+  // ===================================================================== hook test (24 Dec 2026)
+  // Real figures for the three hook-test cards that had only template figures, so their first figure no
+  // longer repeats the cover question. Each shows only what its page's approved card text says.
+  function grains(cx0, cy0, cols, rows, r, gap, jit) {
+    var out = [], j = jit ? seq(jit, cols * rows * 2, -1, 1) : null, q = 0;
+    for (var row = 0; row < rows; row++) for (var c = 0; c < cols; c++) {
+      var x = cx0 + c * (2 * r + gap) + (row % 2 ? r + gap / 2 : 0), y = cy0 + row * (2 * r + gap) * 0.88;
+      if (j) { x += j[q++] * gap * 0.9; y += j[q++] * gap * 0.9; }
+      out.push(circleD(f1(x), f1(y), r));
+    }
+    return out;
+  }
+  function circleD(cx, cy, r) { return 'M' + (cx + r) + ' ' + cy + ' A' + r + ' ' + r + ' 0 1 1 ' + (cx - r) + ' ' + cy + ' A' + r + ' ' + r + ' 0 1 1 ' + (cx + r) + ' ' + cy + ' Z'; }
+
+  // ---- tube-map: hook + core0, core1, deep0
+  R('tube-map', {
+    // 1908: the whole Underground on one map; later designers bent geography (center enlarged, lines
+    // straightened); Beck, a draughtsman for the Underground since 1924.
+    core0: function (H) {
+      return {
+        title: 'Geography, then bent geography',
+        steps: [
+          { sh: [H.rect(52, 214, 196, 196), H.rect(292, 214, 196, 196)], tone: 'ink', fill: 'ivory', lw: 3 },
+          { sh: 'M66 262 C100 240 120 300 150 290 C180 280 196 330 236 318', tone: 'accent', lw: 4, at: 0.06 },
+          { sh: 'M90 400 C96 350 140 340 132 300 C126 270 160 250 170 226', tone: 'ink', lw: 4, at: 0.1 },
+          { sh: 'M62 360 C110 372 150 330 200 352 C220 360 230 380 242 384', tone: 'muted', lw: 4, at: 0.14 },
+          { sh: 'M304 300 L372 300 L404 268 L476 268', tone: 'accent', lw: 4, at: 0.36 },
+          { sh: 'M352 400 L352 300 L388 264 L388 226', tone: 'ink', lw: 4, at: 0.4 },
+          { sh: 'M302 352 L476 352', tone: 'muted', lw: 4, at: 0.44 },
+          { sh: circleD(372, 316, 46), tone: 'gold', lw: 2.5, dash: [7, 6], at: 0.5 },
+          { sh: 'M254 312 L286 312 M276 302 L286 312 L276 322', tone: 'ink', lw: 3, at: 0.3 },
+          // Beck's drawing board: a set square and a pencil
+          { sh: 'M200 470 L200 566 L296 566 Z M216 506 L216 550 L260 550 Z', tone: 'ink', fill: 'wood', lw: 3, at: 0.7 },
+          { sh: 'M312 470 L360 566 M306 474 L318 466 L366 562 L360 570 Z', tone: 'ink', lw: 3, at: 0.74 }
+        ],
+        labels: [
+          { text: '1908 map', x: 150, y: 200, anchor: 'middle', at: 0.04 },
+          { text: 'the whole system on one map', x: 150, y: 436, anchor: 'middle', note: true, at: 0.18 },
+          { text: 'Bent geography', x: 390, y: 200, anchor: 'middle', at: 0.34 },
+          { text: 'center enlarged, lines straightened', x: 390, y: 436, anchor: 'middle', note: true, at: 0.54 },
+          { text: 'Draughtsman since 1924', x: 270, y: 604, anchor: 'middle', at: 0.78 },
+          { text: 'simplified lines, not a real map', x: 270, y: 636, anchor: 'middle', note: true, at: 0.84 }
+        ]
+      };
+    },
+    // Beck's diagram: the order of stations, each line's direction and where lines cross, not real distances;
+    // only horizontal, vertical and 45-degree lines, stations evenly spaced, center enlarged, outer reaches squeezed.
+    core1: function (H) {
+      var ticks = function (pts) { return pts.map(function (p) { return 'M' + p[0] + ' ' + (p[1] - 9) + ' L' + p[0] + ' ' + (p[1] + 9); }).join(' '); };
+      var vt = function (pts) { return pts.map(function (p) { return 'M' + (p[0] - 9) + ' ' + p[1] + ' L' + (p[0] + 9) + ' ' + p[1]; }).join(' '); };
+      return {
+        title: 'Order, direction, crossings',
+        steps: [
+          { sh: 'M60 330 L480 330', tone: 'accent', lw: 6 },
+          { sh: ticks([[90, 330], [150, 330], [210, 330], [330, 330], [390, 330], [450, 330]]), tone: 'accent', lw: 4, at: 0.08 },
+          { sh: 'M270 200 L270 540', tone: 'ink', lw: 6, at: 0.16 },
+          { sh: vt([[270, 230], [270, 280], [270, 390], [270, 450], [270, 510]]), tone: 'ink', lw: 4, at: 0.22 },
+          { sh: 'M130 530 L370 290 L440 220', tone: 'muted', lw: 6, at: 0.3 },
+          { sh: [circleD(270, 330, 13), circleD(330, 330, 11), circleD(270, 390, 11)], tone: 'ink', fill: 'ivory', lw: 3.5, at: 0.4 },
+          { sh: circleD(270, 340, 104), tone: 'gold', lw: 2.5, dash: [7, 6], at: 0.66 },
+          // the three allowed directions
+          { sh: 'M386 486 L470 486 M386 486 L386 402 M386 486 L446 426', tone: 'ink', lw: 3, at: 0.56 }
+        ],
+        labels: [
+          { text: 'Stations in order', x: 270, y: 186, anchor: 'middle', at: 0.12 },
+          { text: 'where lines cross', x: 66, y: 372, anchor: 'start', note: true, at: 0.44 },
+          { text: 'Horizontal, vertical, 45°', x: 428, y: 524, anchor: 'middle', at: 0.6 },
+          { text: 'center enlarged', x: 60, y: 250, anchor: 'start', note: true, at: 0.7 },
+          { text: 'evenly spaced, not real distances', x: 270, y: 600, anchor: 'middle', note: true, at: 0.76 }
+        ]
+      };
+    },
+    // 1932: accepted, with some lingering doubts; Beck an outsider, from a technical rather than creative background.
+    deep0: function (H) {
+      return {
+        title: 'Accepted on the second try',
+        steps: [
+          { sh: 'M120 220 L300 220 L300 470 L120 470 Z M180 220 L180 470 M240 220 L240 470', tone: 'ink', fill: 'ivory', lw: 3 },
+          { sh: 'M134 300 L166 300 L192 274 L226 274 M210 420 L210 300 L230 280 M134 380 L286 380', tone: 'accent', lw: 3, at: 0.1 },
+          { sh: 'M330 330 L360 362 L430 268', tone: 'gold', lw: 7, at: 0.3 },
+          { sh: 'M398 406 Q398 386 418 386 Q438 386 438 404 Q438 418 420 424 L420 440 M420 456 L420 460', tone: 'muted', lw: 4, at: 0.46 },
+          // a compass from a technical drawing kit
+          { sh: 'M210 520 L170 610 M210 520 L250 610 M210 506 L210 520 M200 506 L220 506 M178 576 L242 576', tone: 'ink', lw: 3.5, at: 0.68 }
+        ],
+        labels: [
+          { text: 'Accepted 1932', x: 380, y: 240, anchor: 'middle', at: 0.34 },
+          { text: 'with some lingering doubts', x: 418, y: 492, anchor: 'middle', note: true, at: 0.5 },
+          { text: 'Technical background', x: 330, y: 560, anchor: 'start', at: 0.72 },
+          { text: 'an outsider', x: 330, y: 592, anchor: 'start', note: true, at: 0.78 }
+        ]
+      };
+    }
+  });
+
+  // ---- meter-survey: hook + core0, core1, deep0
+  R('meter-survey', {
+    // The meter taken from the Earth: one ten-millionth of the distance from the North Pole to the equator,
+    // on a line through Paris.
+    core0: function (H) {
+      // a quarter of the Earth: centre (86, 596), radius 380
+      var cx = 86, cy = 596, r = 380, a = 49 * Math.PI / 180, px = f1(cx + r * Math.cos(a)), py = f1(cy - r * Math.sin(a));
+      return {
+        title: 'Measured from the Earth itself',
+        steps: [
+          { sh: 'M' + cx + ' ' + (cy - r) + ' A' + r + ' ' + r + ' 0 0 1 ' + (cx + r) + ' ' + cy, tone: 'ink', lw: 4 },
+          { sh: 'M' + cx + ' ' + cy + ' L' + cx + ' ' + (cy - r) + ' M' + cx + ' ' + cy + ' L' + (cx + r) + ' ' + cy, tone: 'muted', lw: 2.5, dash: [8, 7], at: 0.1 },
+          { sh: 'M' + cx + ' ' + (cy - r) + ' A' + r + ' ' + r + ' 0 0 1 ' + (cx + r) + ' ' + cy, tone: 'accent', lw: 7, at: 0.3 },
+          { sh: circleD(px, py, 8), tone: 'ink', fill: 'gold', lw: 3, at: 0.46 }
+        ],
+        labels: [
+          { text: 'North Pole', x: 104, y: 230, anchor: 'start', at: 0.06 },
+          { text: 'Equator', x: 466, y: 630, anchor: 'end', at: 0.12 },
+          { text: 'Paris', x: px + 16, y: py - 8, anchor: 'start', at: 0.5 },
+          { text: 'one meter: 1/10,000,000 of this line', x: 120, y: 470, anchor: 'start', note: true, at: 0.66 },
+          { text: 'not to scale', x: 120, y: 504, anchor: 'start', note: true, at: 0.72 }
+        ]
+      };
+    },
+    // About seven years later, a bar of platinum; the curvature was miscalculated, so the bar came out
+    // slightly short; its length was kept anyway.
+    core1: function (H) {
+      return {
+        title: 'A bar slightly short',
+        steps: [
+          { sh: H.rect(70, 300, 360, 52), tone: 'ink', fill: '#B9B2A2', lw: 3 },
+          { sh: 'M70 386 L470 386 M70 374 L70 398 M470 374 L470 398', tone: 'muted', lw: 3, dash: [9, 7], at: 0.3 },
+          { sh: 'M430 290 L430 410 M470 290 L470 410', tone: 'gold', lw: 3, at: 0.46 },
+          { sh: 'M430 280 L470 280 M440 272 L430 280 L440 288 M460 272 L470 280 L460 288', tone: 'gold', lw: 3, at: 0.5 },
+          { sh: 'M180 520 L210 552 L270 476', tone: 'accent', lw: 7, at: 0.76 }
+        ],
+        labels: [
+          { text: 'Platinum bar', x: 250, y: 284, anchor: 'middle', at: 0.06 },
+          { text: 'the length it was meant to have', x: 270, y: 430, anchor: 'middle', note: true, at: 0.34 },
+          { text: 'Slightly short', x: 450, y: 252, anchor: 'end', tone: 'gold', at: 0.52 },
+          { text: 'gap not to scale', x: 450, y: 456, anchor: 'end', note: true, at: 0.56 },
+          { text: 'Kept as the meter', x: 290, y: 546, anchor: 'start', at: 0.8 }
+        ]
+      };
+    },
+    // The route in two unequal parts: Delambre, Dunkirk to Rodez (the longer northern one); Méchain, Rodez to
+    // Barcelona; triangulation with the Borda repeating circle.
+    deep0: function (H) {
+      var tri = '', ys = [200, 260, 320, 380, 440, 500, 560, 600], x0 = 230, x1 = 310;
+      for (var i = 0; i + 1 < ys.length; i++) tri += 'M' + (i % 2 ? x1 : x0) + ' ' + ys[i] + ' L' + (i % 2 ? x0 : x1) + ' ' + ys[i + 1] + ' ';
+      return {
+        title: 'Two unequal parts',
+        steps: [
+          { sh: 'M270 200 L270 600', tone: 'ink', lw: 4 },
+          { sh: [circleD(270, 200, 9), circleD(270, 470, 9), circleD(270, 600, 9)], tone: 'ink', fill: 'ivory', lw: 3, at: 0.06 },
+          { sh: 'M232 210 L232 462 M224 210 L240 210 M224 462 L240 462', tone: 'accent', lw: 4, at: 0.2 },
+          { sh: 'M232 478 L232 592 M224 478 L240 478 M224 592 L240 592', tone: 'gold', lw: 4, at: 0.3 },
+          { sh: tri, tone: 'muted', lw: 2, dash: [6, 6], at: 0.5 },
+          // the Borda repeating circle: a ring on a stand with a sighting tube
+          { sh: circleD(420, 380, 44), tone: 'ink', lw: 3.5, at: 0.7 },
+          { sh: 'M380 364 L460 396 M420 424 L420 470 M396 470 L444 470 M420 380 L420 380', tone: 'ink', lw: 3.5, at: 0.74 }
+        ],
+        labels: [
+          { text: 'Dunkirk', x: 290, y: 206, anchor: 'start', at: 0.08 },
+          { text: 'Rodez', x: 290, y: 476, anchor: 'start', at: 0.1 },
+          { text: 'Barcelona', x: 290, y: 606, anchor: 'start', at: 0.12 },
+          { text: 'Delambre', x: 214, y: 340, anchor: 'end', tone: 'accent', at: 0.24 },
+          { text: 'Méchain', x: 214, y: 540, anchor: 'end', tone: 'gold', at: 0.34 },
+          { text: 'triangulation', x: 120, y: 420, anchor: 'middle', note: true, at: 0.54 },
+          { text: 'Borda repeating circle', x: 420, y: 316, anchor: 'middle', note: true, at: 0.78 },
+          { text: 'schematic, not to scale', x: 420, y: 540, anchor: 'middle', note: true, at: 0.84 }
+        ]
+      };
+    }
+  });
+
+  // ---- wet-sand-footprint: hook + core0, core1, deep0, deep1
+  R('wet-sand-footprint', {
+    // Dilatancy: densely packed grains have to spread apart before they can flow; they need room to move.
+    core0: function (H) {
+      return {
+        title: 'Packed grains need room to move',
+        steps: [
+          { sh: [H.rect(52, 250, 196, 196), H.rect(292, 250, 196, 196)], tone: 'ink', lw: 3 },
+          { sh: grains(74, 272, 7, 8, 13, 1), tone: 'ink', fill: 'wood', lw: 2, at: 0.1 },
+          { sh: grains(318, 278, 6, 7, 13, 8, 17), tone: 'ink', fill: 'wood', lw: 2, at: 0.4 },
+          { sh: 'M256 348 L284 348 M274 338 L284 348 L274 358', tone: 'ink', lw: 3, at: 0.36 },
+          { sh: 'M300 474 L480 474 M300 466 L300 482 M480 466 L480 482', tone: 'accent', lw: 3, at: 0.66 }
+        ],
+        labels: [
+          { text: 'Densely packed', x: 150, y: 232, anchor: 'middle', at: 0.08 },
+          { text: 'Spread apart', x: 390, y: 232, anchor: 'middle', at: 0.38 },
+          { text: 'extra room to move past one another', x: 270, y: 512, anchor: 'middle', note: true, at: 0.6 },
+          { text: 'Dilatancy', x: 270, y: 566, anchor: 'middle', tone: 'accent', at: 0.72 }
+        ]
+      };
+    },
+    // Your foot deforms the sand and makes it expand; the water drains away, so the sand around it looks dry.
+    core1: function (H) {
+      return {
+        title: 'Your foot spreads the sand',
+        steps: [
+          { sh: H.rect(40, 380, 460, 200), tone: 'ink', fill: '#CDBE97', lw: 3 },
+          // a bare foot seen from the side, pressing on the surface
+          { sh: 'M206 222 L206 336 Q206 378 236 378 L350 378 Q374 378 374 362 Q370 344 330 340 L282 330 Q258 324 256 300 L256 222', tone: 'ink', fill: 'ivory', lw: 4, at: 0.16, tf: slide(0, -40, 0.16, 0.34) },
+          { sh: 'M140 381 Q156 448 290 452 Q424 448 440 381 Z', tone: 'ink', fill: 'wood', lw: 2.5, at: 0.4 },
+          { sh: 'M176 412 L126 412 M136 402 L126 412 L136 422 M404 412 L454 412 M444 402 L454 412 L444 422', tone: 'ink', lw: 3, at: 0.46 },
+          { sh: 'M220 510 L220 566 M210 554 L220 566 L230 554 M360 510 L360 566 M350 554 L360 566 L370 554', tone: 'accent', lw: 3, at: 0.66 }
+        ],
+        labels: [
+          { text: 'Your foot', x: 392, y: 300, anchor: 'start', at: 0.24 },
+          { text: 'Sand expands', x: 290, y: 496, anchor: 'middle', at: 0.5 },
+          { text: 'Water drains away', x: 270, y: 612, anchor: 'middle', tone: 'accent', at: 0.7 },
+          { text: 'looks dry around the foot', x: 270, y: 640, anchor: 'middle', note: true, at: 0.78 }
+        ]
+      };
+    },
+    // Reynolds pictured the luminiferous ether as a mass of rigid grains touching one another.
+    deep0: function (H) {
+      return {
+        title: 'Rigid grains touching',
+        steps: [
+          { sh: circleD(270, 390, 170), tone: 'muted', lw: 2.5, dash: [8, 7] },
+          { sh: grains(150, 270, 8, 9, 14, 0).filter(function (d, i) { var c = i % 8, r = Math.floor(i / 8), x = 150 + c * 28 + (r % 2 ? 14 : 0) - 270, y = 270 + r * 28 * 0.88 - 390; return x * x + y * y < 150 * 150; }), tone: 'ink', fill: 'wood', lw: 2, at: 0.12 }
+        ],
+        labels: [
+          { text: 'The ether, as Reynolds pictured it', x: 270, y: 196, anchor: 'middle', note: true, at: 0.06 },
+          { text: 'Rigid grains touching', x: 270, y: 600, anchor: 'middle', at: 0.6 }
+        ]
+      };
+    },
+    // The demonstration: a rubber balloon of buckshot, the voids filled with water, joined to a water-filled
+    // glass tube; squeezing it loosened the buckshot, drew water in and lowered the level in the tube.
+    deep1: function (H) {
+      return {
+        title: 'Reynolds’ balloon of buckshot',
+        steps: [
+          { sh: H.ell(200, 440, 120, 110), tone: 'ink', fill: '#DCE3E4', lw: 4 },
+          { sh: grains(118, 370, 7, 6, 9, 2, 5).filter(function (d, i) { var c = i % 7, r = Math.floor(i / 7), x = 118 + c * 20 + (r % 2 ? 10 : 0) - 200, y = 370 + r * 20 * 0.88 - 440; return (x * x) / (100 * 100) + (y * y) / (92 * 92) < 1; }), tone: 'ink', fill: 'muted', lw: 1.5, at: 0.14 },
+          { sh: 'M310 404 L410 404 L410 210 M310 420 L426 420 L426 210', tone: 'ink', lw: 3.5, at: 0.3 }
+        ],
+        labels: [
+          { text: 'Rubber balloon', x: 200, y: 300, anchor: 'middle', at: 0.08 },
+          { text: 'buckshot, voids filled with water', x: 200, y: 590, anchor: 'middle', note: true, at: 0.2 },
+          { text: 'Glass tube', x: 438, y: 236, anchor: 'start', at: 0.34 },
+          { text: 'water level', x: 438, y: 300, anchor: 'start', note: true, at: 0.5 }
+        ],
+        // water in the tube, falling as the balloon is squeezed and draws it in
+        anim: function (ctx, L) {
+          if (L.t < L.T(0.36)) return;
+          var lvl = 250 + 70 * L.EP(L.t, L.T(0.6), L.T(0.85));
+          ctx.save(); ctx.fillStyle = 'rgba(76,107,80,0.35)'; ctx.fillRect(412, lvl, 12, 402 - lvl); ctx.fillRect(312, 406, 112, 12);
+          ctx.strokeStyle = L.C.accent; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(408, lvl); ctx.lineTo(428, lvl); ctx.stroke(); ctx.restore();
+        }
+      };
+    }
+  });
+
 })();

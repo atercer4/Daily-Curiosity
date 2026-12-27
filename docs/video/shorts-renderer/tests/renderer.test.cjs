@@ -231,3 +231,47 @@ test('deep dive draws every frame for every card, and its figure labels stay on 
     });
   }
 });
+
+const LEADS = require(path.join(HERE, 'src', 'leads.js'));
+test('hook test: each cover line and new hook belongs to an approved card, and its captions are that hook then the card’s own text', () => {
+  assert.equal(LEADS.ids().length, 5);
+  for (const id of LEADS.ids()) {
+    const entry = LIB.find((e) => e.card.id === id), lead = LEADS.get(id);
+    assert.ok(entry, id + ' is not an approved card');
+    const card = entry.card, own = [].concat(card.core || [], card.deep || []).join(' ');
+    const hook = E.sentences(lead.hook);
+    assert.ok(hook && hook.length, id + ': the new hook could not be split into sentences');
+    assert.ok(E.parseQuestion(lead.cover).words.length >= 3 && E.parseQuestion(lead.cover).words.length <= 6, id + ': cover line should be 3 to 6 words');
+    for (const cut of ['long', 'short']) {
+      const M = E.build(card, { cut, lead, select: E.defaults(card, cut, undefined, lead) });
+      const beats = M.TL.beats;
+      assert.deepEqual(beats.slice(0, hook.length).map((b) => b.text), hook, id + ' ' + cut + ': the Short should open on the new hook');
+      for (const b of beats.slice(hook.length)) assert.ok(own.includes(b.text), id + ': caption not in the card: ' + b.text);
+      for (const sk of lead.skip || []) assert.ok(!beats.some((b) => b.id === sk), id + ' ' + cut + ': ' + sk + ' repeats the hook and should be left out');
+      assert.ok(!beats.some((b) => card.hook.includes(b.text) && !own.includes(b.text)), id + ': the card’s own hook should give way to the new one');
+      // every new word on screen is on the check list
+      assert.ok(M.flags.some((f) => f.startsWith('Cover line') && f.includes(E.parseQuestion(lead.cover).text)), id + ': cover line not flagged');
+      hook.forEach((s) => assert.ok(M.flags.some((f) => f.startsWith('New hook sentence') && f.includes(s)), id + ': new hook sentence not flagged'));
+      // the hot open stays: the line sits over the first page, then the hook starts at 1.6 s
+      assert.equal(M.pages[0].at, -1); assert.equal(beats[0].a, 1.6); assert.equal(M.TL.hot, true);
+      const d = M.TL.duration;
+      assert.ok(cut === 'long' ? d >= 60 && d <= 75.5 : d >= 30 && d <= 45.5, id + ' ' + cut + ' ' + d);
+    }
+  }
+});
+
+test('hook test: the cover line is in full on the first frame and stays clear of the Shorts overlay', { skip: SKIP }, () => {
+  const T = require(path.join(HERE, 'tools', 'lib.cjs'));
+  for (const id of LEADS.ids()) {
+    const { M } = T.build(id, { cut: 'long' });
+    const L0 = M.layout(T.canvas.createCanvas(1080, 1920).getContext('2d'));
+    const L = (M._L && M._L()) || L0;
+    assert.ok(L.lead && L.lead.words.length, id);
+    L.lead.words.forEach((w) => assert.ok(w.x >= 48 && w.x + w.ww <= 492 && w.y <= 560, id + ': cover line word out of place: ' + w.w));
+    const q = L.lead.q, qb = q.y + (q.lines.length - 1) * q.lh;
+    assert.ok(qb <= 700, id + ': cover question runs into the Shorts overlay (' + qb + ')');
+    assert.ok(q.lines.every((l) => l.w <= 444), id);
+    // the plain Short is still there with --no-lead
+    assert.equal(T.build(id, { cut: 'long', lead: false }).M.TL.beats[0].a, 1.0);
+  }
+});

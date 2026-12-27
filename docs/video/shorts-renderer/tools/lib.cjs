@@ -28,6 +28,7 @@ const SS = path.join(NM, '@fontsource', 'source-sans-3', 'files');
 const E = require(path.join(ROOT, 'src', 'engine.js'));
 require(path.join(ROOT, 'src', 'drawings.js'));
 const RICH = require(path.join(ROOT, 'src', 'opening.js'));
+const LEADS = require(path.join(ROOT, 'src', 'leads.js'));
 const LONG = require(path.join(ROOT, 'src', 'long.js'));
 const DC = require(path.join(ROOT, 'src', 'scene.js'));
 const BESPOKE = { 'shadow-puppetry': { long: require(path.join(ROOT, 'src', 'short-full.js')), short: require(path.join(ROOT, 'src', 'short.js')) } };
@@ -43,7 +44,8 @@ function makeGrain(w, h) {
 }
 
 // Build a Short the way the page does with its default choices. o.look 'plain' leaves out the richer look
-// (paper texture, light and, where the card has one, the detailed opening).
+// (paper texture, light and, where the card has one, the detailed opening). o.lead false leaves out the cover
+// line and new hook of a card that has one (src/leads.js).
 function build(id, o) {
   o = o || {};
   const entry = LIB.find((e) => e.card.id === id);
@@ -57,8 +59,9 @@ function build(id, o) {
   const bes = BESPOKE[id];
   if (bes && !o.template) return { M: bes[cut], card: entry.card, bespoke: true };
   const cover = o.open === 'cover';
+  const lead = o.lead === false ? null : LEADS.get(id);
   const bo = {
-    cut, select: o.select || E.defaults(entry.card, cut, cover ? 3.9 : undefined),
+    cut, lead, select: o.select || E.defaults(entry.card, cut, cover ? 3.9 : undefined, lead),
     open: cover ? 'cover' : 'hot', captionMode: o.captionMode || 'phrases', highlight: !!o.highlight,
     starts: o.starts || {}, minDuration: o.minDuration
   };
@@ -67,4 +70,4 @@ function build(id, o) {
   return { M, card: entry.card, bespoke: false };
 }
 
-module.exports = { canvas, E, DC, RICH, LONG, LIB, BESPOKE, build, makeGrain, W, H, S, FPS, ROOT };
+module.exports = { canvas, E, DC, RICH, LEADS, LONG, LIB, BESPOKE, build, makeGrain, W, H, S, FPS, ROOT };
