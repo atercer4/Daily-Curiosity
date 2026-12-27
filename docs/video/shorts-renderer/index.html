@@ -8772,10 +8772,14 @@ if (false && typeof module !== 'undefined' && module.exports) module.exports = D
   $('richLook').addEventListener('change', (e) => { if (busy) return; richLook = !!e.target.checked; rebuild(false); });
   $('leadOn').addEventListener('change', (e) => {
     if (busy) return;
-    const was = leadFor();
+    const wasOn = leadOn;
     leadOn = !!e.target.checked;
-    // the hook's sentences and the opening change, so drop selections that are still the defaults
-    if (cur) ['long', 'short'].forEach((c) => { const k = cur.card.id + '|' + c, s = sel.get(k); if (s && s.join('\n') === E.defaults(cur.card, c, coverOpen ? 3.9 : undefined, was).join('\n')) sel.delete(k); });
+    // the switch is global: on every hook-test card the hook's sentences and the opening change, so drop
+    // selections that are still that card's defaults under the old setting; hand-edited selections are kept
+    entries.forEach((en) => {
+      const lead = DCLEADS.get(en.card.id); if (!lead) return;
+      ['long', 'short'].forEach((c) => { const k = en.card.id + '|' + c, s = sel.get(k); if (s && s.join('\n') === E.defaults(en.card, c, coverOpen ? 3.9 : undefined, wasOn ? lead : null).join('\n')) sel.delete(k); });
+    });
     rebuild(true);
   });
   $('coverOpen').addEventListener('change', (e) => {
