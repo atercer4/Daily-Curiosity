@@ -2846,6 +2846,848 @@ const DAILY_CURIOSITIES = [
     "recall": {
       "prompt": "Why does wet sand around your foot dry out when you step on it?",
       "reveal": "The pressure of your foot makes the sand expand, which lets the water drain away. A densely packed material has to spread for its grains to move."
+    },
+    "visual": {
+      "type": "plate",
+      "viewBox": "0 0 400 360",
+      "placement": "idea",
+      "alt": "Not to scale; grains enlarged. Two close-ups of wet beach sand side by side. Left, before the step: round grains densely packed, with water, shown as hatching below a water line, filling the gaps between them up to the surface. Right, under the weight of a foot, shown as an arrow pressing down: the grains have spread apart into a looser arrangement, so the sand takes up more room, and the water line has dropped below the top grains, leaving the surface dry.",
+      "caption": "Under your weight the packed grains spread apart, and the water drains away from the surface. Schematic; grains enlarged, not to scale.",
+      "shapes": [
+        {
+          "el": "line",
+          "x1": 16,
+          "y1": 218,
+          "x2": 187,
+          "y2": 218,
+          "tone": "muted",
+          "dash": true
+        },
+        {
+          "el": "line",
+          "x1": 16,
+          "y1": 228,
+          "x2": 187,
+          "y2": 228,
+          "tone": "muted",
+          "dash": true
+        },
+        {
+          "el": "line",
+          "x1": 16,
+          "y1": 238,
+          "x2": 187,
+          "y2": 238,
+          "tone": "muted",
+          "dash": true
+        },
+        {
+          "el": "line",
+          "x1": 16,
+          "y1": 248,
+          "x2": 187,
+          "y2": 248,
+          "tone": "muted",
+          "dash": true
+        },
+        {
+          "el": "line",
+          "x1": 16,
+          "y1": 258,
+          "x2": 187,
+          "y2": 258,
+          "tone": "muted",
+          "dash": true
+        },
+        {
+          "el": "line",
+          "x1": 16,
+          "y1": 268,
+          "x2": 187,
+          "y2": 268,
+          "tone": "muted",
+          "dash": true
+        },
+        {
+          "el": "line",
+          "x1": 16,
+          "y1": 278,
+          "x2": 187,
+          "y2": 278,
+          "tone": "muted",
+          "dash": true
+        },
+        {
+          "el": "line",
+          "x1": 16,
+          "y1": 288,
+          "x2": 187,
+          "y2": 288,
+          "tone": "muted",
+          "dash": true
+        },
+        {
+          "el": "line",
+          "x1": 16,
+          "y1": 298,
+          "x2": 187,
+          "y2": 298,
+          "tone": "muted",
+          "dash": true
+        },
+        {
+          "el": "line",
+          "x1": 16,
+          "y1": 308,
+          "x2": 187,
+          "y2": 308,
+          "tone": "muted",
+          "dash": true
+        },
+        {
+          "el": "line",
+          "x1": 16,
+          "y1": 318,
+          "x2": 187,
+          "y2": 318,
+          "tone": "muted",
+          "dash": true
+        },
+        {
+          "el": "line",
+          "x1": 16,
+          "y1": 328,
+          "x2": 187,
+          "y2": 328,
+          "tone": "muted",
+          "dash": true
+        },
+        {
+          "el": "line",
+          "x1": 212,
+          "y1": 268,
+          "x2": 372,
+          "y2": 268,
+          "tone": "muted",
+          "dash": true
+        },
+        {
+          "el": "line",
+          "x1": 212,
+          "y1": 278,
+          "x2": 372,
+          "y2": 278,
+          "tone": "muted",
+          "dash": true
+        },
+        {
+          "el": "line",
+          "x1": 212,
+          "y1": 288,
+          "x2": 372,
+          "y2": 288,
+          "tone": "muted",
+          "dash": true
+        },
+        {
+          "el": "line",
+          "x1": 212,
+          "y1": 298,
+          "x2": 372,
+          "y2": 298,
+          "tone": "muted",
+          "dash": true
+        },
+        {
+          "el": "line",
+          "x1": 212,
+          "y1": 308,
+          "x2": 372,
+          "y2": 308,
+          "tone": "muted",
+          "dash": true
+        },
+        {
+          "el": "line",
+          "x1": 212,
+          "y1": 318,
+          "x2": 372,
+          "y2": 318,
+          "tone": "muted",
+          "dash": true
+        },
+        {
+          "el": "line",
+          "x1": 212,
+          "y1": 328,
+          "x2": 372,
+          "y2": 328,
+          "tone": "muted",
+          "dash": true
+        },
+        {
+          "el": "line",
+          "x1": 16,
+          "y1": 214,
+          "x2": 187,
+          "y2": 214,
+          "tone": "accent"
+        },
+        {
+          "el": "line",
+          "x1": 212,
+          "y1": 265,
+          "x2": 372,
+          "y2": 265,
+          "tone": "accent"
+        },
+        {
+          "el": "circle",
+          "cx": 30,
+          "cy": 320,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 52,
+          "cy": 320,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 74,
+          "cy": 320,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 96,
+          "cy": 320,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 118,
+          "cy": 320,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 140,
+          "cy": 320,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 162,
+          "cy": 320,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 41,
+          "cy": 301,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 63,
+          "cy": 301,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 85,
+          "cy": 301,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 107,
+          "cy": 301,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 129,
+          "cy": 301,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 151,
+          "cy": 301,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 173,
+          "cy": 301,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 30,
+          "cy": 282,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 52,
+          "cy": 282,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 74,
+          "cy": 282,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 96,
+          "cy": 282,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 118,
+          "cy": 282,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 140,
+          "cy": 282,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 162,
+          "cy": 282,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 41,
+          "cy": 263,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 63,
+          "cy": 263,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 85,
+          "cy": 263,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 107,
+          "cy": 263,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 129,
+          "cy": 263,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 151,
+          "cy": 263,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 173,
+          "cy": 263,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 30,
+          "cy": 244,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 52,
+          "cy": 244,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 74,
+          "cy": 244,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 96,
+          "cy": 244,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 118,
+          "cy": 244,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 140,
+          "cy": 244,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 162,
+          "cy": 244,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 41,
+          "cy": 225,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 63,
+          "cy": 225,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 85,
+          "cy": 225,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 107,
+          "cy": 225,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 129,
+          "cy": 225,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 151,
+          "cy": 225,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 173,
+          "cy": 225,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 226,
+          "cy": 320,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 248,
+          "cy": 320,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 270,
+          "cy": 320,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 292,
+          "cy": 320,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 314,
+          "cy": 320,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 336,
+          "cy": 320,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 358,
+          "cy": 320,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 226,
+          "cy": 298,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 248,
+          "cy": 298,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 270,
+          "cy": 298,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 292,
+          "cy": 298,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 314,
+          "cy": 298,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 336,
+          "cy": 298,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 358,
+          "cy": 298,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 226,
+          "cy": 276,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 248,
+          "cy": 276,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 270,
+          "cy": 276,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 292,
+          "cy": 276,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 314,
+          "cy": 276,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 336,
+          "cy": 276,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 358,
+          "cy": 276,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 226,
+          "cy": 254,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 248,
+          "cy": 254,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 270,
+          "cy": 254,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 292,
+          "cy": 254,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 314,
+          "cy": 254,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 336,
+          "cy": 254,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 358,
+          "cy": 254,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 226,
+          "cy": 232,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 248,
+          "cy": 232,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 270,
+          "cy": 232,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 292,
+          "cy": 232,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 314,
+          "cy": 232,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 336,
+          "cy": 232,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 358,
+          "cy": 232,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 226,
+          "cy": 210,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 248,
+          "cy": 210,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 270,
+          "cy": 210,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 292,
+          "cy": 210,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 314,
+          "cy": 210,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 336,
+          "cy": 210,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 358,
+          "cy": 210,
+          "r": 11,
+          "tone": "ink"
+        },
+        {
+          "el": "line",
+          "x1": 292,
+          "y1": 84,
+          "x2": 292,
+          "y2": 180,
+          "tone": "accent"
+        },
+        {
+          "el": "polyline",
+          "points": "284,170 292,180 300,170",
+          "tone": "accent"
+        }
+      ],
+      "labels": [
+        {
+          "x": 20,
+          "y": 40,
+          "text": "Before the step"
+        },
+        {
+          "x": 20,
+          "y": 62,
+          "text": "densely packed, wet",
+          "note": true
+        },
+        {
+          "x": 380,
+          "y": 40,
+          "text": "Under the foot",
+          "anchor": "end"
+        },
+        {
+          "x": 380,
+          "y": 62,
+          "text": "grains spread apart",
+          "note": true,
+          "anchor": "end"
+        },
+        {
+          "x": 302,
+          "y": 136,
+          "text": "weight",
+          "note": true
+        },
+        {
+          "x": 20,
+          "y": 354,
+          "text": "water fills the gaps",
+          "note": true
+        },
+        {
+          "x": 380,
+          "y": 354,
+          "text": "water drains away",
+          "note": true,
+          "anchor": "end"
+        }
+      ]
     }
   },
   {
