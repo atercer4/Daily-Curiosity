@@ -3875,6 +3875,197 @@ const DAILY_CURIOSITIES = [
         "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Delambre/"
       }
     ],
+    "visual": {
+      "type": "plate",
+      "viewBox": "0 0 400 340",
+      "alt": "Schematic, not to scale. A quarter circle runs from the North Pole at the top left down to the equator at the bottom right: the pole-to-equator line through Paris, one ten-millionth of which was to be the meter. A short stretch partway along it is the Dunkirk to Barcelona survey, also drawn enlarged at the right as a north-to-south line. Rodez divides it into two unequal parts: the longer northern part, from Dunkirk to Rodez, was Delambre’s, and the shorter southern part, from Rodez to Barcelona, was Méchain’s.",
+      "caption": "Schematic, not to scale. The survey measured one stretch of the pole-to-equator line, shown enlarged at right; Rodez split it into two unequal parts.",
+      "shapes": [
+        {
+          "el": "line",
+          "x1": 20,
+          "y1": 300,
+          "x2": 190,
+          "y2": 300,
+          "tone": "muted",
+          "dash": true
+        },
+        {
+          "el": "line",
+          "x1": 20,
+          "y1": 300,
+          "x2": 20,
+          "y2": 130,
+          "tone": "muted",
+          "dash": true
+        },
+        {
+          "el": "path",
+          "d": "M 20,130 A 170 170 0 0 1 190,300",
+          "tone": "ink"
+        },
+        {
+          "el": "path",
+          "d": "M 127,167.9 A 170 170 0 0 1 148.3,188.5",
+          "tone": "accent"
+        },
+        {
+          "el": "line",
+          "x1": 127,
+          "y1": 167.9,
+          "x2": 250,
+          "y2": 30,
+          "tone": "muted",
+          "dash": true
+        },
+        {
+          "el": "line",
+          "x1": 148.3,
+          "y1": 188.5,
+          "x2": 250,
+          "y2": 270,
+          "tone": "muted",
+          "dash": true
+        },
+        {
+          "el": "line",
+          "x1": 250,
+          "y1": 30,
+          "x2": 250,
+          "y2": 190,
+          "tone": "accent"
+        },
+        {
+          "el": "line",
+          "x1": 250,
+          "y1": 190,
+          "x2": 250,
+          "y2": 270,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 250,
+          "cy": 30,
+          "r": 4,
+          "tone": "ink",
+          "fill": true
+        },
+        {
+          "el": "circle",
+          "cx": 250,
+          "cy": 190,
+          "r": 4,
+          "tone": "ink",
+          "fill": true
+        },
+        {
+          "el": "circle",
+          "cx": 250,
+          "cy": 270,
+          "r": 4,
+          "tone": "ink",
+          "fill": true
+        },
+        {
+          "el": "circle",
+          "cx": 20,
+          "cy": 130,
+          "r": 4,
+          "tone": "ink",
+          "fill": true
+        },
+        {
+          "el": "circle",
+          "cx": 127,
+          "cy": 167.9,
+          "r": 3,
+          "tone": "accent",
+          "fill": true
+        },
+        {
+          "el": "circle",
+          "cx": 148.3,
+          "cy": 188.5,
+          "r": 3,
+          "tone": "accent",
+          "fill": true
+        }
+      ],
+      "labels": [
+        {
+          "x": 20,
+          "y": 118,
+          "text": "North Pole"
+        },
+        {
+          "x": 190,
+          "y": 326,
+          "text": "Equator",
+          "anchor": "middle"
+        },
+        {
+          "x": 10,
+          "y": 30,
+          "text": "Pole-to-equator line"
+        },
+        {
+          "x": 10,
+          "y": 52,
+          "text": "through Paris",
+          "note": true
+        },
+        {
+          "x": 10,
+          "y": 74,
+          "text": "goal: 1 m =",
+          "note": true
+        },
+        {
+          "x": 10,
+          "y": 96,
+          "text": "1/10,000,000",
+          "note": true
+        },
+        {
+          "x": 261,
+          "y": 35,
+          "text": "Dunkirk"
+        },
+        {
+          "x": 261,
+          "y": 100,
+          "text": "Delambre"
+        },
+        {
+          "x": 261,
+          "y": 122,
+          "text": "longer, north",
+          "note": true
+        },
+        {
+          "x": 261,
+          "y": 195,
+          "text": "Rodez"
+        },
+        {
+          "x": 261,
+          "y": 226,
+          "text": "Méchain"
+        },
+        {
+          "x": 261,
+          "y": 248,
+          "text": "shorter, south",
+          "note": true
+        },
+        {
+          "x": 261,
+          "y": 275,
+          "text": "Barcelona"
+        }
+      ]
+    },
     "recall": {
       "prompt": "Why was the platinum bar that set the meter too short?",
       "reveal": "Scientists had miscalculated the curvature of the Earth. The bar was 0.2 millimeters short, but its length was kept as the meter."
