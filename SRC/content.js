@@ -2379,6 +2379,134 @@ const DAILY_CURIOSITIES = [
     "recall": {
       "prompt": "Why does the ocean still look blue when you are underwater?",
       "reveal": "Water absorbs the longest wavelengths first, so red and orange fade near the surface. Blue light reaches deeper and is scattered by particles, so the water itself seems blue."
+    },
+    "visual": {
+      "type": "plate",
+      "viewBox": "0 0 400 360",
+      "placement": "idea",
+      "alt": "Not to scale. Sunlight enters the sea at the surface. Three downward arrows of different lengths show how far colors of light travel: red and orange stop first, mostly gone a few meters down; yellow and green go next; blue and violet reach deepest. A dashed line far below marks 200 meters, past which hardly any light penetrates.",
+      "caption": "Water absorbs the longest wavelengths first, so blue and violet light reach deepest. Depths not to scale.",
+      "shapes": [
+        {
+          "el": "path",
+          "d": "M 20,60 Q 42.5,52 65,60 T 110,60 T 155,60 T 200,60 T 245,60 T 290,60 T 335,60 T 380,60",
+          "tone": "ink"
+        },
+        {
+          "el": "line",
+          "x1": 250,
+          "y1": 66,
+          "x2": 250,
+          "y2": 110,
+          "tone": "accent"
+        },
+        {
+          "el": "polyline",
+          "points": "244,101 250,110 256,101",
+          "tone": "accent"
+        },
+        {
+          "el": "line",
+          "x1": 310,
+          "y1": 66,
+          "x2": 310,
+          "y2": 185,
+          "tone": "accent"
+        },
+        {
+          "el": "polyline",
+          "points": "304,176 310,185 316,176",
+          "tone": "accent"
+        },
+        {
+          "el": "line",
+          "x1": 370,
+          "y1": 66,
+          "x2": 370,
+          "y2": 304,
+          "tone": "accent"
+        },
+        {
+          "el": "polyline",
+          "points": "364,295 370,304 376,295",
+          "tone": "accent"
+        },
+        {
+          "el": "line",
+          "x1": 20,
+          "y1": 312,
+          "x2": 380,
+          "y2": 312,
+          "tone": "muted",
+          "dash": true
+        }
+      ],
+      "labels": [
+        {
+          "x": 20,
+          "y": 38,
+          "text": "sunlight"
+        },
+        {
+          "x": 380,
+          "y": 38,
+          "text": "sea surface",
+          "anchor": "end"
+        },
+        {
+          "x": 238,
+          "y": 106,
+          "text": "red, orange",
+          "anchor": "end"
+        },
+        {
+          "x": 238,
+          "y": 128,
+          "text": "mostly gone",
+          "anchor": "end",
+          "note": true
+        },
+        {
+          "x": 238,
+          "y": 150,
+          "text": "a few meters down",
+          "anchor": "end",
+          "note": true
+        },
+        {
+          "x": 298,
+          "y": 181,
+          "text": "yellow, green",
+          "anchor": "end"
+        },
+        {
+          "x": 298,
+          "y": 203,
+          "text": "next to go",
+          "anchor": "end",
+          "note": true
+        },
+        {
+          "x": 358,
+          "y": 258,
+          "text": "blue, violet",
+          "anchor": "end"
+        },
+        {
+          "x": 358,
+          "y": 280,
+          "text": "reach deepest",
+          "anchor": "end",
+          "note": true
+        },
+        {
+          "x": 380,
+          "y": 338,
+          "text": "200 m: hardly any light below",
+          "anchor": "end",
+          "note": true
+        }
+      ]
     }
   },
   {
