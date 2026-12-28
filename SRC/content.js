@@ -4098,6 +4098,109 @@ const DAILY_CURIOSITIES = [
         "url": "https://www.weather.gov/source/zhu/ZHU_Training_Page/clouds/cloud_development/clouds.htm"
       }
     ],
+    "visual": {
+      "type": "plate",
+      "viewBox": "0 0 400 330",
+      "alt": "Simplified side view, not to scale. Air rises from the sun-warmed ground in upward arrows, expanding and cooling as it climbs. A dashed horizontal line marks the condensation level, where the rising air reaches its dew point. Two cumulus clouds sit side by side with lumpy, billowing tops, and both have flat bases resting on that same dashed line, because the rising air reaches its dew point at about the same height. Above the base, condensation gives off heat, so the air keeps climbing.",
+      "caption": "Simplified, not to scale. Rising air reaches its dew point at about the same height, so neighbouring clouds share a level base.",
+      "shapes": [
+        {
+          "el": "line",
+          "x1": 10,
+          "y1": 290,
+          "x2": 390,
+          "y2": 290,
+          "tone": "ink"
+        },
+        {
+          "el": "line",
+          "x1": 10,
+          "y1": 170,
+          "x2": 390,
+          "y2": 170,
+          "tone": "muted",
+          "dash": true
+        },
+        {
+          "el": "path",
+          "d": "M 195,170 L 285,170 A 18 18 0 0 0 274.2,143 A 21.6 21.6 0 0 0 240,102.5 A 19.8 19.8 0 0 0 207.6,141.2 A 16.2 16.2 0 0 0 195,170 Z",
+          "tone": "ink"
+        },
+        {
+          "el": "path",
+          "d": "M 300,170 L 390,170 A 18 18 0 0 0 379.2,143 A 21.6 21.6 0 0 0 345,114.2 A 19.8 19.8 0 0 0 312.6,141.2 A 16.2 16.2 0 0 0 300,170 Z",
+          "tone": "ink"
+        },
+        {
+          "el": "line",
+          "x1": 240,
+          "y1": 282,
+          "x2": 240,
+          "y2": 182,
+          "tone": "accent"
+        },
+        {
+          "el": "polyline",
+          "points": "233,190 240,182 247,190",
+          "tone": "accent"
+        },
+        {
+          "el": "line",
+          "x1": 345,
+          "y1": 282,
+          "x2": 345,
+          "y2": 182,
+          "tone": "accent"
+        },
+        {
+          "el": "polyline",
+          "points": "338,190 345,182 352,190",
+          "tone": "accent"
+        }
+      ],
+      "labels": [
+        {
+          "x": 10,
+          "y": 40,
+          "text": "Condensation gives off heat,",
+          "note": true
+        },
+        {
+          "x": 10,
+          "y": 62,
+          "text": "so the air keeps climbing",
+          "note": true
+        },
+        {
+          "x": 10,
+          "y": 162,
+          "text": "Condensation level"
+        },
+        {
+          "x": 10,
+          "y": 190,
+          "text": "air reaches dew point",
+          "note": true
+        },
+        {
+          "x": 10,
+          "y": 236,
+          "text": "Rising air"
+        },
+        {
+          "x": 10,
+          "y": 258,
+          "text": "expands and cools",
+          "note": true
+        },
+        {
+          "x": 10,
+          "y": 314,
+          "text": "Sunlight warms the ground",
+          "note": true
+        }
+      ]
+    },
     "recall": {
       "prompt": "Why do many cumulus clouds have flat bases?",
       "reveal": "Rising air expands and cools. Where it reaches its dew point, water vapor condenses into cloud. That height varies little nearby, so the bases look level."
