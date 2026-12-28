@@ -1652,6 +1652,174 @@ const DAILY_CURIOSITIES = [
     "recall": {
       "prompt": "On a curve, why does the outer train wheel travel further than the inner one?",
       "reveal": "The wheels are conical. The outer wheel rides on the thicker part of its tread and the inner wheel on a smaller circumference, so turning at the same rate, the outer one goes further."
+    },
+    "visual": {
+      "type": "plate",
+      "viewBox": "0 0 400 360",
+      "alt": "Not to scale, taper exaggerated. Seen end-on, a solid axle joins two conical wheels, each widest on the inside next to its flange and narrowing toward the outside. On a curve the wheelset has shifted toward the outer rail, on the right: the outer wheel rests on its rail near the flange, on its larger diameter, while the inner wheel, on the left, rests near its outer edge, on its smaller diameter.",
+      "caption": "On a curve the wheelset shifts toward the outer rail, so the outer wheel rolls on a larger diameter than the inner one. Taper exaggerated; not to scale.",
+      "shapes": [
+        {
+          "el": "line",
+          "x1": 30,
+          "y1": 300,
+          "x2": 370,
+          "y2": 300,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 95,
+          "y1": 249,
+          "x2": 95,
+          "y2": 296,
+          "tone": "ink"
+        },
+        {
+          "el": "line",
+          "x1": 80,
+          "y1": 296,
+          "x2": 110,
+          "y2": 296,
+          "tone": "ink"
+        },
+        {
+          "el": "line",
+          "x1": 297,
+          "y1": 249,
+          "x2": 297,
+          "y2": 296,
+          "tone": "ink"
+        },
+        {
+          "el": "line",
+          "x1": 282,
+          "y1": 296,
+          "x2": 312,
+          "y2": 296,
+          "tone": "ink"
+        },
+        {
+          "el": "ellipse",
+          "cx": 95,
+          "cy": 243,
+          "rx": 12,
+          "ry": 6,
+          "tone": "ink"
+        },
+        {
+          "el": "ellipse",
+          "cx": 297,
+          "cy": 243,
+          "rx": 11,
+          "ry": 6,
+          "tone": "ink"
+        },
+        {
+          "el": "line",
+          "x1": 84,
+          "y1": 170,
+          "x2": 344,
+          "y2": 160.5,
+          "tone": "ink"
+        },
+        {
+          "el": "path",
+          "d": "M 84,106 L 144,90 L 152,74 L 152,266 L 144,250 L 84,234 Z",
+          "tone": "ink"
+        },
+        {
+          "el": "path",
+          "d": "M 344,96.5 L 284,80.5 L 276,64.5 L 276,256.5 L 284,240.5 L 344,224.5 Z",
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 95,
+          "cy": 237,
+          "r": 3.5,
+          "tone": "accent",
+          "fill": true
+        },
+        {
+          "el": "circle",
+          "cx": 297,
+          "cy": 237,
+          "r": 3.5,
+          "tone": "accent",
+          "fill": true
+        },
+        {
+          "el": "line",
+          "x1": 184,
+          "y1": 150,
+          "x2": 240,
+          "y2": 150,
+          "tone": "accent"
+        },
+        {
+          "el": "polyline",
+          "points": "232,144 240,150 232,156",
+          "tone": "accent"
+        }
+      ],
+      "labels": [
+        {
+          "x": 20,
+          "y": 22,
+          "text": "Inner wheel"
+        },
+        {
+          "x": 20,
+          "y": 44,
+          "text": "smaller diameter",
+          "note": true
+        },
+        {
+          "x": 380,
+          "y": 22,
+          "text": "Outer wheel",
+          "anchor": "end"
+        },
+        {
+          "x": 380,
+          "y": 44,
+          "text": "larger diameter",
+          "note": true,
+          "anchor": "end"
+        },
+        {
+          "x": 214,
+          "y": 138,
+          "text": "shifted",
+          "anchor": "middle",
+          "note": true
+        },
+        {
+          "x": 214,
+          "y": 196,
+          "text": "solid axle",
+          "anchor": "middle"
+        },
+        {
+          "x": 270,
+          "y": 288,
+          "text": "flange",
+          "anchor": "end"
+        },
+        {
+          "x": 95,
+          "y": 326,
+          "text": "inner rail",
+          "anchor": "middle"
+        },
+        {
+          "x": 297,
+          "y": 326,
+          "text": "outer rail",
+          "anchor": "middle"
+        }
+      ]
     }
   },
   {
