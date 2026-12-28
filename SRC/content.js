@@ -2157,6 +2157,205 @@ const DAILY_CURIOSITIES = [
         "url": "https://people.eecs.berkeley.edu/~ronf/Gecko/gecko-history.html"
       }
     ],
+    "visual": {
+      "type": "plate",
+      "viewBox": "0 0 400 380",
+      "alt": "Three views, each a magnified part of the one above. At the top, a gecko toe whose underside is lined with tiny hairs called setae. In the middle, one seta, a hair that splits at its end into many tips. At the bottom, a few of those tips, the spatulae, each ending in a pad that rests on a surface, where van der Waals forces hold it. Simplified and not to scale.",
+      "caption": "Each view magnifies part of the one before it: a toe, one of its hairs (a seta), and that hair's tips (spatulae). Simplified and not to scale; only a few hairs and tips are drawn.",
+      "shapes": [
+        {
+          "el": "path",
+          "d": "M 20,80 L 170,80 C 175,58 150,30 95,30 C 45,30 20,55 20,80 Z",
+          "tone": "ink"
+        },
+        {
+          "el": "path",
+          "d": "M 28,80 L 28,88 M 36,80 L 36,88 M 44,80 L 44,88 M 52,80 L 52,88 M 60,80 L 60,88 M 68,80 L 68,88 M 76,80 L 76,88 M 84,80 L 84,88 M 92,80 L 92,88 M 100,80 L 100,88 M 108,80 L 108,88 M 116,80 L 116,88 M 124,80 L 124,88 M 132,80 L 132,88 M 140,80 L 140,88 M 148,80 L 148,88 M 156,80 L 156,88 M 164,80 L 164,88",
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 120,
+          "cy": 86,
+          "r": 10,
+          "tone": "muted",
+          "dash": true
+        },
+        {
+          "el": "line",
+          "x1": 113,
+          "y1": 94,
+          "x2": 70,
+          "y2": 120,
+          "tone": "muted",
+          "dash": true
+        },
+        {
+          "el": "line",
+          "x1": 127,
+          "y1": 94,
+          "x2": 125,
+          "y2": 120,
+          "tone": "muted",
+          "dash": true
+        },
+        {
+          "el": "path",
+          "d": "M 95,126 C 92,150 100,170 98,190",
+          "tone": "ink"
+        },
+        {
+          "el": "path",
+          "d": "M 98,190 L 78,212 M 98,190 L 88,214 M 98,190 L 98,215 M 98,190 L 108,214 M 98,190 L 118,212",
+          "tone": "accent"
+        },
+        {
+          "el": "circle",
+          "cx": 98,
+          "cy": 208,
+          "r": 16,
+          "tone": "muted",
+          "dash": true
+        },
+        {
+          "el": "line",
+          "x1": 88,
+          "y1": 222,
+          "x2": 50,
+          "y2": 246,
+          "tone": "muted",
+          "dash": true
+        },
+        {
+          "el": "line",
+          "x1": 108,
+          "y1": 222,
+          "x2": 150,
+          "y2": 246,
+          "tone": "muted",
+          "dash": true
+        },
+        {
+          "el": "path",
+          "d": "M 100,252 L 55,321 M 100,252 L 82,321 M 100,252 L 118,321 M 100,252 L 145,321",
+          "tone": "accent"
+        },
+        {
+          "el": "ellipse",
+          "cx": 55,
+          "cy": 324,
+          "rx": 10,
+          "ry": 3,
+          "tone": "accent",
+          "fill": true
+        },
+        {
+          "el": "ellipse",
+          "cx": 82,
+          "cy": 324,
+          "rx": 10,
+          "ry": 3,
+          "tone": "accent",
+          "fill": true
+        },
+        {
+          "el": "ellipse",
+          "cx": 118,
+          "cy": 324,
+          "rx": 10,
+          "ry": 3,
+          "tone": "accent",
+          "fill": true
+        },
+        {
+          "el": "ellipse",
+          "cx": 145,
+          "cy": 324,
+          "rx": 10,
+          "ry": 3,
+          "tone": "accent",
+          "fill": true
+        },
+        {
+          "el": "line",
+          "x1": 10,
+          "y1": 328,
+          "x2": 180,
+          "y2": 328,
+          "tone": "ink"
+        }
+      ],
+      "labels": [
+        {
+          "x": 196,
+          "y": 44,
+          "text": "Toe"
+        },
+        {
+          "x": 196,
+          "y": 66,
+          "text": "lined with hairs (setae)",
+          "note": true
+        },
+        {
+          "x": 196,
+          "y": 88,
+          "text": "up to 500,000 per foot",
+          "note": true
+        },
+        {
+          "x": 196,
+          "y": 146,
+          "text": "One seta"
+        },
+        {
+          "x": 196,
+          "y": 168,
+          "text": "splits into hundreds",
+          "note": true
+        },
+        {
+          "x": 196,
+          "y": 190,
+          "text": "of tips",
+          "note": true
+        },
+        {
+          "x": 196,
+          "y": 262,
+          "text": "Spatulae (the tips)"
+        },
+        {
+          "x": 196,
+          "y": 284,
+          "text": "each 200 billionths",
+          "note": true
+        },
+        {
+          "x": 196,
+          "y": 306,
+          "text": "of a meter wide",
+          "note": true
+        },
+        {
+          "x": 196,
+          "y": 340,
+          "text": "van der Waals forces"
+        },
+        {
+          "x": 196,
+          "y": 362,
+          "text": "hold them to the surface",
+          "note": true
+        },
+        {
+          "x": 20,
+          "y": 352,
+          "text": "Surface",
+          "note": true
+        }
+      ]
+    },
     "recall": {
       "prompt": "What holds a gecko’s foot to a surface?",
       "reveal": "Van der Waals forces, weak molecular attractions, acting through millions of tiny hairs called setae and their hundreds of tips. Geckos use no glue, suction or foot glands."
