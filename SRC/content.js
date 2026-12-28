@@ -2439,6 +2439,145 @@ const DAILY_CURIOSITIES = [
         "url": "https://extension.illinois.edu/food-preservation/pressure-canners"
       }
     ],
+    "visual": {
+      "type": "plate",
+      "viewBox": "0 0 400 360",
+      "alt": "Two cooking vessels at sea level, one above the other. At the top, an open pot of water has nothing over it, so it works at normal air pressure, 14.7 psi, and its water boils at 100°C (212°F). Below it, a sealed pressure cooker holds food in water under a closed lid; steam that cannot escape gathers above the food, the pressure rises to almost 30 psi, and the water boils at 121°C (250°F).",
+      "caption": "At sea level. The open pot works at normal air pressure; the sealed cooker traps its steam, raising the pressure and the boiling point. Simplified and not to scale.",
+      "shapes": [
+        {
+          "el": "polyline",
+          "points": "20,40 20,140 130,140 130,40",
+          "tone": "ink"
+        },
+        {
+          "el": "line",
+          "x1": 20,
+          "y1": 80,
+          "x2": 130,
+          "y2": 80,
+          "tone": "accent"
+        },
+        {
+          "el": "line",
+          "x1": 20,
+          "y1": 175,
+          "x2": 380,
+          "y2": 175,
+          "tone": "muted",
+          "dash": true
+        },
+        {
+          "el": "polyline",
+          "points": "20,230 20,330 130,330 130,230",
+          "tone": "ink"
+        },
+        {
+          "el": "rect",
+          "x": 12,
+          "y": 218,
+          "width": 126,
+          "height": 12,
+          "tone": "ink"
+        },
+        {
+          "el": "line",
+          "x1": 20,
+          "y1": 290,
+          "x2": 130,
+          "y2": 290,
+          "tone": "accent"
+        },
+        {
+          "el": "rect",
+          "x": 42,
+          "y": 268,
+          "width": 66,
+          "height": 34,
+          "tone": "ink"
+        },
+        {
+          "el": "path",
+          "d": "M 36,268 q 5,-7 0,-14 q -5,-7 0,-14",
+          "tone": "muted"
+        },
+        {
+          "el": "path",
+          "d": "M 75,266 q 5,-7 0,-14 q -5,-7 0,-14",
+          "tone": "muted"
+        },
+        {
+          "el": "path",
+          "d": "M 114,268 q 5,-7 0,-14 q -5,-7 0,-14",
+          "tone": "muted"
+        }
+      ],
+      "labels": [
+        {
+          "x": 75,
+          "y": 115,
+          "text": "water",
+          "anchor": "middle",
+          "note": true
+        },
+        {
+          "x": 150,
+          "y": 50,
+          "text": "Open pot"
+        },
+        {
+          "x": 150,
+          "y": 72,
+          "text": "normal air pressure",
+          "note": true
+        },
+        {
+          "x": 150,
+          "y": 96,
+          "text": "14.7 psi"
+        },
+        {
+          "x": 150,
+          "y": 120,
+          "text": "boils at 100°C (212°F)"
+        },
+        {
+          "x": 150,
+          "y": 236,
+          "text": "Sealed cooker"
+        },
+        {
+          "x": 150,
+          "y": 258,
+          "text": "steam trapped above food",
+          "note": true
+        },
+        {
+          "x": 150,
+          "y": 282,
+          "text": "almost 30 psi"
+        },
+        {
+          "x": 150,
+          "y": 306,
+          "text": "boils at 121°C (250°F)"
+        },
+        {
+          "x": 75,
+          "y": 288,
+          "text": "food",
+          "anchor": "middle",
+          "note": true
+        },
+        {
+          "x": 75,
+          "y": 322,
+          "text": "water",
+          "anchor": "middle",
+          "note": true
+        }
+      ]
+    },
     "recall": {
       "prompt": "Why can water in a pressure cooker get hotter than 100°C?",
       "reveal": "Steam trapped in the sealed cooker can push the pressure up to almost 30 psi, and at that pressure water boils at 121°C (250°F)."
