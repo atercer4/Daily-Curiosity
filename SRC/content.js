@@ -2683,6 +2683,369 @@ const DAILY_CURIOSITIES = [
     "recall": {
       "prompt": "What does a wayfinder's star compass divide the horizon into?",
       "reveal": "32 houses, each 11.25 degrees apart. Thompson memorizes where about 220 stars come up and go down."
+    },
+    "visual": {
+      "type": "plate",
+      "viewBox": "0 0 400 360",
+      "placement": "idea",
+      "alt": "A circle stands for the visual horizon, marked with 32 evenly spaced ticks, one for each house, 11.25 degrees apart. The four longer ticks, at the top, right, bottom and left, are the cardinal points: North, East, South and West. A star rises at a house in the northeast; its dashed path runs west to the matching house in the northwest, where it sets in the house with the same name.",
+      "caption": "The star compass: 32 houses around the horizon. A star sets in the house with the same name as the one it rose in, on the opposite side.",
+      "shapes": [
+        {
+          "el": "circle",
+          "cx": 200,
+          "cy": 190,
+          "r": 120,
+          "tone": "ink"
+        },
+        {
+          "el": "line",
+          "x1": 200,
+          "y1": 84,
+          "x2": 200,
+          "y2": 56,
+          "tone": "ink"
+        },
+        {
+          "el": "line",
+          "x1": 222,
+          "y1": 79.2,
+          "x2": 224.8,
+          "y2": 65.4,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 243.2,
+          "y1": 85.6,
+          "x2": 248.6,
+          "y2": 72.7,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 262.8,
+          "y1": 96,
+          "x2": 270.6,
+          "y2": 84.4,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 279.9,
+          "y1": 110.1,
+          "x2": 289.8,
+          "y2": 100.2,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 294,
+          "y1": 127.2,
+          "x2": 305.6,
+          "y2": 119.4,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 304.4,
+          "y1": 146.8,
+          "x2": 317.3,
+          "y2": 141.4,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 310.8,
+          "y1": 168,
+          "x2": 324.6,
+          "y2": 165.2,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 306,
+          "y1": 190,
+          "x2": 334,
+          "y2": 190,
+          "tone": "ink"
+        },
+        {
+          "el": "line",
+          "x1": 310.8,
+          "y1": 212,
+          "x2": 324.6,
+          "y2": 214.8,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 304.4,
+          "y1": 233.2,
+          "x2": 317.3,
+          "y2": 238.6,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 294,
+          "y1": 252.8,
+          "x2": 305.6,
+          "y2": 260.6,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 279.9,
+          "y1": 269.9,
+          "x2": 289.8,
+          "y2": 279.8,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 262.8,
+          "y1": 284,
+          "x2": 270.6,
+          "y2": 295.6,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 243.2,
+          "y1": 294.4,
+          "x2": 248.6,
+          "y2": 307.3,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 222,
+          "y1": 300.8,
+          "x2": 224.8,
+          "y2": 314.6,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 200,
+          "y1": 296,
+          "x2": 200,
+          "y2": 324,
+          "tone": "ink"
+        },
+        {
+          "el": "line",
+          "x1": 178,
+          "y1": 300.8,
+          "x2": 175.2,
+          "y2": 314.6,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 156.8,
+          "y1": 294.4,
+          "x2": 151.4,
+          "y2": 307.3,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 137.2,
+          "y1": 284,
+          "x2": 129.4,
+          "y2": 295.6,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 120.1,
+          "y1": 269.9,
+          "x2": 110.2,
+          "y2": 279.8,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 106,
+          "y1": 252.8,
+          "x2": 94.4,
+          "y2": 260.6,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 95.6,
+          "y1": 233.2,
+          "x2": 82.7,
+          "y2": 238.6,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 89.2,
+          "y1": 212,
+          "x2": 75.4,
+          "y2": 214.8,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 94,
+          "y1": 190,
+          "x2": 66,
+          "y2": 190,
+          "tone": "ink"
+        },
+        {
+          "el": "line",
+          "x1": 89.2,
+          "y1": 168,
+          "x2": 75.4,
+          "y2": 165.2,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 95.6,
+          "y1": 146.8,
+          "x2": 82.7,
+          "y2": 141.4,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 106,
+          "y1": 127.2,
+          "x2": 94.4,
+          "y2": 119.4,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 120.1,
+          "y1": 110.1,
+          "x2": 110.2,
+          "y2": 100.2,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 137.2,
+          "y1": 96,
+          "x2": 129.4,
+          "y2": 84.4,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 156.8,
+          "y1": 85.6,
+          "x2": 151.4,
+          "y2": 72.7,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 178,
+          "y1": 79.2,
+          "x2": 175.2,
+          "y2": 65.4,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 291.8,
+          "y1": 123.3,
+          "x2": 108.2,
+          "y2": 123.3,
+          "tone": "accent",
+          "dash": true
+        },
+        {
+          "el": "polyline",
+          "points": "118.2,117.3 109.2,123.3 118.2,129.3",
+          "tone": "accent"
+        },
+        {
+          "el": "circle",
+          "cx": 299.8,
+          "cy": 123.3,
+          "r": 5,
+          "tone": "accent",
+          "fill": true
+        },
+        {
+          "el": "circle",
+          "cx": 100.2,
+          "cy": 123.3,
+          "r": 5,
+          "tone": "accent",
+          "fill": true
+        }
+      ],
+      "labels": [
+        {
+          "x": 200,
+          "y": 46,
+          "text": "North",
+          "anchor": "middle"
+        },
+        {
+          "x": 200,
+          "y": 346,
+          "text": "South",
+          "anchor": "middle"
+        },
+        {
+          "x": 342,
+          "y": 196,
+          "text": "East"
+        },
+        {
+          "x": 58,
+          "y": 196,
+          "text": "West",
+          "anchor": "end"
+        },
+        {
+          "x": 10,
+          "y": 24,
+          "text": "32 houses,",
+          "note": true
+        },
+        {
+          "x": 10,
+          "y": 46,
+          "text": "11.25° apart",
+          "note": true
+        },
+        {
+          "x": 311.8,
+          "y": 111.3,
+          "text": "rises"
+        },
+        {
+          "x": 200,
+          "y": 111.3,
+          "text": "star’s path",
+          "anchor": "middle",
+          "note": true
+        },
+        {
+          "x": 88.2,
+          "y": 111.3,
+          "text": "sets in the",
+          "anchor": "end"
+        },
+        {
+          "x": 88.2,
+          "y": 133.3,
+          "text": "same house",
+          "anchor": "end"
+        }
+      ]
     }
   },
   {
