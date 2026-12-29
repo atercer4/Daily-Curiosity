@@ -3217,15 +3217,15 @@ const DAILY_CURIOSITIES = [
     "title": "A print that begins as solid black",
     "question": "How does a mezzotint {make a picture without lines?}",
     "tease": "A roughened mezzotint plate first prints solid black. The artist then smooths parts of it so they hold less ink and print lighter.",
-    "hook": "In a mezzotint, subtle gradations of light and shade, rather than lines, form the image. The work starts from a copperplate that would print solid black.",
+    "hook": "A mezzotint builds its image from shifting tones of light and dark rather than from lines. The work starts from a copperplate that would print solid black.",
     "core": [
-      "First, the artist (or an assistant) roughens (or “grounds”) the copperplate using a rocker, a broad, semi-circular, serrated-edged, chisel-like tool specific to mezzotint. If printed at this stage, the plate yields a solid field of rich, velvety black.",
-      "Then, using a scraper and a burnisher, the artist smoothes selected passages of the burr, reducing or removing its ink-catching capacity. Smoother and more polished areas hold less ink, so they appear lighter in the print. The name comes from the Italian mezzo (“half”) and tinta (“tone”): a mezzotint presents halftones."
+      "First, the artist or an assistant roughens the copperplate all over with a rocker, a broad, curved tool with a toothed edge, made just for mezzotint. Printed at this point, the plate would give a solid, velvety black.",
+      "Next, the artist takes a scraper and a burnisher to chosen parts of the burr, flattening them so they catch less ink or none. Smoother and more polished areas hold less ink, so they appear lighter in the print. The name comes from the Italian mezzo (“half”) and tinta (“tone”): a mezzotint presents halftones."
     ],
     "deep": [
-      "Mezzotint is a kind of intaglio print. Moved rhythmically and repeatedly across the plate, the rocker yields an overall texture, or burr, that will catch the ink. Finally, the artist or a specialist printer inks the plate and transfers the design to a sheet of dampened paper by running it through an intaglio press.",
-      "The technique was first developed in the printmaking center of Amsterdam in the second quarter of the seventeenth century. Two amateur artists, the German lieutenant-colonel Ludwig von Siegen and the exiled Bohemian prince Rupert of the Rhine, arrived at it virtually simultaneously, but apparently independently.",
-      "Mezzotints found a notably appreciative audience in London, where the technique had a golden age in the middle and later years of the eighteenth century. The mezzotint served primarily to translate oil paintings into printed form. But a plate’s roughened surface deteriorates rapidly from repeated printing, so each plate gives only a small number of truly first-rate impressions."
+      "Mezzotint is a kind of intaglio print. Moved rhythmically and repeatedly across the plate, the rocker yields an overall texture, or burr, that will catch the ink. To print it, the artist or a specialist printer inks the plate and runs it through an intaglio press with a sheet of damp paper.",
+      "Mezzotint first appeared in Amsterdam, then a center of printmaking, in the second quarter of the 1600s. Two amateur artists, Ludwig von Siegen, a German lieutenant-colonel, and Rupert of the Rhine, an exiled Bohemian prince, seem to have found it independently at almost the same time.",
+      "Mezzotints found a notably appreciative audience in London, where the technique had a golden age in the middle and later years of the eighteenth century. Its main use was to reproduce oil paintings as prints. But a plate’s roughened surface deteriorates rapidly from repeated printing, so each plate gives only a small number of truly first-rate impressions."
     ],
     "sources": [
       {
@@ -3237,6 +3237,165 @@ const DAILY_CURIOSITIES = [
         "url": "https://www.vam.ac.uk/articles/what-is-print"
       }
     ],
+    "visual": {
+      "type": "plate",
+      "viewBox": "0 0 400 362",
+      "placement": "idea",
+      "alt": "Schematic, not to scale; the burr is enlarged. Two cross-sections of the same mezzotint copperplate, each with a strip below it showing how it prints. Top: after rocking, the whole surface is a rough, jagged burr, and the strip below is solid black. Bottom: after scraping and burnishing, the left third keeps its full burr and prints dark, the middle third is partly smoothed and prints a half-tone, and the right third is smoothed flat and prints light.",
+      "caption": "Rocked all over, the plate would print solid black. The more a passage is scraped and burnished smooth, the less ink it holds and the lighter it prints. Schematic; burr enlarged, not to scale.",
+      "shapes": [
+        {
+          "el": "rect",
+          "x": 20,
+          "y": 110,
+          "width": 250,
+          "height": 26,
+          "tone": "ink"
+        },
+        {
+          "el": "polyline",
+          "points": "20,100 24.0,110 28.0,100 32.0,110 36.0,100 40.0,110 44.0,100 48.0,110 52.0,100 56.0,110 60.0,100 64.0,110 68.0,100 72.0,110 76.0,100 80.0,110 84.0,100 88.0,110 92.0,100 96.0,110 100.0,100 104.0,110 108.0,100 112.0,110 116.0,100 120.0,110 124.0,100 128.0,110 132.0,100 136.0,110 140.0,100 144.0,110 148.0,100 152.0,110 156.0,100 160.0,110 164.0,100 168.0,110 172.0,100 176.0,110 180.0,100 184.0,110 188.0,100 192.0,110 196.0,100 200.0,110 204.0,100 208.0,110 212.0,100 216.0,110 220.0,100 224.0,110 228.0,100 232.0,110 236.0,100 240.0,110 244.0,100 248.0,110 252.0,100 256.0,110 260.0,100 264.0,110 268.0,100",
+          "tone": "accent"
+        },
+        {
+          "el": "rect",
+          "x": 20,
+          "y": 146,
+          "width": 250,
+          "height": 16,
+          "tone": "ink",
+          "fill": true
+        },
+        {
+          "el": "rect",
+          "x": 20,
+          "y": 274,
+          "width": 250,
+          "height": 26,
+          "tone": "ink"
+        },
+        {
+          "el": "polyline",
+          "points": "20,264.0 24.0,274.0 28.0,264.0 32.0,274.0 36.0,264.0 40.0,274.0 44.0,264.0 48.0,274.0 52.0,264.0 56.0,274.0 60.0,264.0 64.0,274.0 68.0,264.0 72.0,274.0 76.0,264.0 80.0,274.0 84.0,264.0 88.0,274.0 92.0,264.0 96.0,274.0 100.0,264.0 104.0,274.0",
+          "tone": "accent"
+        },
+        {
+          "el": "polyline",
+          "points": "104,270.0 108.0,274.0 112.0,270.0 116.0,274.0 120.0,270.0 124.0,274.0 128.0,270.0 132.0,274.0 136.0,270.0 140.0,274.0 144.0,270.0 148.0,274.0 152.0,270.0 156.0,274.0 160.0,270.0 164.0,274.0 168.0,270.0 172.0,274.0 176.0,270.0 180.0,274.0 184.0,270.0",
+          "tone": "accent"
+        },
+        {
+          "el": "line",
+          "x1": 186,
+          "y1": 274,
+          "x2": 270,
+          "y2": 274,
+          "tone": "accent"
+        },
+        {
+          "el": "rect",
+          "x": 20,
+          "y": 310,
+          "width": 83,
+          "height": 16,
+          "tone": "ink",
+          "fill": true
+        },
+        {
+          "el": "rect",
+          "x": 103,
+          "y": 310,
+          "width": 84,
+          "height": 16,
+          "tone": "muted",
+          "fill": true
+        },
+        {
+          "el": "rect",
+          "x": 187,
+          "y": 310,
+          "width": 83,
+          "height": 16,
+          "tone": "muted"
+        }
+      ],
+      "labels": [
+        {
+          "x": 20,
+          "y": 40,
+          "text": "1. Rocked all over"
+        },
+        {
+          "x": 20,
+          "y": 62,
+          "text": "a rough burr everywhere",
+          "note": true
+        },
+        {
+          "x": 280,
+          "y": 129,
+          "text": "plate",
+          "note": true
+        },
+        {
+          "x": 280,
+          "y": 160,
+          "text": "print",
+          "note": true
+        },
+        {
+          "x": 145,
+          "y": 184,
+          "text": "prints solid black",
+          "note": true,
+          "anchor": "middle"
+        },
+        {
+          "x": 20,
+          "y": 226,
+          "text": "2. Scraped and burnished"
+        },
+        {
+          "x": 20,
+          "y": 248,
+          "text": "smoothed in places",
+          "note": true
+        },
+        {
+          "x": 280,
+          "y": 293,
+          "text": "plate",
+          "note": true
+        },
+        {
+          "x": 280,
+          "y": 324,
+          "text": "print",
+          "note": true
+        },
+        {
+          "x": 61,
+          "y": 348,
+          "text": "dark",
+          "note": true,
+          "anchor": "middle"
+        },
+        {
+          "x": 145,
+          "y": 348,
+          "text": "half-tone",
+          "note": true,
+          "anchor": "middle"
+        },
+        {
+          "x": 229,
+          "y": 348,
+          "text": "light",
+          "note": true,
+          "anchor": "middle"
+        }
+      ]
+    },
     "recall": {
       "prompt": "Why do the smoothed parts of a mezzotint plate print lighter?",
       "reveal": "Smoother and more polished areas hold less ink, so they appear lighter in the print."
