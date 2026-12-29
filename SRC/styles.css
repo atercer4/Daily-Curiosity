@@ -210,7 +210,20 @@ article:focus { outline: 3px solid var(--navy); outline-offset: 4px; }
   .cover-short:hover { background: rgba(31, 30, 26, .06); }
   .cover-figure { margin: 0; width: 100%; max-width: 460px; justify-self: center; }
   .cover-figure canvas { display: block; width: 100%; aspect-ratio: 4 / 3; }
-  .cover-figure[hidden], .cover-drawing-slot:has(> .cover-figure[hidden]) { display: none; }
+  /* A hidden figure keeps its slot in the layout (no height, no margin), so the slot's width can still be measured. */
+  .cover-figure[hidden] { display: none; }
+  .cover-drawing-slot:has(> .cover-figure[hidden]) { margin-top: 0; }
+  /* The card's SVG cover drawing, where it stands in for the figure, in the reading plates' colours on paper. */
+  body[data-look="paper"] .cover-drawing .plate .tone-ink { stroke: var(--ink); stroke-opacity: 1; }
+  body[data-look="paper"] .cover-drawing .plate .tone-accent { stroke: var(--accent); stroke-opacity: 1; }
+  body[data-look="paper"] .cover-drawing .plate .tone-muted { stroke: var(--muted); stroke-opacity: 1; }
+  body[data-look="paper"] .cover-drawing .plate .tone-gold { stroke: var(--gold); }
+  body[data-look="paper"] .cover-drawing .plate .filled.tone-ink { fill: var(--ink); }
+  body[data-look="paper"] .cover-drawing .plate .filled.tone-accent { fill: var(--accent); }
+  body[data-look="paper"] .cover-drawing .plate .filled.tone-muted { fill: var(--muted); }
+  body[data-look="paper"] .cover-drawing .plate .filled.tone-gold { fill: var(--gold); }
+  body[data-look="paper"] .cover-drawing .plate-label { fill: var(--ink); stroke: var(--ivory); }
+  body[data-look="paper"] .cover-drawing .plate-label.note { fill: var(--muted); }
 }
 @media screen and (forced-colors: active) { body[data-look="paper"] .cover { background-image: none; } .cover-short { border-color: ButtonText; } }
 /* Numbers strip: a parchment band after the Today cover; inside the card on Explore. */
