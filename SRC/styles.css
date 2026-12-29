@@ -210,6 +210,7 @@ article:focus { outline: 3px solid var(--navy); outline-offset: 4px; }
   .cover-short:hover { background: rgba(31, 30, 26, .06); }
   .cover-figure { margin: 0; width: 100%; max-width: 460px; justify-self: center; }
   .cover-figure canvas { display: block; width: 100%; aspect-ratio: 4 / 3; }
+  .cover-figure[hidden], .cover-drawing-slot:has(> .cover-figure[hidden]) { display: none; }
 }
 @media screen and (forced-colors: active) { body[data-look="paper"] .cover { background-image: none; } .cover-short { border-color: ButtonText; } }
 /* Numbers strip: a parchment band after the Today cover; inside the card on Explore. */

@@ -8,6 +8,11 @@ const DCFigures = (() => {
   const engine = typeof DCENGINE === 'undefined' ? null : DCENGINE;
   const cleared = typeof SHORT_FIGURES_CLEARED === 'undefined' ? [] : SHORT_FIGURES_CLEARED;
   const W = 540, H = 960, DRAW_MS = 4500;
+  // DESIGN_SYSTEM.md: labels stay at least 13px on screen. The engine draws its labels at fixed sizes in its 540px
+  // design space, so a figure shows only where it is wide enough for its smallest label to reach 13px.
+  const MIN_LABEL_PX = 13, MAX_WIDTH = 460;
+  // Plate shapes the engine draws. A visual with any other shape (an ellipse, say) keeps its SVG cover drawing.
+  const ENGINE_SHAPES = ['rect', 'circle', 'line', 'polyline', 'polygon', 'path'];
   const fontsReady = typeof document !== 'undefined' && document.fonts && document.fonts.load
     ? Promise.all(['700 18px "Source Sans 3"', '600 18px "Source Sans 3"', 'italic 400 24px "Playfair Display"', '700 24px "Playfair Display"']
       .map(font => document.fonts.load(font))).catch(() => null)
@@ -27,7 +32,11 @@ const DCFigures = (() => {
   function eligible(short, entry) {
     const page = short && short.pages && short.pages[0];
     if (!page) return false;
-    return page.tpl === 'visual' || (page.tpl === 'drawn' && cleared.indexOf(entry.id) !== -1);
+    if (page.tpl === 'visual') {
+      const shapes = entry.visual && Array.isArray(entry.visual.shapes) ? entry.visual.shapes : [];
+      return shapes.every(shape => ENGINE_SHAPES.indexOf(shape.el) !== -1);
+    }
+    return page.tpl === 'drawn' && cleared.indexOf(entry.id) !== -1;
   }
 
   const start = short => Math.max(0, short.pages[0].at);
@@ -50,8 +59,20 @@ const DCFigures = (() => {
     return { x: left, y: top, w: Math.min(W, x1 + pad) - left, h: Math.min(H, y1 + pad) - top };
   }
 
-  function draw(canvas, short, box, progress) {
-    const width = canvas.clientWidth || 360, ratio = Math.min(2.5, window.devicePixelRatio || 1);
+  // The smallest label size in the figure, in design pixels (the engine shrinks a plate's labels to fit).
+  function smallestLabel(short) {
+    const layout = short._L && short._L();
+    const labels = layout && layout.pageLayouts && layout.pageLayouts[0] && layout.pageLayouts[0].labels;
+    let px = 18; // the engine's label and note faces
+    if (Array.isArray(labels)) for (const item of labels) {
+      const size = /(\d+(?:\.\d+)?)px/.exec(item && item.f && item.f.font || '');
+      if (size) px = Math.min(px, Number(size[1]));
+    }
+    return px;
+  }
+
+  function draw(canvas, short, box, progress, width) {
+    const ratio = Math.min(2.5, window.devicePixelRatio || 1);
     const pixels = Math.round(width * ratio);
     if (canvas.width !== pixels) { canvas.width = pixels; canvas.height = Math.round(pixels * box.h / box.w); }
     const ctx = canvas.getContext('2d'), scale = canvas.width / box.w;
@@ -71,7 +92,8 @@ const DCFigures = (() => {
   }
 
   // A <figure> for the Today cover, or null when this card has no figure to show. It draws itself once attached.
-  function cover(entry) {
+  // fallback (the card's SVG cover drawing, or null) takes the canvas's place where the screen is too narrow.
+  function cover(entry, fallback) {
     if (!engine || typeof document === 'undefined' || !document.body || document.body.getAttribute('data-look') !== 'paper') return null;
     const short = build(entry);
     if (!eligible(short, entry)) return null;
@@ -85,9 +107,22 @@ const DCFigures = (() => {
         if (!short.laidOut) { const sizing = document.createElement('canvas'); sizing.width = W; sizing.height = H; short.layout(sizing.getContext('2d')); short.laidOut = true; }
         const box = bounds(short);
         if (!box) { figure.remove(); return; }
+        const smallest = smallestLabel(short);
         canvas.setAttribute('aria-label', label(short, entry));
         canvas.style.aspectRatio = box.w + ' / ' + box.h;
-        let progress = 1;
+        let progress = 1, width = 0;
+        // Show the canvas where its labels reach 13px, else the SVG fallback, else nothing; checked again on resize.
+        const fit = () => {
+          const room = figure.parentElement ? figure.parentElement.clientWidth : 0;
+          width = Math.min(MAX_WIDTH, room || MAX_WIDTH);
+          const labelPx = smallest * width / box.w;
+          canvas.setAttribute('data-min-label-px', labelPx.toFixed(1));
+          const show = labelPx >= MIN_LABEL_PX ? canvas : fallback;
+          if (show && figure.firstChild !== show) figure.replaceChildren(show);
+          if (!show) figure.replaceChildren();
+          figure.hidden = !show;
+          if (show === canvas) draw(canvas, short, box, progress, width);
+        };
         const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (!still) {
           progress = 0;
@@ -95,15 +130,15 @@ const DCFigures = (() => {
           const step = now => {
             if (!figure.isConnected) return;
             progress = Math.min(1, (now - began) / DRAW_MS);
-            draw(canvas, short, box, progress);
+            if (canvas.isConnected) draw(canvas, short, box, progress, width);
             if (progress < 1) requestAnimationFrame(step);
           };
           requestAnimationFrame(step);
         }
-        draw(canvas, short, box, progress);
-        if (typeof ResizeObserver !== 'undefined') new ResizeObserver(() => { if (figure.isConnected) draw(canvas, short, box, progress); }).observe(canvas);
+        fit();
+        if (typeof ResizeObserver !== 'undefined' && figure.parentElement) new ResizeObserver(() => { if (figure.isConnected) fit(); }).observe(figure.parentElement);
       } catch (error) {
-        figure.remove();
+        if (fallback) figure.replaceChildren(fallback); else figure.remove();
       }
     });
     return figure;

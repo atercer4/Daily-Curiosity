@@ -221,10 +221,11 @@ function renderCover(index, date) {
   const visual = entry.visual || {};
   const drawingSlot = document.querySelector('#cover-drawing-slot');
   drawingSlot.replaceChildren();
-  const shortFigure = typeof DCFigures === 'undefined' ? null : DCFigures.cover(entry);
-  const cardDrawing = !shortFigure && visual.type === 'plate' && visual.cover === true;
+  const ownDrawing = visual.type === 'plate' && visual.cover === true ? coverDrawing(visual) : null;
+  const shortFigure = typeof DCFigures === 'undefined' ? null : DCFigures.cover(entry, ownDrawing);
+  const cardDrawing = !shortFigure && Boolean(ownDrawing);
   if (shortFigure) drawingSlot.append(shortFigure);
-  else if (cardDrawing) drawingSlot.append(coverDrawing(visual));
+  else if (cardDrawing) drawingSlot.append(ownDrawing);
   document.querySelector('#today-cover').setAttribute('data-drawing', shortFigure || cardDrawing ? 'card' : 'category');
   // "Watch the Short" appears beside "Find out why" only for a card whose Short is listed in SRC/shorts.js.
   const shortSlot = document.querySelector('#cover-short-slot');
