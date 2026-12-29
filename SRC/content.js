@@ -1859,15 +1859,15 @@ const DAILY_CURIOSITIES = [
     "title": "Seaweed pictures printed by the sun",
     "question": "How did a botanical artist {illustrate a book with sunlight?}",
     "tease": "Anna Atkins placed algae directly on light-sensitive paper and let sunlight make the picture.",
-    "hook": "In 1843, Anna Atkins self-published Photographs of British Algae: Cyanotype Impressions. It was the first book ever to be printed and illustrated by photography, and she made every print herself.",
+    "hook": "In 1843, Anna Atkins self-published Photographs of British Algae: Cyanotype Impressions. It was the first book to be both illustrated and printed using photography, and Atkins produced every print herself.",
     "core": [
-      "Her method was the cyanotype, a process invented in 1842 by Sir John Herschel, who was also a family acquaintance. It uses paper coated with a light-sensitive solution produced with ferric salts.",
-      "Atkins made her plates by placing algae directly on light-sensitized paper and exposing the paper to sunlight. A print is exposed to light for between 10 and 40 minutes. Exposure to daylight produces a Prussian blue image that is insoluble. The image is then fixed by washing in water, appearing as a white negative on a cyan blue background."
+      "Her method was the cyanotype, a process invented in 1842 by Sir John Herschel, who was also a family acquaintance. Its paper is made sensitive to light by a coating containing iron salts.",
+      "Atkins laid algae straight onto the treated paper and left it out in the sun. A print is exposed to light for between 10 and 40 minutes. Exposure to daylight produces a Prussian blue image that is insoluble. Washing in water then fixes the picture, leaving each specimen as a white shape on a cyan blue ground."
     ],
     "deep": [
       "Her plates follow the names in William Harvey's unillustrated Manual of British Algae (1841), and she labeled each plate in her own hand. The book was distributed in parts to selected recipients between 1843 and 1853. The Natural History Museum's volumes have 411 plates each. There are thought to be only 20 known copies of the book, 15 of which are substantially complete.",
-      "Women were restricted from professionally practising science for most of the nineteenth century. Botany, however, was a subject that was accessible to all. Compared to the then-new field of photography, cyanotypes were a much lower-cost method for creating printed impressions.",
-      "The same process was long used by architects to duplicate their line drawings as blueprints. The Metropolitan Museum of Art describes Atkins's book as uniting rational science with art."
+      "For most of the 1800s, women faced limits on working in science as a profession. Botany, however, was a subject that was accessible to all. Cyanotypes were also a much cheaper way to make printed images than the then-new photography.",
+      "For a long time, architects used the same process to copy their line drawings as blueprints. The Metropolitan Museum of Art describes Atkins's book as uniting rational science with art."
     ],
     "sources": [
       {
@@ -1883,6 +1883,929 @@ const DAILY_CURIOSITIES = [
         "url": "https://www.vam.ac.uk/blog/caring-for-our-collections/a-blueprint-for-the-future-cyanotypes-by-anna-atkins"
       }
     ],
+    "visual": {
+      "type": "plate",
+      "viewBox": "0 0 400 345",
+      "placement": "idea",
+      "alt": "Schematic, not to scale. Two sheets of cyanotype paper side by side. Left, in sunlight: a seaweed specimen, drawn solid, lies directly on paper coated with iron salts, with the Sun shining on both for 10 to 40 minutes. Right, after washing in water: the paper the light reached is Prussian blue, shown as hatching, and the shape the alga covered is left white, a white negative of the specimen.",
+      "caption": "Where sunlight reaches the iron-salt paper, it turns Prussian blue. After a wash in water, the shape the alga covered stays white. Schematic, not to scale.",
+      "shapes": [
+        {
+          "el": "circle",
+          "cx": 150,
+          "cy": 96,
+          "r": 12,
+          "tone": "accent"
+        },
+        {
+          "el": "line",
+          "x1": 168,
+          "y1": 96,
+          "x2": 176,
+          "y2": 96,
+          "tone": "accent"
+        },
+        {
+          "el": "line",
+          "x1": 162.7,
+          "y1": 108.7,
+          "x2": 168.4,
+          "y2": 114.4,
+          "tone": "accent"
+        },
+        {
+          "el": "line",
+          "x1": 150,
+          "y1": 114,
+          "x2": 150,
+          "y2": 122,
+          "tone": "accent"
+        },
+        {
+          "el": "line",
+          "x1": 137.3,
+          "y1": 108.7,
+          "x2": 131.6,
+          "y2": 114.4,
+          "tone": "accent"
+        },
+        {
+          "el": "line",
+          "x1": 132,
+          "y1": 96,
+          "x2": 124,
+          "y2": 96,
+          "tone": "accent"
+        },
+        {
+          "el": "line",
+          "x1": 137.3,
+          "y1": 83.3,
+          "x2": 131.6,
+          "y2": 77.6,
+          "tone": "accent"
+        },
+        {
+          "el": "line",
+          "x1": 150,
+          "y1": 78,
+          "x2": 150,
+          "y2": 70,
+          "tone": "accent"
+        },
+        {
+          "el": "line",
+          "x1": 162.7,
+          "y1": 83.3,
+          "x2": 168.4,
+          "y2": 77.6,
+          "tone": "accent"
+        },
+        {
+          "el": "rect",
+          "x": 20,
+          "y": 130,
+          "width": 165,
+          "height": 180,
+          "tone": "ink"
+        },
+        {
+          "el": "rect",
+          "x": 215,
+          "y": 130,
+          "width": 165,
+          "height": 180,
+          "tone": "ink"
+        },
+        {
+          "el": "rect",
+          "x": 100,
+          "y": 162,
+          "width": 4,
+          "height": 120,
+          "tone": "ink",
+          "fill": true
+        },
+        {
+          "el": "rect",
+          "x": 78,
+          "y": 191,
+          "width": 24,
+          "height": 3,
+          "tone": "ink",
+          "fill": true
+        },
+        {
+          "el": "rect",
+          "x": 102,
+          "y": 207,
+          "width": 24,
+          "height": 3,
+          "tone": "ink",
+          "fill": true
+        },
+        {
+          "el": "rect",
+          "x": 78,
+          "y": 231,
+          "width": 24,
+          "height": 3,
+          "tone": "ink",
+          "fill": true
+        },
+        {
+          "el": "rect",
+          "x": 102,
+          "y": 251,
+          "width": 24,
+          "height": 3,
+          "tone": "ink",
+          "fill": true
+        },
+        {
+          "el": "rect",
+          "x": 82,
+          "y": 271,
+          "width": 20,
+          "height": 3,
+          "tone": "ink",
+          "fill": true
+        },
+        {
+          "el": "ellipse",
+          "cx": 102,
+          "cy": 160,
+          "rx": 10,
+          "ry": 16,
+          "tone": "ink",
+          "fill": true
+        },
+        {
+          "el": "ellipse",
+          "cx": 78,
+          "cy": 192,
+          "rx": 16,
+          "ry": 9,
+          "tone": "ink",
+          "fill": true
+        },
+        {
+          "el": "ellipse",
+          "cx": 126,
+          "cy": 208,
+          "rx": 16,
+          "ry": 9,
+          "tone": "ink",
+          "fill": true
+        },
+        {
+          "el": "ellipse",
+          "cx": 78,
+          "cy": 232,
+          "rx": 16,
+          "ry": 9,
+          "tone": "ink",
+          "fill": true
+        },
+        {
+          "el": "ellipse",
+          "cx": 126,
+          "cy": 252,
+          "rx": 16,
+          "ry": 9,
+          "tone": "ink",
+          "fill": true
+        },
+        {
+          "el": "ellipse",
+          "cx": 82,
+          "cy": 272,
+          "rx": 13,
+          "ry": 8,
+          "tone": "ink",
+          "fill": true
+        },
+        {
+          "el": "ellipse",
+          "cx": 297,
+          "cy": 160,
+          "rx": 10,
+          "ry": 16,
+          "tone": "muted"
+        },
+        {
+          "el": "ellipse",
+          "cx": 273,
+          "cy": 192,
+          "rx": 16,
+          "ry": 9,
+          "tone": "muted"
+        },
+        {
+          "el": "ellipse",
+          "cx": 321,
+          "cy": 208,
+          "rx": 16,
+          "ry": 9,
+          "tone": "muted"
+        },
+        {
+          "el": "ellipse",
+          "cx": 273,
+          "cy": 232,
+          "rx": 16,
+          "ry": 9,
+          "tone": "muted"
+        },
+        {
+          "el": "ellipse",
+          "cx": 321,
+          "cy": 252,
+          "rx": 16,
+          "ry": 9,
+          "tone": "muted"
+        },
+        {
+          "el": "ellipse",
+          "cx": 277,
+          "cy": 272,
+          "rx": 13,
+          "ry": 8,
+          "tone": "muted"
+        },
+        {
+          "el": "rect",
+          "x": 295,
+          "y": 162,
+          "width": 4,
+          "height": 120,
+          "tone": "muted"
+        },
+        {
+          "el": "rect",
+          "x": 273,
+          "y": 191,
+          "width": 24,
+          "height": 3,
+          "tone": "muted"
+        },
+        {
+          "el": "rect",
+          "x": 297,
+          "y": 207,
+          "width": 24,
+          "height": 3,
+          "tone": "muted"
+        },
+        {
+          "el": "rect",
+          "x": 273,
+          "y": 231,
+          "width": 24,
+          "height": 3,
+          "tone": "muted"
+        },
+        {
+          "el": "rect",
+          "x": 297,
+          "y": 251,
+          "width": 24,
+          "height": 3,
+          "tone": "muted"
+        },
+        {
+          "el": "rect",
+          "x": 277,
+          "y": 271,
+          "width": 20,
+          "height": 3,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 218,
+          "y1": 135,
+          "x2": 377,
+          "y2": 135,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 218,
+          "y1": 140,
+          "x2": 377,
+          "y2": 140,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 218,
+          "y1": 145,
+          "x2": 290.4,
+          "y2": 145,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 303.6,
+          "y1": 145,
+          "x2": 377,
+          "y2": 145,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 218,
+          "y1": 150,
+          "x2": 287,
+          "y2": 150,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 307,
+          "y1": 150,
+          "x2": 377,
+          "y2": 150,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 218,
+          "y1": 155,
+          "x2": 285.5,
+          "y2": 155,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 308.5,
+          "y1": 155,
+          "x2": 377,
+          "y2": 155,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 218,
+          "y1": 160,
+          "x2": 285,
+          "y2": 160,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 309,
+          "y1": 160,
+          "x2": 377,
+          "y2": 160,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 218,
+          "y1": 165,
+          "x2": 285.5,
+          "y2": 165,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 308.5,
+          "y1": 165,
+          "x2": 377,
+          "y2": 165,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 218,
+          "y1": 170,
+          "x2": 287,
+          "y2": 170,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 307,
+          "y1": 170,
+          "x2": 377,
+          "y2": 170,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 218,
+          "y1": 175,
+          "x2": 290.4,
+          "y2": 175,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 303.6,
+          "y1": 175,
+          "x2": 377,
+          "y2": 175,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 218,
+          "y1": 180,
+          "x2": 293,
+          "y2": 180,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 301,
+          "y1": 180,
+          "x2": 377,
+          "y2": 180,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 218,
+          "y1": 185,
+          "x2": 259.1,
+          "y2": 185,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 286.9,
+          "y1": 185,
+          "x2": 293,
+          "y2": 185,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 301,
+          "y1": 185,
+          "x2": 377,
+          "y2": 185,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 218,
+          "y1": 190,
+          "x2": 255.3,
+          "y2": 190,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 301,
+          "y1": 190,
+          "x2": 377,
+          "y2": 190,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 218,
+          "y1": 195,
+          "x2": 255.7,
+          "y2": 195,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 301,
+          "y1": 195,
+          "x2": 377,
+          "y2": 195,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 218,
+          "y1": 200,
+          "x2": 260.6,
+          "y2": 200,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 285.4,
+          "y1": 200,
+          "x2": 293,
+          "y2": 200,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 301,
+          "y1": 200,
+          "x2": 308.6,
+          "y2": 200,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 333.4,
+          "y1": 200,
+          "x2": 377,
+          "y2": 200,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 218,
+          "y1": 205,
+          "x2": 293,
+          "y2": 205,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 338.3,
+          "y1": 205,
+          "x2": 377,
+          "y2": 205,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 218,
+          "y1": 210,
+          "x2": 293,
+          "y2": 210,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 338.7,
+          "y1": 210,
+          "x2": 377,
+          "y2": 210,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 218,
+          "y1": 215,
+          "x2": 293,
+          "y2": 215,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 301,
+          "y1": 215,
+          "x2": 307.1,
+          "y2": 215,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 334.9,
+          "y1": 215,
+          "x2": 377,
+          "y2": 215,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 218,
+          "y1": 220,
+          "x2": 293,
+          "y2": 220,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 301,
+          "y1": 220,
+          "x2": 377,
+          "y2": 220,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 218,
+          "y1": 225,
+          "x2": 259.1,
+          "y2": 225,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 286.9,
+          "y1": 225,
+          "x2": 293,
+          "y2": 225,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 301,
+          "y1": 225,
+          "x2": 377,
+          "y2": 225,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 218,
+          "y1": 230,
+          "x2": 255.3,
+          "y2": 230,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 301,
+          "y1": 230,
+          "x2": 377,
+          "y2": 230,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 218,
+          "y1": 235,
+          "x2": 255.7,
+          "y2": 235,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 301,
+          "y1": 235,
+          "x2": 377,
+          "y2": 235,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 218,
+          "y1": 240,
+          "x2": 260.6,
+          "y2": 240,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 285.4,
+          "y1": 240,
+          "x2": 293,
+          "y2": 240,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 301,
+          "y1": 240,
+          "x2": 377,
+          "y2": 240,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 218,
+          "y1": 245,
+          "x2": 293,
+          "y2": 245,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 301,
+          "y1": 245,
+          "x2": 307.1,
+          "y2": 245,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 334.9,
+          "y1": 245,
+          "x2": 377,
+          "y2": 245,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 218,
+          "y1": 250,
+          "x2": 293,
+          "y2": 250,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 338.7,
+          "y1": 250,
+          "x2": 377,
+          "y2": 250,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 218,
+          "y1": 255,
+          "x2": 293,
+          "y2": 255,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 338.3,
+          "y1": 255,
+          "x2": 377,
+          "y2": 255,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 218,
+          "y1": 260,
+          "x2": 293,
+          "y2": 260,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 301,
+          "y1": 260,
+          "x2": 308.6,
+          "y2": 260,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 333.4,
+          "y1": 260,
+          "x2": 377,
+          "y2": 260,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 218,
+          "y1": 265,
+          "x2": 266.3,
+          "y2": 265,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 287.7,
+          "y1": 265,
+          "x2": 293,
+          "y2": 265,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 301,
+          "y1": 265,
+          "x2": 377,
+          "y2": 265,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 218,
+          "y1": 270,
+          "x2": 262.3,
+          "y2": 270,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 301,
+          "y1": 270,
+          "x2": 377,
+          "y2": 270,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 218,
+          "y1": 275,
+          "x2": 262.7,
+          "y2": 275,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 301,
+          "y1": 275,
+          "x2": 377,
+          "y2": 275,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 218,
+          "y1": 280,
+          "x2": 268,
+          "y2": 280,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 286,
+          "y1": 280,
+          "x2": 293,
+          "y2": 280,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 301,
+          "y1": 280,
+          "x2": 377,
+          "y2": 280,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 218,
+          "y1": 285,
+          "x2": 377,
+          "y2": 285,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 218,
+          "y1": 290,
+          "x2": 377,
+          "y2": 290,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 218,
+          "y1": 295,
+          "x2": 377,
+          "y2": 295,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 218,
+          "y1": 300,
+          "x2": 377,
+          "y2": 300,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 218,
+          "y1": 305,
+          "x2": 377,
+          "y2": 305,
+          "tone": "muted"
+        }
+      ],
+      "labels": [
+        {
+          "x": 20,
+          "y": 40,
+          "text": "1. In sunlight"
+        },
+        {
+          "x": 20,
+          "y": 62,
+          "text": "on iron-salt paper",
+          "note": true
+        },
+        {
+          "x": 380,
+          "y": 40,
+          "text": "2. Washed in water",
+          "anchor": "end"
+        },
+        {
+          "x": 380,
+          "y": 62,
+          "text": "white shape on blue",
+          "note": true,
+          "anchor": "end"
+        },
+        {
+          "x": 20,
+          "y": 334,
+          "text": "10 to 40 minutes",
+          "note": true
+        },
+        {
+          "x": 380,
+          "y": 334,
+          "text": "hatching = blue",
+          "note": true,
+          "anchor": "end"
+        }
+      ]
+    },
     "recall": {
       "prompt": "What made the background of Anna Atkins's algae prints blue?",
       "reveal": "Her paper was coated with a light-sensitive solution made with iron salts. Daylight produced an insoluble Prussian blue image, and washing in water left each specimen as a white negative."
@@ -2294,15 +3217,15 @@ const DAILY_CURIOSITIES = [
     "title": "A print that begins as solid black",
     "question": "How does a mezzotint {make a picture without lines?}",
     "tease": "A roughened mezzotint plate first prints solid black. The artist then smooths parts of it so they hold less ink and print lighter.",
-    "hook": "In a mezzotint, subtle gradations of light and shade, rather than lines, form the image. The work starts from a copperplate that would print solid black.",
+    "hook": "A mezzotint builds its image from shifting tones of light and dark rather than from lines. The work starts from a copperplate that would print solid black.",
     "core": [
-      "First, the artist (or an assistant) roughens (or “grounds”) the copperplate using a rocker, a broad, semi-circular, serrated-edged, chisel-like tool specific to mezzotint. If printed at this stage, the plate yields a solid field of rich, velvety black.",
-      "Then, using a scraper and a burnisher, the artist smoothes selected passages of the burr, reducing or removing its ink-catching capacity. Smoother and more polished areas hold less ink, so they appear lighter in the print. The name comes from the Italian mezzo (“half”) and tinta (“tone”): a mezzotint presents halftones."
+      "First, the artist or an assistant roughens the copperplate all over with a rocker, a broad, curved tool with a toothed edge, made just for mezzotint. Printed at this point, the plate would give a solid, velvety black.",
+      "Next, the artist takes a scraper and a burnisher to chosen parts of the burr, flattening them so they catch less ink or none. Smoother and more polished areas hold less ink, so they appear lighter in the print. The name comes from the Italian mezzo (“half”) and tinta (“tone”): a mezzotint presents halftones."
     ],
     "deep": [
-      "Mezzotint is a kind of intaglio print. Moved rhythmically and repeatedly across the plate, the rocker yields an overall texture, or burr, that will catch the ink. Finally, the artist or a specialist printer inks the plate and transfers the design to a sheet of dampened paper by running it through an intaglio press.",
-      "The technique was first developed in the printmaking center of Amsterdam in the second quarter of the seventeenth century. Two amateur artists, the German lieutenant-colonel Ludwig von Siegen and the exiled Bohemian prince Rupert of the Rhine, arrived at it virtually simultaneously, but apparently independently.",
-      "Mezzotints found a notably appreciative audience in London, where the technique had a golden age in the middle and later years of the eighteenth century. The mezzotint served primarily to translate oil paintings into printed form. But a plate’s roughened surface deteriorates rapidly from repeated printing, so each plate gives only a small number of truly first-rate impressions."
+      "Mezzotint is a kind of intaglio print. Moved rhythmically and repeatedly across the plate, the rocker yields an overall texture, or burr, that will catch the ink. To print it, the artist or a specialist printer inks the plate and runs it through an intaglio press with a sheet of damp paper.",
+      "Mezzotint first appeared in Amsterdam, then a center of printmaking, in the second quarter of the 1600s. Two amateur artists, Ludwig von Siegen, a German lieutenant-colonel, and Rupert of the Rhine, an exiled Bohemian prince, seem to have found it independently at almost the same time.",
+      "Mezzotints found a notably appreciative audience in London, where the technique had a golden age in the middle and later years of the eighteenth century. Its main use was to reproduce oil paintings as prints. But a plate’s roughened surface deteriorates rapidly from repeated printing, so each plate gives only a small number of truly first-rate impressions."
     ],
     "sources": [
       {
@@ -2314,6 +3237,165 @@ const DAILY_CURIOSITIES = [
         "url": "https://www.vam.ac.uk/articles/what-is-print"
       }
     ],
+    "visual": {
+      "type": "plate",
+      "viewBox": "0 0 400 362",
+      "placement": "idea",
+      "alt": "Schematic, not to scale; the burr is enlarged. Two cross-sections of the same mezzotint copperplate, each with a strip below it showing how it prints. Top: after rocking, the whole surface is a rough, jagged burr, and the strip below is solid black. Bottom: after scraping and burnishing, the left third keeps its full burr and prints dark, the middle third is partly smoothed and prints a half-tone, and the right third is smoothed flat and prints light.",
+      "caption": "Rocked all over, the plate would print solid black. The more a passage is scraped and burnished smooth, the less ink it holds and the lighter it prints. Schematic; burr enlarged, not to scale.",
+      "shapes": [
+        {
+          "el": "rect",
+          "x": 20,
+          "y": 110,
+          "width": 250,
+          "height": 26,
+          "tone": "ink"
+        },
+        {
+          "el": "polyline",
+          "points": "20,100 24.0,110 28.0,100 32.0,110 36.0,100 40.0,110 44.0,100 48.0,110 52.0,100 56.0,110 60.0,100 64.0,110 68.0,100 72.0,110 76.0,100 80.0,110 84.0,100 88.0,110 92.0,100 96.0,110 100.0,100 104.0,110 108.0,100 112.0,110 116.0,100 120.0,110 124.0,100 128.0,110 132.0,100 136.0,110 140.0,100 144.0,110 148.0,100 152.0,110 156.0,100 160.0,110 164.0,100 168.0,110 172.0,100 176.0,110 180.0,100 184.0,110 188.0,100 192.0,110 196.0,100 200.0,110 204.0,100 208.0,110 212.0,100 216.0,110 220.0,100 224.0,110 228.0,100 232.0,110 236.0,100 240.0,110 244.0,100 248.0,110 252.0,100 256.0,110 260.0,100 264.0,110 268.0,100",
+          "tone": "accent"
+        },
+        {
+          "el": "rect",
+          "x": 20,
+          "y": 146,
+          "width": 250,
+          "height": 16,
+          "tone": "ink",
+          "fill": true
+        },
+        {
+          "el": "rect",
+          "x": 20,
+          "y": 274,
+          "width": 250,
+          "height": 26,
+          "tone": "ink"
+        },
+        {
+          "el": "polyline",
+          "points": "20,264.0 24.0,274.0 28.0,264.0 32.0,274.0 36.0,264.0 40.0,274.0 44.0,264.0 48.0,274.0 52.0,264.0 56.0,274.0 60.0,264.0 64.0,274.0 68.0,264.0 72.0,274.0 76.0,264.0 80.0,274.0 84.0,264.0 88.0,274.0 92.0,264.0 96.0,274.0 100.0,264.0 104.0,274.0",
+          "tone": "accent"
+        },
+        {
+          "el": "polyline",
+          "points": "104,270.0 108.0,274.0 112.0,270.0 116.0,274.0 120.0,270.0 124.0,274.0 128.0,270.0 132.0,274.0 136.0,270.0 140.0,274.0 144.0,270.0 148.0,274.0 152.0,270.0 156.0,274.0 160.0,270.0 164.0,274.0 168.0,270.0 172.0,274.0 176.0,270.0 180.0,274.0 184.0,270.0",
+          "tone": "accent"
+        },
+        {
+          "el": "line",
+          "x1": 186,
+          "y1": 274,
+          "x2": 270,
+          "y2": 274,
+          "tone": "accent"
+        },
+        {
+          "el": "rect",
+          "x": 20,
+          "y": 310,
+          "width": 83,
+          "height": 16,
+          "tone": "ink",
+          "fill": true
+        },
+        {
+          "el": "rect",
+          "x": 103,
+          "y": 310,
+          "width": 84,
+          "height": 16,
+          "tone": "muted",
+          "fill": true
+        },
+        {
+          "el": "rect",
+          "x": 187,
+          "y": 310,
+          "width": 83,
+          "height": 16,
+          "tone": "muted"
+        }
+      ],
+      "labels": [
+        {
+          "x": 20,
+          "y": 40,
+          "text": "1. Rocked all over"
+        },
+        {
+          "x": 20,
+          "y": 62,
+          "text": "a rough burr everywhere",
+          "note": true
+        },
+        {
+          "x": 280,
+          "y": 129,
+          "text": "plate",
+          "note": true
+        },
+        {
+          "x": 280,
+          "y": 160,
+          "text": "print",
+          "note": true
+        },
+        {
+          "x": 145,
+          "y": 184,
+          "text": "prints solid black",
+          "note": true,
+          "anchor": "middle"
+        },
+        {
+          "x": 20,
+          "y": 226,
+          "text": "2. Scraped and burnished"
+        },
+        {
+          "x": 20,
+          "y": 248,
+          "text": "smoothed in places",
+          "note": true
+        },
+        {
+          "x": 280,
+          "y": 293,
+          "text": "plate",
+          "note": true
+        },
+        {
+          "x": 280,
+          "y": 324,
+          "text": "print",
+          "note": true
+        },
+        {
+          "x": 61,
+          "y": 348,
+          "text": "dark",
+          "note": true,
+          "anchor": "middle"
+        },
+        {
+          "x": 145,
+          "y": 348,
+          "text": "half-tone",
+          "note": true,
+          "anchor": "middle"
+        },
+        {
+          "x": 229,
+          "y": 348,
+          "text": "light",
+          "note": true,
+          "anchor": "middle"
+        }
+      ]
+    },
     "recall": {
       "prompt": "Why do the smoothed parts of a mezzotint plate print lighter?",
       "reveal": "Smoother and more polished areas hold less ink, so they appear lighter in the print."
@@ -4660,6 +5742,341 @@ const DAILY_CURIOSITIES = [
     "recall": {
       "prompt": "How might lime clasts help Roman concrete heal its cracks?",
       "reveal": "Water in a crack reacts with the lime to make a calcium-rich solution. It can recrystallize as calcium carbonate and fill the gap."
+    }
+  },
+  {
+    "id": "sink-trap",
+    "category": "Engineering & Technology",
+    "title": "The bend that keeps the sewer out",
+    "question": "How does a bend in a pipe {keep sewer gas out?}",
+    "tease": "The water sitting under a sink is not left over. It is there on purpose.",
+    "hook": "Under a sink, the drainpipe dips down into a U shape, then climbs back up before heading into the wall. That bend is called a trap.",
+    "core": [
+      "Its job is to hold a little water in the bend after the sink drains. That water blocks gas from the sewer, which would otherwise rise into the house through the sink. A toilet has a trap too; there, you can see the water exposed on one side of it.",
+      "The idea is old. In 1775, Alexander Cumming, a Scottish watchmaker, received the first UK patent for a flushing toilet. His invention centred on an S-shaped trap in the toilet’s pipe, with water resting in the bend."
+    ],
+    "deep": [
+      "Water flowing down toward the sewer can create a pressure difference between the two sides of a trap. The sewer side of the bend can end up at lower pressure than the sink side. That can siphon the water down the pipe and leave the trap empty.",
+      "So the drainage pipes in a home’s walls lead upward as well as down. With air free to reach both sides of the trap, both stay at the local atmospheric pressure, and siphoning is no longer an issue. Some of the pipes sticking out of a roof are these vents. They also let sewer gases escape and disperse high above the house.",
+      "Cumming’s S-shaped pipe was later adapted into the U-bend; the Science Museum credits Thomas Crapper with that change. A trap like this is called a P trap."
+    ],
+    "sources": [
+      {
+        "label": "University of Houston, The Engines of Our Ingenuity — Traps and Vents (episode 3110)",
+        "url": "https://engines.egr.uh.edu/episode/3110"
+      },
+      {
+        "label": "The National Archives (UK) — Innovations in toilet design",
+        "url": "https://www.nationalarchives.gov.uk/explore-the-collection/explore-by-topic/business-finance-and-innovation/toilet-design/"
+      },
+      {
+        "label": "Science Museum Blog — A flushing story",
+        "url": "https://blog.sciencemuseum.org.uk/a-flushing-story/"
+      }
+    ],
+    "visual": {
+      "type": "plate",
+      "viewBox": "0 0 400 340",
+      "placement": "idea",
+      "alt": "Schematic cutaway of a sink trap, not to scale. The drain from the sink runs down into a U-shaped bend, climbs back up and turns sideways into a drainpipe in the wall. Water, shown as hatching, fills the bottom of the U. Sewer gas, shown as a dashed arrow, comes from the pipe in the wall and stops at the water's surface. The pipe in the wall leads down to the sewer and up, as a vent, to the roof.",
+      "caption": "The water held in the bend blocks sewer gas, and the vent lets air reach both sides of the trap so that water is not siphoned away. Schematic, not to scale.",
+      "shapes": [
+        {
+          "el": "polyline",
+          "points": "40,30 70,60 160,60 190,30",
+          "tone": "muted"
+        },
+        {
+          "el": "path",
+          "d": "M100,60 L100,190 A45,45 0 0 0 190,190 L190,150 L260,150",
+          "tone": "ink"
+        },
+        {
+          "el": "path",
+          "d": "M130,60 L130,190 A15,15 0 0 0 160,190 L160,120 L260,120",
+          "tone": "ink"
+        },
+        {
+          "el": "line",
+          "x1": 260,
+          "y1": 20,
+          "x2": 260,
+          "y2": 120,
+          "tone": "ink"
+        },
+        {
+          "el": "line",
+          "x1": 260,
+          "y1": 150,
+          "x2": 260,
+          "y2": 330,
+          "tone": "ink"
+        },
+        {
+          "el": "line",
+          "x1": 290,
+          "y1": 20,
+          "x2": 290,
+          "y2": 330,
+          "tone": "ink"
+        },
+        {
+          "el": "line",
+          "x1": 102,
+          "y1": 156,
+          "x2": 128,
+          "y2": 156,
+          "tone": "muted",
+          "dash": true
+        },
+        {
+          "el": "line",
+          "x1": 162,
+          "y1": 156,
+          "x2": 188,
+          "y2": 156,
+          "tone": "muted",
+          "dash": true
+        },
+        {
+          "el": "line",
+          "x1": 102,
+          "y1": 164,
+          "x2": 128,
+          "y2": 164,
+          "tone": "muted",
+          "dash": true
+        },
+        {
+          "el": "line",
+          "x1": 162,
+          "y1": 164,
+          "x2": 188,
+          "y2": 164,
+          "tone": "muted",
+          "dash": true
+        },
+        {
+          "el": "line",
+          "x1": 102,
+          "y1": 172,
+          "x2": 128,
+          "y2": 172,
+          "tone": "muted",
+          "dash": true
+        },
+        {
+          "el": "line",
+          "x1": 162,
+          "y1": 172,
+          "x2": 188,
+          "y2": 172,
+          "tone": "muted",
+          "dash": true
+        },
+        {
+          "el": "line",
+          "x1": 102,
+          "y1": 180,
+          "x2": 128,
+          "y2": 180,
+          "tone": "muted",
+          "dash": true
+        },
+        {
+          "el": "line",
+          "x1": 162,
+          "y1": 180,
+          "x2": 188,
+          "y2": 180,
+          "tone": "muted",
+          "dash": true
+        },
+        {
+          "el": "line",
+          "x1": 102,
+          "y1": 188,
+          "x2": 128,
+          "y2": 188,
+          "tone": "muted",
+          "dash": true
+        },
+        {
+          "el": "line",
+          "x1": 162,
+          "y1": 188,
+          "x2": 188,
+          "y2": 188,
+          "tone": "muted",
+          "dash": true
+        },
+        {
+          "el": "line",
+          "x1": 102.4,
+          "y1": 196,
+          "x2": 129.3,
+          "y2": 196,
+          "tone": "muted",
+          "dash": true
+        },
+        {
+          "el": "line",
+          "x1": 160.7,
+          "y1": 196,
+          "x2": 187.6,
+          "y2": 196,
+          "tone": "muted",
+          "dash": true
+        },
+        {
+          "el": "line",
+          "x1": 104.2,
+          "y1": 204,
+          "x2": 137.6,
+          "y2": 204,
+          "tone": "muted",
+          "dash": true
+        },
+        {
+          "el": "line",
+          "x1": 152.4,
+          "y1": 204,
+          "x2": 185.8,
+          "y2": 204,
+          "tone": "muted",
+          "dash": true
+        },
+        {
+          "el": "line",
+          "x1": 107.7,
+          "y1": 212,
+          "x2": 182.3,
+          "y2": 212,
+          "tone": "muted",
+          "dash": true
+        },
+        {
+          "el": "line",
+          "x1": 113.5,
+          "y1": 220,
+          "x2": 176.5,
+          "y2": 220,
+          "tone": "muted",
+          "dash": true
+        },
+        {
+          "el": "line",
+          "x1": 122.9,
+          "y1": 228,
+          "x2": 167.1,
+          "y2": 228,
+          "tone": "muted",
+          "dash": true
+        },
+        {
+          "el": "line",
+          "x1": 100,
+          "y1": 150,
+          "x2": 130,
+          "y2": 150,
+          "tone": "accent"
+        },
+        {
+          "el": "line",
+          "x1": 160,
+          "y1": 150,
+          "x2": 190,
+          "y2": 150,
+          "tone": "accent"
+        },
+        {
+          "el": "polyline",
+          "points": "250,135 175,135 175,143",
+          "tone": "ink",
+          "dash": true
+        },
+        {
+          "el": "polyline",
+          "points": "169,137 175,145 181,137",
+          "tone": "ink"
+        },
+        {
+          "el": "line",
+          "x1": 275,
+          "y1": 62,
+          "x2": 275,
+          "y2": 24,
+          "tone": "accent"
+        },
+        {
+          "el": "polyline",
+          "points": "268,32 275,22 282,32",
+          "tone": "accent"
+        },
+        {
+          "el": "line",
+          "x1": 275,
+          "y1": 292,
+          "x2": 275,
+          "y2": 326,
+          "tone": "ink"
+        },
+        {
+          "el": "polyline",
+          "points": "268,318 275,328 282,318",
+          "tone": "ink"
+        }
+      ],
+      "labels": [
+        {
+          "x": 115,
+          "y": 52,
+          "text": "sink",
+          "note": true,
+          "anchor": "middle"
+        },
+        {
+          "x": 225,
+          "y": 110,
+          "text": "sewer gas",
+          "note": true,
+          "anchor": "middle"
+        },
+        {
+          "x": 300,
+          "y": 40,
+          "text": "vent pipe"
+        },
+        {
+          "x": 300,
+          "y": 62,
+          "text": "to the roof",
+          "note": true
+        },
+        {
+          "x": 300,
+          "y": 322,
+          "text": "to sewer",
+          "note": true
+        },
+        {
+          "x": 145,
+          "y": 266,
+          "text": "water held in the bend",
+          "anchor": "middle"
+        },
+        {
+          "x": 145,
+          "y": 288,
+          "text": "seals the pipe",
+          "note": true,
+          "anchor": "middle"
+        }
+      ]
+    },
+    "recall": {
+      "prompt": "What does the water held in a sink trap do?",
+      "reveal": "It seals the drain. With that water in place, gas from the sewer cannot rise into the house through the sink."
     }
   }
 ];
