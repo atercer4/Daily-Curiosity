@@ -1859,15 +1859,15 @@ const DAILY_CURIOSITIES = [
     "title": "Seaweed pictures printed by the sun",
     "question": "How did a botanical artist {illustrate a book with sunlight?}",
     "tease": "Anna Atkins placed algae directly on light-sensitive paper and let sunlight make the picture.",
-    "hook": "In 1843, Anna Atkins self-published Photographs of British Algae: Cyanotype Impressions. It was the first book ever to be printed and illustrated by photography, and she made every print herself.",
+    "hook": "In 1843, Anna Atkins self-published Photographs of British Algae: Cyanotype Impressions. It was the first book to be both illustrated and printed using photography, and Atkins produced every print herself.",
     "core": [
-      "Her method was the cyanotype, a process invented in 1842 by Sir John Herschel, who was also a family acquaintance. It uses paper coated with a light-sensitive solution produced with ferric salts.",
-      "Atkins made her plates by placing algae directly on light-sensitized paper and exposing the paper to sunlight. A print is exposed to light for between 10 and 40 minutes. Exposure to daylight produces a Prussian blue image that is insoluble. The image is then fixed by washing in water, appearing as a white negative on a cyan blue background."
+      "Her method was the cyanotype, a process invented in 1842 by Sir John Herschel, who was also a family acquaintance. Its paper is made sensitive to light by a coating containing iron salts.",
+      "Atkins laid algae straight onto the treated paper and left it out in the sun. A print is exposed to light for between 10 and 40 minutes. Exposure to daylight produces a Prussian blue image that is insoluble. Washing in water then fixes the picture, leaving each specimen as a white shape on a cyan blue ground."
     ],
     "deep": [
       "Her plates follow the names in William Harvey's unillustrated Manual of British Algae (1841), and she labeled each plate in her own hand. The book was distributed in parts to selected recipients between 1843 and 1853. The Natural History Museum's volumes have 411 plates each. There are thought to be only 20 known copies of the book, 15 of which are substantially complete.",
-      "Women were restricted from professionally practising science for most of the nineteenth century. Botany, however, was a subject that was accessible to all. Compared to the then-new field of photography, cyanotypes were a much lower-cost method for creating printed impressions.",
-      "The same process was long used by architects to duplicate their line drawings as blueprints. The Metropolitan Museum of Art describes Atkins's book as uniting rational science with art."
+      "For most of the 1800s, women faced limits on working in science as a profession. Botany, however, was a subject that was accessible to all. Cyanotypes were also a much cheaper way to make printed images than the then-new photography.",
+      "For a long time, architects used the same process to copy their line drawings as blueprints. The Metropolitan Museum of Art describes Atkins's book as uniting rational science with art."
     ],
     "sources": [
       {
@@ -1883,6 +1883,929 @@ const DAILY_CURIOSITIES = [
         "url": "https://www.vam.ac.uk/blog/caring-for-our-collections/a-blueprint-for-the-future-cyanotypes-by-anna-atkins"
       }
     ],
+    "visual": {
+      "type": "plate",
+      "viewBox": "0 0 400 345",
+      "placement": "idea",
+      "alt": "Schematic, not to scale. Two sheets of cyanotype paper side by side. Left, in sunlight: a seaweed specimen, drawn solid, lies directly on paper coated with iron salts, with the Sun shining on both for 10 to 40 minutes. Right, after washing in water: the paper the light reached is Prussian blue, shown as hatching, and the shape the alga covered is left white, a white negative of the specimen.",
+      "caption": "Where sunlight reaches the iron-salt paper, it turns Prussian blue. After a wash in water, the shape the alga covered stays white. Schematic, not to scale.",
+      "shapes": [
+        {
+          "el": "circle",
+          "cx": 150,
+          "cy": 96,
+          "r": 12,
+          "tone": "accent"
+        },
+        {
+          "el": "line",
+          "x1": 168,
+          "y1": 96,
+          "x2": 176,
+          "y2": 96,
+          "tone": "accent"
+        },
+        {
+          "el": "line",
+          "x1": 162.7,
+          "y1": 108.7,
+          "x2": 168.4,
+          "y2": 114.4,
+          "tone": "accent"
+        },
+        {
+          "el": "line",
+          "x1": 150,
+          "y1": 114,
+          "x2": 150,
+          "y2": 122,
+          "tone": "accent"
+        },
+        {
+          "el": "line",
+          "x1": 137.3,
+          "y1": 108.7,
+          "x2": 131.6,
+          "y2": 114.4,
+          "tone": "accent"
+        },
+        {
+          "el": "line",
+          "x1": 132,
+          "y1": 96,
+          "x2": 124,
+          "y2": 96,
+          "tone": "accent"
+        },
+        {
+          "el": "line",
+          "x1": 137.3,
+          "y1": 83.3,
+          "x2": 131.6,
+          "y2": 77.6,
+          "tone": "accent"
+        },
+        {
+          "el": "line",
+          "x1": 150,
+          "y1": 78,
+          "x2": 150,
+          "y2": 70,
+          "tone": "accent"
+        },
+        {
+          "el": "line",
+          "x1": 162.7,
+          "y1": 83.3,
+          "x2": 168.4,
+          "y2": 77.6,
+          "tone": "accent"
+        },
+        {
+          "el": "rect",
+          "x": 20,
+          "y": 130,
+          "width": 165,
+          "height": 180,
+          "tone": "ink"
+        },
+        {
+          "el": "rect",
+          "x": 215,
+          "y": 130,
+          "width": 165,
+          "height": 180,
+          "tone": "ink"
+        },
+        {
+          "el": "rect",
+          "x": 100,
+          "y": 162,
+          "width": 4,
+          "height": 120,
+          "tone": "ink",
+          "fill": true
+        },
+        {
+          "el": "rect",
+          "x": 78,
+          "y": 191,
+          "width": 24,
+          "height": 3,
+          "tone": "ink",
+          "fill": true
+        },
+        {
+          "el": "rect",
+          "x": 102,
+          "y": 207,
+          "width": 24,
+          "height": 3,
+          "tone": "ink",
+          "fill": true
+        },
+        {
+          "el": "rect",
+          "x": 78,
+          "y": 231,
+          "width": 24,
+          "height": 3,
+          "tone": "ink",
+          "fill": true
+        },
+        {
+          "el": "rect",
+          "x": 102,
+          "y": 251,
+          "width": 24,
+          "height": 3,
+          "tone": "ink",
+          "fill": true
+        },
+        {
+          "el": "rect",
+          "x": 82,
+          "y": 271,
+          "width": 20,
+          "height": 3,
+          "tone": "ink",
+          "fill": true
+        },
+        {
+          "el": "ellipse",
+          "cx": 102,
+          "cy": 160,
+          "rx": 10,
+          "ry": 16,
+          "tone": "ink",
+          "fill": true
+        },
+        {
+          "el": "ellipse",
+          "cx": 78,
+          "cy": 192,
+          "rx": 16,
+          "ry": 9,
+          "tone": "ink",
+          "fill": true
+        },
+        {
+          "el": "ellipse",
+          "cx": 126,
+          "cy": 208,
+          "rx": 16,
+          "ry": 9,
+          "tone": "ink",
+          "fill": true
+        },
+        {
+          "el": "ellipse",
+          "cx": 78,
+          "cy": 232,
+          "rx": 16,
+          "ry": 9,
+          "tone": "ink",
+          "fill": true
+        },
+        {
+          "el": "ellipse",
+          "cx": 126,
+          "cy": 252,
+          "rx": 16,
+          "ry": 9,
+          "tone": "ink",
+          "fill": true
+        },
+        {
+          "el": "ellipse",
+          "cx": 82,
+          "cy": 272,
+          "rx": 13,
+          "ry": 8,
+          "tone": "ink",
+          "fill": true
+        },
+        {
+          "el": "ellipse",
+          "cx": 297,
+          "cy": 160,
+          "rx": 10,
+          "ry": 16,
+          "tone": "muted"
+        },
+        {
+          "el": "ellipse",
+          "cx": 273,
+          "cy": 192,
+          "rx": 16,
+          "ry": 9,
+          "tone": "muted"
+        },
+        {
+          "el": "ellipse",
+          "cx": 321,
+          "cy": 208,
+          "rx": 16,
+          "ry": 9,
+          "tone": "muted"
+        },
+        {
+          "el": "ellipse",
+          "cx": 273,
+          "cy": 232,
+          "rx": 16,
+          "ry": 9,
+          "tone": "muted"
+        },
+        {
+          "el": "ellipse",
+          "cx": 321,
+          "cy": 252,
+          "rx": 16,
+          "ry": 9,
+          "tone": "muted"
+        },
+        {
+          "el": "ellipse",
+          "cx": 277,
+          "cy": 272,
+          "rx": 13,
+          "ry": 8,
+          "tone": "muted"
+        },
+        {
+          "el": "rect",
+          "x": 295,
+          "y": 162,
+          "width": 4,
+          "height": 120,
+          "tone": "muted"
+        },
+        {
+          "el": "rect",
+          "x": 273,
+          "y": 191,
+          "width": 24,
+          "height": 3,
+          "tone": "muted"
+        },
+        {
+          "el": "rect",
+          "x": 297,
+          "y": 207,
+          "width": 24,
+          "height": 3,
+          "tone": "muted"
+        },
+        {
+          "el": "rect",
+          "x": 273,
+          "y": 231,
+          "width": 24,
+          "height": 3,
+          "tone": "muted"
+        },
+        {
+          "el": "rect",
+          "x": 297,
+          "y": 251,
+          "width": 24,
+          "height": 3,
+          "tone": "muted"
+        },
+        {
+          "el": "rect",
+          "x": 277,
+          "y": 271,
+          "width": 20,
+          "height": 3,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 218,
+          "y1": 135,
+          "x2": 377,
+          "y2": 135,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 218,
+          "y1": 140,
+          "x2": 377,
+          "y2": 140,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 218,
+          "y1": 145,
+          "x2": 290.4,
+          "y2": 145,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 303.6,
+          "y1": 145,
+          "x2": 377,
+          "y2": 145,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 218,
+          "y1": 150,
+          "x2": 287,
+          "y2": 150,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 307,
+          "y1": 150,
+          "x2": 377,
+          "y2": 150,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 218,
+          "y1": 155,
+          "x2": 285.5,
+          "y2": 155,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 308.5,
+          "y1": 155,
+          "x2": 377,
+          "y2": 155,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 218,
+          "y1": 160,
+          "x2": 285,
+          "y2": 160,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 309,
+          "y1": 160,
+          "x2": 377,
+          "y2": 160,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 218,
+          "y1": 165,
+          "x2": 285.5,
+          "y2": 165,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 308.5,
+          "y1": 165,
+          "x2": 377,
+          "y2": 165,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 218,
+          "y1": 170,
+          "x2": 287,
+          "y2": 170,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 307,
+          "y1": 170,
+          "x2": 377,
+          "y2": 170,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 218,
+          "y1": 175,
+          "x2": 290.4,
+          "y2": 175,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 303.6,
+          "y1": 175,
+          "x2": 377,
+          "y2": 175,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 218,
+          "y1": 180,
+          "x2": 293,
+          "y2": 180,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 301,
+          "y1": 180,
+          "x2": 377,
+          "y2": 180,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 218,
+          "y1": 185,
+          "x2": 259.1,
+          "y2": 185,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 286.9,
+          "y1": 185,
+          "x2": 293,
+          "y2": 185,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 301,
+          "y1": 185,
+          "x2": 377,
+          "y2": 185,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 218,
+          "y1": 190,
+          "x2": 255.3,
+          "y2": 190,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 301,
+          "y1": 190,
+          "x2": 377,
+          "y2": 190,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 218,
+          "y1": 195,
+          "x2": 255.7,
+          "y2": 195,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 301,
+          "y1": 195,
+          "x2": 377,
+          "y2": 195,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 218,
+          "y1": 200,
+          "x2": 260.6,
+          "y2": 200,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 285.4,
+          "y1": 200,
+          "x2": 293,
+          "y2": 200,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 301,
+          "y1": 200,
+          "x2": 308.6,
+          "y2": 200,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 333.4,
+          "y1": 200,
+          "x2": 377,
+          "y2": 200,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 218,
+          "y1": 205,
+          "x2": 293,
+          "y2": 205,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 338.3,
+          "y1": 205,
+          "x2": 377,
+          "y2": 205,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 218,
+          "y1": 210,
+          "x2": 293,
+          "y2": 210,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 338.7,
+          "y1": 210,
+          "x2": 377,
+          "y2": 210,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 218,
+          "y1": 215,
+          "x2": 293,
+          "y2": 215,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 301,
+          "y1": 215,
+          "x2": 307.1,
+          "y2": 215,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 334.9,
+          "y1": 215,
+          "x2": 377,
+          "y2": 215,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 218,
+          "y1": 220,
+          "x2": 293,
+          "y2": 220,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 301,
+          "y1": 220,
+          "x2": 377,
+          "y2": 220,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 218,
+          "y1": 225,
+          "x2": 259.1,
+          "y2": 225,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 286.9,
+          "y1": 225,
+          "x2": 293,
+          "y2": 225,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 301,
+          "y1": 225,
+          "x2": 377,
+          "y2": 225,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 218,
+          "y1": 230,
+          "x2": 255.3,
+          "y2": 230,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 301,
+          "y1": 230,
+          "x2": 377,
+          "y2": 230,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 218,
+          "y1": 235,
+          "x2": 255.7,
+          "y2": 235,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 301,
+          "y1": 235,
+          "x2": 377,
+          "y2": 235,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 218,
+          "y1": 240,
+          "x2": 260.6,
+          "y2": 240,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 285.4,
+          "y1": 240,
+          "x2": 293,
+          "y2": 240,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 301,
+          "y1": 240,
+          "x2": 377,
+          "y2": 240,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 218,
+          "y1": 245,
+          "x2": 293,
+          "y2": 245,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 301,
+          "y1": 245,
+          "x2": 307.1,
+          "y2": 245,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 334.9,
+          "y1": 245,
+          "x2": 377,
+          "y2": 245,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 218,
+          "y1": 250,
+          "x2": 293,
+          "y2": 250,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 338.7,
+          "y1": 250,
+          "x2": 377,
+          "y2": 250,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 218,
+          "y1": 255,
+          "x2": 293,
+          "y2": 255,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 338.3,
+          "y1": 255,
+          "x2": 377,
+          "y2": 255,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 218,
+          "y1": 260,
+          "x2": 293,
+          "y2": 260,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 301,
+          "y1": 260,
+          "x2": 308.6,
+          "y2": 260,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 333.4,
+          "y1": 260,
+          "x2": 377,
+          "y2": 260,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 218,
+          "y1": 265,
+          "x2": 266.3,
+          "y2": 265,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 287.7,
+          "y1": 265,
+          "x2": 293,
+          "y2": 265,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 301,
+          "y1": 265,
+          "x2": 377,
+          "y2": 265,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 218,
+          "y1": 270,
+          "x2": 262.3,
+          "y2": 270,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 301,
+          "y1": 270,
+          "x2": 377,
+          "y2": 270,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 218,
+          "y1": 275,
+          "x2": 262.7,
+          "y2": 275,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 301,
+          "y1": 275,
+          "x2": 377,
+          "y2": 275,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 218,
+          "y1": 280,
+          "x2": 268,
+          "y2": 280,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 286,
+          "y1": 280,
+          "x2": 293,
+          "y2": 280,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 301,
+          "y1": 280,
+          "x2": 377,
+          "y2": 280,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 218,
+          "y1": 285,
+          "x2": 377,
+          "y2": 285,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 218,
+          "y1": 290,
+          "x2": 377,
+          "y2": 290,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 218,
+          "y1": 295,
+          "x2": 377,
+          "y2": 295,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 218,
+          "y1": 300,
+          "x2": 377,
+          "y2": 300,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 218,
+          "y1": 305,
+          "x2": 377,
+          "y2": 305,
+          "tone": "muted"
+        }
+      ],
+      "labels": [
+        {
+          "x": 20,
+          "y": 40,
+          "text": "1. In sunlight"
+        },
+        {
+          "x": 20,
+          "y": 62,
+          "text": "on iron-salt paper",
+          "note": true
+        },
+        {
+          "x": 380,
+          "y": 40,
+          "text": "2. Washed in water",
+          "anchor": "end"
+        },
+        {
+          "x": 380,
+          "y": 62,
+          "text": "white shape on blue",
+          "note": true,
+          "anchor": "end"
+        },
+        {
+          "x": 20,
+          "y": 334,
+          "text": "10 to 40 minutes",
+          "note": true
+        },
+        {
+          "x": 380,
+          "y": 334,
+          "text": "hatching = blue",
+          "note": true,
+          "anchor": "end"
+        }
+      ]
+    },
     "recall": {
       "prompt": "What made the background of Anna Atkins's algae prints blue?",
       "reveal": "Her paper was coated with a light-sensitive solution made with iron salts. Daylight produced an insoluble Prussian blue image, and washing in water left each specimen as a white negative."
