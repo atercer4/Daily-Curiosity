@@ -75,9 +75,14 @@ function inspect({ index, fixture, minLabel, minTarget }) {
       for (const part of labelled.querySelectorAll('.diagram-item, circle, ellipse, line, rect, path, polyline'))
         if (!visible(part)) { problems.push('part of a figure is hidden'); break; }
     }
+    // On the paper cover (DESIGN_SYSTEM.md section 7) the Shorts engine redraws the card's visual as Figure 1 on a
+    // canvas in place of the SVG cover drawing; either one must be on the cover and drawn at a usable size.
     if (entry.visual && entry.visual.cover) {
-      const cover = document.querySelector('#cover-drawing-slot svg.plate');
+      const cover = document.querySelector('#cover-drawing-slot svg.plate, #cover-drawing-slot .cover-figure canvas');
       if (!cover) problems.push('cover drawing is missing'); else drawn(cover, 'cover drawing');
+      if (cover && cover.tagName === 'CANVAS' && !(Number(cover.getAttribute('data-min-label-px')) >= minLabel))
+        problems.push(`cover figure labels render at ${cover.getAttribute('data-min-label-px')}px`);
+      if (cover && cover.tagName === 'CANVAS' && (cover.getAttribute('aria-label') || '').length < 50) problems.push('cover figure lacks a text alternative');
     }
     if (entry.visual && entry.visual.numbers) {
       const strip = document.querySelector('#today-numbers .numbers-strip');
