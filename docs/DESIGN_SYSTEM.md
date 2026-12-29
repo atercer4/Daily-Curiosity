@@ -127,3 +127,12 @@ New Phase 2 cards pause until steps 2 and 3 ship.
 - For step 6, the reusable components shipped in issue #47 (plate figures, numbers strip, card cover drawings) and the render check in issue #49.
 - Card visuals now go through the [visual assessment](REVIEW_PROTOCOL.md#visual-assessment), one register-approved card at a time, starting with `gps-relativity`.
 - The GPS drift slider (an interactive) comes later, in its own PR.
+
+## 7. The paper cover (proposal, owner pick 28 December 2026)
+
+The owner picked option A, "a paper page", from a mockup of three landing views for viewers arriving from a Short. With `data-look="paper"` on `<body>` the masthead and Today cover become a page from the Shorts: ivory paper with faint fibres and a soft light, ink type, the category accent for the metadata line and the date, and the question's key phrase underlined in gold (decoration only). "Find out why ↓" becomes an ink button. Removing the attribute brings back the dark category cover of section 2 unchanged.
+
+- **Figure 1 of the card's Short** is drawn on the cover by the Shorts renderer's own engine (`SRC/shorts/engine.js` and `SRC/shorts/drawings.js`, unchanged copies of `docs/video/shorts-renderer/src/`, kept identical by a test). Its lines draw themselves on once, only under `prefers-reduced-motion: no-preference`; otherwise the drawing appears finished. It takes the place of a card's cover drawing and sits beside the question at 900px and up, below the button on phones (rule 4).
+- **Which cards show one:** a card whose Short's Figure 1 redraws its own approved `visual` shows it now (those words were approved with the card), with the visual's alt text. A card whose Short opens on a hand-drawn scene shows it only once it is listed in `SHORT_FIGURES_CLEARED` in `SRC/shorts.js`, after that scene's label words pass the fact-check gate (REVIEW_PROTOCOL rule 6). Other cards keep a plain paper cover.
+- **"Watch the Short"** appears beside "Find out why" only for a card with a public Short listed in `SHORT_LINKS` in `SRC/shorts.js` (a `https://www.youtube.com/shorts/<id>` address). It is an ordinary outbound link; the page makes no request to YouTube. The button's wording is new site copy for the owner's approval.
+- **Fonts:** the engine draws labels in Source Sans 3 700 and Playfair Display 700, so those two faces are self-hosted for the figure only.

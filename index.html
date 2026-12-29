@@ -19,9 +19,13 @@
   <noscript><style>[data-rendering] :is(.cover-inner, .today-numbers, .page, .explore-surface, footer) { visibility: visible; }</style></noscript>
   <script src="SRC/content.js" defer></script>
   <script src="SRC/daily.js" defer></script>
+  <script src="SRC/shorts.js" defer></script>
+  <script src="SRC/shorts/engine.js" defer></script>
+  <script src="SRC/shorts/drawings.js" defer></script>
+  <script src="SRC/figures.js" defer></script>
   <script src="SRC/app.js" defer></script>
 </head>
-<body>
+<body data-look="paper">
   <a class="skip-link" href="#today-curiosity">Skip to today’s curiosity</a>
   <header class="masthead"><span class="brand">Daily Curiosity<span aria-hidden="true"> ✳</span></span><time id="today-date" class="masthead-date"></time></header>
   <main>
@@ -30,7 +34,10 @@
         <p class="cover-meta"><span>Today’s curiosity</span><span id="cover-category" class="cover-category"></span><span id="cover-number"></span></p>
         <h1 id="today-question" class="cover-question">Today’s Curiosity</h1>
         <p id="today-tease" class="cover-tease"></p>
-        <a class="cover-cta" href="#today-curiosity">Find out why <span aria-hidden="true">↓</span></a>
+        <div class="cover-actions">
+          <a class="cover-cta" href="#today-curiosity">Find out why <span aria-hidden="true">↓</span></a>
+          <span id="cover-short-slot" class="cover-short-slot"></span>
+        </div>
         <div id="cover-drawing-slot" class="cover-drawing-slot"></div>
       </div>
     </section>

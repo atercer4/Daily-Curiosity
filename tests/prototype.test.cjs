@@ -23,9 +23,9 @@ const ORIGINAL_DAILY_IDS = ['venus-clocks', 'suspension-bridge', 'woodcut-revers
   'autumn-pigments', 'qr-recovery', 'gothic-light', 'penny-black', 'tree-ring-calendar', 'bicycle-gears', 'ultramarine', 'roman-amphorae'];
 // extra: synthetic cards appended (in the test only) to content and to the end of the daily order.
 // card: the data-card id a card page (cards/<id>/) puts on the root element; none on the home page.
-function fixture(initialRandom = 0, date = { year: 2026, month: 10, day: 22 }, extra = [], card = null) {
+function fixture(initialRandom = 0, date = { year: 2026, month: 10, day: 22 }, extra = [], card = null, shortLinks = {}) {
   const controls = new NodeStub('div'), cabinet = new NodeStub('ul'), cabinetCount = new NodeStub('p'), article = new NodeStub('article'), today = new NodeStub('article'), count = new NodeStub('span');
-  const cover = Object.fromEntries(['#today-question', '#today-tease', '#cover-category', '#cover-number', '#today-date', '#today-cover', '.masthead', '#cover-drawing-slot', '#today-numbers'].map(id => [id, new NodeStub({ '#today-date': 'time', '#today-cover': 'section', '.masthead': 'header', '#cover-drawing-slot': 'div', '#today-numbers': 'div' }[id] || 'p')]));
+  const cover = Object.fromEntries(['#today-question', '#today-tease', '#cover-category', '#cover-number', '#today-date', '#today-cover', '.masthead', '#cover-drawing-slot', '#today-numbers', '#cover-short-slot'].map(id => [id, new NodeStub({ '#today-date': 'time', '#today-cover': 'section', '.masthead': 'header', '#cover-drawing-slot': 'div', '#today-numbers': 'div', '#cover-short-slot': 'span' }[id] || 'p')]));
   let random = initialRandom;
   const math = Object.create(Math);
   math.random = () => random;
@@ -64,6 +64,8 @@ function fixture(initialRandom = 0, date = { year: 2026, month: 10, day: 22 }, e
   vm.runInContext(extra.length ? daily.slice(0, listEnd) + extra.map(e => ',\n  ' + JSON.stringify(e.id)).join('') + daily.slice(listEnd) : daily, context);
   let calendar = date;
   context.readLocalCalendarDate = () => calendar; // Inject calendar fields, not a mocked clock.
+  // The Shorts links (SRC/shorts.js) load before app.js, as in index.html; tests may add links for the run.
+  vm.runInContext(read('SRC/shorts.js') + '\nObject.assign(SHORT_LINKS, ' + JSON.stringify(shortLinks) + ');', context);
   vm.runInContext(read('SRC/app.js'), context);
   // Simulates the tab being hidden and shown again on a (possibly) different local calendar date.
   const setVisibility = state => { context.document.visibilityState = state; documentEvents.visibilitychange(); };
@@ -1441,4 +1443,58 @@ test('a card page opens its card in the cabinet with The idea open and moves foc
   const unknown = fixture(0.99, undefined, [], 'no-such-card');
   assert.equal(title(unknown), title(home), 'an unknown id falls back to the home page behaviour');
   assert.equal(unknown.context.document.activeElement, null);
+});
+
+// The paper cover (DESIGN_SYSTEM.md section 7; option A, owner pick 28 December 2026).
+test('paper cover: the Shorts engine files are unchanged copies of the renderer, loaded before app.js', () => {
+  for (const file of ['engine.js', 'drawings.js'])
+    assert.equal(read('SRC/shorts/' + file), read('docs/video/shorts-renderer/src/' + file), file + ' must match docs/video/shorts-renderer/src/' + file);
+  const html = read('index.html');
+  assert.match(html, /<body data-look="paper">/);
+  const scripts = [...html.matchAll(/<script src="([^"]+)" defer><\/script>/g)].map(m => m[1]);
+  assert.deepEqual(scripts, ['SRC/content.js', 'SRC/daily.js', 'SRC/shorts.js', 'SRC/shorts/engine.js', 'SRC/shorts/drawings.js', 'SRC/figures.js', 'SRC/app.js']);
+  const cover = html.slice(html.indexOf('<section class="cover"'), html.indexOf('</section>', html.indexOf('<section class="cover"')));
+  assert.match(cover, /<div class="cover-actions">\s*<a class="cover-cta"[^>]*>Find out why <span aria-hidden="true">↓<\/span><\/a>\s*<span id="cover-short-slot" class="cover-short-slot"><\/span>\s*<\/div>/);
+});
+
+test('paper cover: the new scripts make no requests and keep no state', () => {
+  for (const path of ['SRC/figures.js', 'SRC/shorts.js'])
+    assert.doesNotMatch(read(path), /\b(fetch|XMLHttpRequest|WebSocket|localStorage|sessionStorage|indexedDB|sendBeacon|Notification|geolocation|setInterval|importScripts)\b|document\.cookie/, path);
+  assert.doesNotMatch(read('SRC/figures.js'), /https?:\/\//);
+  // Motion: the figure draws itself only when the reader allows motion.
+  assert.match(read('SRC/figures.js'), /prefers-reduced-motion: reduce/);
+});
+
+test('paper cover: Shorts links are YouTube Shorts addresses, and cleared figures are real hand-drawn scenes', () => {
+  const shorts = require('../SRC/shorts.js');
+  for (const [id, link] of Object.entries(shorts.SHORT_LINKS)) {
+    assert.ok(fixture().entries.some(e => e.id === id), 'link for an unknown card: ' + id);
+    assert.equal(shorts.shortLinkFor(id), link, 'not a YouTube Shorts address: ' + id);
+  }
+  for (const bad of ['http://www.youtube.com/shorts/abcdefg', 'https://youtube.com/shorts/abcdefg', 'https://www.youtube.com/watch?v=abcdefg', 'https://evil.example/shorts/abcdefg', 'javascript:alert(1)'])
+  {
+    shorts.SHORT_LINKS['test-card'] = bad;
+    try { assert.equal(shorts.shortLinkFor('test-card'), null, bad); } finally { delete shorts.SHORT_LINKS['test-card']; }
+  }
+  assert.equal(shorts.shortLinkFor('constructor'), null, 'only the card\'s own entry counts');
+  const drawings = read('SRC/shorts/drawings.js');
+  for (const id of shorts.SHORT_FIGURES_CLEARED) {
+    assert.ok(fixture().entries.some(e => e.id === id), 'cleared figure for an unknown card: ' + id);
+    assert.ok(drawings.includes("R('" + id + "'"), id + ' has no hand-drawn scene');
+  }
+});
+
+test('paper cover: "Watch the Short" shows beside "Find out why" only for a card with a listed Short', () => {
+  const plain = fixture();
+  assert.equal(plain.cover['#cover-short-slot'].children.length, 0, 'no link without a Short');
+  const todayId = plain.entries.find(e => e.title === find(plain.today, n => n.className === 'card-title')[0].textContent).id;
+  const link = 'https://www.youtube.com/shorts/abcDEF123_-';
+  const f = fixture(0, undefined, [], null, { [todayId]: link });
+  const [watch] = f.cover['#cover-short-slot'].children;
+  assert.equal(watch.tag, 'a');
+  assert.equal(watch.className, 'cover-short');
+  assert.equal(watch.textContent, 'Watch the Short');
+  assert.equal(watch.attributes.href, link);
+  const bad = fixture(0, undefined, [], null, { [todayId]: 'https://evil.example/shorts/abcDEF123' });
+  assert.equal(bad.cover['#cover-short-slot'].children.length, 0, 'an address that is not a YouTube Short is ignored');
 });

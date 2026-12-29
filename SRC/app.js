@@ -216,12 +216,28 @@ function renderCover(index, date) {
   // background and drawing language in CSS; the masthead shares the cover's base colour.
   ['#today-cover', '.masthead'].forEach(selector => document.querySelector(selector).setAttribute('data-category', categoryKeys[entry.category]));
   // Card-specific drawing and numbers (issue #47). Without them the cover keeps its category drawing.
+  // On the paper cover (DESIGN_SYSTEM.md section 7) Figure 1 of the card's Short takes the drawing's place when the
+  // card has one that may show (SRC/figures.js); otherwise the cover keeps the card's own cover drawing, if any.
   const visual = entry.visual || {};
   const drawingSlot = document.querySelector('#cover-drawing-slot');
   drawingSlot.replaceChildren();
-  const cardDrawing = visual.type === 'plate' && visual.cover === true;
-  if (cardDrawing) drawingSlot.append(coverDrawing(visual));
-  document.querySelector('#today-cover').setAttribute('data-drawing', cardDrawing ? 'card' : 'category');
+  const shortFigure = typeof DCFigures === 'undefined' ? null : DCFigures.cover(entry);
+  const cardDrawing = !shortFigure && visual.type === 'plate' && visual.cover === true;
+  if (shortFigure) drawingSlot.append(shortFigure);
+  else if (cardDrawing) drawingSlot.append(coverDrawing(visual));
+  document.querySelector('#today-cover').setAttribute('data-drawing', shortFigure || cardDrawing ? 'card' : 'category');
+  // "Watch the Short" appears beside "Find out why" only for a card whose Short is listed in SRC/shorts.js.
+  const shortSlot = document.querySelector('#cover-short-slot');
+  if (shortSlot) {
+    shortSlot.replaceChildren();
+    const link = typeof shortLinkFor === 'function' ? shortLinkFor(entry.id) : null;
+    if (link) {
+      const watch = element('a', 'Watch the Short', 'cover-short');
+      watch.setAttribute('href', link);
+      watch.setAttribute('rel', 'noopener');
+      shortSlot.append(watch);
+    }
+  }
   const numbersSlot = document.querySelector('#today-numbers');
   numbersSlot.replaceChildren();
   if (visual.numbers) numbersSlot.append(numbersStrip(visual.numbers));

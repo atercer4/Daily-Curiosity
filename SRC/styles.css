@@ -4,6 +4,9 @@
 @font-face { font-family: 'Source Sans 3'; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/source-sans-3-latin-400-normal.woff2") format('woff2'); }
 @font-face { font-family: 'Source Sans 3'; font-style: italic; font-weight: 400; font-display: swap; src: url("fonts/source-sans-3-latin-400-italic.woff2") format('woff2'); }
 @font-face { font-family: 'Source Sans 3'; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/source-sans-3-latin-600-normal.woff2") format('woff2'); }
+/* Bold faces for the paper cover's figure only (DESIGN_SYSTEM.md section 7): the Shorts engine draws its labels with them. */
+@font-face { font-family: 'Source Sans 3'; font-style: normal; font-weight: 700; font-display: swap; src: url("fonts/source-sans-3-latin-700-normal.woff2") format('woff2'); }
+@font-face { font-family: 'Playfair Display'; font-style: normal; font-weight: 700; font-display: swap; src: url("fonts/playfair-display-latin-700-normal.woff2") format('woff2'); }
 
 :root {
   color-scheme: light;
@@ -181,6 +184,34 @@ article:focus { outline: 3px solid var(--navy); outline-offset: 4px; }
   .cover[data-drawing="card"] .cover-drawing-slot { grid-column: 2; grid-row: 1 / span 4; }
 }
 @media (max-width: 899px) { .cover-drawing-slot { margin-top: 40px; } .cover-drawing .plate { max-width: 300px; } }
+
+/* The paper cover (DESIGN_SYSTEM.md section 7; option A, owner pick 28 December 2026). With data-look="paper" on <body>,
+   the masthead and cover become a page from the Shorts: ivory paper with faint fibres and a soft light, ink type, the
+   category accent for the small lines, and Figure 1 of the card's Short drawn beside the question (SRC/figures.js).
+   Removing data-look="paper" from index.html brings back the dark category cover unchanged. Screen only: print keeps
+   its own rules below. */
+@media screen {
+  body[data-look="paper"] .masthead { background: transparent; color: var(--ink); --cover-gold: var(--gold); box-shadow: inset 0 -1px 0 rgba(31, 30, 26, .2); }
+  body[data-look="paper"] .masthead-date { color: var(--accent); }
+  body[data-look="paper"] .masthead :focus-visible, body[data-look="paper"] .cover :focus-visible { outline-color: var(--ink); }
+  body[data-look="paper"] .cover { color: var(--ink); background-color: transparent;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004 .06' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .36 0 0 0 0 .2 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"),
+      radial-gradient(120% 80% at 18% 0%, rgba(255, 252, 244, .85), transparent 60%), radial-gradient(90% 70% at 100% 100%, rgba(150, 110, 50, .11), transparent 65%);
+    background-repeat: repeat, no-repeat, no-repeat; background-position: 0 0, 0 0, 0 0; background-size: 600px 600px, 100% 100%, 100% 100%; }
+  body[data-look="paper"] .cover-meta { color: var(--accent); }
+  body[data-look="paper"] .cover-question .key-phrase { color: inherit; text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: .07em; text-underline-offset: .16em; text-decoration-skip-ink: none; }
+  body[data-look="paper"] .cover-tease { color: var(--ink); }
+  body[data-look="paper"] .cover-cta { background: var(--ink); color: var(--ivory); }
+  body[data-look="paper"] .cover-cta:hover { background: var(--accent); }
+  .cover-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .cover-short-slot:empty { display: none; }
+  .cover-short { display: inline-flex; align-items: center; gap: .6em; min-height: 48px; padding: 10px 26px; border: 1.5px solid currentColor; border-radius: 999px; color: inherit; font-weight: 600; text-decoration: none; }
+  .cover-short::before { content: ""; width: 0; height: 0; border-style: solid; border-width: 6px 0 6px 10px; border-color: transparent transparent transparent currentColor; }
+  .cover-short:hover { background: rgba(31, 30, 26, .06); }
+  .cover-figure { margin: 0; width: 100%; max-width: 460px; justify-self: center; }
+  .cover-figure canvas { display: block; width: 100%; aspect-ratio: 4 / 3; }
+}
+@media screen and (forced-colors: active) { body[data-look="paper"] .cover { background-image: none; } .cover-short { border-color: ButtonText; } }
 /* Numbers strip: a parchment band after the Today cover; inside the card on Explore. */
 .today-numbers:empty { display: none; }
 .today-numbers { background: var(--parchment); border-bottom: 1px solid var(--rule); }
@@ -285,7 +316,7 @@ article > .numbers-strip { margin: -8px 0 24px; background: var(--parchment); bo
   .cover-tease { color: var(--ink); margin-bottom: 8px; }
   /* A page printed while the cover text is still rising prints it at full strength (important beats the rise). */
   .cover-question, .cover-tease { opacity: 1 !important; transform: none !important; }
-  .cover-cta, .cover-drawing-slot, .skip-link, .beat-state, .beat-note, .recall-response > summary, .explore-surface, footer { display: none; }
+  .cover-cta, .cover-short-slot, .cover-drawing-slot, .skip-link, .beat-state, .beat-note, .recall-response > summary, .explore-surface, footer { display: none; }
   .today-numbers { background: none; }
   .page { padding-top: 16px; }
   .beat-row > summary { min-height: 0; }
