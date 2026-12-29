@@ -222,7 +222,9 @@ function renderCover(index, date) {
   const drawingSlot = document.querySelector('#cover-drawing-slot');
   drawingSlot.replaceChildren();
   const ownDrawing = visual.type === 'plate' && visual.cover === true ? coverDrawing(visual) : null;
-  const shortFigure = typeof DCFigures === 'undefined' ? null : DCFigures.cover(entry, ownDrawing);
+  // When the SVG drawing is put back in the figure's place, its labels are scaled again (issue #47's plateScale).
+  const rescale = holder => { const plate = holder.querySelector('svg.plate'); if (plateScale && plate) plateScale.observe(plate); };
+  const shortFigure = typeof DCFigures === 'undefined' ? null : DCFigures.cover(entry, ownDrawing, rescale);
   const cardDrawing = !shortFigure && Boolean(ownDrawing);
   if (shortFigure) drawingSlot.append(shortFigure);
   else if (cardDrawing) drawingSlot.append(ownDrawing);

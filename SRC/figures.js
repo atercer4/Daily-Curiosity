@@ -13,6 +13,8 @@ const DCFigures = (() => {
   const MIN_LABEL_PX = 13, MAX_WIDTH = 460;
   // Plate shapes the engine draws. A visual with any other shape (an ellipse, say) keeps its SVG cover drawing.
   const ENGINE_SHAPES = ['rect', 'circle', 'line', 'polyline', 'polygon', 'path'];
+  // The engine reads path data in absolute commands only (M L H V C Q A Z); anything else would be drawn wrongly.
+  const ENGINE_PATH = /^[MLHVCQAZ0-9eE.,\s+-]*$/;
   const fontsReady = typeof document !== 'undefined' && document.fonts && document.fonts.load
     ? Promise.all(['700 18px "Source Sans 3"', '600 18px "Source Sans 3"', 'italic 400 24px "Playfair Display"', '700 24px "Playfair Display"']
       .map(font => document.fonts.load(font))).catch(() => null)
@@ -34,7 +36,7 @@ const DCFigures = (() => {
     if (!page) return false;
     if (page.tpl === 'visual') {
       const shapes = entry.visual && Array.isArray(entry.visual.shapes) ? entry.visual.shapes : [];
-      return shapes.every(shape => ENGINE_SHAPES.indexOf(shape.el) !== -1);
+      return shapes.every(shape => ENGINE_SHAPES.indexOf(shape.el) !== -1 && (shape.el !== 'path' || ENGINE_PATH.test(String(shape.d || ''))));
     }
     return page.tpl === 'drawn' && cleared.indexOf(entry.id) !== -1;
   }
@@ -92,8 +94,9 @@ const DCFigures = (() => {
   }
 
   // A <figure> for the Today cover, or null when this card has no figure to show. It draws itself once attached.
-  // fallback (the card's SVG cover drawing, or null) takes the canvas's place where the screen is too narrow.
-  function cover(entry, fallback) {
+  // fallback (the card's SVG cover drawing, or null) takes the canvas's place where the screen is too narrow;
+  // onFallback is called each time it is put back, so its labels can be scaled again.
+  function cover(entry, fallback, onFallback) {
     if (!engine || typeof document === 'undefined' || !document.body || document.body.getAttribute('data-look') !== 'paper') return null;
     const short = build(entry);
     if (!eligible(short, entry)) return null;
@@ -118,7 +121,10 @@ const DCFigures = (() => {
           const labelPx = smallest * width / box.w;
           canvas.setAttribute('data-min-label-px', labelPx.toFixed(1));
           const show = labelPx >= MIN_LABEL_PX ? canvas : fallback;
-          if (show && figure.firstChild !== show) figure.replaceChildren(show);
+          if (show && figure.firstChild !== show) {
+            figure.replaceChildren(show);
+            if (show === fallback && typeof onFallback === 'function') onFallback(fallback);
+          }
           if (!show) figure.replaceChildren();
           figure.hidden = !show;
           if (show === canvas) draw(canvas, short, box, progress, width);
@@ -138,7 +144,7 @@ const DCFigures = (() => {
         fit();
         if (typeof ResizeObserver !== 'undefined' && figure.parentElement) new ResizeObserver(() => { if (figure.isConnected) fit(); }).observe(figure.parentElement);
       } catch (error) {
-        if (fallback) figure.replaceChildren(fallback); else figure.remove();
+        if (fallback) { figure.replaceChildren(fallback); if (typeof onFallback === 'function') onFallback(fallback); } else figure.remove();
       }
     });
     return figure;
