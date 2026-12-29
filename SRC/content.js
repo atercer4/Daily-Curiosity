@@ -5743,5 +5743,340 @@ const DAILY_CURIOSITIES = [
       "prompt": "How might lime clasts help Roman concrete heal its cracks?",
       "reveal": "Water in a crack reacts with the lime to make a calcium-rich solution. It can recrystallize as calcium carbonate and fill the gap."
     }
+  },
+  {
+    "id": "sink-trap",
+    "category": "Engineering & Technology",
+    "title": "The bend that keeps the sewer out",
+    "question": "How does a bend in a pipe {keep sewer gas out?}",
+    "tease": "The water sitting under a sink is not left over. It is there on purpose.",
+    "hook": "Under a sink, the drainpipe dips down into a U shape, then climbs back up before heading into the wall. That bend is called a trap.",
+    "core": [
+      "Its job is to hold a little water in the bend after the sink drains. That water blocks gas from the sewer, which would otherwise rise into the house through the sink. A toilet has a trap too; there, you can see the water exposed on one side of it.",
+      "The idea is old. In 1775, Alexander Cumming, a Scottish watchmaker, received the first UK patent for a flushing toilet. His invention centred on an S-shaped trap in the toilet’s pipe, with water resting in the bend."
+    ],
+    "deep": [
+      "Water flowing down toward the sewer can create a pressure difference between the two sides of a trap. The sewer side of the bend can end up at lower pressure than the sink side. That can siphon the water down the pipe and leave the trap empty.",
+      "So the drainage pipes in a home’s walls lead upward as well as down. With air free to reach both sides of the trap, both stay at the local atmospheric pressure, and siphoning is no longer an issue. Some of the pipes sticking out of a roof are these vents. They also let sewer gases escape and disperse high above the house.",
+      "Cumming’s S-shaped pipe was later adapted into the U-bend; the Science Museum credits Thomas Crapper with that change. A trap like this is called a P trap."
+    ],
+    "sources": [
+      {
+        "label": "University of Houston, The Engines of Our Ingenuity — Traps and Vents (episode 3110)",
+        "url": "https://engines.egr.uh.edu/episode/3110"
+      },
+      {
+        "label": "The National Archives (UK) — Innovations in toilet design",
+        "url": "https://www.nationalarchives.gov.uk/explore-the-collection/explore-by-topic/business-finance-and-innovation/toilet-design/"
+      },
+      {
+        "label": "Science Museum Blog — A flushing story",
+        "url": "https://blog.sciencemuseum.org.uk/a-flushing-story/"
+      }
+    ],
+    "visual": {
+      "type": "plate",
+      "viewBox": "0 0 400 340",
+      "placement": "idea",
+      "alt": "Schematic cutaway of a sink trap, not to scale. The drain from the sink runs down into a U-shaped bend, climbs back up and turns sideways into a drainpipe in the wall. Water, shown as hatching, fills the bottom of the U. Sewer gas, shown as a dashed arrow, comes from the pipe in the wall and stops at the water's surface. The pipe in the wall leads down to the sewer and up, as a vent, to the roof.",
+      "caption": "The water held in the bend blocks sewer gas, and the vent lets air reach both sides of the trap so that water is not siphoned away. Schematic, not to scale.",
+      "shapes": [
+        {
+          "el": "polyline",
+          "points": "40,30 70,60 160,60 190,30",
+          "tone": "muted"
+        },
+        {
+          "el": "path",
+          "d": "M100,60 L100,190 A45,45 0 0 0 190,190 L190,150 L260,150",
+          "tone": "ink"
+        },
+        {
+          "el": "path",
+          "d": "M130,60 L130,190 A15,15 0 0 0 160,190 L160,120 L260,120",
+          "tone": "ink"
+        },
+        {
+          "el": "line",
+          "x1": 260,
+          "y1": 20,
+          "x2": 260,
+          "y2": 120,
+          "tone": "ink"
+        },
+        {
+          "el": "line",
+          "x1": 260,
+          "y1": 150,
+          "x2": 260,
+          "y2": 330,
+          "tone": "ink"
+        },
+        {
+          "el": "line",
+          "x1": 290,
+          "y1": 20,
+          "x2": 290,
+          "y2": 330,
+          "tone": "ink"
+        },
+        {
+          "el": "line",
+          "x1": 102,
+          "y1": 156,
+          "x2": 128,
+          "y2": 156,
+          "tone": "muted",
+          "dash": true
+        },
+        {
+          "el": "line",
+          "x1": 162,
+          "y1": 156,
+          "x2": 188,
+          "y2": 156,
+          "tone": "muted",
+          "dash": true
+        },
+        {
+          "el": "line",
+          "x1": 102,
+          "y1": 164,
+          "x2": 128,
+          "y2": 164,
+          "tone": "muted",
+          "dash": true
+        },
+        {
+          "el": "line",
+          "x1": 162,
+          "y1": 164,
+          "x2": 188,
+          "y2": 164,
+          "tone": "muted",
+          "dash": true
+        },
+        {
+          "el": "line",
+          "x1": 102,
+          "y1": 172,
+          "x2": 128,
+          "y2": 172,
+          "tone": "muted",
+          "dash": true
+        },
+        {
+          "el": "line",
+          "x1": 162,
+          "y1": 172,
+          "x2": 188,
+          "y2": 172,
+          "tone": "muted",
+          "dash": true
+        },
+        {
+          "el": "line",
+          "x1": 102,
+          "y1": 180,
+          "x2": 128,
+          "y2": 180,
+          "tone": "muted",
+          "dash": true
+        },
+        {
+          "el": "line",
+          "x1": 162,
+          "y1": 180,
+          "x2": 188,
+          "y2": 180,
+          "tone": "muted",
+          "dash": true
+        },
+        {
+          "el": "line",
+          "x1": 102,
+          "y1": 188,
+          "x2": 128,
+          "y2": 188,
+          "tone": "muted",
+          "dash": true
+        },
+        {
+          "el": "line",
+          "x1": 162,
+          "y1": 188,
+          "x2": 188,
+          "y2": 188,
+          "tone": "muted",
+          "dash": true
+        },
+        {
+          "el": "line",
+          "x1": 102.4,
+          "y1": 196,
+          "x2": 129.3,
+          "y2": 196,
+          "tone": "muted",
+          "dash": true
+        },
+        {
+          "el": "line",
+          "x1": 160.7,
+          "y1": 196,
+          "x2": 187.6,
+          "y2": 196,
+          "tone": "muted",
+          "dash": true
+        },
+        {
+          "el": "line",
+          "x1": 104.2,
+          "y1": 204,
+          "x2": 137.6,
+          "y2": 204,
+          "tone": "muted",
+          "dash": true
+        },
+        {
+          "el": "line",
+          "x1": 152.4,
+          "y1": 204,
+          "x2": 185.8,
+          "y2": 204,
+          "tone": "muted",
+          "dash": true
+        },
+        {
+          "el": "line",
+          "x1": 107.7,
+          "y1": 212,
+          "x2": 182.3,
+          "y2": 212,
+          "tone": "muted",
+          "dash": true
+        },
+        {
+          "el": "line",
+          "x1": 113.5,
+          "y1": 220,
+          "x2": 176.5,
+          "y2": 220,
+          "tone": "muted",
+          "dash": true
+        },
+        {
+          "el": "line",
+          "x1": 122.9,
+          "y1": 228,
+          "x2": 167.1,
+          "y2": 228,
+          "tone": "muted",
+          "dash": true
+        },
+        {
+          "el": "line",
+          "x1": 100,
+          "y1": 150,
+          "x2": 130,
+          "y2": 150,
+          "tone": "accent"
+        },
+        {
+          "el": "line",
+          "x1": 160,
+          "y1": 150,
+          "x2": 190,
+          "y2": 150,
+          "tone": "accent"
+        },
+        {
+          "el": "polyline",
+          "points": "250,135 175,135 175,143",
+          "tone": "ink",
+          "dash": true
+        },
+        {
+          "el": "polyline",
+          "points": "169,137 175,145 181,137",
+          "tone": "ink"
+        },
+        {
+          "el": "line",
+          "x1": 275,
+          "y1": 62,
+          "x2": 275,
+          "y2": 24,
+          "tone": "accent"
+        },
+        {
+          "el": "polyline",
+          "points": "268,32 275,22 282,32",
+          "tone": "accent"
+        },
+        {
+          "el": "line",
+          "x1": 275,
+          "y1": 292,
+          "x2": 275,
+          "y2": 326,
+          "tone": "ink"
+        },
+        {
+          "el": "polyline",
+          "points": "268,318 275,328 282,318",
+          "tone": "ink"
+        }
+      ],
+      "labels": [
+        {
+          "x": 115,
+          "y": 52,
+          "text": "sink",
+          "note": true,
+          "anchor": "middle"
+        },
+        {
+          "x": 225,
+          "y": 110,
+          "text": "sewer gas",
+          "note": true,
+          "anchor": "middle"
+        },
+        {
+          "x": 300,
+          "y": 40,
+          "text": "vent pipe"
+        },
+        {
+          "x": 300,
+          "y": 62,
+          "text": "to the roof",
+          "note": true
+        },
+        {
+          "x": 300,
+          "y": 322,
+          "text": "to sewer",
+          "note": true
+        },
+        {
+          "x": 145,
+          "y": 266,
+          "text": "water held in the bend",
+          "anchor": "middle"
+        },
+        {
+          "x": 145,
+          "y": 288,
+          "text": "seals the pipe",
+          "note": true,
+          "anchor": "middle"
+        }
+      ]
+    },
+    "recall": {
+      "prompt": "What does the water held in a sink trap do?",
+      "reveal": "It seals the drain. With that water in place, gas from the sewer cannot rise into the house through the sink."
+    }
   }
 ];

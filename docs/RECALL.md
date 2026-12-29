@@ -278,3 +278,9 @@ Exactly one optional prompt and response per card. Responses synthesize the exis
 - ID: `roman-concrete`
 - Prompt: How might lime clasts help Roman concrete heal its cracks?
 - Response: Water in a crack reacts with the lime to make a calcium-rich solution. It can recrystallize as calcium carbonate and fill the gap.
+
+## The bend that keeps the sewer out
+
+- ID: `sink-trap`
+- Prompt: What does the water held in a sink trap do?
+- Response: It seals the drain. With that water in place, gas from the sewer cannot rise into the house through the sink.
