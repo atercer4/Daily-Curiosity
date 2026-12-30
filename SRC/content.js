@@ -8509,5 +8509,207 @@ const DAILY_CURIOSITIES = [
       "prompt": "What can turn dense traffic into a jam with nothing in the way?",
       "reveal": "A small disturbance, such as one driver braking too hard. In dense traffic it can grow into a self-sustaining jam that travels backward along the road."
     }
+  },
+  {
+    "id": "mercator-greenland",
+    "category": "History & Society",
+    "title": "Why Greenland looks so big",
+    "question": "Why does Greenland look {as big as Africa} on many maps?",
+    "tease": "The familiar Mercator map was made for sailors. Keeping compass directions straight meant stretching areas, more and more toward the poles.",
+    "hook": "On a Mercator world map, Greenland and Africa look roughly the same size. In reality, Africa is about 14 times larger. The map was designed for navigation, not for comparing sizes.",
+    "core": [
+      "Gerardus Mercator published his world map in 1569. A navigator wants to set one compass bearing and keep it, and a route that does so is called a rhumb line. Mercator's map makes every rhumb line straight, so a straight line on it shows one constant compass direction.",
+      "The US Geological Survey says no flat map can show the whole Earth as truly as a globe, so every flat map distorts something. Mercator's map keeps angles true but distorts area. On his map, the USGS notes, distances and areas are grossly distorted near the poles."
+    ],
+    "deep": [
+      "The stretching grows with latitude. WorldAtlas explains that the map stretches everything at a given latitude by the same factor east to west and north to south, so areas grow by that factor squared. At 45 degrees, areas are inflated about 2 times; at 60 degrees, about 4; at 70 degrees, about 8.6; at 80 degrees, about 33.",
+      "Greenland runs from about 59.8 to about 83.6 degrees north, so its area factor climbs from about 3.9 at its southern tip to about 81.5 at its northern tip. Africa straddles the equator, where the factor is 1, so it is drawn close to its true relative size.",
+      "On a true Mercator projection, the poles would sit at infinity, so they cannot be shown at all. Nature Index notes that the projection was made as a tool for sailors, not as a teaching aid."
+    ],
+    "sources": [
+      {
+        "label": "US Geological Survey — How are different map projections used?",
+        "url": "https://usgs.gov/faqs/how-are-different-map-projections-used"
+      },
+      {
+        "label": "Nature Index (Bec Crew) — This animated map shows the true size of each country",
+        "url": "https://www.nature.com/nature-index/news-blog/data-visualisation-animated-map-mercater-projection-true-size-countries"
+      },
+      {
+        "label": "WorldAtlas (Ryan Barrett) — Why Greenland Looks So Big On Maps",
+        "url": "https://www.worldatlas.com/geography/why-greenland-looks-so-big-on-maps.html"
+      }
+    ],
+    "visual": {
+      "type": "plate",
+      "viewBox": "0 0 400 350",
+      "placement": "idea",
+      "alt": "A simplified Mercator grid. Vertical meridians are evenly spaced. Horizontal lines mark the equator and 45, 60, 70 and 80 degrees north at true Mercator spacing, so each degree of latitude takes up more height toward the top. Circles that would all be the same size on a globe are drawn at the equator, 45, 60 and 70 degrees, and they grow larger toward the top. Labels give the area multiplier: 1 at the equator, 2 at 45 degrees, about 4 at 60 degrees, 8.6 at 70 degrees and 33 at 80 degrees.",
+      "caption": "On a Mercator map the same small circle grows toward the poles; area is inflated by the multiplier shown at each latitude.",
+      "shapes": [
+        {
+          "el": "line",
+          "x1": 30,
+          "y1": 300,
+          "x2": 290,
+          "y2": 300,
+          "tone": "ink"
+        },
+        {
+          "el": "line",
+          "x1": 30,
+          "y1": 211.9,
+          "x2": 290,
+          "y2": 211.9,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 30,
+          "y1": 168.3,
+          "x2": 290,
+          "y2": 168.3,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 30,
+          "y1": 126.5,
+          "x2": 290,
+          "y2": 126.5,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 30,
+          "y1": 56.4,
+          "x2": 290,
+          "y2": 56.4,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 30,
+          "y1": 56.4,
+          "x2": 30,
+          "y2": 300,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 95,
+          "y1": 56.4,
+          "x2": 95,
+          "y2": 300,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 160,
+          "y1": 56.4,
+          "x2": 160,
+          "y2": 300,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 225,
+          "y1": 56.4,
+          "x2": 225,
+          "y2": 300,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 290,
+          "y1": 56.4,
+          "x2": 290,
+          "y2": 300,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 160,
+          "cy": 300,
+          "r": 8,
+          "tone": "accent"
+        },
+        {
+          "el": "circle",
+          "cx": 160,
+          "cy": 211.9,
+          "r": 11.3,
+          "tone": "accent"
+        },
+        {
+          "el": "circle",
+          "cx": 160,
+          "cy": 168.3,
+          "r": 16,
+          "tone": "accent"
+        },
+        {
+          "el": "circle",
+          "cx": 160,
+          "cy": 126.5,
+          "r": 23.4,
+          "tone": "accent"
+        }
+      ],
+      "labels": [
+        {
+          "x": 200,
+          "y": 26,
+          "text": "A Mercator grid",
+          "anchor": "middle"
+        },
+        {
+          "x": 298,
+          "y": 61.4,
+          "text": "80°: area ×33",
+          "anchor": "start",
+          "note": true
+        },
+        {
+          "x": 298,
+          "y": 131.5,
+          "text": "70°: area ×8.6",
+          "anchor": "start",
+          "note": true
+        },
+        {
+          "x": 298,
+          "y": 173.3,
+          "text": "60°: area ×4",
+          "anchor": "start",
+          "note": true
+        },
+        {
+          "x": 298,
+          "y": 216.9,
+          "text": "45°: area ×2",
+          "anchor": "start",
+          "note": true
+        },
+        {
+          "x": 298,
+          "y": 305,
+          "text": "equator: ×1",
+          "anchor": "start",
+          "note": true
+        },
+        {
+          "x": 160,
+          "y": 334,
+          "text": "circles equal in size on the globe",
+          "anchor": "middle",
+          "note": true
+        }
+      ]
+    },
+    "recall": {
+      "prompt": "Why does Greenland look so large on a Mercator map?",
+      "reveal": "The map keeps compass directions straight by stretching areas more and more toward the poles. Greenland lies far north, so it is inflated much more than Africa, which straddles the equator."
+    }
   }
 ];
