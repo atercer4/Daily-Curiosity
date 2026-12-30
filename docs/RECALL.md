@@ -302,3 +302,9 @@ Exactly one optional prompt and response per card. Responses synthesize the exis
 - ID: `zipper-slider`
 - Prompt: What does a zipper’s slider do to the teeth as it moves up?
 - Response: Its slanted inner edges squeeze the two offset rows of teeth together, so each hollow drops onto a hook in turn.
+
+## The hush after fresh snow
+
+- ID: `snow-hush`
+- Prompt: Why does fresh snow make things sound quieter?
+- Response: Fresh snow is porous, so it absorbs much of the sound that reaches it. When its surface turns smooth and hard, or the snow turns to ice, it reflects sound instead.

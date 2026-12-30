@@ -7250,5 +7250,605 @@ const DAILY_CURIOSITIES = [
       "prompt": "What does a zipper’s slider do to the teeth as it moves up?",
       "reveal": "Its slanted inner edges squeeze the two offset rows of teeth together, so each hollow drops onto a hook in turn."
     }
+  },
+  {
+    "id": "snow-hush",
+    "category": "Science & Nature",
+    "title": "The hush after fresh snow",
+    "question": "Why does the world sound so quiet {after fresh snow?}",
+    "tease": "Fresh snow can make a neighborhood sound hushed. Once its surface turns smooth and hard, sounds can seem clearer and carry farther.",
+    "hook": "After a fresh snowfall, the outdoors can sound hushed. Part of that may be fewer people venturing outside. But the snow itself also absorbs sound.",
+    "core": [
+      "Fresh snow is porous. David Herrin, a University of Kentucky engineering professor who studies acoustics, compares it in some ways to commercial sound-absorbing foam. Michigan State University Extension explains that snowflakes have open space in their six-sided crystal structure. That open space acts as a sound buffer.",
+      "Herrin says that in the audible range, a couple of inches of snow absorbs roughly 60 percent of sound on average. In his words, snow is a pretty good sound absorber. Rain is different: it falls faster and makes a sound when it hits the ground or another surface."
+    ],
+    "deep": [
+      "The effect changes as snow ages. Colorado State University climatologist Nolan Doesken wrote that the surface can become smooth and hard over time, or after strong winds. Then it helps reflect sound waves, and sounds may seem clearer and travel farther.",
+      "Melting changes it too. According to MSU Extension, when snow melts, the spaces between the crystals shrink and the silence of fresh snow goes away. As snow turns into ice, it can even make sounds louder, because it reflects sound waves instead of absorbing them.",
+      "Falling snow is quiet as well. Snowflakes are not very dense, and they tend to drift to the ground. Compared with rain, falling snow barely makes a sound. A storm with wind and sleet, though, can make people forget that calm. Part of the hush may also come from people staying indoors."
+    ],
+    "sources": [
+      {
+        "label": "University of Kentucky UKNow — The Science Behind Snow's Serenity",
+        "url": "https://uknow.uky.edu/campus-news/science-behind-snows-serenity"
+      },
+      {
+        "label": "Colorado State University — Ask Tom Why (Nolan Doesken)",
+        "url": "https://newsmediarelations.colostate.edu/inthenews/ask-tom-why/"
+      },
+      {
+        "label": "Michigan State University Extension — Snow science: Silent snow",
+        "url": "https://www.canr.msu.edu/news/snow_science_silent_snow"
+      }
+    ],
+    "visual": {
+      "type": "plate",
+      "viewBox": "0 0 400 360",
+      "placement": "idea",
+      "alt": "Two simplified side views of snow on the ground, not to scale. Left, fresh porous snow: a layer drawn full of small open spaces, with three sound arrows that run down into the layer and end inside it, because the open spaces in fresh snow absorb sound. Right, smooth hard snow: a solid band, with one sound arrow that comes down, strikes the surface and bounces back up, because the hard surface reflects sound.",
+      "caption": "Simplified, not to scale. Fresh, porous snow absorbs much of the sound that reaches it; a smooth, hard surface helps reflect it.",
+      "shapes": [
+        {
+          "el": "line",
+          "x1": 10,
+          "y1": 280,
+          "x2": 190,
+          "y2": 280,
+          "tone": "ink"
+        },
+        {
+          "el": "line",
+          "x1": 10,
+          "y1": 200,
+          "x2": 190,
+          "y2": 200,
+          "tone": "muted",
+          "dash": true
+        },
+        {
+          "el": "circle",
+          "cx": 18,
+          "cy": 212,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 32,
+          "cy": 212,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 46,
+          "cy": 212,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 60,
+          "cy": 212,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 74,
+          "cy": 212,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 88,
+          "cy": 212,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 102,
+          "cy": 212,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 116,
+          "cy": 212,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 130,
+          "cy": 212,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 144,
+          "cy": 212,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 158,
+          "cy": 212,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 172,
+          "cy": 212,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 25,
+          "cy": 226,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 39,
+          "cy": 226,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 53,
+          "cy": 226,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 67,
+          "cy": 226,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 81,
+          "cy": 226,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 95,
+          "cy": 226,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 109,
+          "cy": 226,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 123,
+          "cy": 226,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 137,
+          "cy": 226,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 151,
+          "cy": 226,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 165,
+          "cy": 226,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 179,
+          "cy": 226,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 18,
+          "cy": 240,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 32,
+          "cy": 240,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 46,
+          "cy": 240,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 60,
+          "cy": 240,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 74,
+          "cy": 240,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 88,
+          "cy": 240,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 102,
+          "cy": 240,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 116,
+          "cy": 240,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 130,
+          "cy": 240,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 144,
+          "cy": 240,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 158,
+          "cy": 240,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 172,
+          "cy": 240,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 25,
+          "cy": 254,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 39,
+          "cy": 254,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 53,
+          "cy": 254,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 67,
+          "cy": 254,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 81,
+          "cy": 254,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 95,
+          "cy": 254,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 109,
+          "cy": 254,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 123,
+          "cy": 254,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 137,
+          "cy": 254,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 151,
+          "cy": 254,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 165,
+          "cy": 254,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 179,
+          "cy": 254,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 18,
+          "cy": 268,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 32,
+          "cy": 268,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 46,
+          "cy": 268,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 60,
+          "cy": 268,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 74,
+          "cy": 268,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 88,
+          "cy": 268,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 102,
+          "cy": 268,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 116,
+          "cy": 268,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 130,
+          "cy": 268,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 144,
+          "cy": 268,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 158,
+          "cy": 268,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 172,
+          "cy": 268,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 35,
+          "y1": 110,
+          "x2": 55,
+          "y2": 228,
+          "tone": "accent"
+        },
+        {
+          "el": "polyline",
+          "points": "48,222 55,228 59,220",
+          "tone": "accent"
+        },
+        {
+          "el": "line",
+          "x1": 80,
+          "y1": 110,
+          "x2": 100,
+          "y2": 228,
+          "tone": "accent"
+        },
+        {
+          "el": "polyline",
+          "points": "93,222 100,228 104,220",
+          "tone": "accent"
+        },
+        {
+          "el": "line",
+          "x1": 125,
+          "y1": 110,
+          "x2": 145,
+          "y2": 228,
+          "tone": "accent"
+        },
+        {
+          "el": "polyline",
+          "points": "138,222 145,228 149,220",
+          "tone": "accent"
+        },
+        {
+          "el": "rect",
+          "x": 210,
+          "y": 250,
+          "width": 180,
+          "height": 30,
+          "tone": "ink"
+        },
+        {
+          "el": "line",
+          "x1": 210,
+          "y1": 280,
+          "x2": 390,
+          "y2": 280,
+          "tone": "ink"
+        },
+        {
+          "el": "polyline",
+          "points": "240,110 290,250 340,110",
+          "tone": "accent"
+        },
+        {
+          "el": "polyline",
+          "points": "332,118 340,110 342,121",
+          "tone": "accent"
+        }
+      ],
+      "labels": [
+        {
+          "x": 100,
+          "y": 40,
+          "text": "Fresh, porous snow",
+          "anchor": "middle"
+        },
+        {
+          "x": 100,
+          "y": 62,
+          "text": "sound is absorbed",
+          "anchor": "middle",
+          "note": true
+        },
+        {
+          "x": 100,
+          "y": 312,
+          "text": "open spaces buffer sound",
+          "anchor": "middle",
+          "note": true
+        },
+        {
+          "x": 300,
+          "y": 40,
+          "text": "Smooth, hard snow",
+          "anchor": "middle"
+        },
+        {
+          "x": 300,
+          "y": 62,
+          "text": "sound is reflected",
+          "anchor": "middle",
+          "note": true
+        },
+        {
+          "x": 20,
+          "y": 100,
+          "text": "sound",
+          "note": true
+        },
+        {
+          "x": 220,
+          "y": 100,
+          "text": "sound",
+          "note": true
+        },
+        {
+          "x": 390,
+          "y": 345,
+          "text": "not to scale",
+          "anchor": "end",
+          "note": true
+        }
+      ]
+    },
+    "recall": {
+      "prompt": "Why does fresh snow make things sound quieter?",
+      "reveal": "Fresh snow is porous, so it absorbs much of the sound that reaches it. When its surface turns smooth and hard, or the snow turns to ice, it reflects sound instead."
+    }
   }
 ];
