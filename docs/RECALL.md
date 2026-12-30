@@ -290,3 +290,9 @@ Exactly one optional prompt and response per card. Responses synthesize the exis
 - ID: `clockwise-shadow`
 - Prompt: Why do clock hands most likely turn clockwise?
 - Response: Probably because early clocks followed sundials. When the sun crosses the southern sky, a sundial's shadow moves clockwise. The historical link remains unproven.
+
+## How & got its name
+
+- ID: `ampersand-name`
+- Prompt: Where does the name ampersand come from?
+- Response: Children reciting the alphabet ended it with &, called “and per se and”: & by itself is the word and. Slurred together, the phrase became ampersand.

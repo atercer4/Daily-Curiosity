@@ -6771,5 +6771,150 @@ const DAILY_CURIOSITIES = [
       "prompt": "Why do clock hands most likely turn clockwise?",
       "reveal": "Probably because early clocks followed sundials. When the sun crosses the southern sky, a sundial's shadow moves clockwise. The historical link remains unproven."
     }
+  },
+  {
+    "id": "ampersand-name",
+    "category": "Arts & Culture",
+    "title": "How & got its name",
+    "question": "Why is the & symbol {called an ampersand?}",
+    "tease": "The symbol began as a Latin word written as one character. Its name came much later, from the way schoolchildren once recited the alphabet.",
+    "hook": "The & sign is far older than its name. The shape goes back to Roman times. The word ampersand grew out of a classroom habit, from when & was taught with the alphabet.",
+    "core": [
+      "The shape began as a ligature: two or more letters joined into a single character. Someone joined the letters e and t, which spell et, the Latin word for “and.” One early example is graffiti in Pompeii, so it was written no later than the eruption of Mount Vesuvius in 79 AD.",
+      "Children learning their ABCs once recited & as an extra character after Z; Dictionary.com places this in the early 1800s. Ending with “X, Y, Z, and” would have been confusing. So they said “and per se and”: in effect, “& on its own is the word and.” Run together, the phrase became one word: ampersand."
+    ],
+    "deep": [
+      "Per se means “by itself.” From the late Middle Ages, it was attached to single letters that also served as words, such as A and I. Saying “per se” made it clear that you meant the letter, not the word.",
+      "Merriam-Webster dates the earliest known English use of the word ampersand to the late 18th century. Dictionary.com puts it another way: the shape is more than 1,500 years older than its name. Dictionary.com calls a word that comes from a mistaken pronunciation a mondegreen.",
+      "In the first century, Roman scribes writing in cursive linked the E and the T. The Pompeii graffiti is anonymous. Merriam-Webster adds that a 19th-century alphabet was very likely to have a 27th member: &. The symbol also turns up in “&c,” another way of writing etc."
+    ],
+    "sources": [
+      {
+        "label": "Merriam-Webster — How the & Came by its Name",
+        "url": "https://www.merriam-webster.com/grammar/the-history-of-ampersand"
+      },
+      {
+        "label": "Dictionary.com — What Character Was Removed From The Alphabet?",
+        "url": "https://www.dictionary.com/e/ampersand/"
+      }
+    ],
+    "visual": {
+      "type": "plate",
+      "viewBox": "0 0 400 360",
+      "placement": "idea",
+      "alt": "A simple diagram in three parts. At the top, the end of an old schoolroom alphabet: X, Y, Z, and then &. In the middle, the recited phrase “and per se and” with an arrow down to the single word ampersand, showing how the phrase ran together. At the bottom, a short vertical timeline with three dots, not to scale: by 79 AD, an & in graffiti at Pompeii; the late 1700s, the earliest known English use of the word; the 1800s, when ABCs ended with &.",
+      "caption": "The shape is ancient; the name came from reciting it at the end of the alphabet. Timeline not to scale.",
+      "shapes": [
+        {
+          "el": "rect",
+          "x": 120,
+          "y": 22,
+          "width": 160,
+          "height": 44,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 200,
+          "y1": 126,
+          "x2": 200,
+          "y2": 160,
+          "tone": "accent"
+        },
+        {
+          "el": "polyline",
+          "points": "193,152 200,160 207,152",
+          "tone": "accent"
+        },
+        {
+          "el": "line",
+          "x1": 60,
+          "y1": 244,
+          "x2": 60,
+          "y2": 316,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 60,
+          "cy": 244,
+          "r": 6,
+          "tone": "gold",
+          "fill": true
+        },
+        {
+          "el": "circle",
+          "cx": 60,
+          "cy": 280,
+          "r": 6,
+          "tone": "accent",
+          "fill": true
+        },
+        {
+          "el": "circle",
+          "cx": 60,
+          "cy": 316,
+          "r": 6,
+          "tone": "accent",
+          "fill": true
+        }
+      ],
+      "labels": [
+        {
+          "x": 200,
+          "y": 50,
+          "text": "X   Y   Z   &",
+          "anchor": "middle"
+        },
+        {
+          "x": 200,
+          "y": 88,
+          "text": "how ABCs once ended",
+          "anchor": "middle",
+          "note": true
+        },
+        {
+          "x": 200,
+          "y": 116,
+          "text": "“and per se and”",
+          "anchor": "middle"
+        },
+        {
+          "x": 200,
+          "y": 184,
+          "text": "ampersand",
+          "anchor": "middle"
+        },
+        {
+          "x": 200,
+          "y": 204,
+          "text": "the phrase runs together",
+          "anchor": "middle",
+          "note": true
+        },
+        {
+          "x": 80,
+          "y": 249,
+          "text": "by 79 AD: & in Pompeii graffiti",
+          "anchor": "start"
+        },
+        {
+          "x": 80,
+          "y": 285,
+          "text": "late 1700s: word first known",
+          "anchor": "start"
+        },
+        {
+          "x": 80,
+          "y": 321,
+          "text": "1800s: ABCs end with &",
+          "anchor": "start"
+        }
+      ]
+    },
+    "recall": {
+      "prompt": "Where does the name ampersand come from?",
+      "reveal": "Children reciting the alphabet ended it with &, called “and per se and”: & by itself is the word and. Slurred together, the phrase became ampersand."
+    }
   }
 ];
