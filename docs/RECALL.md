@@ -320,3 +320,9 @@ Exactly one optional prompt and response per card. Responses synthesize the exis
 - ID: `pencil-lead`
 - Prompt: What is pencil lead really made of?
 - Response: Graphite, a form of carbon, mixed with clay. People in the 1500s mistook graphite for lead, and the name stuck.
+
+## The traffic jam with nothing in the way
+
+- ID: `phantom-jams`
+- Prompt: What can turn dense traffic into a jam with nothing in the way?
+- Response: A small disturbance, such as one driver braking too hard. In dense traffic it can grow into a self-sustaining jam that travels backward along the road.

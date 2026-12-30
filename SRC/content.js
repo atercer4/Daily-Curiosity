@@ -8206,5 +8206,308 @@ const DAILY_CURIOSITIES = [
       "prompt": "What is pencil lead really made of?",
       "reveal": "Graphite, a form of carbon, mixed with clay. People in the 1500s mistook graphite for lead, and the name stuck."
     }
+  },
+  {
+    "id": "phantom-jams",
+    "category": "Engineering & Technology",
+    "title": "The traffic jam with nothing in the way",
+    "question": "Why can traffic jam up {with nothing in the way?}",
+    "tease": "Some traffic jams have no accident or bottleneck behind them. In dense traffic, one small disturbance can grow into a jam by itself.",
+    "hook": "Sometimes road traffic jams up with no accident or bottleneck ahead. Researchers have a name for this: a phantom traffic jam.",
+    "core": [
+      "In dense traffic, a small disturbance can grow quickly. A driver who brakes too hard, or gets too close to another car, can start it. The disturbance can become a full, self-sustaining jam.",
+      "A 2008 study tested this on a circular track 230 meters around, at Nakanihon Automotive College. The researchers placed 22 cars around it with almost uniform spacing and asked the drivers to cruise at about 30 kilometers per hour. A jam formed anyway. It moved around the track in the opposite direction to the cars."
+    ],
+    "deep": [
+      "At first the traffic flowed freely. After some time, small changes appeared in the gaps between cars, and they grew. Finally, several cars had to stop completely for a moment.",
+      "Cars inside the jam stopped, while cars outside it moved freely at about 40 kilometers per hour. The jam itself moved backward at roughly 20 kilometers per hour. The study's authors write that a bottleneck is only a trigger, not the real origin of a jam.",
+      "In 2009, a team that included MIT mathematicians reported its findings on these jams in the journal Physical Review E. The team calls them jamitons. The mathematics of jamitons closely resembles the equations for detonation waves produced by explosions. According to the team, jamitons always travel more slowly than the individual vehicles. In one of the team's models, cars brake suddenly on reaching a jamiton, then speed up again as they leave it. In a smoother model, they brake earlier and more gently."
+    ],
+    "sources": [
+      {
+        "label": "MIT News — phantom traffic jams and jamitons (June 9, 2009)",
+        "url": "https://news.mit.edu/2009/traffic-0609"
+      },
+      {
+        "label": "MIT Department of Mathematics — Traffic Modeling: Phantom Traffic Jams and Traveling Jamitons",
+        "url": "https://math.mit.edu/traffic/"
+      },
+      {
+        "label": "Sugiyama et al., New Journal of Physics (2008) — Traffic jams without bottlenecks (Osaka University repository)",
+        "url": "https://ir.library.osaka-u.ac.jp/repo/ouka/all/93262/NewJPhys_10_033001.pdf"
+      }
+    ],
+    "visual": {
+      "type": "plate",
+      "viewBox": "0 0 400 405",
+      "placement": "idea",
+      "alt": "Schematic top view of the circular test track, not to scale. Dots stand for the 22 cars on a ring 230 meters around. Most are spread out around the ring; a few, drawn in the accent colour, are bunched together at the upper left: the jam. An arrow outside the ring shows the direction the cars drive. A second arrow inside the ring, next to the bunched cars, runs the opposite way: the jam moves backward around the track at about 20 kilometers per hour, while cars outside it move freely at about 40 kilometers per hour.",
+      "caption": "The 2008 track test, simplified and not to scale. The cars drive one way round the ring, while the jam itself moves the other way, at about 20 km/h.",
+      "shapes": [
+        {
+          "el": "circle",
+          "cx": 135,
+          "cy": 170,
+          "r": 112,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 135,
+          "cy": 170,
+          "r": 88,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 41,
+          "cy": 135.8,
+          "r": 5,
+          "tone": "accent",
+          "fill": true
+        },
+        {
+          "el": "circle",
+          "cx": 45.5,
+          "cy": 125.4,
+          "r": 5,
+          "tone": "accent",
+          "fill": true
+        },
+        {
+          "el": "circle",
+          "cx": 51.1,
+          "cy": 115.5,
+          "r": 5,
+          "tone": "accent",
+          "fill": true
+        },
+        {
+          "el": "circle",
+          "cx": 57.8,
+          "cy": 106.4,
+          "r": 5,
+          "tone": "accent",
+          "fill": true
+        },
+        {
+          "el": "circle",
+          "cx": 65.5,
+          "cy": 98.1,
+          "r": 5,
+          "tone": "accent",
+          "fill": true
+        },
+        {
+          "el": "circle",
+          "cx": 82.8,
+          "cy": 84.7,
+          "r": 5,
+          "tone": "ink",
+          "fill": true
+        },
+        {
+          "el": "circle",
+          "cx": 102.4,
+          "cy": 75.4,
+          "r": 5,
+          "tone": "ink",
+          "fill": true
+        },
+        {
+          "el": "circle",
+          "cx": 136.2,
+          "cy": 70,
+          "r": 5,
+          "tone": "ink",
+          "fill": true
+        },
+        {
+          "el": "circle",
+          "cx": 169.7,
+          "cy": 76.2,
+          "r": 5,
+          "tone": "ink",
+          "fill": true
+        },
+        {
+          "el": "circle",
+          "cx": 199.3,
+          "cy": 93.4,
+          "r": 5,
+          "tone": "ink",
+          "fill": true
+        },
+        {
+          "el": "circle",
+          "cx": 221.3,
+          "cy": 119.5,
+          "r": 5,
+          "tone": "ink",
+          "fill": true
+        },
+        {
+          "el": "circle",
+          "cx": 233.3,
+          "cy": 151.5,
+          "r": 5,
+          "tone": "ink",
+          "fill": true
+        },
+        {
+          "el": "circle",
+          "cx": 233.8,
+          "cy": 185.6,
+          "r": 5,
+          "tone": "ink",
+          "fill": true
+        },
+        {
+          "el": "circle",
+          "cx": 222.7,
+          "cy": 218,
+          "r": 5,
+          "tone": "ink",
+          "fill": true
+        },
+        {
+          "el": "circle",
+          "cx": 201.5,
+          "cy": 244.7,
+          "r": 5,
+          "tone": "ink",
+          "fill": true
+        },
+        {
+          "el": "circle",
+          "cx": 172.5,
+          "cy": 262.7,
+          "r": 5,
+          "tone": "ink",
+          "fill": true
+        },
+        {
+          "el": "circle",
+          "cx": 139.1,
+          "cy": 269.9,
+          "r": 5,
+          "tone": "ink",
+          "fill": true
+        },
+        {
+          "el": "circle",
+          "cx": 105.2,
+          "cy": 265.5,
+          "r": 5,
+          "tone": "ink",
+          "fill": true
+        },
+        {
+          "el": "circle",
+          "cx": 74.8,
+          "cy": 249.9,
+          "r": 5,
+          "tone": "ink",
+          "fill": true
+        },
+        {
+          "el": "circle",
+          "cx": 51.5,
+          "cy": 225,
+          "r": 5,
+          "tone": "ink",
+          "fill": true
+        },
+        {
+          "el": "circle",
+          "cx": 37.8,
+          "cy": 193.6,
+          "r": 5,
+          "tone": "ink",
+          "fill": true
+        },
+        {
+          "el": "circle",
+          "cx": 35.5,
+          "cy": 159.5,
+          "r": 5,
+          "tone": "ink",
+          "fill": true
+        },
+        {
+          "el": "path",
+          "d": "M 177.4,53.5 A 124 124 0 0 1 251.5,127.6",
+          "tone": "ink"
+        },
+        {
+          "el": "polyline",
+          "points": "254.4,118 251.5,127.6 243.1,122.1",
+          "tone": "ink"
+        },
+        {
+          "el": "path",
+          "d": "M 109.7,100.5 A 74 74 0 0 0 63.5,150.8",
+          "tone": "accent"
+        },
+        {
+          "el": "polyline",
+          "points": "59.8,141.6 63.5,150.8 71.4,144.7",
+          "tone": "accent"
+        }
+      ],
+      "labels": [
+        {
+          "x": 135,
+          "y": 164,
+          "text": "circular track,",
+          "anchor": "middle",
+          "note": true
+        },
+        {
+          "x": 135,
+          "y": 186,
+          "text": "230 m around",
+          "anchor": "middle",
+          "note": true
+        },
+        {
+          "x": 262,
+          "y": 40,
+          "text": "22 cars drive"
+        },
+        {
+          "x": 262,
+          "y": 62,
+          "text": "this way"
+        },
+        {
+          "x": 10,
+          "y": 318,
+          "text": "the jam moves backward,"
+        },
+        {
+          "x": 10,
+          "y": 340,
+          "text": "about 20 km/h"
+        },
+        {
+          "x": 10,
+          "y": 370,
+          "text": "cars outside the jam: about 40 km/h",
+          "note": true
+        },
+        {
+          "x": 390,
+          "y": 394,
+          "text": "not to scale",
+          "anchor": "end",
+          "note": true
+        }
+      ]
+    },
+    "recall": {
+      "prompt": "What can turn dense traffic into a jam with nothing in the way?",
+      "reveal": "A small disturbance, such as one driver braking too hard. In dense traffic it can grow into a self-sustaining jam that travels backward along the road."
+    }
   }
 ];
