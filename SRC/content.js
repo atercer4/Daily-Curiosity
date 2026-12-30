@@ -3542,8 +3542,190 @@ const DAILY_CURIOSITIES = [
       {
         "label": "National Endowment for the Humanities — Quipus, The Inca Language of Knots",
         "url": "https://www.neh.gov/project/quipus-inca-language-knots"
+      },
+      {
+        "label": "Smarthistory (Kylie E. Quave) — The Inka khipu",
+        "url": "https://smarthistory.org/?p=62478"
       }
     ],
+    "visual": {
+      "type": "plate",
+      "viewBox": "0 0 400 350",
+      "placement": "idea",
+      "alt": "Schematic quipu, not to scale. A main cord runs across the top, and pendant cords hang straight down from it, drawn in different tones to stand for different colors. One highlighted cord carries three rows of knots. In the highest row, one single knot stands for 100. In the middle row, a cluster of three single knots stands for 30. In the lowest row, farthest from the main cord, one long knot of five turns stands for 5. Read together, the cord records 135. The other cords are drawn without knots.",
+      "caption": "On a numerical quipu, rows of knots on a pendant cord follow base ten, and the lowest row, farthest from the main cord, holds the ones. Schematic, not to scale.",
+      "shapes": [
+        {
+          "el": "line",
+          "x1": 20,
+          "y1": 40,
+          "x2": 380,
+          "y2": 40,
+          "tone": "ink"
+        },
+        {
+          "el": "line",
+          "x1": 20,
+          "y1": 43,
+          "x2": 380,
+          "y2": 43,
+          "tone": "ink"
+        },
+        {
+          "el": "line",
+          "x1": 40,
+          "y1": 43,
+          "x2": 40,
+          "y2": 290,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 80,
+          "y1": 43,
+          "x2": 80,
+          "y2": 300,
+          "tone": "accent"
+        },
+        {
+          "el": "line",
+          "x1": 320,
+          "y1": 43,
+          "x2": 320,
+          "y2": 290,
+          "tone": "ink"
+        },
+        {
+          "el": "line",
+          "x1": 345,
+          "y1": 43,
+          "x2": 345,
+          "y2": 290,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 370,
+          "y1": 43,
+          "x2": 370,
+          "y2": 290,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 80,
+          "cy": 100,
+          "r": 6,
+          "tone": "ink",
+          "fill": true
+        },
+        {
+          "el": "circle",
+          "cx": 80,
+          "cy": 158,
+          "r": 6,
+          "tone": "ink",
+          "fill": true
+        },
+        {
+          "el": "circle",
+          "cx": 80,
+          "cy": 172,
+          "r": 6,
+          "tone": "ink",
+          "fill": true
+        },
+        {
+          "el": "circle",
+          "cx": 80,
+          "cy": 186,
+          "r": 6,
+          "tone": "ink",
+          "fill": true
+        },
+        {
+          "el": "ellipse",
+          "cx": 80,
+          "cy": 245,
+          "rx": 7,
+          "ry": 22,
+          "tone": "ink"
+        },
+        {
+          "el": "line",
+          "x1": 74.4,
+          "y1": 232,
+          "x2": 85.6,
+          "y2": 232,
+          "tone": "ink"
+        },
+        {
+          "el": "line",
+          "x1": 73.1,
+          "y1": 241,
+          "x2": 86.9,
+          "y2": 241,
+          "tone": "ink"
+        },
+        {
+          "el": "line",
+          "x1": 73.2,
+          "y1": 250,
+          "x2": 86.8,
+          "y2": 250,
+          "tone": "ink"
+        },
+        {
+          "el": "line",
+          "x1": 74.6,
+          "y1": 259,
+          "x2": 85.4,
+          "y2": 259,
+          "tone": "ink"
+        }
+      ],
+      "labels": [
+        {
+          "x": 200,
+          "y": 28,
+          "text": "main cord",
+          "anchor": "middle"
+        },
+        {
+          "x": 200,
+          "y": 66,
+          "text": "colored pendant cords",
+          "note": true,
+          "anchor": "middle"
+        },
+        {
+          "x": 100,
+          "y": 105,
+          "text": "100s row: 1 knot = 100"
+        },
+        {
+          "x": 100,
+          "y": 177,
+          "text": "10s row: 3 knots = 30"
+        },
+        {
+          "x": 100,
+          "y": 250,
+          "text": "1s row: long knot = 5"
+        },
+        {
+          "x": 100,
+          "y": 272,
+          "text": "(five turns)",
+          "note": true
+        },
+        {
+          "x": 60,
+          "y": 330,
+          "text": "this cord reads 135"
+        }
+      ]
+    },
     "recall": {
       "prompt": "What two things about a knot let a quipu encode information?",
       "reveal": "Its kind and where it sat on the cord. Read together, they could record numbers in a base-ten system."
