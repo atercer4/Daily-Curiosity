@@ -284,3 +284,9 @@ Exactly one optional prompt and response per card. Responses synthesize the exis
 - ID: `sink-trap`
 - Prompt: What does the water held in a sink trap do?
 - Response: It seals the drain. With that water in place, gas from the sewer cannot rise into the house through the sink.
+
+## Clock hands that may follow a shadow
+
+- ID: `clockwise-shadow`
+- Prompt: Why do clock hands most likely turn clockwise?
+- Response: Probably because early clocks followed sundials. When the sun crosses the southern sky, a sundial's shadow moves clockwise. The historical link remains unproven.

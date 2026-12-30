@@ -6377,5 +6377,399 @@ const DAILY_CURIOSITIES = [
       "prompt": "What does the water held in a sink trap do?",
       "reveal": "It seals the drain. With that water in place, gas from the sewer cannot rise into the house through the sink."
     }
+  },
+  {
+    "id": "clockwise-shadow",
+    "category": "History & Society",
+    "title": "Clock hands that may follow a shadow",
+    "question": "Why do clock hands turn {the way they do?}",
+    "tease": "There is nothing natural or inevitable about the way clock hands turn. A likely explanation involves an older timekeeper: the sundial.",
+    "hook": "Clock hands turn in the direction we call clockwise. Nothing forces them to, and clocks can be built to run the other way. The direction probably comes from sundials.",
+    "core": [
+      "When the sun crosses the southern sky from east to west, a sundial's shadow turns in the direction we now call clockwise.",
+      "Brendan McWilliams, writing in The Irish Times, said it seems reasonable to assume that the first clockmakers took on this familiar pattern when they found other ways to measure and show the time. Country Life describes the claim this way: mechanical clocks were new and fighting for acceptance, so the easy path was to copy the sundial's shadow. That meant copying both how the hands moved and the order of the hours around the face. Country Life adds that there is no way to prove it."
+    ],
+    "deep": [
+      "In the antipodes, on the far side of the world, the sun still rises in the east and goes down in the west. When the sun is to the north, McWilliams noted, a sundial's shadow can move anti-clockwise.",
+      "Country Life argues that clockwise became the norm mainly because clockmaking was almost entirely the work of northern countries. It wonders whether clocks would turn the other way if inventors in the Southern Hemisphere had got there first.",
+      "A few clocks do run the other way. Country Life names Paolo Uccello's clock in Florence's Duomo and the Hebrew-lettered clock on Prague's Jewish Town Hall. In 2014, the new clock on the building of Bolivia's national congress in La Paz was given anti-clockwise hands. Country Life calls them relatively rare exceptions. McWilliams noted that anti-clockwise clocks are occasionally found in pubs, as a novelty."
+    ],
+    "sources": [
+      {
+        "label": "The Irish Times — Why clocks are designed to rotate the way they do (Brendan McWilliams)",
+        "url": "https://www.irishtimes.com/news/why-clocks-are-designed-to-rotate-the-way-they-do-1.334397"
+      },
+      {
+        "label": "Country Life — Curious Questions: Why do clocks go clockwise? (Martin Fone)",
+        "url": "https://countrylife.co.uk/luxury/curious-questions-why-do-clocks-go-clockwise-213343"
+      }
+    ],
+    "visual": {
+      "type": "plate",
+      "viewBox": "0 0 400 400",
+      "placement": "idea",
+      "alt": "Two simplified sundials seen from above, north at the top, west on the left and east on the right; not to scale. Left, the sun is to the south, below the dial, and the shadow falls north from the centre. An arrow curving over the top of the dial from west to east shows the shadow turning clockwise. Right, the sun is to the north, above the dial, and the shadow falls south. The arrow curves under the dial from west to east, anti-clockwise.",
+      "caption": "Simplified, not to scale. With the sun to the south, a sundial’s shadow turns clockwise; with the sun to the north, it turns anti-clockwise.",
+      "shapes": [
+        {
+          "el": "circle",
+          "cx": 100,
+          "cy": 215,
+          "r": 62,
+          "tone": "ink"
+        },
+        {
+          "el": "line",
+          "x1": 154,
+          "y1": 215,
+          "x2": 162,
+          "y2": 215,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 146.8,
+          "y1": 242,
+          "x2": 153.7,
+          "y2": 246,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 127,
+          "y1": 261.8,
+          "x2": 131,
+          "y2": 268.7,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 100,
+          "y1": 269,
+          "x2": 100,
+          "y2": 277,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 73,
+          "y1": 261.8,
+          "x2": 69,
+          "y2": 268.7,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 53.2,
+          "y1": 242,
+          "x2": 46.3,
+          "y2": 246,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 46,
+          "y1": 215,
+          "x2": 38,
+          "y2": 215,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 53.2,
+          "y1": 188,
+          "x2": 46.3,
+          "y2": 184,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 73,
+          "y1": 168.2,
+          "x2": 69,
+          "y2": 161.3,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 100,
+          "y1": 161,
+          "x2": 100,
+          "y2": 153,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 127,
+          "y1": 168.2,
+          "x2": 131,
+          "y2": 161.3,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 146.8,
+          "y1": 188,
+          "x2": 153.7,
+          "y2": 184,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 100,
+          "cy": 215,
+          "r": 4,
+          "tone": "ink",
+          "fill": true
+        },
+        {
+          "el": "circle",
+          "cx": 100,
+          "cy": 305,
+          "r": 9,
+          "tone": "gold",
+          "fill": true
+        },
+        {
+          "el": "line",
+          "x1": 100,
+          "y1": 215,
+          "x2": 100,
+          "y2": 173,
+          "tone": "ink"
+        },
+        {
+          "el": "path",
+          "d": "M 24,215 A 76 76 0 0 1 176,215",
+          "tone": "accent"
+        },
+        {
+          "el": "polyline",
+          "points": "170,207 176,215 182,207",
+          "tone": "accent"
+        },
+        {
+          "el": "circle",
+          "cx": 300,
+          "cy": 225,
+          "r": 62,
+          "tone": "ink"
+        },
+        {
+          "el": "line",
+          "x1": 354,
+          "y1": 225,
+          "x2": 362,
+          "y2": 225,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 346.8,
+          "y1": 252,
+          "x2": 353.7,
+          "y2": 256,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 327,
+          "y1": 271.8,
+          "x2": 331,
+          "y2": 278.7,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 300,
+          "y1": 279,
+          "x2": 300,
+          "y2": 287,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 273,
+          "y1": 271.8,
+          "x2": 269,
+          "y2": 278.7,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 253.2,
+          "y1": 252,
+          "x2": 246.3,
+          "y2": 256,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 246,
+          "y1": 225,
+          "x2": 238,
+          "y2": 225,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 253.2,
+          "y1": 198,
+          "x2": 246.3,
+          "y2": 194,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 273,
+          "y1": 178.2,
+          "x2": 269,
+          "y2": 171.3,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 300,
+          "y1": 171,
+          "x2": 300,
+          "y2": 163,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 327,
+          "y1": 178.2,
+          "x2": 331,
+          "y2": 171.3,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 346.8,
+          "y1": 198,
+          "x2": 353.7,
+          "y2": 194,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 300,
+          "cy": 225,
+          "r": 4,
+          "tone": "ink",
+          "fill": true
+        },
+        {
+          "el": "circle",
+          "cx": 300,
+          "cy": 135,
+          "r": 9,
+          "tone": "gold",
+          "fill": true
+        },
+        {
+          "el": "line",
+          "x1": 300,
+          "y1": 225,
+          "x2": 300,
+          "y2": 267,
+          "tone": "ink"
+        },
+        {
+          "el": "path",
+          "d": "M 224,225 A 76 76 0 0 0 376,225",
+          "tone": "accent"
+        },
+        {
+          "el": "polyline",
+          "points": "370,233 376,225 382,233",
+          "tone": "accent"
+        }
+      ],
+      "labels": [
+        {
+          "x": 100,
+          "y": 30,
+          "text": "Sun to the south",
+          "anchor": "middle"
+        },
+        {
+          "x": 100,
+          "y": 54,
+          "text": "shadow turns",
+          "anchor": "middle",
+          "note": true
+        },
+        {
+          "x": 100,
+          "y": 76,
+          "text": "clockwise",
+          "anchor": "middle",
+          "note": true
+        },
+        {
+          "x": 300,
+          "y": 30,
+          "text": "Sun to the north",
+          "anchor": "middle"
+        },
+        {
+          "x": 300,
+          "y": 54,
+          "text": "shadow turns",
+          "anchor": "middle",
+          "note": true
+        },
+        {
+          "x": 300,
+          "y": 76,
+          "text": "anti-clockwise",
+          "anchor": "middle",
+          "note": true
+        },
+        {
+          "x": 30,
+          "y": 220,
+          "text": "W",
+          "anchor": "middle"
+        },
+        {
+          "x": 170,
+          "y": 220,
+          "text": "E",
+          "anchor": "middle"
+        },
+        {
+          "x": 230,
+          "y": 230,
+          "text": "W",
+          "anchor": "middle"
+        },
+        {
+          "x": 370,
+          "y": 230,
+          "text": "E",
+          "anchor": "middle"
+        },
+        {
+          "x": 200,
+          "y": 372,
+          "text": "seen from above, north at top",
+          "anchor": "middle",
+          "note": true
+        },
+        {
+          "x": 200,
+          "y": 394,
+          "text": "not to scale",
+          "anchor": "middle",
+          "note": true
+        }
+      ]
+    },
+    "recall": {
+      "prompt": "Why do clock hands most likely turn clockwise?",
+      "reveal": "Probably because early clocks followed sundials. When the sun crosses the southern sky, a sundial's shadow moves clockwise. The historical link remains unproven."
+    }
   }
 ];
