@@ -6916,5 +6916,339 @@ const DAILY_CURIOSITIES = [
       "prompt": "Where does the name ampersand come from?",
       "reveal": "Children reciting the alphabet ended it with &, called “and per se and”: & by itself is the word and. Slurred together, the phrase became ampersand."
     }
+  },
+  {
+    "id": "zipper-slider",
+    "category": "Engineering & Technology",
+    "title": "The sliding wedges that close a zipper",
+    "question": "How does one small slider {lock a zipper shut?}",
+    "tease": "Tug the two sides of a closed zipper and it holds. Move the slider down and it comes apart easily.",
+    "hook": "Each tooth on a zipper combines a hook and a hollow. When the zipper is closed, each hook on one side sits in a hollow on the other side.",
+    "core": [
+      "The slider that joins them is a set of wedges. As it moves up, the two rows of teeth have to enter at a set angle, and the slider’s slanted inner edges squeeze them together. The rows are offset from each other, so each hollow drops onto a hook in turn.",
+      "Once joined, the teeth are very difficult to pull apart. The slider opens them instead. Moving down, a wedge shaped like a plow pushes on the sloped edges of the hooks and tips each tooth off the one below it."
+    ],
+    "deep": [
+      "On August 29, 1893, Whitcomb Judson of Chicago received a patent for a fastener he called the clasp-locker. It was a series of separate clasps. He showed it at the World’s Fair in Chicago that year, but the public mostly ignored it. The fasteners sold by the company he helped start tended to pop open under stress.",
+      "In 1906, that company hired an engineer named Gideon Sundback. “The great need was to eliminate the hooks,” he later said. His design gave each tooth an indent and a bump, so the teeth could lock together and be joined again by the slider. He received a patent for it on March 20, 1917.",
+      "The word came later, from footwear. In 1923 the B.F. Goodrich company began selling rubber boots that used the fastener, and it named them after the sound the fastener made: the Zipper."
+    ],
+    "sources": [
+      {
+        "label": "HowStuffWorks — The Track",
+        "url": "https://science.howstuffworks.com/innovation/everyday-innovations/zipper2.htm"
+      },
+      {
+        "label": "Lemelson-MIT — Whitcomb Judson",
+        "url": "https://lemelson.mit.edu/resources/whitcomb-judson"
+      },
+      {
+        "label": "Scientific American — Google Pays Homage to Zipper Engineer Gideon Sundback",
+        "url": "https://www.scientificamerican.com/blog/observations/google-pays-homage-to-zipper-engineer-gideon-sundback/"
+      },
+      {
+        "label": "National Inventors Hall of Fame — How Gideon Sundback Perfected the Zipper",
+        "url": "https://www.invent.org/blog/inventors/gideon-sundback-zipper"
+      },
+      {
+        "label": "Smithsonian National Museum of American History — Sundback’s Modern Slide Zipper Patent Model, 1915",
+        "url": "https://www.si.edu/object/nmah_860486"
+      }
+    ],
+    "visual": {
+      "type": "plate",
+      "viewBox": "0 0 400 390",
+      "placement": "idea",
+      "shapes": [
+        {
+          "el": "line",
+          "x1": 176,
+          "y1": 150,
+          "x2": 96,
+          "y2": 24,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 224,
+          "y1": 150,
+          "x2": 304,
+          "y2": 24,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 180,
+          "y1": 232,
+          "x2": 180,
+          "y2": 356,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 220,
+          "y1": 232,
+          "x2": 220,
+          "y2": 356,
+          "tone": "muted"
+        },
+        {
+          "el": "rect",
+          "x": 165.1,
+          "y": 132,
+          "width": 16,
+          "height": 9,
+          "tone": "ink"
+        },
+        {
+          "el": "rect",
+          "x": 218.9,
+          "y": 144,
+          "width": 16,
+          "height": 9,
+          "tone": "ink"
+        },
+        {
+          "el": "rect",
+          "x": 149.9,
+          "y": 108,
+          "width": 16,
+          "height": 9,
+          "tone": "ink"
+        },
+        {
+          "el": "rect",
+          "x": 234.1,
+          "y": 120,
+          "width": 16,
+          "height": 9,
+          "tone": "ink"
+        },
+        {
+          "el": "rect",
+          "x": 134.6,
+          "y": 84,
+          "width": 16,
+          "height": 9,
+          "tone": "ink"
+        },
+        {
+          "el": "rect",
+          "x": 249.4,
+          "y": 96,
+          "width": 16,
+          "height": 9,
+          "tone": "ink"
+        },
+        {
+          "el": "rect",
+          "x": 119.4,
+          "y": 60,
+          "width": 16,
+          "height": 9,
+          "tone": "ink"
+        },
+        {
+          "el": "rect",
+          "x": 264.6,
+          "y": 72,
+          "width": 16,
+          "height": 9,
+          "tone": "ink"
+        },
+        {
+          "el": "rect",
+          "x": 104.2,
+          "y": 36,
+          "width": 16,
+          "height": 9,
+          "tone": "ink"
+        },
+        {
+          "el": "rect",
+          "x": 279.8,
+          "y": 48,
+          "width": 16,
+          "height": 9,
+          "tone": "ink"
+        },
+        {
+          "el": "rect",
+          "x": 181,
+          "y": 238,
+          "width": 26,
+          "height": 9,
+          "tone": "ink"
+        },
+        {
+          "el": "rect",
+          "x": 193,
+          "y": 253,
+          "width": 26,
+          "height": 9,
+          "tone": "ink"
+        },
+        {
+          "el": "rect",
+          "x": 181,
+          "y": 268,
+          "width": 26,
+          "height": 9,
+          "tone": "ink"
+        },
+        {
+          "el": "rect",
+          "x": 193,
+          "y": 283,
+          "width": 26,
+          "height": 9,
+          "tone": "ink"
+        },
+        {
+          "el": "rect",
+          "x": 181,
+          "y": 298,
+          "width": 26,
+          "height": 9,
+          "tone": "ink"
+        },
+        {
+          "el": "rect",
+          "x": 193,
+          "y": 313,
+          "width": 26,
+          "height": 9,
+          "tone": "ink"
+        },
+        {
+          "el": "rect",
+          "x": 181,
+          "y": 328,
+          "width": 26,
+          "height": 9,
+          "tone": "ink"
+        },
+        {
+          "el": "rect",
+          "x": 193,
+          "y": 343,
+          "width": 26,
+          "height": 9,
+          "tone": "ink"
+        },
+        {
+          "el": "path",
+          "d": "M138 148 L262 148 L238 232 L162 232 Z",
+          "tone": "accent"
+        },
+        {
+          "el": "line",
+          "x1": 150,
+          "y1": 176,
+          "x2": 176,
+          "y2": 196,
+          "tone": "accent"
+        },
+        {
+          "el": "polyline",
+          "points": "166,197 177,197 174,187",
+          "tone": "accent"
+        },
+        {
+          "el": "line",
+          "x1": 250,
+          "y1": 176,
+          "x2": 224,
+          "y2": 196,
+          "tone": "accent"
+        },
+        {
+          "el": "polyline",
+          "points": "234,197 223,197 226,187",
+          "tone": "accent"
+        },
+        {
+          "el": "line",
+          "x1": 290,
+          "y1": 300,
+          "x2": 290,
+          "y2": 244,
+          "tone": "ink"
+        },
+        {
+          "el": "polyline",
+          "points": "282,254 290,244 298,254",
+          "tone": "ink"
+        }
+      ],
+      "labels": [
+        {
+          "x": 200,
+          "y": 20,
+          "text": "open",
+          "anchor": "middle",
+          "note": true
+        },
+        {
+          "x": 268,
+          "y": 196,
+          "text": "slider"
+        },
+        {
+          "x": 302,
+          "y": 266,
+          "text": "slide up"
+        },
+        {
+          "x": 302,
+          "y": 288,
+          "text": "to close"
+        },
+        {
+          "x": 170,
+          "y": 300,
+          "text": "each hollow",
+          "anchor": "end"
+        },
+        {
+          "x": 170,
+          "y": 322,
+          "text": "settles on a hook",
+          "anchor": "end"
+        },
+        {
+          "x": 200,
+          "y": 376,
+          "text": "closed",
+          "anchor": "middle",
+          "note": true
+        },
+        {
+          "x": 10,
+          "y": 196,
+          "text": "slanted edges",
+          "note": true
+        },
+        {
+          "x": 10,
+          "y": 218,
+          "text": "press rows in",
+          "note": true
+        },
+        {
+          "x": 392,
+          "y": 376,
+          "text": "not to scale",
+          "anchor": "end",
+          "note": true
+        }
+      ],
+      "alt": "Schematic of a zipper slider seen from the front, enlarged and not to scale. Above the slider the two rows of teeth on their tapes spread apart: the zipper is open. The slider is a tapering channel; its slanted inner edges, marked with arrows, press the rows toward each other. Below the slider the teeth of the two rows alternate and mesh at the centre line: the zipper is closed. An arrow shows the slider moving up to close it.",
+      "caption": "Moving up, the slider's slanted edges press the two staggered rows together, so each hollow settles onto a hook. Pulled down, a plow-shaped wedge inside the slider pushes them apart. Enlarged, not to scale."
+    },
+    "recall": {
+      "prompt": "What does a zipper’s slider do to the teeth as it moves up?",
+      "reveal": "Its slanted inner edges squeeze the two offset rows of teeth together, so each hollow drops onto a hook in turn."
+    }
   }
 ];

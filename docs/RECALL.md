@@ -296,3 +296,9 @@ Exactly one optional prompt and response per card. Responses synthesize the exis
 - ID: `ampersand-name`
 - Prompt: Where does the name ampersand come from?
 - Response: Children reciting the alphabet ended it with &, called “and per se and”: & by itself is the word and. Slurred together, the phrase became ampersand.
+
+## The sliding wedges that close a zipper
+
+- ID: `zipper-slider`
+- Prompt: What does a zipper’s slider do to the teeth as it moves up?
+- Response: Its slanted inner edges squeeze the two offset rows of teeth together, so each hollow drops onto a hook in turn.
