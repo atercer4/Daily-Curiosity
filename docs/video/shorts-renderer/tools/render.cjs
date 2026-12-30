@@ -90,8 +90,9 @@ async function main() {
     const done = new Promise((res, rej) => ff.on('close', (c) => (c === 0 ? res() : rej(new Error('ffmpeg exited with ' + c)))));
     for (let i = 0; i < N; i++) {
       M.draw(ctx, i / T.FPS, T.S, grain);
-      const buf = Buffer.from(ctx.getImageData(0, 0, FW, FH).data.buffer);
+      const buf = Buffer.from(cv.data()); // copy of the raw pixels (getImageData leaks in some canvas builds)
       if (!ff.stdin.write(buf)) await new Promise((r) => ff.stdin.once('drain', r));
+      if (global.gc && i % 20 === 0) global.gc();
       if (process.stderr.isTTY && i % 30 === 0) process.stderr.write('\rframe ' + i + '/' + N);
     }
     ff.stdin.end();

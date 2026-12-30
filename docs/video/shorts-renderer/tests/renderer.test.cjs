@@ -234,7 +234,7 @@ test('deep dive draws every frame for every card, and its figure labels stay on 
 
 const LEADS = require(path.join(HERE, 'src', 'leads.js'));
 test('hook test: each cover line and new hook belongs to an approved card, and its captions are that hook then the card’s own text', () => {
-  assert.equal(LEADS.ids().length, 5);
+  assert.equal(LEADS.ids().length, 15);
   for (const id of LEADS.ids()) {
     const entry = LIB.find((e) => e.card.id === id), lead = LEADS.get(id);
     assert.ok(entry, id + ' is not an approved card');
