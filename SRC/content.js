@@ -1438,11 +1438,11 @@ const DAILY_CURIOSITIES = [
     "hook": "Some of the great wall paintings of the past were made against a deadline. Each section had to be painted while its plaster was still wet, a method that bonds the fresco to the wall.",
     "core": [
       "Fresco takes its name from the Italian word for fresh, because the plaster goes on the wall while still wet. In buon fresco, the paint is applied to wet intonaco, the final layer of very smooth plaster. The National Gallery in London says this method bonds the fresco to the wall.",
-      "That creates a deadline. Only as much plaster as can be painted in one day is spread on the wall, and each day’s work is called a giornata. A Florence museum guide to Benozzo Gozzoli’s frescoes gives the reason: the surface had to remain wet throughout the painting."
+      "That creates a deadline. Painters spread fresh plaster over just the area they could finish that day, and each of these day-sized sections is called a giornata. A Florence museum guide gives the reason: the surface had to stay wet for the whole of the painting."
     ],
     "deep": [
       "Beneath that final layer sit others. The next-to-last layer is called the arriccio, and the outline of the design is drawn on it. The Florence guide describes the painter working on the wet plaster with ground pigments mixed with water.",
-      "Drying brought a second problem. When the plaster dries, the lime it contains causes a chemical reaction called carbonation, which releases heat and can burn plant-based pigments. So not all pigments could be used on wet plaster.",
+      "Drying brought a second problem. As the plaster dries, its lime goes through a chemical reaction called carbonation, and the heat this gives off can burn plant-based pigments. So not all pigments could be used on wet plaster.",
       "Some work had to wait until the wall was dry. Painting on dry plaster is called a secco. Touching up was often needed after the plaster had dried, to perfect details, and blues, including extremely costly ultramarine as well as azurite, also had to be painted a secco. The National Gallery notes that secco paint goes on top of buon fresco that has dried, or on a dry intonaco."
     ],
     "sources": [
@@ -1451,10 +1451,127 @@ const DAILY_CURIOSITIES = [
         "url": "https://www.nationalgallery.org.uk/paintings/glossary/fresco"
       },
       {
-        "label": "Istituto e Museo di Storia della Scienza, Florence — Benozzo Gozzoli: Fresco",
+        "label": "Museo Galileo, Florence — Fresco",
         "url": "https://brunelleschi.imss.fi.it/benozzogozzoli/technics/Fresco.html"
       }
     ],
+    "visual": {
+      "type": "plate",
+      "viewBox": "0 0 400 340",
+      "placement": "idea",
+      "alt": "Simplified, not-to-scale side view of a fresco. A brick wall forms the base. On its face lies a thin band of wet intonaco, the very smooth final layer of plaster, and a stroke of paint runs along the top of that wet layer. A bracket beside the paint, the plaster and the wall marks that this method bonds the fresco to the wall. Above the drawing, the word fresco is glossed as coming from the Italian for fresh.",
+      "caption": "Paint goes onto the wet final layer of plaster. Simplified and not to scale; the layers under the intonaco, such as the arriccio, are left out.",
+      "shapes": [
+        {
+          "el": "rect",
+          "x": 20,
+          "y": 196,
+          "width": 210,
+          "height": 100,
+          "tone": "ink"
+        },
+        {
+          "el": "path",
+          "d": "M20 221 L230 221 M20 246 L230 246 M20 271 L230 271 M80 196 L80 221 M160 196 L160 221 M40 221 L40 246 M120 221 L120 246 M200 221 L200 246 M80 246 L80 271 M160 246 L160 271 M40 271 L40 296 M120 271 L120 296 M200 271 L200 296",
+          "tone": "muted"
+        },
+        {
+          "el": "rect",
+          "x": 20,
+          "y": 176,
+          "width": 210,
+          "height": 20,
+          "tone": "ink"
+        },
+        {
+          "el": "path",
+          "d": "M136 188 Q144 184 152 188 M160 190 Q168 186 176 190 M204 188 Q212 184 220 188",
+          "tone": "muted"
+        },
+        {
+          "el": "rect",
+          "x": 20,
+          "y": 174,
+          "width": 110,
+          "height": 5,
+          "tone": "accent",
+          "fill": true
+        },
+        {
+          "el": "line",
+          "x1": 34,
+          "y1": 118,
+          "x2": 52,
+          "y2": 170,
+          "tone": "muted",
+          "dash": true
+        },
+        {
+          "el": "line",
+          "x1": 290,
+          "y1": 148,
+          "x2": 186,
+          "y2": 184,
+          "tone": "muted",
+          "dash": true
+        },
+        {
+          "el": "path",
+          "d": "M236 176 L246 176 L246 296 L236 296",
+          "tone": "muted"
+        }
+      ],
+      "labels": [
+        {
+          "x": 200,
+          "y": 30,
+          "text": "Fresco",
+          "anchor": "middle"
+        },
+        {
+          "x": 200,
+          "y": 58,
+          "text": "from the Italian for fresh",
+          "anchor": "middle",
+          "note": true
+        },
+        {
+          "x": 22,
+          "y": 108,
+          "text": "Paint"
+        },
+        {
+          "x": 378,
+          "y": 108,
+          "text": "Wet intonaco",
+          "anchor": "end"
+        },
+        {
+          "x": 378,
+          "y": 136,
+          "text": "the very smooth final layer",
+          "anchor": "end",
+          "note": true
+        },
+        {
+          "x": 20,
+          "y": 324,
+          "text": "Wall"
+        },
+        {
+          "x": 256,
+          "y": 232,
+          "text": "bonds to",
+          "note": true
+        },
+        {
+          "x": 256,
+          "y": 256,
+          "text": "the wall",
+          "note": true
+        }
+      ]
+    },
     "recall": {
       "prompt": "Why did a fresco painter plaster only one day’s area at a time?",
       "reveal": "The paint had to go onto wet plaster, a method that bonds the fresco to the wall. So only as much plaster as could be painted in one day was spread at a time."
