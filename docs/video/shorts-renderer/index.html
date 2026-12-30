@@ -187,8 +187,20 @@ ol.renders .msg:empty{display:none}
             <input id="vVol" class="ctl" type="range" min="0" max="150" step="5" value="100">
             <div class="row"><label for="vStart" class="sl" style="margin:0">Voice starts at</label><input id="vStart" class="ctl num" type="number" min="0" max="600" step="0.1" value="0"><span class="note" style="margin:0">seconds</span></div>
             <div class="row" style="margin-top:10px"><button id="vClear" class="small ctl" type="button">Remove the voiceover</button></div>
+            <label for="tFile" class="sl" style="margin-top:12px">Voice timing file (.json, optional)</label>
+            <input id="tFile" class="ctl" type="file" accept=".json,application/json">
+            <p class="note" id="tInfo">From tools/voice.cjs: it sets every caption to start when its sentence is spoken, and sets the voice start.</p>
           </div>
         </div>
+        <fieldset class="snd">
+          <legend class="sl">Paper and pencil</legend>
+          <label class="chk" style="margin-top:0"><input id="fxOn" class="ctl" type="checkbox"> A soft pencil scratch while each figure draws, a tick as each label writes in, and a paper rustle at each page turn. Made in this page, so there is nothing to license.</label>
+          <div id="fxVolBox" hidden style="margin-top:12px">
+            <label for="fxVol" class="sl">Paper and pencil volume: <span id="fxVolL">100%</span></label>
+            <input id="fxVol" class="ctl" type="range" min="0" max="200" step="10" value="100">
+          </div>
+          <p class="note" id="fxNote" hidden>The deep dive and the puppet scenes don’t have these sounds yet.</p>
+        </fieldset>
         <fieldset class="snd">
           <legend class="sl">Music</legend>
           <div class="opts">
@@ -206,6 +218,7 @@ ol.renders .msg:empty{display:none}
             <input id="mVol" class="ctl" type="range" min="0" max="100" step="5" value="35">
           </div>
         </fieldset>
+        <p class="note">With sound, the music dips under the voice and the whole track is set to about −14 LUFS, YouTube’s playback level, with its peaks under −1 dBFS.</p>
         <label class="chk"><input id="pSound" class="ctl" type="checkbox" checked> Play the sound with the preview</label>
         <p class="note" id="sndSum"></p>
       </div>
@@ -3104,6 +3117,19 @@ var DCENGINE = (function () {
     // (src/opening.js) made for one first figure: it is used only on the hot open when the Short's first page is
     // that page with that figure template, and then the figure starts at figStart, after the opening hands over.
     function openingOn() { var o = opts.opening; return !!(o && TL.hot && PAGES[0] && PAGES[0].key === o.page && PAGES[0].tpl === o.tpl && typeof o.figStart === 'number' && isFinite(o.figStart)); }
+    // When the paper and pencil sounds happen (src/sfx.js): page turns (each new page and the end card) and,
+    // for each page, its strokes drawing on and labels writing in, cut off when the page turns away.
+    // layout(ctx) must have run.
+    function sounds() {
+      if (!L) return null;
+      var turns = PAGES.slice(1).map(function (p) { return p.at; }).concat([TL.end]), strokes = [], labels = [];
+      L.pageLayouts.forEach(function (ly, i) {
+        var hi = i + 1 < PAGES.length ? PAGES[i + 1].at : TL.end, fx = ly.sfx || { strokes: [], labels: [] };
+        fx.strokes.forEach(function (s) { var a = Math.max(0, s.st), b = Math.min(s.en, hi); if (b - a > 0.08) strokes.push({ st: a, en: b, page: i }); });
+        fx.labels.forEach(function (x) { if (x >= 0 && x < hi - 0.2) labels.push({ t: x, page: i }); });
+      });
+      return { turns: turns.filter(function (x) { return x > 0; }), strokes: strokes, labels: labels };
+    }
     function figA(pg) { return TL.hot && pg === PAGES[0] ? (openingOn() ? Math.max(0, opts.opening.figStart) : Math.min(pg.a, LQ ? LEAD_FIG : 0.1)) : pg.a; }
     function figLayer(ctx, S) { ST(ctx, S); ctx.transform(FS, 0, 0, FS, 270 * (1 - FS), 152 - 150 * FS); }
     // Draw one page's figure (drawing, labels, re-traces) with no page, title or captions, at scale S and offset
@@ -3244,6 +3270,8 @@ var DCENGINE = (function () {
         cur = Math.max(cur, seq_[i]);
       }
       lay.retr = retr;
+      // what makes a sound (src/sfx.js): each stroke as it draws on, and each label as it writes in
+      lay.sfx = { strokes: pool.map(function (p) { return { st: p.st, en: p.en }; }), labels: pg.tpl === 'drawn' && lay.times ? lay.times.labels.slice() : [] };
       lay.motion = ev.concat(retr.map(function (r) { return r.t; })).sort(function (x, y) { return x - y; });
       return lay;
     }
@@ -3468,7 +3496,7 @@ var DCENGINE = (function () {
       if (pg.tpl === 'visual') flags.push('Figure ' + (i + 1) + ' redraws the card’s approved ' + vk + ' visual and its labels for video (labels shown in capitals; layout rescaled).');
     });
 
-    return { C: C, CARD: CARD, TL: TL, F: F, lead: LEAD, layout: layout, draw: draw, figurePage: figurePage, openingOn: openingOn, _L: function () { return L; }, drawCover: function (ctx, S) { ctx.save(); ST(ctx, S); cover(ctx, S, 4); ctx.restore(); }, motion: function () { return L ? L.pageLayouts.map(function (ly, i) { return { a: PAGES[i].at, b: PAGES[i].b, times: ly.motion }; }) : null; }, chunks: chunks, pages: PAGES, flags: flags, visualKind: vk, drawnKeys: Object.keys(DRAWN[card.id] || {}).filter(function (k) { return sceneFn(card.id, k); }) };
+    return { C: C, CARD: CARD, TL: TL, F: F, lead: LEAD, layout: layout, draw: draw, figurePage: figurePage, openingOn: openingOn, _L: function () { return L; }, drawCover: function (ctx, S) { ctx.save(); ST(ctx, S); cover(ctx, S, 4); ctx.restore(); }, motion: function () { return L ? L.pageLayouts.map(function (ly, i) { return { a: PAGES[i].at, b: PAGES[i].b, times: ly.motion }; }) : null; }, sounds: sounds, chunks: chunks, pages: PAGES, flags: flags, visualKind: vk, drawnKeys: Object.keys(DRAWN[card.id] || {}).filter(function (k) { return sceneFn(card.id, k); }) };
   }
 
   // geometry helpers handed to drawings.js scene functions
@@ -8108,9 +8136,164 @@ var DCAUDIO = (function () {
     });
   }
 
-  return { SR: SR, ambient: ambient, mix: mix, peak: peak };
+  // ---- master: voice, music and paper sounds into the final track (plain JavaScript, used by the page and
+  // the headless tools alike). Every input is sample arrays at 48 kHz: voice { L, R (optional), start, gain },
+  // music { L, R, gain }, sfx { L, R, gain }. The music dips under the voice (duck, default -8 dB) and the
+  // paper sounds dip a little. The whole track is then set to about -14 LUFS (YouTube's playback level) with
+  // its peaks held under -1 dBFS by a gentle limiter (target: null keeps the level as mixed). Returns { L, R, lufs, peakDb }.
+  function lufs(L, R) {
+    // ITU-R BS.1770 at 48 kHz: K-weighting, 400 ms blocks with 75% overlap, -70 LUFS and relative -10 LU gates
+    function kw(x) {
+      var y = new Float64Array(x.length), a1 = -1.69065929318241, a2 = 0.73248077421585, b0 = 1.53512485958697, b1 = -2.69169618940638, b2 = 1.19839281085285;
+      var c1 = -1.99004745483398, c2 = 0.99007225036621, x1 = 0, x2 = 0, y1 = 0, y2 = 0, u1 = 0, u2 = 0, z1 = 0, z2 = 0;
+      for (var i = 0; i < x.length; i++) {
+        var v = b0 * x[i] + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2; x2 = x1; x1 = x[i]; y2 = y1; y1 = v;
+        var w = v - 2 * u1 + u2 - c1 * z1 - c2 * z2; u2 = u1; u1 = v; z2 = z1; z1 = w; y[i] = w;
+      }
+      return y;
+    }
+    var kl = kw(L), kr = kw(R || L), blk = Math.floor(0.4 * SR), hop = Math.floor(0.1 * SR), ms = [];
+    for (var s = 0; s + blk <= kl.length; s += hop) {
+      var sum = 0; for (var i = s; i < s + blk; i++) sum += kl[i] * kl[i] + kr[i] * kr[i];
+      ms.push(sum / blk);
+    }
+    var ld = function (m) { return -0.691 + 10 * Math.log10(m); };
+    var g1 = ms.filter(function (m) { return m > 0 && ld(m) > -70; });
+    if (!g1.length) return -Infinity;
+    var avg = function (a) { return a.reduce(function (x, y) { return x + y; }, 0) / a.length; };
+    var rel = ld(avg(g1)) - 10, g2 = g1.filter(function (m) { return ld(m) > rel; });
+    return ld(avg(g2.length ? g2 : g1));
+  }
+
+  function master(o) {
+    var n = Math.ceil(o.dur * SR), L = new Float32Array(n), R = new Float32Array(n), i;
+    // where the voice is speaking: a smoothed level, fast to rise and slow to fall
+    var vL = new Float32Array(n), vR = new Float32Array(n), talk = new Float32Array(n), hasV = false;
+    if (o.voice && o.voice.L && o.voice.gain > 0) {
+      hasV = true;
+      var v0 = Math.round((o.voice.start || 0) * SR), g = o.voice.gain, VL = o.voice.L, VR = o.voice.R || VL;
+      for (i = 0; i < VL.length && v0 + i < n; i++) if (v0 + i >= 0) { vL[v0 + i] = VL[i] * g; vR[v0 + i] = VR[i] * g; }
+      var e = 0, up = 1 - Math.exp(-1 / (0.03 * SR)), dn = 1 - Math.exp(-1 / (0.45 * SR)), hold = 0;
+      for (i = 0; i < n; i++) {
+        var lv = Math.abs(vL[i]) + Math.abs(vR[i]) > 0.02 ? 1 : 0;
+        if (lv) hold = Math.floor(0.25 * SR); else if (hold > 0) { hold--; lv = 1; }
+        e += (lv - e) * (lv > e ? up : dn); talk[i] = e;
+      }
+    }
+    var duck = typeof o.duck === 'number' ? o.duck : Math.pow(10, -8 / 20), sduck = Math.pow(10, -3 / 20);
+    [[o.music, duck], [o.sfx, sduck]].forEach(function (pair) {
+      var m = pair[0], d = pair[1];
+      if (!m || !m.L || !(m.gain > 0)) return;
+      var ML = m.L, MR = m.R || m.L, N = Math.min(n, ML.length);
+      for (var k = 0; k < N; k++) { var gg = m.gain * (1 - (1 - d) * talk[k]); L[k] += ML[k] * gg; R[k] += MR[k] * gg; }
+    });
+    if (hasV) for (i = 0; i < n; i++) { L[i] += vL[i]; R[i] += vR[i]; }
+    var before = lufs(L, R), target = typeof o.target === 'number' ? o.target : -14;
+    if (isFinite(before) && o.target !== null) { var gain = Math.pow(10, (target - before) / 20); for (i = 0; i < n; i++) { L[i] *= gain; R[i] *= gain; } }
+    // limiter: 5 ms look-ahead, 120 ms release, ceiling -1 dBFS
+    var ceil = Math.pow(10, -1 / 20), la = Math.floor(0.005 * SR), rel = 1 - Math.exp(-1 / (0.12 * SR));
+    var need = new Float32Array(n); for (i = 0; i < n; i++) { var pk = Math.max(Math.abs(L[i]), Math.abs(R[i])); need[i] = pk > ceil ? ceil / pk : 1; }
+    var gr = 1, q = [], out = new Float32Array(n);
+    // running minimum of the needed gain over the look-ahead window (a monotonic queue)
+    for (i = 0; i < n + la; i++) {
+      if (i < n) { while (q.length && need[q[q.length - 1]] >= need[i]) q.pop(); q.push(i); }
+      var j = i - la; if (j < 0) continue;
+      while (q.length && q[0] < j) q.shift();
+      var want = q.length ? need[q[0]] : 1;
+      gr = want < gr ? want : gr + (want - gr) * rel;
+      out[j] = gr;
+    }
+    var p = 0; for (i = 0; i < n; i++) { L[i] *= out[i]; R[i] *= out[i]; p = Math.max(p, Math.abs(L[i]), Math.abs(R[i])); }
+    if (p > ceil) { var k2 = ceil / p; for (i = 0; i < n; i++) { L[i] *= k2; R[i] *= k2; } p = ceil; }
+    return { L: L, R: R, lufs: lufs(L, R), peakDb: p > 0 ? 20 * Math.log10(p) : -Infinity };
+  }
+
+  return { SR: SR, ambient: ambient, mix: mix, master: master, lufs: lufs, peak: peak };
 })();
 if (false && typeof module !== 'undefined' && module.exports) module.exports = DCAUDIO;
+
+// Daily Curiosity Shorts renderer: paper and pencil sounds, made here in code (no recordings, so there is
+// nothing to license). A soft pencil scratch while a figure's strokes draw on, a short tick as a label writes in,
+// and a paper rustle at each page turn. The cues come from the Short's own timeline (engine.js sounds()), and the
+// same Short always gets the same sound (seeded by the card id).
+// render(cues, dur, seed) returns { L, R } Float32Arrays at 48 kHz, peaking near -12 dBFS, for DCAUDIO.master.
+// Plain JavaScript with no Web Audio, so the page and the headless tools make exactly the same samples.
+var DCSFX = (function () {
+  var SR = 48000;
+  function rng(seed) { var a = seed >>> 0; return function () { a = (a + 0x6D2B79F5) >>> 0; var t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  function hash(s) { var h = 2166136261; s = String(s); for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+
+  // RBJ biquad, direct form I; returns a function x -> y
+  function biquad(type, f, q) {
+    var w = 2 * Math.PI * f / SR, c = Math.cos(w), al = Math.sin(w) / (2 * q), b0, b1, b2, a0, a1, a2;
+    if (type === 'bp') { b0 = al; b1 = 0; b2 = -al; }
+    else if (type === 'lp') { b0 = (1 - c) / 2; b1 = 1 - c; b2 = (1 - c) / 2; }
+    else { b0 = (1 + c) / 2; b1 = -(1 + c); b2 = (1 + c) / 2; }   // hp
+    a0 = 1 + al; a1 = -2 * c; a2 = 1 - al;
+    b0 /= a0; b1 /= a0; b2 /= a0; a1 /= a0; a2 /= a0;
+    var x1 = 0, x2 = 0, y1 = 0, y2 = 0;
+    var fn = function (x) { var y = b0 * x + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2; x2 = x1; x1 = x; y2 = y1; y1 = y; return y; };
+    fn.set = function (nf) { w = 2 * Math.PI * nf / SR; c = Math.cos(w); al = Math.sin(w) / (2 * q); var A0 = 1 + al; b0 = (1 - c) / 2 / A0; b1 = (1 - c) / A0; b2 = b0; a1 = -2 * c / A0; a2 = (1 - al) / A0; };
+    return fn;
+  }
+
+  // join overlapping stroke windows into continuous drawing spans
+  function spans(strokes) {
+    var s = strokes.slice().sort(function (x, y) { return x.st - y.st; }), out = [];
+    s.forEach(function (x) { var l = out[out.length - 1]; if (l && x.st <= l.en + 0.12) l.en = Math.max(l.en, x.en); else out.push({ st: x.st, en: x.en }); });
+    return out;
+  }
+
+  // a pencil on paper: high, grainy noise in quick back-and-forth strokes
+  function pencil(L, R, a, b, R1, lvl) {
+    var i0 = Math.floor(a * SR), i1 = Math.min(L.length, Math.floor(b * SR) + Math.floor(0.08 * SR));
+    var bp = biquad('bp', 3200 + R1() * 900, 0.9), bp2 = biquad('bp', 1300, 1.2), lpm = biquad('lp', 30, 0.7);
+    var rate = 3.2 + R1() * 1.6, ph = R1() * 6.28, pan = (R1() - 0.5) * 0.5, n = i1 - i0;
+    for (var i = 0; i < n; i++) {
+      var t = i / SR, rem = (b - a) - t;
+      var env = Math.min(1, t / 0.04) * (rem > 0 ? 1 : Math.max(0, 1 + rem / 0.08));
+      ph += 2 * Math.PI * rate * (0.85 + 0.3 * Math.sin(t * 1.7)) / SR;
+      var stroke = 0.35 + 0.65 * Math.pow(Math.abs(Math.sin(ph)), 0.6);          // pressure rises and falls with each stroke
+      var grain = 0.6 + 2.2 * Math.abs(lpm(R1() * 2 - 1));                      // paper tooth
+      var w = R1() * 2 - 1, v = (bp(w) * 0.85 + bp2(w) * 0.25) * env * stroke * grain * lvl;
+      var k = i0 + i; L[k] += v * (1 - pan); R[k] += v * (1 + pan);
+    }
+  }
+
+  // a label writing in: a short, lighter scratch
+  function tick(L, R, t0, R1, lvl) { pencil(L, R, t0, t0 + 0.28 + R1() * 0.12, R1, lvl * 0.6); }
+
+  // a page turning: a swell of soft paper noise that sweeps across, with a few crinkles
+  function turn(L, R, t0, R1, lvl) {
+    var len = 0.75, i0 = Math.floor(t0 * SR), n = Math.min(L.length - i0, Math.floor(len * SR));
+    var lp = biquad('lp', 5000, 0.6), hp = biquad('hp', 250, 0.6), cr = biquad('bp', 5200, 2.5), crk = 0;
+    for (var i = 0; i < n; i++) {
+      var t = i / SR, x = t / len;
+      var env = x < 0.22 ? Math.pow(x / 0.22, 1.6) : Math.pow(1 - (x - 0.22) / 0.78, 2.2);
+      lp.set(5500 - 4200 * x);
+      if (R1() < 0.0016 * (1 - x)) crk = 0.9 + R1();
+      crk *= 0.993;
+      var body = hp(lp(R1() * 2 - 1)) * env;
+      var crack = cr((R1() * 2 - 1) * crk) * 0.7;
+      var v = (body + crack) * lvl, pan = -0.6 + 1.2 * x, k = i0 + i;
+      if (k >= 0) { L[k] += v * (1 - pan * 0.5); R[k] += v * (1 + pan * 0.5); }
+    }
+  }
+
+  function render(cues, dur, seed) {
+    var n = Math.ceil(dur * SR), L = new Float32Array(n), R = new Float32Array(n), R1 = rng(hash(seed || 'dc') ^ 0x5f3759df);
+    if (!cues) return { L: L, R: R };
+    spans(cues.strokes || []).forEach(function (s) { if (s.st < dur) pencil(L, R, s.st, Math.min(s.en, dur - 0.1), R1, 0.45); });
+    (cues.labels || []).forEach(function (x) { if (x.t < dur - 0.4) tick(L, R, x.t, R1, 0.4); });
+    (cues.turns || []).forEach(function (t) { if (t < dur - 0.2) turn(L, R, t, R1, 0.5); });
+    var p = 0; for (var i = 0; i < n; i++) { var v = Math.max(Math.abs(L[i]), Math.abs(R[i])); if (v > p) p = v; }
+    if (p > 0) { var k = 0.25 / p; for (var j = 0; j < n; j++) { L[j] *= k; R[j] *= k; } }   // peak -12 dBFS; the sound slider sets it from there
+    return { L: L, R: R };
+  }
+
+  return { SR: SR, render: render, spans: spans };
+})();
+if (false && typeof module !== 'undefined' && module.exports) module.exports = DCSFX;
 
 </script>
 <script>
@@ -8135,7 +8318,7 @@ if (false && typeof module !== 'undefined' && module.exports) module.exports = D
   let capMode = 'phrases', coverOpen = false, richLook = true, leadOn = true;
   const renders = []; let shown = null, rseq = 0;
   const pins = new Map();               // card|cut -> { beatId: start seconds }
-  const AU = { voice: null, vGain: 1, vStart: 0, music: 'none', mfile: null, mGain: 0.35 };
+  const AU = { voice: null, vGain: 1, vStart: 0, music: 'none', mfile: null, mGain: 0.35, fx: false, fxGain: 1 };
   const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
   let mixCache = { key: null, p: null }, ambCache = { key: null, p: null };
   let actx = null, src = null, sndT0 = 0, sndOff = 0, sndTok = 0;
@@ -8395,13 +8578,16 @@ if (false && typeof module !== 'undefined' && module.exports) module.exports = D
   }
 
   // ---- sound ---------------------------------------------------------------------------
-  const hasSound = () => !!(AU.voice || AU.music === 'gen' || (AU.music === 'file' && AU.mfile));
+  const fxAvail = () => !!(M && M.sounds && !deep() && !(BESPOKE[cur.card.id] && mode === 'bespoke'));
+  const fxUsed = () => AU.fx && fxAvail();
+  const hasSound = () => !!(AU.voice || AU.music === 'gen' || (AU.music === 'file' && AU.mfile) || fxUsed());
   const voiceEnd = () => (AU.voice ? AU.vStart + AU.voice.dur + 1.5 : undefined);
   const soundWanted = () => !!(actx && $('pSound').checked && playing && !busy && hasSound() && OAC);
   function soundLabel() {
     const p = [];
     if (AU.voice) p.push('voiceover');
     if (AU.music === 'gen') p.push('generated ambient music'); else if (AU.music === 'file' && AU.mfile) p.push('music file');
+    if (fxUsed()) p.push('paper and pencil sounds');
     return p.join(' + ');
   }
   function pageChanges() {
@@ -8420,13 +8606,26 @@ if (false && typeof module !== 'undefined' && module.exports) module.exports = D
   }
   function ensureMix() {
     if (!hasSound() || !OAC) return Promise.resolve(null);
-    const k = JSON.stringify([DUR, cur.card.id, cut, mode, AU.voice && AU.voice.id, AU.vGain, AU.vStart, AU.music, AU.music === 'file' && AU.mfile ? AU.mfile.id : 0, AU.mGain, pageChanges().map((x) => +x.toFixed(2))]);
+    const cues = fxUsed() ? M.sounds() : null;
+    const k = JSON.stringify([DUR, cur.card.id, cut, mode, AU.voice && AU.voice.id, AU.vGain, AU.vStart, AU.music, AU.music === 'file' && AU.mfile ? AU.mfile.id : 0, AU.mGain, pageChanges().map((x) => +x.toFixed(2)), cues, AU.fxGain]);
     if (mixCache.key !== k) {
       const p = (async () => {
+        // the music on its own (faded in and out), then DCAUDIO.master lays the voice and the paper sounds
+        // over it, dips the music under the voice and sets the loudness
         let music = null;
-        if (AU.music === 'gen') music = { buffer: await ambientBuf(), gain: AU.mGain, file: false };
-        else if (AU.music === 'file' && AU.mfile) music = { buffer: AU.mfile.buffer, gain: AU.mGain, file: true };
-        return DCAUDIO.mix(OAC, { dur: DUR, voice: AU.voice ? { buffer: AU.voice.buffer, gain: AU.vGain, start: AU.vStart } : null, music });
+        if (AU.music === 'gen') music = { buffer: await ambientBuf(), gain: 1, file: false };
+        else if (AU.music === 'file' && AU.mfile) music = { buffer: AU.mfile.buffer, gain: 1, file: true };
+        const mb = music ? await DCAUDIO.mix(OAC, { dur: DUR, music }) : null;
+        const ch = (b) => [b.getChannelData(0), b.numberOfChannels > 1 ? b.getChannelData(1) : b.getChannelData(0)];
+        const fx = cues ? DCSFX.render(cues, DUR, cur.card.id) : null;
+        const vc = AU.voice ? ch(AU.voice.buffer) : null, mc = mb ? ch(mb) : null;
+        const out = DCAUDIO.master({ dur: DUR,
+          voice: vc ? { L: vc[0], R: vc[1], start: AU.vStart, gain: AU.vGain } : null,
+          music: mc ? { L: mc[0], R: mc[1], gain: AU.mGain } : null,
+          sfx: fx ? { L: fx.L, R: fx.R, gain: 0.4 * AU.fxGain } : null });
+        const buf = new AudioBuffer({ numberOfChannels: 2, length: out.L.length, sampleRate: DCAUDIO.SR });
+        buf.copyToChannel(out.L, 0); buf.copyToChannel(out.R, 1);
+        return buf;
       })();
       mixCache = { key: k, p };
       p.catch(() => { if (mixCache.p === p) mixCache = { key: null, p: null }; });
@@ -8456,6 +8655,22 @@ if (false && typeof module !== 'undefined' && module.exports) module.exports = D
     return await c.decodeAudioData(ab);
   }
   let fileSeq = 0;
+  // a voice timing file from tools/voice.cjs: the caption starts for one card, cut and opening
+  async function loadTiming(f) {
+    if (!f) return;
+    const bad = (m) => { $('tInfo').className = 'note bad'; $('tInfo').textContent = m; $('tFile').value = ''; };
+    let j;
+    try { j = JSON.parse(await f.text()); } catch (e) { return bad('That file isn’t a voice timing file.'); }
+    if (!j || typeof j.starts !== 'object' || !j.card) return bad('That file isn’t a voice timing file.');
+    if (j.card !== cur.card.id || j.cut !== cut) return bad('That timing is for ' + j.card + ' (' + j.cut + ' cut). Pick that card and cut first.');
+    if (!!(j.lead && DCLEADS.get(j.card)) !== !!leadFor()) return bad('That timing was made ' + (j.lead ? 'with' : 'without') + ' the cover line and new hook. Set that option the same way first.');
+    const m = {};
+    Object.keys(j.starts).forEach((id) => { const v = Number(j.starts[id]); if (isFinite(v) && v >= 0) m[id] = Math.round(v * 1000) / 1000; });
+    pins.set(key(), m);
+    AU.vStart = isFinite(Number(j.voiceStart)) ? Math.max(0, Number(j.voiceStart)) : 0; $('vStart').value = AU.vStart;
+    $('tInfo').className = 'note'; $('tInfo').textContent = f.name + ': ' + Object.keys(m).length + ' caption starts set' + (j.voice ? ', for the ' + j.voice + ' voice at speed ' + j.speed : '') + '.';
+    rebuild(false);
+  }
   async function pickVoice(f) {
     if (!f) return;
     $('vInfo').className = 'note'; $('vInfo').textContent = 'Reading ' + f.name + '…';
@@ -8483,6 +8698,9 @@ if (false && typeof module !== 'undefined' && module.exports) module.exports = D
       return;
     }
     $('vCtl').hidden = !AU.voice;
+    $('fxVolBox').hidden = !AU.fx || !fxAvail();
+    $('fxNote').hidden = !AU.fx || fxAvail();
+    $('fxVolL').textContent = Math.round(AU.fxGain * 100) + '%';
     $('mFileBox').hidden = AU.music !== 'file';
     $('mVolBox').hidden = AU.music === 'none';
     $('vVolL').textContent = Math.round(AU.vGain * 100) + '%';
@@ -8796,6 +9014,9 @@ if (false && typeof module !== 'undefined' && module.exports) module.exports = D
   $('clearTimes').addEventListener('click', () => { pins.delete(key()); rebuild(false); });
   $('vFile').addEventListener('change', (e) => { wake(); pickVoice(e.target.files && e.target.files[0]); });
   $('vClear').addEventListener('click', () => { AU.voice = null; $('vFile').value = ''; $('vInfo').className = 'note'; $('vInfo').textContent = 'No voiceover.'; rebuild(false); });
+  $('fxOn').addEventListener('change', (e) => { wake(); AU.fx = e.target.checked; drawSound(); restartSoon(); });
+  $('fxVol').addEventListener('input', (e) => { AU.fxGain = (parseFloat(e.target.value) || 0) / 100; drawSound(); restartSoon(); });
+  $('tFile').addEventListener('change', (e) => { loadTiming(e.target.files && e.target.files[0]); });
   $('vVol').addEventListener('input', (e) => { AU.vGain = (parseFloat(e.target.value) || 0) / 100; drawSound(); restartSoon(); });
   $('vStart').addEventListener('change', (e) => { const v = parseFloat(e.target.value); AU.vStart = isFinite(v) ? Math.max(0, Math.min(600, v)) : 0; e.target.value = AU.vStart; rebuild(false); });
   document.querySelectorAll('input[name=music]').forEach((r) => r.addEventListener('change', () => { if (r.checked) { wake(); AU.music = r.value; drawSound(); restartSoon(); } }));

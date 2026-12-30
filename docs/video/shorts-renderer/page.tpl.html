@@ -187,8 +187,20 @@ ol.renders .msg:empty{display:none}
             <input id="vVol" class="ctl" type="range" min="0" max="150" step="5" value="100">
             <div class="row"><label for="vStart" class="sl" style="margin:0">Voice starts at</label><input id="vStart" class="ctl num" type="number" min="0" max="600" step="0.1" value="0"><span class="note" style="margin:0">seconds</span></div>
             <div class="row" style="margin-top:10px"><button id="vClear" class="small ctl" type="button">Remove the voiceover</button></div>
+            <label for="tFile" class="sl" style="margin-top:12px">Voice timing file (.json, optional)</label>
+            <input id="tFile" class="ctl" type="file" accept=".json,application/json">
+            <p class="note" id="tInfo">From tools/voice.cjs: it sets every caption to start when its sentence is spoken, and sets the voice start.</p>
           </div>
         </div>
+        <fieldset class="snd">
+          <legend class="sl">Paper and pencil</legend>
+          <label class="chk" style="margin-top:0"><input id="fxOn" class="ctl" type="checkbox"> A soft pencil scratch while each figure draws, a tick as each label writes in, and a paper rustle at each page turn. Made in this page, so there is nothing to license.</label>
+          <div id="fxVolBox" hidden style="margin-top:12px">
+            <label for="fxVol" class="sl">Paper and pencil volume: <span id="fxVolL">100%</span></label>
+            <input id="fxVol" class="ctl" type="range" min="0" max="200" step="10" value="100">
+          </div>
+          <p class="note" id="fxNote" hidden>The deep dive and the puppet scenes don’t have these sounds yet.</p>
+        </fieldset>
         <fieldset class="snd">
           <legend class="sl">Music</legend>
           <div class="opts">
@@ -206,6 +218,7 @@ ol.renders .msg:empty{display:none}
             <input id="mVol" class="ctl" type="range" min="0" max="100" step="5" value="35">
           </div>
         </fieldset>
+        <p class="note">With sound, the music dips under the voice and the whole track is set to about −14 LUFS, YouTube’s playback level, with its peaks under −1 dBFS.</p>
         <label class="chk"><input id="pSound" class="ctl" type="checkbox" checked> Play the sound with the preview</label>
         <p class="note" id="sndSum"></p>
       </div>
@@ -280,7 +293,7 @@ __AUDIO__
   let capMode = 'phrases', coverOpen = false, richLook = true, leadOn = true;
   const renders = []; let shown = null, rseq = 0;
   const pins = new Map();               // card|cut -> { beatId: start seconds }
-  const AU = { voice: null, vGain: 1, vStart: 0, music: 'none', mfile: null, mGain: 0.35 };
+  const AU = { voice: null, vGain: 1, vStart: 0, music: 'none', mfile: null, mGain: 0.35, fx: false, fxGain: 1 };
   const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
   let mixCache = { key: null, p: null }, ambCache = { key: null, p: null };
   let actx = null, src = null, sndT0 = 0, sndOff = 0, sndTok = 0;
@@ -540,13 +553,16 @@ __AUDIO__
   }
 
   // ---- sound ---------------------------------------------------------------------------
-  const hasSound = () => !!(AU.voice || AU.music === 'gen' || (AU.music === 'file' && AU.mfile));
+  const fxAvail = () => !!(M && M.sounds && !deep() && !(BESPOKE[cur.card.id] && mode === 'bespoke'));
+  const fxUsed = () => AU.fx && fxAvail();
+  const hasSound = () => !!(AU.voice || AU.music === 'gen' || (AU.music === 'file' && AU.mfile) || fxUsed());
   const voiceEnd = () => (AU.voice ? AU.vStart + AU.voice.dur + 1.5 : undefined);
   const soundWanted = () => !!(actx && $('pSound').checked && playing && !busy && hasSound() && OAC);
   function soundLabel() {
     const p = [];
     if (AU.voice) p.push('voiceover');
     if (AU.music === 'gen') p.push('generated ambient music'); else if (AU.music === 'file' && AU.mfile) p.push('music file');
+    if (fxUsed()) p.push('paper and pencil sounds');
     return p.join(' + ');
   }
   function pageChanges() {
@@ -565,13 +581,26 @@ __AUDIO__
   }
   function ensureMix() {
     if (!hasSound() || !OAC) return Promise.resolve(null);
-    const k = JSON.stringify([DUR, cur.card.id, cut, mode, AU.voice && AU.voice.id, AU.vGain, AU.vStart, AU.music, AU.music === 'file' && AU.mfile ? AU.mfile.id : 0, AU.mGain, pageChanges().map((x) => +x.toFixed(2))]);
+    const cues = fxUsed() ? M.sounds() : null;
+    const k = JSON.stringify([DUR, cur.card.id, cut, mode, AU.voice && AU.voice.id, AU.vGain, AU.vStart, AU.music, AU.music === 'file' && AU.mfile ? AU.mfile.id : 0, AU.mGain, pageChanges().map((x) => +x.toFixed(2)), cues, AU.fxGain]);
     if (mixCache.key !== k) {
       const p = (async () => {
+        // the music on its own (faded in and out), then DCAUDIO.master lays the voice and the paper sounds
+        // over it, dips the music under the voice and sets the loudness
         let music = null;
-        if (AU.music === 'gen') music = { buffer: await ambientBuf(), gain: AU.mGain, file: false };
-        else if (AU.music === 'file' && AU.mfile) music = { buffer: AU.mfile.buffer, gain: AU.mGain, file: true };
-        return DCAUDIO.mix(OAC, { dur: DUR, voice: AU.voice ? { buffer: AU.voice.buffer, gain: AU.vGain, start: AU.vStart } : null, music });
+        if (AU.music === 'gen') music = { buffer: await ambientBuf(), gain: 1, file: false };
+        else if (AU.music === 'file' && AU.mfile) music = { buffer: AU.mfile.buffer, gain: 1, file: true };
+        const mb = music ? await DCAUDIO.mix(OAC, { dur: DUR, music }) : null;
+        const ch = (b) => [b.getChannelData(0), b.numberOfChannels > 1 ? b.getChannelData(1) : b.getChannelData(0)];
+        const fx = cues ? DCSFX.render(cues, DUR, cur.card.id) : null;
+        const vc = AU.voice ? ch(AU.voice.buffer) : null, mc = mb ? ch(mb) : null;
+        const out = DCAUDIO.master({ dur: DUR,
+          voice: vc ? { L: vc[0], R: vc[1], start: AU.vStart, gain: AU.vGain } : null,
+          music: mc ? { L: mc[0], R: mc[1], gain: AU.mGain } : null,
+          sfx: fx ? { L: fx.L, R: fx.R, gain: 0.4 * AU.fxGain } : null });
+        const buf = new AudioBuffer({ numberOfChannels: 2, length: out.L.length, sampleRate: DCAUDIO.SR });
+        buf.copyToChannel(out.L, 0); buf.copyToChannel(out.R, 1);
+        return buf;
       })();
       mixCache = { key: k, p };
       p.catch(() => { if (mixCache.p === p) mixCache = { key: null, p: null }; });
@@ -601,6 +630,22 @@ __AUDIO__
     return await c.decodeAudioData(ab);
   }
   let fileSeq = 0;
+  // a voice timing file from tools/voice.cjs: the caption starts for one card, cut and opening
+  async function loadTiming(f) {
+    if (!f) return;
+    const bad = (m) => { $('tInfo').className = 'note bad'; $('tInfo').textContent = m; $('tFile').value = ''; };
+    let j;
+    try { j = JSON.parse(await f.text()); } catch (e) { return bad('That file isn’t a voice timing file.'); }
+    if (!j || typeof j.starts !== 'object' || !j.card) return bad('That file isn’t a voice timing file.');
+    if (j.card !== cur.card.id || j.cut !== cut) return bad('That timing is for ' + j.card + ' (' + j.cut + ' cut). Pick that card and cut first.');
+    if (!!(j.lead && DCLEADS.get(j.card)) !== !!leadFor()) return bad('That timing was made ' + (j.lead ? 'with' : 'without') + ' the cover line and new hook. Set that option the same way first.');
+    const m = {};
+    Object.keys(j.starts).forEach((id) => { const v = Number(j.starts[id]); if (isFinite(v) && v >= 0) m[id] = Math.round(v * 1000) / 1000; });
+    pins.set(key(), m);
+    AU.vStart = isFinite(Number(j.voiceStart)) ? Math.max(0, Number(j.voiceStart)) : 0; $('vStart').value = AU.vStart;
+    $('tInfo').className = 'note'; $('tInfo').textContent = f.name + ': ' + Object.keys(m).length + ' caption starts set' + (j.voice ? ', for the ' + j.voice + ' voice at speed ' + j.speed : '') + '.';
+    rebuild(false);
+  }
   async function pickVoice(f) {
     if (!f) return;
     $('vInfo').className = 'note'; $('vInfo').textContent = 'Reading ' + f.name + '…';
@@ -628,6 +673,9 @@ __AUDIO__
       return;
     }
     $('vCtl').hidden = !AU.voice;
+    $('fxVolBox').hidden = !AU.fx || !fxAvail();
+    $('fxNote').hidden = !AU.fx || fxAvail();
+    $('fxVolL').textContent = Math.round(AU.fxGain * 100) + '%';
     $('mFileBox').hidden = AU.music !== 'file';
     $('mVolBox').hidden = AU.music === 'none';
     $('vVolL').textContent = Math.round(AU.vGain * 100) + '%';
@@ -941,6 +989,9 @@ __AUDIO__
   $('clearTimes').addEventListener('click', () => { pins.delete(key()); rebuild(false); });
   $('vFile').addEventListener('change', (e) => { wake(); pickVoice(e.target.files && e.target.files[0]); });
   $('vClear').addEventListener('click', () => { AU.voice = null; $('vFile').value = ''; $('vInfo').className = 'note'; $('vInfo').textContent = 'No voiceover.'; rebuild(false); });
+  $('fxOn').addEventListener('change', (e) => { wake(); AU.fx = e.target.checked; drawSound(); restartSoon(); });
+  $('fxVol').addEventListener('input', (e) => { AU.fxGain = (parseFloat(e.target.value) || 0) / 100; drawSound(); restartSoon(); });
+  $('tFile').addEventListener('change', (e) => { loadTiming(e.target.files && e.target.files[0]); });
   $('vVol').addEventListener('input', (e) => { AU.vGain = (parseFloat(e.target.value) || 0) / 100; drawSound(); restartSoon(); });
   $('vStart').addEventListener('change', (e) => { const v = parseFloat(e.target.value); AU.vStart = isFinite(v) ? Math.max(0, Math.min(600, v)) : 0; e.target.value = AU.vStart; rebuild(false); });
   document.querySelectorAll('input[name=music]').forEach((r) => r.addEventListener('change', () => { if (r.checked) { wake(); AU.music = r.value; drawSound(); restartSoon(); } }));

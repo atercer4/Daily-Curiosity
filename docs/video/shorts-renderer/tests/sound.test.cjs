@@ -1,0 +1,90 @@
+// Checks for the Shorts sound: paper and pencil sounds (src/sfx.js), the master mix (src/audio.js) and the
+// narration tools (tools/voice.cjs). Run from the repo root:  node --test docs/video/shorts-renderer/tests/sound.test.cjs
+// The mix checks need nothing installed; the timeline and narration checks need the tools/ packages.
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+
+const HERE = path.resolve(__dirname, '..');
+const A = require(path.join(HERE, 'src', 'audio.js'));
+const FX = require(path.join(HERE, 'src', 'sfx.js'));
+const NM = process.env.SHORTS_NODE_MODULES || path.join(HERE, 'tools', 'node_modules');
+const SKIP = fs.existsSync(path.join(NM, '@napi-rs/canvas')) ? false : 'needs the tools/ packages (npm ci in docs/video/shorts-renderer/tools)';
+const SR = A.SR;
+const rms = (a, s, e) => { let q = 0, n = 0; for (let i = Math.floor(s * SR); i < Math.floor(e * SR); i++) { q += a[i] * a[i]; n++; } return Math.sqrt(q / n); };
+
+test('paper and pencil sounds: the same cues always make the same samples, and sound only where cued', () => {
+  const cues = { turns: [4], strokes: [{ st: 1, en: 2 }, { st: 1.5, en: 2.5 }], labels: [{ t: 6 }] };
+  const a = FX.render(cues, 8, 'petrichor'), b = FX.render(cues, 8, 'petrichor'), c = FX.render(cues, 8, 'meter-survey');
+  assert.deepEqual(a.L, b.L);
+  assert.notDeepEqual(a.L, c.L);
+  assert.equal(rms(a.L, 0, 0.9), 0);
+  assert.ok(rms(a.L, 1.2, 2.4) > 0.005, 'pencil while the strokes draw');
+  assert.equal(rms(a.L, 3, 3.95), 0);
+  assert.ok(rms(a.L, 4.05, 4.5) > 0.005, 'rustle at the page turn');
+  assert.ok(rms(a.L, 6, 6.25) > 0.002, 'tick as the label writes in');
+  assert.deepEqual(FX.spans([{ st: 1, en: 2 }, { st: 1.5, en: 2.5 }, { st: 4, en: 5 }]), [{ st: 1, en: 2.5 }, { st: 4, en: 5 }]);
+  let pk = 0; for (const x of a.L) pk = Math.max(pk, Math.abs(x)); assert.ok(pk <= 0.26 && pk > 0.2);
+});
+
+test('master: about -14 LUFS, peaks under -1 dBFS, and music dips under the voice', () => {
+  const dur = 6, n = dur * SR, tone = (f, amp) => { const x = new Float32Array(n); for (let i = 0; i < n; i++) x[i] = amp * Math.sin(2 * Math.PI * f * i / SR); return x; };
+  const v = tone(220, 0.8).subarray(0, 2 * SR);   // voice for 2 s, from 2 s
+  const m = tone(440, 0.3);
+  const out = A.master({ dur, voice: { L: v, start: 2, gain: 1 }, music: { L: m, R: m, gain: 1 } });
+  assert.ok(Math.abs(out.lufs - -14) < 0.6, 'loudness ' + out.lufs);
+  assert.ok(out.peakDb <= -0.99, 'peak ' + out.peakDb);
+  // the music part of the mix (the mix less the voice alone, both at the level mixed): full before the voice,
+  // about 8 dB down while it speaks
+  const q = 0.25, vq = v.map((x) => x * q);
+  const both = A.master({ dur, voice: { L: vq, start: 2, gain: 1 }, music: { L: m, R: m, gain: q }, target: null });
+  const vo = A.master({ dur, voice: { L: vq, start: 2, gain: 1 }, target: null });
+  const mus = both.L.map((x, i) => x - vo.L[i]);
+  const before = rms(mus, 0.5, 1.5), under = rms(mus, 2.6, 3.8);
+  assert.ok(Math.abs(before - 0.3 * q / Math.SQRT2) < 1e-3, 'no dip before the voice');
+  const dipDb = 20 * Math.log10(under / before);
+  assert.ok(dipDb < -7 && dipDb > -9, 'music dip ' + dipDb.toFixed(1) + ' dB');
+  assert.equal(A.lufs(new Float32Array(SR), new Float32Array(SR)), -Infinity);
+});
+
+test('a Short lists its page turns, strokes and labels for the sounds', { skip: SKIP }, () => {
+  const T = require(path.join(HERE, 'tools', 'lib.cjs'));
+  for (const id of ['petrichor', 'heat-pump', 'meter-survey']) {
+    if (!T.LIB.find((e) => e.card.id === id)) continue;
+    const { M } = T.build(id, {});
+    M.layout(T.canvas.createCanvas(T.W, T.H).getContext('2d'));
+    const s = M.sounds();
+    assert.equal(s.turns.length, M.pages.length, id + ': one turn per new page, plus the end card');
+    assert.ok(s.strokes.length > 0, id);
+    s.strokes.forEach((k) => { assert.ok(k.en > k.st, id); const nx = M.pages[k.page + 1]; assert.ok(k.en <= (nx ? nx.at : M.TL.end) + 1e-9, id + ' stroke past its page'); });
+  }
+});
+
+test('narration: the lines are the question and the captions word for word, and each caption starts with its clip', { skip: SKIP }, () => {
+  const V = require(path.join(HERE, 'tools', 'voice.cjs'));
+  const T = require(path.join(HERE, 'tools', 'lib.cjs'));
+  const id = 'petrichor', o = { cut: 'long', lead: false, question: true };
+  const L = V.lines(id, o), { M, card } = T.build(id, { lead: false });
+  assert.deepEqual(L.framing, []);
+  assert.equal(L.lines[0].text, card.question.replace(/[{}]/g, ''));
+  assert.deepEqual(L.lines.slice(1).map((l) => l.text), M.TL.beats.map((b) => b.text));
+  assert.ok(V.lines(id, { cut: 'long', lead: true, question: true }).framing.length > 0, 'the hook-test hook is flagged as new framing');
+  // fake clips: 0.06 s per character of noise, 24 kHz
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'dc-voice-')), clips = [];
+  L.lines.forEach((l, k) => { const s = new Float32Array(Math.round(l.text.length * 0.06 * 24000)).map(() => 0.1); const f = k + '.wav'; V.writeWav(path.join(dir, f), s, 24000); clips.push({ file: f, id: l.id, text: l.text }); });
+  fs.writeFileSync(path.join(dir, 'clips.json'), JSON.stringify({ voice: 'test', speed: 1, clips }));
+  const r = V.place(id, dir, Object.assign({ out: dir }, o));
+  const M2 = T.build(id, { lead: false, starts: r.t.starts, highlight: true }).M;
+  r.t.lines.slice(1).forEach((ln) => { const b = M2.TL.beats.find((x) => x.id === ln.id); assert.ok(Math.abs(b.a - ln.start) < 0.002, ln.id + ' caption ' + b.a + ' vs voice ' + ln.start); });
+  for (let k = 1; k < r.t.lines.length; k++) assert.ok(r.t.lines[k].start >= r.t.lines[k - 1].start + r.t.lines[k - 1].seconds + 0.4, 'clips overlap at ' + r.t.lines[k].id);
+  const back = V.readWav(r.wav);
+  assert.equal(back.rate, 24000);
+  assert.ok(Math.abs(back.samples.length / 24000 - r.t.voiceSeconds) < 0.01);
+  // clips for another Short are refused
+  clips[2].text += ' extra';
+  fs.writeFileSync(path.join(dir, 'clips.json'), JSON.stringify({ voice: 'test', speed: 1, clips }));
+  assert.throws(() => V.place(id, dir, Object.assign({ out: dir }, o)), /not this Short/);
+});

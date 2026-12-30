@@ -12,7 +12,8 @@ Open `index.html` in a desktop Chrome or Edge (it needs WebCodecs). Pick a card,
 - **Richer look (on by default):** soft paper texture, faint fibres, a slow drifting light and a light vignette on every frame, under the captions. A card with a detailed opening (`src/opening.js`, now only tree rings) draws a richer version of its first figure from the first frame, with an ink wash, then shrinks it into the plain figure at about 3 s; its first figure starts that much later, and captions, timing and length don't change. Cards without one keep the usual opening, and the cover opening never uses it. Untick "Richer look" (or `--plain` in `tools/render.cjs`) for the plain look. The bespoke shadow-puppetry scenes don't use it.
 - **Captions:** a few words at a time (the default) or whole sentences, in a box from 62% of the height, kept clear of the Shorts buttons on the right. With a voiceover loaded, the word being spoken turns gold.
 - **Figures:** each card's coded visual, or a hand-drawn scene (`src/drawings.js`) for cards without one. A gold retrace keeps something moving at least every 4 seconds.
-- **Sound (optional):** a voiceover file, a music file or a generated ambient bed. Caption starts can be pinned to the voiceover. With sound, the MP4 carries AAC (or Opus where AAC isn't available). Without it, the render is silent.
+- **Sound (optional):** a voiceover file, a music file or a generated ambient bed, and paper and pencil sounds. Caption starts can be pinned to the voiceover by hand, or all at once from a voice timing file (see "Narration" below). The music dips about 8 dB under the voice, and the finished track is set to about −14 LUFS with peaks under −1 dBFS. With sound, the MP4 carries AAC (or Opus where AAC isn't available). Without it, the render is silent.
+- **Paper and pencil (optional):** a soft pencil scratch while each figure's strokes draw on, a light tick as each label writes in, and a paper rustle at each page turn and at the end card (`src/sfx.js`). They are made in code from the Short's own timeline, so there is nothing to license, and the same Short always sounds the same. Not yet for the deep dive or the puppet scenes.
 - **Output:** the MP4, a zip of still frames, and a list of this session's renders.
 
 ## The hook test: cover lines and new hooks
@@ -23,6 +24,20 @@ The owner's plan (24 Dec 2026): after studying a similar Shorts channel, give ea
 - **New hook:** its sentences replace the card's own hook as the first captions (from 1.6 s); the rest is the card's own text, word for word. A lead can also leave out a card sentence that the hook already says (`skip`, used by the rain Short).
 - Every fact comes from the card's own text and sources, but the words are new framing, so the cover line and each hook sentence are on the check list for the two-reviewer gate.
 - Untick "Cover line and new hook" (or `--no-lead` in `tools/render.cjs`) for the plain Short. Other cards don't have one, and their Shorts don't change.
+
+## Narration (Kokoro, free)
+
+The owner's plan (20 Dec 2026): a free voice first, Kokoro-82M through kokoro-onnx, run locally. Kokoro and its voices are under the Apache 2.0 licence, so the audio can be used commercially. The voice reads exactly the Short's own lines: the cover question (without its braces) and then every caption sentence, word for word. A sentence that isn't in the card's own text (a hook-test hook) is marked `framing` by `voice.cjs lines`; per `../VIDEO_PROCESS.md`, nothing new is voiced until both reviewers PASS it.
+
+```sh
+node tools/voice.cjs lines petrichor --no-lead > lines.json            # what to read, and any new framing
+pip install kokoro-onnx soundfile                                       # once; plus kokoro-v1.0.onnx and voices-v1.0.bin
+python3 tools/narrate.py lines.json clips/ --model kokoro-v1.0.onnx --voices voices-v1.0.bin --voice af_heart --speed 0.9
+node tools/voice.cjs place petrichor clips/ --no-lead --out out/        # out/petrichor-plain-long-voice.wav and -voice-timing.json
+node tools/render.cjs petrichor --no-lead --voice out/petrichor-plain-long-voice.wav --timing out/petrichor-plain-long-voice-timing.json
+```
+
+`place` lays the sentences end to end (0.45 s between sentences, 1.2 s where the page turns, so the turn falls between them), pins each caption to the moment its sentence starts, and checks the clips are this Short's lines. In the page, load the WAV as the voiceover and the JSON under "Voice timing file"; the captions, the gold spoken word and the Short's length then follow the voice. The af_heart voice speaks about 175 words a minute at speed 1.0 and about 160 at 0.9; with the pauses, the rain Short at 0.9 comes to about 145 overall, inside the 140–150 that `../VIDEO_PROCESS.md` asks for.
 
 ## The deep dive (16:9)
 
@@ -47,15 +62,19 @@ Pick **Deep dive** under Length. The plan (owner, 24 Dec 2026): every card gets 
 | `src/opening.js` | The richer look: paper texture and light for every card, and detailed openings for the cards that have one. |
 | `src/leads.js` | Cover lines and new hooks for the five Shorts in the hook test. |
 | `src/long.js` | The deep dive: the 16:9 notebook spread, its timeline (sentences, recall, end card), thumbnail and captions file. |
-| `src/audio.js` | Ambient music and the voice/music mix. |
+| `src/audio.js` | Ambient music, the voice/music mix, and the master: music dipped under the voice, about −14 LUFS, peaks under −1 dBFS. |
+| `src/sfx.js` | Paper and pencil sounds, made in code from the Short's timeline. |
 | `src/scene.js` | Shared drawing helpers and paper grain. |
 | `src/short-full.js`, `src/short.js` | The bespoke shadow-puppetry Short, long and short cuts. |
 | `cards/approved-cards.json` | The cards with their Draft Hashes. |
 | `build.py` | Rebuilds `index.html` from the files above (`--check` tells you if the committed copy is out of date). |
 | `tools/render.cjs` | Renders a Short and its stills without a browser (node canvas and ffmpeg). |
+| `tools/voice.cjs` | Narration: the lines to read (`lines`), then the voice track and caption timing from the clips (`place`). |
+| `tools/narrate.py` | Reads the lines with Kokoro, one WAV per line. |
 | `tools/safe-area-test.cjs` | Makes the phone test clip for the Shorts player's safe area. |
 | `tools/sync-cards.cjs` | Checks the cards against the live text in `SRC/content.js`, and adds a newly approved card. |
 | `tests/renderer.test.cjs` | Card hashes, site match, word-for-word captions, voiceover timing, layout, and the rebuild check. |
+| `tests/sound.test.cjs` | Paper and pencil sounds, the master mix's loudness and music dip, and the narration lines and timing. |
 
 ## Rebuilding and checking
 
@@ -72,7 +91,7 @@ The card, caption and voiceover checks run without the packages; the layout and 
 
 ## Rendering without a browser
 
-`tools/render.cjs` draws the same frames as the page on a node canvas and encodes them with ffmpeg (H.264, 1080×1920 or 1920×1080 for a deep dive, 30 fps, silent; sound is mixed only in the page). The node canvas draws every Source Sans 3 weight with one face, so body text there looks a little heavier than in Chrome. It needs ffmpeg on the PATH.
+`tools/render.cjs` draws the same frames as the page on a node canvas and encodes them with ffmpeg (H.264, 1080×1920 or 1920×1080 for a deep dive, 30 fps). It is silent unless given a voice (`--voice` and `--timing`, which also bring the paper and pencil sounds; `--no-sfx` leaves those out) or `--sfx` alone; music is mixed only in the page. The node canvas draws every Source Sans 3 weight with one face, so body text there looks a little heavier than in Chrome. It needs ffmpeg on the PATH.
 
 ```sh
 node tools/render.cjs heat-pump                       # the long cut, written to out/
@@ -95,4 +114,6 @@ Add an entry to `HEROES` in `src/opening.js`, keyed by the card id: `{ page, end
 ## Licences
 
 - Playfair Display and Source Sans 3 are under the SIL Open Font License 1.1. The licence texts are in `SRC/fonts/`.
+- The paper and pencil sounds are generated by `src/sfx.js`, written for this project; no recordings are used.
+- Kokoro-82M (the narration voice, run by `tools/narrate.py`) and its voice files are under the Apache License 2.0. kokoro-onnx is MIT licensed. Neither is bundled here.
 - mp4-muxer 5.2.2 is MIT licensed, Copyright (c) 2023 Vanilagy. The notice is kept at the top of the inlined copy.

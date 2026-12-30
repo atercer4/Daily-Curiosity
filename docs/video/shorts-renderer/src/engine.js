@@ -776,6 +776,19 @@ var DCENGINE = (function () {
     // (src/opening.js) made for one first figure: it is used only on the hot open when the Short's first page is
     // that page with that figure template, and then the figure starts at figStart, after the opening hands over.
     function openingOn() { var o = opts.opening; return !!(o && TL.hot && PAGES[0] && PAGES[0].key === o.page && PAGES[0].tpl === o.tpl && typeof o.figStart === 'number' && isFinite(o.figStart)); }
+    // When the paper and pencil sounds happen (src/sfx.js): page turns (each new page and the end card) and,
+    // for each page, its strokes drawing on and labels writing in, cut off when the page turns away.
+    // layout(ctx) must have run.
+    function sounds() {
+      if (!L) return null;
+      var turns = PAGES.slice(1).map(function (p) { return p.at; }).concat([TL.end]), strokes = [], labels = [];
+      L.pageLayouts.forEach(function (ly, i) {
+        var hi = i + 1 < PAGES.length ? PAGES[i + 1].at : TL.end, fx = ly.sfx || { strokes: [], labels: [] };
+        fx.strokes.forEach(function (s) { var a = Math.max(0, s.st), b = Math.min(s.en, hi); if (b - a > 0.08) strokes.push({ st: a, en: b, page: i }); });
+        fx.labels.forEach(function (x) { if (x >= 0 && x < hi - 0.2) labels.push({ t: x, page: i }); });
+      });
+      return { turns: turns.filter(function (x) { return x > 0; }), strokes: strokes, labels: labels };
+    }
     function figA(pg) { return TL.hot && pg === PAGES[0] ? (openingOn() ? Math.max(0, opts.opening.figStart) : Math.min(pg.a, LQ ? LEAD_FIG : 0.1)) : pg.a; }
     function figLayer(ctx, S) { ST(ctx, S); ctx.transform(FS, 0, 0, FS, 270 * (1 - FS), 152 - 150 * FS); }
     // Draw one page's figure (drawing, labels, re-traces) with no page, title or captions, at scale S and offset
@@ -916,6 +929,8 @@ var DCENGINE = (function () {
         cur = Math.max(cur, seq_[i]);
       }
       lay.retr = retr;
+      // what makes a sound (src/sfx.js): each stroke as it draws on, and each label as it writes in
+      lay.sfx = { strokes: pool.map(function (p) { return { st: p.st, en: p.en }; }), labels: pg.tpl === 'drawn' && lay.times ? lay.times.labels.slice() : [] };
       lay.motion = ev.concat(retr.map(function (r) { return r.t; })).sort(function (x, y) { return x - y; });
       return lay;
     }
@@ -1140,7 +1155,7 @@ var DCENGINE = (function () {
       if (pg.tpl === 'visual') flags.push('Figure ' + (i + 1) + ' redraws the card’s approved ' + vk + ' visual and its labels for video (labels shown in capitals; layout rescaled).');
     });
 
-    return { C: C, CARD: CARD, TL: TL, F: F, lead: LEAD, layout: layout, draw: draw, figurePage: figurePage, openingOn: openingOn, _L: function () { return L; }, drawCover: function (ctx, S) { ctx.save(); ST(ctx, S); cover(ctx, S, 4); ctx.restore(); }, motion: function () { return L ? L.pageLayouts.map(function (ly, i) { return { a: PAGES[i].at, b: PAGES[i].b, times: ly.motion }; }) : null; }, chunks: chunks, pages: PAGES, flags: flags, visualKind: vk, drawnKeys: Object.keys(DRAWN[card.id] || {}).filter(function (k) { return sceneFn(card.id, k); }) };
+    return { C: C, CARD: CARD, TL: TL, F: F, lead: LEAD, layout: layout, draw: draw, figurePage: figurePage, openingOn: openingOn, _L: function () { return L; }, drawCover: function (ctx, S) { ctx.save(); ST(ctx, S); cover(ctx, S, 4); ctx.restore(); }, motion: function () { return L ? L.pageLayouts.map(function (ly, i) { return { a: PAGES[i].at, b: PAGES[i].b, times: ly.motion }; }) : null; }, sounds: sounds, chunks: chunks, pages: PAGES, flags: flags, visualKind: vk, drawnKeys: Object.keys(DRAWN[card.id] || {}).filter(function (k) { return sceneFn(card.id, k); }) };
   }
 
   // geometry helpers handed to drawings.js scene functions
