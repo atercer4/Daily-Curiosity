@@ -308,3 +308,9 @@ Exactly one optional prompt and response per card. Responses synthesize the exis
 - ID: `snow-hush`
 - Prompt: Why does fresh snow make things sound quieter?
 - Response: Fresh snow is porous, so it absorbs much of the sound that reaches it. When its surface turns smooth and hard, or the snow turns to ice, it reflects sound instead.
+
+## The leap years we skip
+
+- ID: `leap-century`
+- Prompt: Why are most century years not leap years?
+- Response: A leap day every four years makes the calendar slightly too long. Under the Gregorian rule of 1582, a century year is a leap year only if it divides by 400, like 2000 but not 1900.

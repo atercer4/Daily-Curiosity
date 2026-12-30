@@ -7850,5 +7850,181 @@ const DAILY_CURIOSITIES = [
       "prompt": "Why does fresh snow make things sound quieter?",
       "reveal": "Fresh snow is porous, so it absorbs much of the sound that reaches it. When its surface turns smooth and hard, or the snow turns to ice, it reflects sound instead."
     }
+  },
+  {
+    "id": "leap-century",
+    "category": "History & Society",
+    "title": "The leap years we skip",
+    "question": "Why was 2000 a leap year {but 1900 wasn't?}",
+    "tease": "A leap day every four years slightly overshoots the seasons. Under the Gregorian rule of 1582, most century years skip their leap day to keep the calendar in step.",
+    "hook": "A leap day every four years sounds tidy, but it adds a little too much time. So under today's calendar, most years ending in 00 are not leap years.",
+    "core": [
+      "The cycle of the seasons, the tropical year, lasts about 365.2422 days. Julius Caesar established the Julian calendar in 46 BC. Its rule of a leap day every fourth year was meant to give an average year of 365.25 days. That made the average year about 11 minutes too long.",
+      "The US Naval Observatory notes that over a century, the gap grows to a little more than three quarters of a day. In 1582, Pope Gregory XIII reformed the calendar. Years divisible by 4 stayed leap years, except century years, which now had to be divisible by 400."
+    ],
+    "deep": [
+      "That is why, in the Gregorian calendar, 1700, 1800 and 1900 were not leap years, even though each divides by 4, while 1600 and 2000 were. The next century year to skip its leap day is 2100; 2400 will keep it.",
+      "The reform also dropped 10 days from the calendar of the time. Not every country switched at once. Britain and its colonies adopted the Gregorian calendar only in 1752, and Royal Museums Greenwich says 11 days were “lost” that September.",
+      "The fix is close, though not perfect. The average Gregorian year works out to 365.2425 days, a little longer than the tropical year. NASA puts the leftover error at about one day every 3,333 years. The Naval Observatory says it will take about 3,300 years for the calendar to drift a full day from the seasons."
+    ],
+    "sources": [
+      {
+        "label": "NASA Glenn Research Center — Calendar Calculations",
+        "url": "https://www.grc.nasa.gov/www/K-12/Numbers/Math/Mathematical_Thinking/calendar_calculations.htm"
+      },
+      {
+        "label": "Royal Museums Greenwich — Which years are leap years and can you have leap seconds?",
+        "url": "https://www.rmg.co.uk/stories/time/which-years-are-leap-years-can-you-have-leap-seconds"
+      },
+      {
+        "label": "US Naval Observatory — Leap Years",
+        "url": "https://aa.usno.navy.mil/faq/leap_years"
+      }
+    ],
+    "visual": {
+      "type": "plate",
+      "viewBox": "0 0 400 260",
+      "placement": "idea",
+      "alt": "A row of six circles for the century years 1600, 1700, 1800, 1900, 2000 and 2100, spaced a century apart along a line. The circles for 1600 and 2000 are filled in, because those years are divisible by 400 and were leap years. The circles for 1700, 1800, 1900 and 2100 are open, because those years skip their leap day under the Gregorian rule. A key below explains filled and open circles.",
+      "caption": "Under the 1582 Gregorian rule, a century year is a leap year only if it divides evenly by 400.",
+      "shapes": [
+        {
+          "el": "line",
+          "x1": 20,
+          "y1": 110,
+          "x2": 380,
+          "y2": 110,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 40,
+          "cy": 110,
+          "r": 14,
+          "tone": "accent",
+          "fill": true
+        },
+        {
+          "el": "circle",
+          "cx": 104,
+          "cy": 110,
+          "r": 14,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 168,
+          "cy": 110,
+          "r": 14,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 232,
+          "cy": 110,
+          "r": 14,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 296,
+          "cy": 110,
+          "r": 14,
+          "tone": "accent",
+          "fill": true
+        },
+        {
+          "el": "circle",
+          "cx": 360,
+          "cy": 110,
+          "r": 14,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 40,
+          "cy": 196,
+          "r": 8,
+          "tone": "accent",
+          "fill": true
+        },
+        {
+          "el": "circle",
+          "cx": 40,
+          "cy": 228,
+          "r": 8,
+          "tone": "muted"
+        }
+      ],
+      "labels": [
+        {
+          "x": 200,
+          "y": 40,
+          "text": "Century years under the 1582 rule",
+          "anchor": "middle"
+        },
+        {
+          "x": 200,
+          "y": 62,
+          "text": "leap only if divisible by 400",
+          "anchor": "middle",
+          "note": true
+        },
+        {
+          "x": 40,
+          "y": 152,
+          "text": "1600",
+          "anchor": "middle"
+        },
+        {
+          "x": 104,
+          "y": 152,
+          "text": "1700",
+          "anchor": "middle"
+        },
+        {
+          "x": 168,
+          "y": 152,
+          "text": "1800",
+          "anchor": "middle"
+        },
+        {
+          "x": 232,
+          "y": 152,
+          "text": "1900",
+          "anchor": "middle"
+        },
+        {
+          "x": 296,
+          "y": 152,
+          "text": "2000",
+          "anchor": "middle"
+        },
+        {
+          "x": 360,
+          "y": 152,
+          "text": "2100",
+          "anchor": "middle"
+        },
+        {
+          "x": 58,
+          "y": 201,
+          "text": "leap year (divisible by 400)",
+          "anchor": "start",
+          "note": true
+        },
+        {
+          "x": 58,
+          "y": 233,
+          "text": "leap day skipped",
+          "anchor": "start",
+          "note": true
+        }
+      ]
+    },
+    "recall": {
+      "prompt": "Why are most century years not leap years?",
+      "reveal": "A leap day every four years makes the calendar slightly too long. Under the Gregorian rule of 1582, a century year is a leap year only if it divides by 400, like 2000 but not 1900."
+    }
   }
 ];
