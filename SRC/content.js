@@ -8026,5 +8026,185 @@ const DAILY_CURIOSITIES = [
       "prompt": "Why are most century years not leap years?",
       "reveal": "A leap day every four years makes the calendar slightly too long. Under the Gregorian rule of 1582, a century year is a leap year only if it divides by 400, like 2000 but not 1900."
     }
+  },
+  {
+    "id": "pencil-lead",
+    "category": "Arts & Culture",
+    "title": "The lead pencil with no lead",
+    "question": "Why do we call it pencil lead {when there's no lead?}",
+    "tease": "A pencil's core is graphite, not lead. Early pencils were called lead pencils because people mistook graphite for a form of lead.",
+    "hook": "The core of a pencil is not lead and contains none. It is graphite. People in the 1500s mistook it for lead, and the name outlived the mistake.",
+    "core": [
+      "In the 1500s, a deposit of unusually pure graphite turned up in Borrowdale, in England's Lake District. The British Library gives the year as 1564. People took the material for a kind of lead ore and called it plumbago, meaning “lead-like.” Early pencils became known as lead pencils.",
+      "Farmers found an early use: marking their sheep. Graphite proved so soft and brittle that it needed a holder, but it was valued for leaving a darker mark than lead. Graphite is a form of carbon, yet the old name stayed."
+    ],
+    "deep": [
+      "Borrowdale's graphite was heavily controlled by the British government, and access to it was restricted. Nicolas-Jacques Conté, a scientist serving in Napoleon Bonaparte's army, developed a new method. He mixed powdered graphite with clay and heated the mixture in a kiln. The British Library dates this modern pencil to 1795.",
+      "The recipe had a bonus. By changing the balance of graphite and clay, makers could control how hard or soft a pencil's core would be. The Met notes that today's pencils remain remarkably similar to Conté's original recipe. The British Library adds one more link to the name: some earlier writing tools were made of lead, and it calls our word for the core erroneous.",
+      "Graphite marks paper because of its structure. Its carbon atoms are arranged in loose, stacked sheets, which slide over one another and leave a dark mark. In the Met's description, graphite's disk-like particles slide readily past each other, so it marks paper easily."
+    ],
+    "sources": [
+      {
+        "label": "British Library (Alan E. Cole) — The history of the pencil",
+        "url": "https://www.bl.uk/stories/blogs/posts/the-history-of-the-pencil"
+      },
+      {
+        "label": "KCAI Underground Art Store — The History of the Pencil: Innovation in Graphite and Wood",
+        "url": "https://artsupplies.kcai.edu/blogs/messages-from-the-kcai-underground/the-history-of-the-pencil-innovation-in-graphite-a/"
+      },
+      {
+        "label": "The Metropolitan Museum of Art — Graphite (Materials and Techniques)",
+        "url": "https://www.metmuseum.org/en/perspectives/materials-and-techniques-drawing-graphite"
+      }
+    ],
+    "visual": {
+      "type": "plate",
+      "viewBox": "0 0 400 380",
+      "placement": "idea",
+      "alt": "A simple drawing, not to scale. At the top, a pencil seen from the side: a wooden casing with a sharpened tip, and a core running through its middle, labelled graphite mixed with clay, with a note that there is no lead inside. Below, a magnified circle of graphite drawn as stacked horizontal sheets, one sheet shifted to the side, labelled loose carbon sheets that slide over one another.",
+      "caption": "Simplified, not to scale. A pencil's core is graphite and clay; graphite's loose carbon sheets slide over one another, leaving a mark.",
+      "shapes": [
+        {
+          "el": "rect",
+          "x": 30,
+          "y": 96,
+          "width": 270,
+          "height": 48,
+          "tone": "muted"
+        },
+        {
+          "el": "path",
+          "d": "M300 96 L366 120 L300 144",
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 30,
+          "y1": 120,
+          "x2": 356,
+          "y2": 120,
+          "tone": "accent"
+        },
+        {
+          "el": "path",
+          "d": "M348 115 L366 120 L348 125 Z",
+          "tone": "accent",
+          "fill": true
+        },
+        {
+          "el": "line",
+          "x1": 180,
+          "y1": 124,
+          "x2": 180,
+          "y2": 160,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 110,
+          "cy": 290,
+          "r": 62,
+          "tone": "ink"
+        },
+        {
+          "el": "line",
+          "x1": 66,
+          "y1": 262,
+          "x2": 154,
+          "y2": 262,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 56,
+          "y1": 280,
+          "x2": 164,
+          "y2": 280,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 74,
+          "y1": 298,
+          "x2": 192,
+          "y2": 298,
+          "tone": "accent"
+        },
+        {
+          "el": "line",
+          "x1": 56,
+          "y1": 316,
+          "x2": 164,
+          "y2": 316,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 66,
+          "y1": 334,
+          "x2": 154,
+          "y2": 334,
+          "tone": "muted"
+        },
+        {
+          "el": "polyline",
+          "points": "184,292 192,298 184,304",
+          "tone": "accent"
+        }
+      ],
+      "labels": [
+        {
+          "x": 30,
+          "y": 84,
+          "text": "wood casing",
+          "anchor": "start",
+          "note": true
+        },
+        {
+          "x": 180,
+          "y": 178,
+          "text": "core: graphite + clay",
+          "anchor": "middle"
+        },
+        {
+          "x": 180,
+          "y": 198,
+          "text": "no lead inside",
+          "anchor": "middle",
+          "note": true
+        },
+        {
+          "x": 206,
+          "y": 262,
+          "text": "graphite, magnified",
+          "anchor": "start"
+        },
+        {
+          "x": 206,
+          "y": 284,
+          "text": "loose carbon sheets",
+          "anchor": "start",
+          "note": true
+        },
+        {
+          "x": 206,
+          "y": 320,
+          "text": "slide over one another",
+          "anchor": "start",
+          "note": true
+        },
+        {
+          "x": 390,
+          "y": 370,
+          "text": "not to scale",
+          "anchor": "end",
+          "note": true
+        }
+      ]
+    },
+    "recall": {
+      "prompt": "What is pencil lead really made of?",
+      "reveal": "Graphite, a form of carbon, mixed with clay. People in the 1500s mistook graphite for lead, and the name stuck."
+    }
   }
 ];

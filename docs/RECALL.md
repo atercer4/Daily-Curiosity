@@ -314,3 +314,9 @@ Exactly one optional prompt and response per card. Responses synthesize the exis
 - ID: `leap-century`
 - Prompt: Why are most century years not leap years?
 - Response: A leap day every four years makes the calendar slightly too long. Under the Gregorian rule of 1582, a century year is a leap year only if it divides by 400, like 2000 but not 1900.
+
+## The lead pencil with no lead
+
+- ID: `pencil-lead`
+- Prompt: What is pencil lead really made of?
+- Response: Graphite, a form of carbon, mixed with clay. People in the 1500s mistook graphite for lead, and the name stuck.
