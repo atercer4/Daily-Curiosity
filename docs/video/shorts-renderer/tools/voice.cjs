@@ -37,8 +37,8 @@ function cardText(card) {
   return out.join('\n');
 }
 
-function build(id, o, starts) {
-  return T.build(id, { cut: o.cut, lead: o.lead, starts: starts || {}, highlight: true }).M;
+function build(id, o, starts, ends) {
+  return T.build(id, { cut: o.cut, lead: o.lead, starts: starts || {}, ends: ends || {}, highlight: true }).M;
 }
 
 function lines(id, o) {
@@ -105,10 +105,12 @@ function place(id, dir, o) {
   fs.mkdirSync(o.out, { recursive: true });
   const base = path.join(o.out, id + (o.lead ? '' : '-plain') + '-' + o.cut);
   writeWav(base + '-voice.wav', s, rate);
-  const M = build(id, o, starts);
+  // the last caption stays up until its own clip has been spoken (engine opts.ends)
+  const fin = placed[placed.length - 1], ends = fin && fin.id !== 'question' ? { [fin.id]: +(fin.a + fin.d).toFixed(3) } : {};
+  const M = build(id, o, starts, ends);
   const timing = {
     card: id, cut: o.cut, lead: o.lead, voice: man.voice, speed: man.speed, voiceStart: 0, voiceSeconds: +(s.length / rate).toFixed(3),
-    starts, lines: placed.map((p) => ({ id: p.id, start: +p.a.toFixed(3), seconds: +p.d.toFixed(3) })),
+    starts, ends, lines: placed.map((p) => ({ id: p.id, start: +p.a.toFixed(3), seconds: +p.d.toFixed(3) })),
     shortSeconds: Math.max(M.TL.duration, Math.ceil((s.length / rate + 1.5) * 30) / 30)
   };
   fs.writeFileSync(base + '-voice-timing.json', JSON.stringify(timing, null, 1) + '\n');

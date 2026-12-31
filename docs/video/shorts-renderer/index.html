@@ -2662,7 +2662,8 @@ var DCENGINE = (function () {
     // ---- timeline ----
     // Rough reading timing by default. opts.starts {beatId: seconds} pins a caption's start (to line it up
     // with a voiceover); unpinned captions follow on at reading speed. Each caption then runs until the next
-    // one starts (or until its page turns). opts.minDuration holds the end card longer, e.g. for a long voiceover.
+    // one starts (or until its page turns), and opts.ends can hold the last one until its narration ends.
+    // opts.minDuration holds the end card longer, e.g. for a long voiceover.
     var TL = { beats: [], pages: PAGES, turns: [] };
     (function () {
       var starts = opts.starts || {}, GAP = TURN + 0.2, MIN = 0.5;
@@ -2686,6 +2687,11 @@ var DCENGINE = (function () {
         var limit = n.scene !== b.scene ? PAGES[n.scene].at : n.a;
         b.b = Math.max(b.a + 0.4, b.b > limit || Object.keys(starts).length ? limit : b.b);
       });
+      // opts.ends {beatId: seconds}: when that sentence's narration finishes. Only the last caption uses it
+      // (the others already run until the next one starts): it stays up, with its page, until its clip ends,
+      // so a slow voice reading a long final sentence isn't cut off by the end card.
+      var last = TL.beats[TL.beats.length - 1], ends = opts.ends || {};
+      if (last && typeof ends[last.id] === 'number' && isFinite(ends[last.id])) last.b = Math.max(last.b, ends[last.id]);
       PAGES.forEach(function (pg) { var bs = TL.beats.filter(function (b) { return b.scene === PAGES.indexOf(pg); }); pg.b = bs.length ? bs[bs.length - 1].b : pg.a; });
       TL.end = TL.beats.length ? TL.beats[TL.beats.length - 1].b : CAP0;
       // phrase timing inside each caption: by characters, spread over the time the sentence is spoken.
@@ -8343,6 +8349,7 @@ if (false && typeof module !== 'undefined' && module.exports) module.exports = D
   let capMode = 'phrases', coverOpen = false, richLook = true, leadOn = true;
   const renders = []; let shown = null, rseq = 0;
   const pins = new Map();               // card|cut -> { beatId: start seconds }
+  const endsMap = new Map();            // card|cut -> { beatId: narration end seconds } from a voice timing file
   const AU = { voice: null, vGain: 1, vStart: 0, music: 'none', mfile: null, mGain: 0.35, fx: 'none', fxGain: 1 };
   const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
   let mixCache = { key: null, p: null }, ambCache = { key: null, p: null };
@@ -8430,7 +8437,7 @@ if (false && typeof module !== 'undefined' && module.exports) module.exports = D
     else {
       const k = key();
       if (!sel.has(k)) sel.set(k, E.defaults(cur.card, cut, coverOpen ? 3.9 : undefined, leadFor()));
-      M = E.build(cur.card, Object.assign({ cut, select: sel.get(k), figs: figs.get(cur.card.id) || {}, titles: titles.get(cur.card.id) || {}, starts: pins.get(k) || {}, minDuration: voiceEnd() }, look()));
+      M = E.build(cur.card, Object.assign({ cut, select: sel.get(k), figs: figs.get(cur.card.id) || {}, titles: titles.get(cur.card.id) || {}, starts: pins.get(k) || {}, ends: endsMap.get(k) || {}, minDuration: voiceEnd() }, look()));
     }
     setSize(M.W || 1080, M.H || 1920);
     M.layout(ctx);
@@ -8470,7 +8477,7 @@ if (false && typeof module !== 'undefined' && module.exports) module.exports = D
     ['long', 'short'].forEach((c) => {
       let d;
       if (mode === 'bespoke' && bes) d = bes[c].TL.duration;
-      else { const k = cur.card.id + '|' + c; const s = sel.get(k) || E.defaults(cur.card, c, coverOpen ? 3.9 : undefined, leadFor()); d = E.build(cur.card, Object.assign({ cut: c, select: s, starts: pins.get(k) || {}, minDuration: voiceEnd() }, look())).TL.duration; }
+      else { const k = cur.card.id + '|' + c; const s = sel.get(k) || E.defaults(cur.card, c, coverOpen ? 3.9 : undefined, leadFor()); d = E.build(cur.card, Object.assign({ cut: c, select: s, starts: pins.get(k) || {}, ends: endsMap.get(k) || {}, minDuration: voiceEnd() }, look())).TL.duration; }
       $(c === 'long' ? 'lLong' : 'lShort').textContent = (c === 'long' ? 'Long cut, ' : 'Short cut, ') + Math.round(d) + ' seconds';
       $(c === 'long' ? 'lLongD' : 'lShortD').textContent = mode === 'bespoke' && bes
         ? (c === 'long' ? 'Three puppet figures: the screen, the boundary, the craft' : 'The hook and the first puppet figure only')
@@ -8692,6 +8699,11 @@ if (false && typeof module !== 'undefined' && module.exports) module.exports = D
     const m = {};
     Object.keys(j.starts).forEach((id) => { const v = Number(j.starts[id]); if (isFinite(v) && v >= 0) m[id] = Math.round(v * 1000) / 1000; });
     pins.set(key(), m);
+    // the last caption stays up until its narration ends (older files: start + seconds of the last line)
+    const en = {}, ln = Array.isArray(j.lines) ? j.lines[j.lines.length - 1] : null;
+    const src = j.ends && typeof j.ends === 'object' ? j.ends : ln && ln.id !== 'question' ? { [ln.id]: Number(ln.start) + Number(ln.seconds) } : {};
+    Object.keys(src).forEach((id) => { const v = Number(src[id]); if (isFinite(v) && v >= 0) en[id] = Math.round(v * 1000) / 1000; });
+    endsMap.set(key(), en);
     AU.vStart = isFinite(Number(j.voiceStart)) ? Math.max(0, Number(j.voiceStart)) : 0; $('vStart').value = AU.vStart;
     $('tInfo').className = 'note'; $('tInfo').textContent = f.name + ': ' + Object.keys(m).length + ' caption starts set' + (j.voice ? ', for the ' + j.voice + ' voice at speed ' + j.speed : '') + '.';
     rebuild(false);
@@ -9036,7 +9048,7 @@ if (false && typeof module !== 'undefined' && module.exports) module.exports = D
   });
   $('pasteGo').addEventListener('click', () => { pasteLoad().catch((e) => { $('pasteNote').className = 'note bad'; $('pasteNote').textContent = 'Could not load it: ' + (e && e.message ? e.message : String(e)); }); });
   $('play').addEventListener('click', () => { wake(); setPlay(!playing); });
-  $('clearTimes').addEventListener('click', () => { pins.delete(key()); rebuild(false); });
+  $('clearTimes').addEventListener('click', () => { pins.delete(key()); endsMap.delete(key()); rebuild(false); });
   $('vFile').addEventListener('change', (e) => { wake(); pickVoice(e.target.files && e.target.files[0]); });
   $('vClear').addEventListener('click', () => { AU.voice = null; $('vFile').value = ''; $('vInfo').className = 'note'; $('vInfo').textContent = 'No voiceover.'; rebuild(false); });
   document.querySelectorAll('input[name=fx]').forEach((r) => r.addEventListener('change', () => { if (r.checked) { wake(); AU.fx = r.value; drawSound(); restartSoon(); } }));

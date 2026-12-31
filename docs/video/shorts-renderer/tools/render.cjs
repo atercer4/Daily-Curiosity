@@ -56,6 +56,14 @@ function args(argv) {
   return o;
 }
 
+// when each line's narration ends, from the timing file: its ends field, or (older files) start + seconds of
+// the last line, so the last caption stays up until it has been spoken
+function timingEnds(t) {
+  if (t.ends && typeof t.ends === 'object') return t.ends;
+  const ln = Array.isArray(t.lines) ? t.lines[t.lines.length - 1] : null;
+  return ln && ln.id !== 'question' ? { [ln.id]: ln.start + ln.seconds } : {};
+}
+
 function stillTimes(M, bespoke, cut) {
   if (M.stillTimes) return M.stillTimes();
   const DUR = M.TL.duration, bt = M.TL.beats;
@@ -79,7 +87,7 @@ async function main() {
     }
   }
   const bo = { cut: o.cut, captionMode: o.captions, open: o.open, template: o.template, look: o.look, lead: o.lead };
-  if (timing) Object.assign(bo, { starts: timing.starts, highlight: true, minDuration: (timing.voiceStart || 0) + timing.voiceSeconds + 1.5 });
+  if (timing) Object.assign(bo, { starts: timing.starts, ends: timingEnds(timing), highlight: true, minDuration: (timing.voiceStart || 0) + timing.voiceSeconds + 1.5 });
   const { M, card, bespoke } = T.build(o.id, bo);
   const FW = M.W || T.W, FH = M.H || T.H;
   const cv = T.canvas.createCanvas(FW, FH), ctx = cv.getContext('2d');

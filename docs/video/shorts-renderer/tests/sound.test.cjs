@@ -88,6 +88,18 @@ test('narration: the lines are the question and the captions word for word, and 
   const M2 = T.build(id, { lead: false, starts: r.t.starts, highlight: true }).M;
   r.t.lines.slice(1).forEach((ln) => { const b = M2.TL.beats.find((x) => x.id === ln.id); assert.ok(Math.abs(b.a - ln.start) < 0.002, ln.id + ' caption ' + b.a + ' vs voice ' + ln.start); });
   for (let k = 1; k < r.t.lines.length; k++) assert.ok(r.t.lines[k].start >= r.t.lines[k - 1].start + r.t.lines[k - 1].seconds + 0.4, 'clips overlap at ' + r.t.lines[k].id);
+  // the last caption stays up until its clip has been spoken, even when that runs past its reading time
+  const fin = r.t.lines[r.t.lines.length - 1], finEnd = fin.start + fin.seconds;
+  assert.ok(Math.abs(r.t.ends[fin.id] - finEnd) < 0.002);
+  const M3 = T.build(id, { lead: false, starts: r.t.starts, ends: r.t.ends, highlight: true }).M;
+  const lb = M3.TL.beats[M3.TL.beats.length - 1];
+  assert.equal(lb.id, fin.id);
+  assert.ok(lb.b >= finEnd - 0.002, 'last caption ends ' + lb.b + ' before its clip ends ' + finEnd);
+  const slow = T.build(id, { lead: false, starts: r.t.starts, ends: { [fin.id]: fin.start + 20 }, highlight: true }).M;
+  const sb = slow.TL.beats[slow.TL.beats.length - 1];
+  assert.ok(Math.abs(sb.b - (fin.start + 20)) < 0.002, 'a 20 s final clip keeps its caption up for all 20 s');
+  assert.ok(slow.TL.pages[sb.scene].b >= sb.b - 0.002, 'its page stays up too');
+  assert.ok(slow.TL.duration > sb.b, 'the end card comes after the last caption');
   const back = V.readWav(r.wav);
   assert.equal(back.rate, 24000);
   assert.ok(Math.abs(back.samples.length / 24000 - r.t.voiceSeconds) < 0.01);

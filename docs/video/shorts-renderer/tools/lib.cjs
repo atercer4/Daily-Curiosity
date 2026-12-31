@@ -63,7 +63,7 @@ function build(id, o) {
   const bo = {
     cut, lead, select: o.select || E.defaults(entry.card, cut, cover ? 3.9 : undefined, lead),
     open: cover ? 'cover' : 'hot', captionMode: o.captionMode || 'phrases', highlight: !!o.highlight,
-    starts: o.starts || {}, minDuration: o.minDuration
+    starts: o.starts || {}, ends: o.ends || {}, minDuration: o.minDuration
   };
   if (o.look !== 'plain') Object.assign(bo, RICH.options(id, (w, h) => canvas.createCanvas(w, h), bo.open));
   const M = E.build(entry.card, bo);

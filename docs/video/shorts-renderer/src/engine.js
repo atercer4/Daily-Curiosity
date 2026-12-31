@@ -316,7 +316,8 @@ var DCENGINE = (function () {
     // ---- timeline ----
     // Rough reading timing by default. opts.starts {beatId: seconds} pins a caption's start (to line it up
     // with a voiceover); unpinned captions follow on at reading speed. Each caption then runs until the next
-    // one starts (or until its page turns). opts.minDuration holds the end card longer, e.g. for a long voiceover.
+    // one starts (or until its page turns), and opts.ends can hold the last one until its narration ends.
+    // opts.minDuration holds the end card longer, e.g. for a long voiceover.
     var TL = { beats: [], pages: PAGES, turns: [] };
     (function () {
       var starts = opts.starts || {}, GAP = TURN + 0.2, MIN = 0.5;
@@ -340,6 +341,11 @@ var DCENGINE = (function () {
         var limit = n.scene !== b.scene ? PAGES[n.scene].at : n.a;
         b.b = Math.max(b.a + 0.4, b.b > limit || Object.keys(starts).length ? limit : b.b);
       });
+      // opts.ends {beatId: seconds}: when that sentence's narration finishes. Only the last caption uses it
+      // (the others already run until the next one starts): it stays up, with its page, until its clip ends,
+      // so a slow voice reading a long final sentence isn't cut off by the end card.
+      var last = TL.beats[TL.beats.length - 1], ends = opts.ends || {};
+      if (last && typeof ends[last.id] === 'number' && isFinite(ends[last.id])) last.b = Math.max(last.b, ends[last.id]);
       PAGES.forEach(function (pg) { var bs = TL.beats.filter(function (b) { return b.scene === PAGES.indexOf(pg); }); pg.b = bs.length ? bs[bs.length - 1].b : pg.a; });
       TL.end = TL.beats.length ? TL.beats[TL.beats.length - 1].b : CAP0;
       // phrase timing inside each caption: by characters, spread over the time the sentence is spoken.
