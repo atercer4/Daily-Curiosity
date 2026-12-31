@@ -284,3 +284,51 @@ Exactly one optional prompt and response per card. Responses synthesize the exis
 - ID: `sink-trap`
 - Prompt: What does the water held in a sink trap do?
 - Response: It seals the drain. With that water in place, gas from the sewer cannot rise into the house through the sink.
+
+## Clock hands that may follow a shadow
+
+- ID: `clockwise-shadow`
+- Prompt: Why do clock hands most likely turn clockwise?
+- Response: Probably because early clocks followed sundials. When the sun crosses the southern sky, a sundial's shadow moves clockwise. The historical link remains unproven.
+
+## How & got its name
+
+- ID: `ampersand-name`
+- Prompt: Where does the name ampersand come from?
+- Response: Children reciting the alphabet ended it with &, called “and per se and”: & by itself is the word and. Slurred together, the phrase became ampersand.
+
+## The sliding wedges that close a zipper
+
+- ID: `zipper-slider`
+- Prompt: What does a zipper’s slider do to the teeth as it moves up?
+- Response: Its slanted inner edges squeeze the two offset rows of teeth together, so each hollow drops onto a hook in turn.
+
+## The hush after fresh snow
+
+- ID: `snow-hush`
+- Prompt: Why does fresh snow make things sound quieter?
+- Response: Fresh snow is porous, so it absorbs much of the sound that reaches it. When its surface turns smooth and hard, or the snow turns to ice, it reflects sound instead.
+
+## The leap years we skip
+
+- ID: `leap-century`
+- Prompt: Why are most century years not leap years?
+- Response: A leap day every four years makes the calendar slightly too long. Under the Gregorian rule of 1582, a century year is a leap year only if it divides by 400, like 2000 but not 1900.
+
+## The lead pencil with no lead
+
+- ID: `pencil-lead`
+- Prompt: What is pencil lead really made of?
+- Response: Graphite, a form of carbon, mixed with clay. People in the 1500s mistook graphite for lead, and the name stuck.
+
+## The traffic jam with nothing in the way
+
+- ID: `phantom-jams`
+- Prompt: What can turn dense traffic into a jam with nothing in the way?
+- Response: A small disturbance, such as one driver braking too hard. In dense traffic it can grow into a self-sustaining jam that travels backward along the road.
+
+## Why Greenland looks so big
+
+- ID: `mercator-greenland`
+- Prompt: Why does Greenland look so large on a Mercator map?
+- Response: The map keeps compass directions straight by stretching areas more and more toward the poles. Greenland lies far north, so it is inflated much more than Africa, which straddles the equator.

@@ -1438,11 +1438,11 @@ const DAILY_CURIOSITIES = [
     "hook": "Some of the great wall paintings of the past were made against a deadline. Each section had to be painted while its plaster was still wet, a method that bonds the fresco to the wall.",
     "core": [
       "Fresco takes its name from the Italian word for fresh, because the plaster goes on the wall while still wet. In buon fresco, the paint is applied to wet intonaco, the final layer of very smooth plaster. The National Gallery in London says this method bonds the fresco to the wall.",
-      "That creates a deadline. Only as much plaster as can be painted in one day is spread on the wall, and each day’s work is called a giornata. A Florence museum guide to Benozzo Gozzoli’s frescoes gives the reason: the surface had to remain wet throughout the painting."
+      "That creates a deadline. Painters spread fresh plaster over just the area they could finish that day, and each of these day-sized sections is called a giornata. A Florence museum guide gives the reason: the surface had to stay wet for the whole of the painting."
     ],
     "deep": [
       "Beneath that final layer sit others. The next-to-last layer is called the arriccio, and the outline of the design is drawn on it. The Florence guide describes the painter working on the wet plaster with ground pigments mixed with water.",
-      "Drying brought a second problem. When the plaster dries, the lime it contains causes a chemical reaction called carbonation, which releases heat and can burn plant-based pigments. So not all pigments could be used on wet plaster.",
+      "Drying brought a second problem. As the plaster dries, its lime goes through a chemical reaction called carbonation, and the heat this gives off can burn plant-based pigments. So not all pigments could be used on wet plaster.",
       "Some work had to wait until the wall was dry. Painting on dry plaster is called a secco. Touching up was often needed after the plaster had dried, to perfect details, and blues, including extremely costly ultramarine as well as azurite, also had to be painted a secco. The National Gallery notes that secco paint goes on top of buon fresco that has dried, or on a dry intonaco."
     ],
     "sources": [
@@ -1451,10 +1451,127 @@ const DAILY_CURIOSITIES = [
         "url": "https://www.nationalgallery.org.uk/paintings/glossary/fresco"
       },
       {
-        "label": "Istituto e Museo di Storia della Scienza, Florence — Benozzo Gozzoli: Fresco",
+        "label": "Museo Galileo, Florence — Fresco",
         "url": "https://brunelleschi.imss.fi.it/benozzogozzoli/technics/Fresco.html"
       }
     ],
+    "visual": {
+      "type": "plate",
+      "viewBox": "0 0 400 340",
+      "placement": "idea",
+      "alt": "Simplified, not-to-scale side view of a fresco. A brick wall forms the base. On its face lies a thin band of wet intonaco, the very smooth final layer of plaster, and a stroke of paint runs along the top of that wet layer. A bracket beside the paint, the plaster and the wall marks that this method bonds the fresco to the wall. Above the drawing, the word fresco is glossed as coming from the Italian for fresh.",
+      "caption": "Paint goes onto the wet final layer of plaster. Simplified and not to scale; the layers under the intonaco, such as the arriccio, are left out.",
+      "shapes": [
+        {
+          "el": "rect",
+          "x": 20,
+          "y": 196,
+          "width": 210,
+          "height": 100,
+          "tone": "ink"
+        },
+        {
+          "el": "path",
+          "d": "M20 221 L230 221 M20 246 L230 246 M20 271 L230 271 M80 196 L80 221 M160 196 L160 221 M40 221 L40 246 M120 221 L120 246 M200 221 L200 246 M80 246 L80 271 M160 246 L160 271 M40 271 L40 296 M120 271 L120 296 M200 271 L200 296",
+          "tone": "muted"
+        },
+        {
+          "el": "rect",
+          "x": 20,
+          "y": 176,
+          "width": 210,
+          "height": 20,
+          "tone": "ink"
+        },
+        {
+          "el": "path",
+          "d": "M136 188 Q144 184 152 188 M160 190 Q168 186 176 190 M204 188 Q212 184 220 188",
+          "tone": "muted"
+        },
+        {
+          "el": "rect",
+          "x": 20,
+          "y": 174,
+          "width": 110,
+          "height": 5,
+          "tone": "accent",
+          "fill": true
+        },
+        {
+          "el": "line",
+          "x1": 34,
+          "y1": 118,
+          "x2": 52,
+          "y2": 170,
+          "tone": "muted",
+          "dash": true
+        },
+        {
+          "el": "line",
+          "x1": 290,
+          "y1": 148,
+          "x2": 186,
+          "y2": 184,
+          "tone": "muted",
+          "dash": true
+        },
+        {
+          "el": "path",
+          "d": "M236 176 L246 176 L246 296 L236 296",
+          "tone": "muted"
+        }
+      ],
+      "labels": [
+        {
+          "x": 200,
+          "y": 30,
+          "text": "Fresco",
+          "anchor": "middle"
+        },
+        {
+          "x": 200,
+          "y": 58,
+          "text": "from the Italian for fresh",
+          "anchor": "middle",
+          "note": true
+        },
+        {
+          "x": 22,
+          "y": 108,
+          "text": "Paint"
+        },
+        {
+          "x": 378,
+          "y": 108,
+          "text": "Wet intonaco",
+          "anchor": "end"
+        },
+        {
+          "x": 378,
+          "y": 136,
+          "text": "the very smooth final layer",
+          "anchor": "end",
+          "note": true
+        },
+        {
+          "x": 20,
+          "y": 324,
+          "text": "Wall"
+        },
+        {
+          "x": 256,
+          "y": 232,
+          "text": "bonds to",
+          "note": true
+        },
+        {
+          "x": 256,
+          "y": 256,
+          "text": "the wall",
+          "note": true
+        }
+      ]
+    },
     "recall": {
       "prompt": "Why did a fresco painter plaster only one day’s area at a time?",
       "reveal": "The paint had to go onto wet plaster, a method that bonds the fresco to the wall. So only as much plaster as could be painted in one day was spread at a time."
@@ -3425,8 +3542,190 @@ const DAILY_CURIOSITIES = [
       {
         "label": "National Endowment for the Humanities — Quipus, The Inca Language of Knots",
         "url": "https://www.neh.gov/project/quipus-inca-language-knots"
+      },
+      {
+        "label": "Smarthistory (Kylie E. Quave) — The Inka khipu",
+        "url": "https://smarthistory.org/?p=62478"
       }
     ],
+    "visual": {
+      "type": "plate",
+      "viewBox": "0 0 400 350",
+      "placement": "idea",
+      "alt": "Schematic quipu, not to scale. A main cord runs across the top, and pendant cords hang straight down from it, drawn in different tones to stand for different colors. One highlighted cord carries three rows of knots. In the highest row, one single knot stands for 100. In the middle row, a cluster of three single knots stands for 30. In the lowest row, farthest from the main cord, one long knot of five turns stands for 5. Read together, the cord records 135. The other cords are drawn without knots.",
+      "caption": "On a numerical quipu, rows of knots on a pendant cord follow base ten, and the lowest row, farthest from the main cord, holds the ones. Schematic, not to scale.",
+      "shapes": [
+        {
+          "el": "line",
+          "x1": 20,
+          "y1": 40,
+          "x2": 380,
+          "y2": 40,
+          "tone": "ink"
+        },
+        {
+          "el": "line",
+          "x1": 20,
+          "y1": 43,
+          "x2": 380,
+          "y2": 43,
+          "tone": "ink"
+        },
+        {
+          "el": "line",
+          "x1": 40,
+          "y1": 43,
+          "x2": 40,
+          "y2": 290,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 80,
+          "y1": 43,
+          "x2": 80,
+          "y2": 300,
+          "tone": "accent"
+        },
+        {
+          "el": "line",
+          "x1": 320,
+          "y1": 43,
+          "x2": 320,
+          "y2": 290,
+          "tone": "ink"
+        },
+        {
+          "el": "line",
+          "x1": 345,
+          "y1": 43,
+          "x2": 345,
+          "y2": 290,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 370,
+          "y1": 43,
+          "x2": 370,
+          "y2": 290,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 80,
+          "cy": 100,
+          "r": 6,
+          "tone": "ink",
+          "fill": true
+        },
+        {
+          "el": "circle",
+          "cx": 80,
+          "cy": 158,
+          "r": 6,
+          "tone": "ink",
+          "fill": true
+        },
+        {
+          "el": "circle",
+          "cx": 80,
+          "cy": 172,
+          "r": 6,
+          "tone": "ink",
+          "fill": true
+        },
+        {
+          "el": "circle",
+          "cx": 80,
+          "cy": 186,
+          "r": 6,
+          "tone": "ink",
+          "fill": true
+        },
+        {
+          "el": "ellipse",
+          "cx": 80,
+          "cy": 245,
+          "rx": 7,
+          "ry": 22,
+          "tone": "ink"
+        },
+        {
+          "el": "line",
+          "x1": 74.4,
+          "y1": 232,
+          "x2": 85.6,
+          "y2": 232,
+          "tone": "ink"
+        },
+        {
+          "el": "line",
+          "x1": 73.1,
+          "y1": 241,
+          "x2": 86.9,
+          "y2": 241,
+          "tone": "ink"
+        },
+        {
+          "el": "line",
+          "x1": 73.2,
+          "y1": 250,
+          "x2": 86.8,
+          "y2": 250,
+          "tone": "ink"
+        },
+        {
+          "el": "line",
+          "x1": 74.6,
+          "y1": 259,
+          "x2": 85.4,
+          "y2": 259,
+          "tone": "ink"
+        }
+      ],
+      "labels": [
+        {
+          "x": 200,
+          "y": 28,
+          "text": "main cord",
+          "anchor": "middle"
+        },
+        {
+          "x": 200,
+          "y": 66,
+          "text": "colored pendant cords",
+          "note": true,
+          "anchor": "middle"
+        },
+        {
+          "x": 100,
+          "y": 105,
+          "text": "100s row: 1 knot = 100"
+        },
+        {
+          "x": 100,
+          "y": 177,
+          "text": "10s row: 3 knots = 30"
+        },
+        {
+          "x": 100,
+          "y": 250,
+          "text": "1s row: long knot = 5"
+        },
+        {
+          "x": 100,
+          "y": 272,
+          "text": "(five turns)",
+          "note": true
+        },
+        {
+          "x": 60,
+          "y": 330,
+          "text": "this cord reads 135"
+        }
+      ]
+    },
     "recall": {
       "prompt": "What two things about a knot let a quipu encode information?",
       "reveal": "Its kind and where it sat on the cord. Read together, they could record numbers in a base-ten system."
@@ -6077,6 +6376,2340 @@ const DAILY_CURIOSITIES = [
     "recall": {
       "prompt": "What does the water held in a sink trap do?",
       "reveal": "It seals the drain. With that water in place, gas from the sewer cannot rise into the house through the sink."
+    }
+  },
+  {
+    "id": "clockwise-shadow",
+    "category": "History & Society",
+    "title": "Clock hands that may follow a shadow",
+    "question": "Why do clock hands turn {the way they do?}",
+    "tease": "There is nothing natural or inevitable about the way clock hands turn. A likely explanation involves an older timekeeper: the sundial.",
+    "hook": "Clock hands turn in the direction we call clockwise. Nothing forces them to, and clocks can be built to run the other way. The direction probably comes from sundials.",
+    "core": [
+      "When the sun crosses the southern sky from east to west, a sundial's shadow turns in the direction we now call clockwise.",
+      "Brendan McWilliams, writing in The Irish Times, said it seems reasonable to assume that the first clockmakers took on this familiar pattern when they found other ways to measure and show the time. Country Life describes the claim this way: mechanical clocks were new and fighting for acceptance, so the easy path was to copy the sundial's shadow. That meant copying both how the hands moved and the order of the hours around the face. Country Life adds that there is no way to prove it."
+    ],
+    "deep": [
+      "In the antipodes, on the far side of the world, the sun still rises in the east and goes down in the west. When the sun is to the north, McWilliams noted, a sundial's shadow can move anti-clockwise.",
+      "Country Life argues that clockwise became the norm mainly because clockmaking was almost entirely the work of northern countries. It wonders whether clocks would turn the other way if inventors in the Southern Hemisphere had got there first.",
+      "A few clocks do run the other way. Country Life names Paolo Uccello's clock in Florence's Duomo and the Hebrew-lettered clock on Prague's Jewish Town Hall. In 2014, the new clock on the building of Bolivia's national congress in La Paz was given anti-clockwise hands. Country Life calls them relatively rare exceptions. McWilliams noted that anti-clockwise clocks are occasionally found in pubs, as a novelty."
+    ],
+    "sources": [
+      {
+        "label": "The Irish Times — Why clocks are designed to rotate the way they do (Brendan McWilliams)",
+        "url": "https://www.irishtimes.com/news/why-clocks-are-designed-to-rotate-the-way-they-do-1.334397"
+      },
+      {
+        "label": "Country Life — Curious Questions: Why do clocks go clockwise? (Martin Fone)",
+        "url": "https://countrylife.co.uk/luxury/curious-questions-why-do-clocks-go-clockwise-213343"
+      }
+    ],
+    "visual": {
+      "type": "plate",
+      "viewBox": "0 0 400 400",
+      "placement": "idea",
+      "alt": "Two simplified sundials seen from above, north at the top, west on the left and east on the right; not to scale. Left, the sun is to the south, below the dial, and the shadow falls north from the centre. An arrow curving over the top of the dial from west to east shows the shadow turning clockwise. Right, the sun is to the north, above the dial, and the shadow falls south. The arrow curves under the dial from west to east, anti-clockwise.",
+      "caption": "Simplified, not to scale. With the sun to the south, a sundial’s shadow turns clockwise; with the sun to the north, it turns anti-clockwise.",
+      "shapes": [
+        {
+          "el": "circle",
+          "cx": 100,
+          "cy": 215,
+          "r": 62,
+          "tone": "ink"
+        },
+        {
+          "el": "line",
+          "x1": 154,
+          "y1": 215,
+          "x2": 162,
+          "y2": 215,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 146.8,
+          "y1": 242,
+          "x2": 153.7,
+          "y2": 246,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 127,
+          "y1": 261.8,
+          "x2": 131,
+          "y2": 268.7,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 100,
+          "y1": 269,
+          "x2": 100,
+          "y2": 277,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 73,
+          "y1": 261.8,
+          "x2": 69,
+          "y2": 268.7,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 53.2,
+          "y1": 242,
+          "x2": 46.3,
+          "y2": 246,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 46,
+          "y1": 215,
+          "x2": 38,
+          "y2": 215,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 53.2,
+          "y1": 188,
+          "x2": 46.3,
+          "y2": 184,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 73,
+          "y1": 168.2,
+          "x2": 69,
+          "y2": 161.3,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 100,
+          "y1": 161,
+          "x2": 100,
+          "y2": 153,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 127,
+          "y1": 168.2,
+          "x2": 131,
+          "y2": 161.3,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 146.8,
+          "y1": 188,
+          "x2": 153.7,
+          "y2": 184,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 100,
+          "cy": 215,
+          "r": 4,
+          "tone": "ink",
+          "fill": true
+        },
+        {
+          "el": "circle",
+          "cx": 100,
+          "cy": 305,
+          "r": 9,
+          "tone": "gold",
+          "fill": true
+        },
+        {
+          "el": "line",
+          "x1": 100,
+          "y1": 215,
+          "x2": 100,
+          "y2": 173,
+          "tone": "ink"
+        },
+        {
+          "el": "path",
+          "d": "M 24,215 A 76 76 0 0 1 176,215",
+          "tone": "accent"
+        },
+        {
+          "el": "polyline",
+          "points": "170,207 176,215 182,207",
+          "tone": "accent"
+        },
+        {
+          "el": "circle",
+          "cx": 300,
+          "cy": 225,
+          "r": 62,
+          "tone": "ink"
+        },
+        {
+          "el": "line",
+          "x1": 354,
+          "y1": 225,
+          "x2": 362,
+          "y2": 225,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 346.8,
+          "y1": 252,
+          "x2": 353.7,
+          "y2": 256,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 327,
+          "y1": 271.8,
+          "x2": 331,
+          "y2": 278.7,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 300,
+          "y1": 279,
+          "x2": 300,
+          "y2": 287,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 273,
+          "y1": 271.8,
+          "x2": 269,
+          "y2": 278.7,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 253.2,
+          "y1": 252,
+          "x2": 246.3,
+          "y2": 256,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 246,
+          "y1": 225,
+          "x2": 238,
+          "y2": 225,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 253.2,
+          "y1": 198,
+          "x2": 246.3,
+          "y2": 194,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 273,
+          "y1": 178.2,
+          "x2": 269,
+          "y2": 171.3,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 300,
+          "y1": 171,
+          "x2": 300,
+          "y2": 163,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 327,
+          "y1": 178.2,
+          "x2": 331,
+          "y2": 171.3,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 346.8,
+          "y1": 198,
+          "x2": 353.7,
+          "y2": 194,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 300,
+          "cy": 225,
+          "r": 4,
+          "tone": "ink",
+          "fill": true
+        },
+        {
+          "el": "circle",
+          "cx": 300,
+          "cy": 135,
+          "r": 9,
+          "tone": "gold",
+          "fill": true
+        },
+        {
+          "el": "line",
+          "x1": 300,
+          "y1": 225,
+          "x2": 300,
+          "y2": 267,
+          "tone": "ink"
+        },
+        {
+          "el": "path",
+          "d": "M 224,225 A 76 76 0 0 0 376,225",
+          "tone": "accent"
+        },
+        {
+          "el": "polyline",
+          "points": "370,233 376,225 382,233",
+          "tone": "accent"
+        }
+      ],
+      "labels": [
+        {
+          "x": 100,
+          "y": 30,
+          "text": "Sun to the south",
+          "anchor": "middle"
+        },
+        {
+          "x": 100,
+          "y": 54,
+          "text": "shadow turns",
+          "anchor": "middle",
+          "note": true
+        },
+        {
+          "x": 100,
+          "y": 76,
+          "text": "clockwise",
+          "anchor": "middle",
+          "note": true
+        },
+        {
+          "x": 300,
+          "y": 30,
+          "text": "Sun to the north",
+          "anchor": "middle"
+        },
+        {
+          "x": 300,
+          "y": 54,
+          "text": "shadow turns",
+          "anchor": "middle",
+          "note": true
+        },
+        {
+          "x": 300,
+          "y": 76,
+          "text": "anti-clockwise",
+          "anchor": "middle",
+          "note": true
+        },
+        {
+          "x": 30,
+          "y": 220,
+          "text": "W",
+          "anchor": "middle"
+        },
+        {
+          "x": 170,
+          "y": 220,
+          "text": "E",
+          "anchor": "middle"
+        },
+        {
+          "x": 230,
+          "y": 230,
+          "text": "W",
+          "anchor": "middle"
+        },
+        {
+          "x": 370,
+          "y": 230,
+          "text": "E",
+          "anchor": "middle"
+        },
+        {
+          "x": 200,
+          "y": 372,
+          "text": "seen from above, north at top",
+          "anchor": "middle",
+          "note": true
+        },
+        {
+          "x": 200,
+          "y": 394,
+          "text": "not to scale",
+          "anchor": "middle",
+          "note": true
+        }
+      ]
+    },
+    "recall": {
+      "prompt": "Why do clock hands most likely turn clockwise?",
+      "reveal": "Probably because early clocks followed sundials. When the sun crosses the southern sky, a sundial's shadow moves clockwise. The historical link remains unproven."
+    }
+  },
+  {
+    "id": "ampersand-name",
+    "category": "Arts & Culture",
+    "title": "How & got its name",
+    "question": "Why is the & symbol {called an ampersand?}",
+    "tease": "The symbol began as a Latin word written as one character. Its name came much later, from the way schoolchildren once recited the alphabet.",
+    "hook": "The & sign is far older than its name. The shape goes back to Roman times. The word ampersand grew out of a classroom habit, from when & was taught with the alphabet.",
+    "core": [
+      "The shape began as a ligature: two or more letters joined into a single character. Someone joined the letters e and t, which spell et, the Latin word for “and.” One early example is graffiti in Pompeii, so it was written no later than the eruption of Mount Vesuvius in 79 AD.",
+      "Children learning their ABCs once recited & as an extra character after Z; Dictionary.com places this in the early 1800s. Ending with “X, Y, Z, and” would have been confusing. So they said “and per se and”: in effect, “& on its own is the word and.” Run together, the phrase became one word: ampersand."
+    ],
+    "deep": [
+      "Per se means “by itself.” From the late Middle Ages, it was attached to single letters that also served as words, such as A and I. Saying “per se” made it clear that you meant the letter, not the word.",
+      "Merriam-Webster dates the earliest known English use of the word ampersand to the late 18th century. Dictionary.com puts it another way: the shape is more than 1,500 years older than its name. Dictionary.com calls a word that comes from a mistaken pronunciation a mondegreen.",
+      "In the first century, Roman scribes writing in cursive linked the E and the T. The Pompeii graffiti is anonymous. Merriam-Webster adds that a 19th-century alphabet was very likely to have a 27th member: &. The symbol also turns up in “&c,” another way of writing etc."
+    ],
+    "sources": [
+      {
+        "label": "Merriam-Webster — How the & Came by its Name",
+        "url": "https://www.merriam-webster.com/grammar/the-history-of-ampersand"
+      },
+      {
+        "label": "Dictionary.com — What Character Was Removed From The Alphabet?",
+        "url": "https://www.dictionary.com/e/ampersand/"
+      }
+    ],
+    "visual": {
+      "type": "plate",
+      "viewBox": "0 0 400 360",
+      "placement": "idea",
+      "alt": "A simple diagram in three parts. At the top, the end of an old schoolroom alphabet: X, Y, Z, and then &. In the middle, the recited phrase “and per se and” with an arrow down to the single word ampersand, showing how the phrase ran together. At the bottom, a short vertical timeline with three dots, not to scale: by 79 AD, an & in graffiti at Pompeii; the late 1700s, the earliest known English use of the word; the 1800s, when ABCs ended with &.",
+      "caption": "The shape is ancient; the name came from reciting it at the end of the alphabet. Timeline not to scale.",
+      "shapes": [
+        {
+          "el": "rect",
+          "x": 120,
+          "y": 22,
+          "width": 160,
+          "height": 44,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 200,
+          "y1": 126,
+          "x2": 200,
+          "y2": 160,
+          "tone": "accent"
+        },
+        {
+          "el": "polyline",
+          "points": "193,152 200,160 207,152",
+          "tone": "accent"
+        },
+        {
+          "el": "line",
+          "x1": 60,
+          "y1": 244,
+          "x2": 60,
+          "y2": 316,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 60,
+          "cy": 244,
+          "r": 6,
+          "tone": "gold",
+          "fill": true
+        },
+        {
+          "el": "circle",
+          "cx": 60,
+          "cy": 280,
+          "r": 6,
+          "tone": "accent",
+          "fill": true
+        },
+        {
+          "el": "circle",
+          "cx": 60,
+          "cy": 316,
+          "r": 6,
+          "tone": "accent",
+          "fill": true
+        }
+      ],
+      "labels": [
+        {
+          "x": 200,
+          "y": 50,
+          "text": "X   Y   Z   &",
+          "anchor": "middle"
+        },
+        {
+          "x": 200,
+          "y": 88,
+          "text": "how ABCs once ended",
+          "anchor": "middle",
+          "note": true
+        },
+        {
+          "x": 200,
+          "y": 116,
+          "text": "“and per se and”",
+          "anchor": "middle"
+        },
+        {
+          "x": 200,
+          "y": 184,
+          "text": "ampersand",
+          "anchor": "middle"
+        },
+        {
+          "x": 200,
+          "y": 204,
+          "text": "the phrase runs together",
+          "anchor": "middle",
+          "note": true
+        },
+        {
+          "x": 80,
+          "y": 249,
+          "text": "by 79 AD: & in Pompeii graffiti",
+          "anchor": "start"
+        },
+        {
+          "x": 80,
+          "y": 285,
+          "text": "late 1700s: word first known",
+          "anchor": "start"
+        },
+        {
+          "x": 80,
+          "y": 321,
+          "text": "1800s: ABCs end with &",
+          "anchor": "start"
+        }
+      ]
+    },
+    "recall": {
+      "prompt": "Where does the name ampersand come from?",
+      "reveal": "Children reciting the alphabet ended it with &, called “and per se and”: & by itself is the word and. Slurred together, the phrase became ampersand."
+    }
+  },
+  {
+    "id": "zipper-slider",
+    "category": "Engineering & Technology",
+    "title": "The sliding wedges that close a zipper",
+    "question": "How does one small slider {lock a zipper shut?}",
+    "tease": "Tug the two sides of a closed zipper and it holds. Move the slider down and it comes apart easily.",
+    "hook": "Each tooth on a zipper combines a hook and a hollow. When the zipper is closed, each hook on one side sits in a hollow on the other side.",
+    "core": [
+      "The slider that joins them is a set of wedges. As it moves up, the two rows of teeth have to enter at a set angle, and the slider’s slanted inner edges squeeze them together. The rows are offset from each other, so each hollow drops onto a hook in turn.",
+      "Once joined, the teeth are very difficult to pull apart. The slider opens them instead. Moving down, a wedge shaped like a plow pushes on the sloped edges of the hooks and tips each tooth off the one below it."
+    ],
+    "deep": [
+      "On August 29, 1893, Whitcomb Judson of Chicago received a patent for a fastener he called the clasp-locker. It was a series of separate clasps. He showed it at the World’s Fair in Chicago that year, but the public mostly ignored it. The fasteners sold by the company he helped start tended to pop open under stress.",
+      "In 1906, that company hired an engineer named Gideon Sundback. “The great need was to eliminate the hooks,” he later said. His design gave each tooth an indent and a bump, so the teeth could lock together and be joined again by the slider. He received a patent for it on March 20, 1917.",
+      "The word came later, from footwear. In 1923 the B.F. Goodrich company began selling rubber boots that used the fastener, and it named them after the sound the fastener made: the Zipper."
+    ],
+    "sources": [
+      {
+        "label": "HowStuffWorks — The Track",
+        "url": "https://science.howstuffworks.com/innovation/everyday-innovations/zipper2.htm"
+      },
+      {
+        "label": "Lemelson-MIT — Whitcomb Judson",
+        "url": "https://lemelson.mit.edu/resources/whitcomb-judson"
+      },
+      {
+        "label": "Scientific American — Google Pays Homage to Zipper Engineer Gideon Sundback",
+        "url": "https://www.scientificamerican.com/blog/observations/google-pays-homage-to-zipper-engineer-gideon-sundback/"
+      },
+      {
+        "label": "National Inventors Hall of Fame — How Gideon Sundback Perfected the Zipper",
+        "url": "https://www.invent.org/blog/inventors/gideon-sundback-zipper"
+      },
+      {
+        "label": "Smithsonian National Museum of American History — Sundback’s Modern Slide Zipper Patent Model, 1915",
+        "url": "https://www.si.edu/object/nmah_860486"
+      }
+    ],
+    "visual": {
+      "type": "plate",
+      "viewBox": "0 0 400 390",
+      "placement": "idea",
+      "shapes": [
+        {
+          "el": "line",
+          "x1": 176,
+          "y1": 150,
+          "x2": 96,
+          "y2": 24,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 224,
+          "y1": 150,
+          "x2": 304,
+          "y2": 24,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 180,
+          "y1": 232,
+          "x2": 180,
+          "y2": 356,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 220,
+          "y1": 232,
+          "x2": 220,
+          "y2": 356,
+          "tone": "muted"
+        },
+        {
+          "el": "rect",
+          "x": 165.1,
+          "y": 132,
+          "width": 16,
+          "height": 9,
+          "tone": "ink"
+        },
+        {
+          "el": "rect",
+          "x": 218.9,
+          "y": 144,
+          "width": 16,
+          "height": 9,
+          "tone": "ink"
+        },
+        {
+          "el": "rect",
+          "x": 149.9,
+          "y": 108,
+          "width": 16,
+          "height": 9,
+          "tone": "ink"
+        },
+        {
+          "el": "rect",
+          "x": 234.1,
+          "y": 120,
+          "width": 16,
+          "height": 9,
+          "tone": "ink"
+        },
+        {
+          "el": "rect",
+          "x": 134.6,
+          "y": 84,
+          "width": 16,
+          "height": 9,
+          "tone": "ink"
+        },
+        {
+          "el": "rect",
+          "x": 249.4,
+          "y": 96,
+          "width": 16,
+          "height": 9,
+          "tone": "ink"
+        },
+        {
+          "el": "rect",
+          "x": 119.4,
+          "y": 60,
+          "width": 16,
+          "height": 9,
+          "tone": "ink"
+        },
+        {
+          "el": "rect",
+          "x": 264.6,
+          "y": 72,
+          "width": 16,
+          "height": 9,
+          "tone": "ink"
+        },
+        {
+          "el": "rect",
+          "x": 104.2,
+          "y": 36,
+          "width": 16,
+          "height": 9,
+          "tone": "ink"
+        },
+        {
+          "el": "rect",
+          "x": 279.8,
+          "y": 48,
+          "width": 16,
+          "height": 9,
+          "tone": "ink"
+        },
+        {
+          "el": "rect",
+          "x": 181,
+          "y": 238,
+          "width": 26,
+          "height": 9,
+          "tone": "ink"
+        },
+        {
+          "el": "rect",
+          "x": 193,
+          "y": 253,
+          "width": 26,
+          "height": 9,
+          "tone": "ink"
+        },
+        {
+          "el": "rect",
+          "x": 181,
+          "y": 268,
+          "width": 26,
+          "height": 9,
+          "tone": "ink"
+        },
+        {
+          "el": "rect",
+          "x": 193,
+          "y": 283,
+          "width": 26,
+          "height": 9,
+          "tone": "ink"
+        },
+        {
+          "el": "rect",
+          "x": 181,
+          "y": 298,
+          "width": 26,
+          "height": 9,
+          "tone": "ink"
+        },
+        {
+          "el": "rect",
+          "x": 193,
+          "y": 313,
+          "width": 26,
+          "height": 9,
+          "tone": "ink"
+        },
+        {
+          "el": "rect",
+          "x": 181,
+          "y": 328,
+          "width": 26,
+          "height": 9,
+          "tone": "ink"
+        },
+        {
+          "el": "rect",
+          "x": 193,
+          "y": 343,
+          "width": 26,
+          "height": 9,
+          "tone": "ink"
+        },
+        {
+          "el": "path",
+          "d": "M138 148 L262 148 L238 232 L162 232 Z",
+          "tone": "accent"
+        },
+        {
+          "el": "line",
+          "x1": 150,
+          "y1": 176,
+          "x2": 176,
+          "y2": 196,
+          "tone": "accent"
+        },
+        {
+          "el": "polyline",
+          "points": "166,197 177,197 174,187",
+          "tone": "accent"
+        },
+        {
+          "el": "line",
+          "x1": 250,
+          "y1": 176,
+          "x2": 224,
+          "y2": 196,
+          "tone": "accent"
+        },
+        {
+          "el": "polyline",
+          "points": "234,197 223,197 226,187",
+          "tone": "accent"
+        },
+        {
+          "el": "line",
+          "x1": 290,
+          "y1": 300,
+          "x2": 290,
+          "y2": 244,
+          "tone": "ink"
+        },
+        {
+          "el": "polyline",
+          "points": "282,254 290,244 298,254",
+          "tone": "ink"
+        }
+      ],
+      "labels": [
+        {
+          "x": 200,
+          "y": 20,
+          "text": "open",
+          "anchor": "middle",
+          "note": true
+        },
+        {
+          "x": 268,
+          "y": 196,
+          "text": "slider"
+        },
+        {
+          "x": 302,
+          "y": 266,
+          "text": "slide up"
+        },
+        {
+          "x": 302,
+          "y": 288,
+          "text": "to close"
+        },
+        {
+          "x": 170,
+          "y": 300,
+          "text": "each hollow",
+          "anchor": "end"
+        },
+        {
+          "x": 170,
+          "y": 322,
+          "text": "settles on a hook",
+          "anchor": "end"
+        },
+        {
+          "x": 200,
+          "y": 376,
+          "text": "closed",
+          "anchor": "middle",
+          "note": true
+        },
+        {
+          "x": 10,
+          "y": 196,
+          "text": "slanted edges",
+          "note": true
+        },
+        {
+          "x": 10,
+          "y": 218,
+          "text": "press rows in",
+          "note": true
+        },
+        {
+          "x": 392,
+          "y": 376,
+          "text": "not to scale",
+          "anchor": "end",
+          "note": true
+        }
+      ],
+      "alt": "Schematic of a zipper slider seen from the front, enlarged and not to scale. Above the slider the two rows of teeth on their tapes spread apart: the zipper is open. The slider is a tapering channel; its slanted inner edges, marked with arrows, press the rows toward each other. Below the slider the teeth of the two rows alternate and mesh at the centre line: the zipper is closed. An arrow shows the slider moving up to close it.",
+      "caption": "Moving up, the slider's slanted edges press the two staggered rows together, so each hollow settles onto a hook. Pulled down, a plow-shaped wedge inside the slider pushes them apart. Enlarged, not to scale."
+    },
+    "recall": {
+      "prompt": "What does a zipper’s slider do to the teeth as it moves up?",
+      "reveal": "Its slanted inner edges squeeze the two offset rows of teeth together, so each hollow drops onto a hook in turn."
+    }
+  },
+  {
+    "id": "snow-hush",
+    "category": "Science & Nature",
+    "title": "The hush after fresh snow",
+    "question": "Why does the world sound so quiet {after fresh snow?}",
+    "tease": "Fresh snow can make a neighborhood sound hushed. Once its surface turns smooth and hard, sounds can seem clearer and carry farther.",
+    "hook": "After a fresh snowfall, the outdoors can sound hushed. Part of that may be fewer people venturing outside. But the snow itself also absorbs sound.",
+    "core": [
+      "Fresh snow is porous. David Herrin, a University of Kentucky engineering professor who studies acoustics, compares it in some ways to commercial sound-absorbing foam. Michigan State University Extension explains that snowflakes have open space in their six-sided crystal structure. That open space acts as a sound buffer.",
+      "Herrin says that in the audible range, a couple of inches of snow absorbs roughly 60 percent of sound on average. In his words, snow is a pretty good sound absorber. Rain is different: it falls faster and makes a sound when it hits the ground or another surface."
+    ],
+    "deep": [
+      "The effect changes as snow ages. Colorado State University climatologist Nolan Doesken wrote that the surface can become smooth and hard over time, or after strong winds. Then it helps reflect sound waves, and sounds may seem clearer and travel farther.",
+      "Melting changes it too. According to MSU Extension, when snow melts, the spaces between the crystals shrink and the silence of fresh snow goes away. As snow turns into ice, it can even make sounds louder, because it reflects sound waves instead of absorbing them.",
+      "Falling snow is quiet as well. Snowflakes are not very dense, and they tend to drift to the ground. Compared with rain, falling snow barely makes a sound. A storm with wind and sleet, though, can make people forget that calm. Part of the hush may also come from people staying indoors."
+    ],
+    "sources": [
+      {
+        "label": "University of Kentucky UKNow — The Science Behind Snow's Serenity",
+        "url": "https://uknow.uky.edu/campus-news/science-behind-snows-serenity"
+      },
+      {
+        "label": "Colorado State University — Ask Tom Why (Nolan Doesken)",
+        "url": "https://newsmediarelations.colostate.edu/inthenews/ask-tom-why/"
+      },
+      {
+        "label": "Michigan State University Extension — Snow science: Silent snow",
+        "url": "https://www.canr.msu.edu/news/snow_science_silent_snow"
+      }
+    ],
+    "visual": {
+      "type": "plate",
+      "viewBox": "0 0 400 360",
+      "placement": "idea",
+      "alt": "Two simplified side views of snow on the ground, not to scale. Left, fresh porous snow: a layer drawn full of small open spaces, with three sound arrows that run down into the layer and end inside it, because the open spaces in fresh snow absorb sound. Right, smooth hard snow: a solid band, with one sound arrow that comes down, strikes the surface and bounces back up, because the hard surface reflects sound.",
+      "caption": "Simplified, not to scale. Fresh, porous snow absorbs much of the sound that reaches it; a smooth, hard surface helps reflect it.",
+      "shapes": [
+        {
+          "el": "line",
+          "x1": 10,
+          "y1": 280,
+          "x2": 190,
+          "y2": 280,
+          "tone": "ink"
+        },
+        {
+          "el": "line",
+          "x1": 10,
+          "y1": 200,
+          "x2": 190,
+          "y2": 200,
+          "tone": "muted",
+          "dash": true
+        },
+        {
+          "el": "circle",
+          "cx": 18,
+          "cy": 212,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 32,
+          "cy": 212,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 46,
+          "cy": 212,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 60,
+          "cy": 212,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 74,
+          "cy": 212,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 88,
+          "cy": 212,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 102,
+          "cy": 212,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 116,
+          "cy": 212,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 130,
+          "cy": 212,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 144,
+          "cy": 212,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 158,
+          "cy": 212,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 172,
+          "cy": 212,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 25,
+          "cy": 226,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 39,
+          "cy": 226,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 53,
+          "cy": 226,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 67,
+          "cy": 226,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 81,
+          "cy": 226,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 95,
+          "cy": 226,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 109,
+          "cy": 226,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 123,
+          "cy": 226,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 137,
+          "cy": 226,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 151,
+          "cy": 226,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 165,
+          "cy": 226,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 179,
+          "cy": 226,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 18,
+          "cy": 240,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 32,
+          "cy": 240,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 46,
+          "cy": 240,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 60,
+          "cy": 240,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 74,
+          "cy": 240,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 88,
+          "cy": 240,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 102,
+          "cy": 240,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 116,
+          "cy": 240,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 130,
+          "cy": 240,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 144,
+          "cy": 240,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 158,
+          "cy": 240,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 172,
+          "cy": 240,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 25,
+          "cy": 254,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 39,
+          "cy": 254,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 53,
+          "cy": 254,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 67,
+          "cy": 254,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 81,
+          "cy": 254,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 95,
+          "cy": 254,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 109,
+          "cy": 254,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 123,
+          "cy": 254,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 137,
+          "cy": 254,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 151,
+          "cy": 254,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 165,
+          "cy": 254,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 179,
+          "cy": 254,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 18,
+          "cy": 268,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 32,
+          "cy": 268,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 46,
+          "cy": 268,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 60,
+          "cy": 268,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 74,
+          "cy": 268,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 88,
+          "cy": 268,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 102,
+          "cy": 268,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 116,
+          "cy": 268,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 130,
+          "cy": 268,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 144,
+          "cy": 268,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 158,
+          "cy": 268,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 172,
+          "cy": 268,
+          "r": 4,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 35,
+          "y1": 110,
+          "x2": 55,
+          "y2": 228,
+          "tone": "accent"
+        },
+        {
+          "el": "polyline",
+          "points": "48,222 55,228 59,220",
+          "tone": "accent"
+        },
+        {
+          "el": "line",
+          "x1": 80,
+          "y1": 110,
+          "x2": 100,
+          "y2": 228,
+          "tone": "accent"
+        },
+        {
+          "el": "polyline",
+          "points": "93,222 100,228 104,220",
+          "tone": "accent"
+        },
+        {
+          "el": "line",
+          "x1": 125,
+          "y1": 110,
+          "x2": 145,
+          "y2": 228,
+          "tone": "accent"
+        },
+        {
+          "el": "polyline",
+          "points": "138,222 145,228 149,220",
+          "tone": "accent"
+        },
+        {
+          "el": "rect",
+          "x": 210,
+          "y": 250,
+          "width": 180,
+          "height": 30,
+          "tone": "ink"
+        },
+        {
+          "el": "line",
+          "x1": 210,
+          "y1": 280,
+          "x2": 390,
+          "y2": 280,
+          "tone": "ink"
+        },
+        {
+          "el": "polyline",
+          "points": "240,110 290,250 340,110",
+          "tone": "accent"
+        },
+        {
+          "el": "polyline",
+          "points": "332,118 340,110 342,121",
+          "tone": "accent"
+        }
+      ],
+      "labels": [
+        {
+          "x": 100,
+          "y": 40,
+          "text": "Fresh, porous snow",
+          "anchor": "middle"
+        },
+        {
+          "x": 100,
+          "y": 62,
+          "text": "sound is absorbed",
+          "anchor": "middle",
+          "note": true
+        },
+        {
+          "x": 100,
+          "y": 312,
+          "text": "open spaces buffer sound",
+          "anchor": "middle",
+          "note": true
+        },
+        {
+          "x": 300,
+          "y": 40,
+          "text": "Smooth, hard snow",
+          "anchor": "middle"
+        },
+        {
+          "x": 300,
+          "y": 62,
+          "text": "sound is reflected",
+          "anchor": "middle",
+          "note": true
+        },
+        {
+          "x": 20,
+          "y": 100,
+          "text": "sound",
+          "note": true
+        },
+        {
+          "x": 220,
+          "y": 100,
+          "text": "sound",
+          "note": true
+        },
+        {
+          "x": 390,
+          "y": 345,
+          "text": "not to scale",
+          "anchor": "end",
+          "note": true
+        }
+      ]
+    },
+    "recall": {
+      "prompt": "Why does fresh snow make things sound quieter?",
+      "reveal": "Fresh snow is porous, so it absorbs much of the sound that reaches it. When its surface turns smooth and hard, or the snow turns to ice, it reflects sound instead."
+    }
+  },
+  {
+    "id": "leap-century",
+    "category": "History & Society",
+    "title": "The leap years we skip",
+    "question": "Why was 2000 a leap year {but 1900 wasn't?}",
+    "tease": "A leap day every four years slightly overshoots the seasons. Under the Gregorian rule of 1582, most century years skip their leap day to keep the calendar in step.",
+    "hook": "A leap day every four years sounds tidy, but it adds a little too much time. So under today's calendar, most years ending in 00 are not leap years.",
+    "core": [
+      "The cycle of the seasons, the tropical year, lasts about 365.2422 days. Julius Caesar established the Julian calendar in 46 BC. Its rule of a leap day every fourth year was meant to give an average year of 365.25 days. That made the average year about 11 minutes too long.",
+      "The US Naval Observatory notes that over a century, the gap grows to a little more than three quarters of a day. In 1582, Pope Gregory XIII reformed the calendar. Years divisible by 4 stayed leap years, except century years, which now had to be divisible by 400."
+    ],
+    "deep": [
+      "That is why, in the Gregorian calendar, 1700, 1800 and 1900 were not leap years, even though each divides by 4, while 1600 and 2000 were. The next century year to skip its leap day is 2100; 2400 will keep it.",
+      "The reform also dropped 10 days from the calendar of the time. Not every country switched at once. Britain and its colonies adopted the Gregorian calendar only in 1752, and Royal Museums Greenwich says 11 days were “lost” that September.",
+      "The fix is close, though not perfect. The average Gregorian year works out to 365.2425 days, a little longer than the tropical year. NASA puts the leftover error at about one day every 3,333 years. The Naval Observatory says it will take about 3,300 years for the calendar to drift a full day from the seasons."
+    ],
+    "sources": [
+      {
+        "label": "NASA Glenn Research Center — Calendar Calculations",
+        "url": "https://www.grc.nasa.gov/www/K-12/Numbers/Math/Mathematical_Thinking/calendar_calculations.htm"
+      },
+      {
+        "label": "Royal Museums Greenwich — Which years are leap years and can you have leap seconds?",
+        "url": "https://www.rmg.co.uk/stories/time/which-years-are-leap-years-can-you-have-leap-seconds"
+      },
+      {
+        "label": "US Naval Observatory — Leap Years",
+        "url": "https://aa.usno.navy.mil/faq/leap_years"
+      }
+    ],
+    "visual": {
+      "type": "plate",
+      "viewBox": "0 0 400 260",
+      "placement": "idea",
+      "alt": "A row of six circles for the century years 1600, 1700, 1800, 1900, 2000 and 2100, spaced a century apart along a line. The circles for 1600 and 2000 are filled in, because those years are divisible by 400 and were leap years. The circles for 1700, 1800, 1900 and 2100 are open, because those years skip their leap day under the Gregorian rule. A key below explains filled and open circles.",
+      "caption": "Under the 1582 Gregorian rule, a century year is a leap year only if it divides evenly by 400.",
+      "shapes": [
+        {
+          "el": "line",
+          "x1": 20,
+          "y1": 110,
+          "x2": 380,
+          "y2": 110,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 40,
+          "cy": 110,
+          "r": 14,
+          "tone": "accent",
+          "fill": true
+        },
+        {
+          "el": "circle",
+          "cx": 104,
+          "cy": 110,
+          "r": 14,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 168,
+          "cy": 110,
+          "r": 14,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 232,
+          "cy": 110,
+          "r": 14,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 296,
+          "cy": 110,
+          "r": 14,
+          "tone": "accent",
+          "fill": true
+        },
+        {
+          "el": "circle",
+          "cx": 360,
+          "cy": 110,
+          "r": 14,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 40,
+          "cy": 196,
+          "r": 8,
+          "tone": "accent",
+          "fill": true
+        },
+        {
+          "el": "circle",
+          "cx": 40,
+          "cy": 228,
+          "r": 8,
+          "tone": "muted"
+        }
+      ],
+      "labels": [
+        {
+          "x": 200,
+          "y": 40,
+          "text": "Century years under the 1582 rule",
+          "anchor": "middle"
+        },
+        {
+          "x": 200,
+          "y": 62,
+          "text": "leap only if divisible by 400",
+          "anchor": "middle",
+          "note": true
+        },
+        {
+          "x": 40,
+          "y": 152,
+          "text": "1600",
+          "anchor": "middle"
+        },
+        {
+          "x": 104,
+          "y": 152,
+          "text": "1700",
+          "anchor": "middle"
+        },
+        {
+          "x": 168,
+          "y": 152,
+          "text": "1800",
+          "anchor": "middle"
+        },
+        {
+          "x": 232,
+          "y": 152,
+          "text": "1900",
+          "anchor": "middle"
+        },
+        {
+          "x": 296,
+          "y": 152,
+          "text": "2000",
+          "anchor": "middle"
+        },
+        {
+          "x": 360,
+          "y": 152,
+          "text": "2100",
+          "anchor": "middle"
+        },
+        {
+          "x": 58,
+          "y": 201,
+          "text": "leap year (divisible by 400)",
+          "anchor": "start",
+          "note": true
+        },
+        {
+          "x": 58,
+          "y": 233,
+          "text": "leap day skipped",
+          "anchor": "start",
+          "note": true
+        }
+      ]
+    },
+    "recall": {
+      "prompt": "Why are most century years not leap years?",
+      "reveal": "A leap day every four years makes the calendar slightly too long. Under the Gregorian rule of 1582, a century year is a leap year only if it divides by 400, like 2000 but not 1900."
+    }
+  },
+  {
+    "id": "pencil-lead",
+    "category": "Arts & Culture",
+    "title": "The lead pencil with no lead",
+    "question": "Why do we call it pencil lead {when there's no lead?}",
+    "tease": "A pencil's core is graphite, not lead. Early pencils were called lead pencils because people mistook graphite for a form of lead.",
+    "hook": "The core of a pencil is not lead and contains none. It is graphite. People in the 1500s mistook it for lead, and the name outlived the mistake.",
+    "core": [
+      "In the 1500s, a deposit of unusually pure graphite turned up in Borrowdale, in England's Lake District. The British Library gives the year as 1564. People took the material for a kind of lead ore and called it plumbago, meaning “lead-like.” Early pencils became known as lead pencils.",
+      "Farmers found an early use: marking their sheep. Graphite proved so soft and brittle that it needed a holder, but it was valued for leaving a darker mark than lead. Graphite is a form of carbon, yet the old name stayed."
+    ],
+    "deep": [
+      "Borrowdale's graphite was heavily controlled by the British government, and access to it was restricted. Nicolas-Jacques Conté, a scientist serving in Napoleon Bonaparte's army, developed a new method. He mixed powdered graphite with clay and heated the mixture in a kiln. The British Library dates this modern pencil to 1795.",
+      "The recipe had a bonus. By changing the balance of graphite and clay, makers could control how hard or soft a pencil's core would be. The Met notes that today's pencils remain remarkably similar to Conté's original recipe. The British Library adds one more link to the name: some earlier writing tools were made of lead, and it calls our word for the core erroneous.",
+      "Graphite marks paper because of its structure. Its carbon atoms are arranged in loose, stacked sheets, which slide over one another and leave a dark mark. In the Met's description, graphite's disk-like particles slide readily past each other, so it marks paper easily."
+    ],
+    "sources": [
+      {
+        "label": "British Library (Alan E. Cole) — The history of the pencil",
+        "url": "https://www.bl.uk/stories/blogs/posts/the-history-of-the-pencil"
+      },
+      {
+        "label": "KCAI Underground Art Store — The History of the Pencil: Innovation in Graphite and Wood",
+        "url": "https://artsupplies.kcai.edu/blogs/messages-from-the-kcai-underground/the-history-of-the-pencil-innovation-in-graphite-a/"
+      },
+      {
+        "label": "The Metropolitan Museum of Art — Graphite (Materials and Techniques)",
+        "url": "https://www.metmuseum.org/en/perspectives/materials-and-techniques-drawing-graphite"
+      }
+    ],
+    "visual": {
+      "type": "plate",
+      "viewBox": "0 0 400 380",
+      "placement": "idea",
+      "alt": "A simple drawing, not to scale. At the top, a pencil seen from the side: a wooden casing with a sharpened tip, and a core running through its middle, labelled graphite mixed with clay, with a note that there is no lead inside. Below, a magnified circle of graphite drawn as stacked horizontal sheets, one sheet shifted to the side, labelled loose carbon sheets that slide over one another.",
+      "caption": "Simplified, not to scale. A pencil's core is graphite and clay; graphite's loose carbon sheets slide over one another, leaving a mark.",
+      "shapes": [
+        {
+          "el": "rect",
+          "x": 30,
+          "y": 96,
+          "width": 270,
+          "height": 48,
+          "tone": "muted"
+        },
+        {
+          "el": "path",
+          "d": "M300 96 L366 120 L300 144",
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 30,
+          "y1": 120,
+          "x2": 356,
+          "y2": 120,
+          "tone": "accent"
+        },
+        {
+          "el": "path",
+          "d": "M348 115 L366 120 L348 125 Z",
+          "tone": "accent",
+          "fill": true
+        },
+        {
+          "el": "line",
+          "x1": 180,
+          "y1": 124,
+          "x2": 180,
+          "y2": 160,
+          "tone": "ink"
+        },
+        {
+          "el": "circle",
+          "cx": 110,
+          "cy": 290,
+          "r": 62,
+          "tone": "ink"
+        },
+        {
+          "el": "line",
+          "x1": 66,
+          "y1": 262,
+          "x2": 154,
+          "y2": 262,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 56,
+          "y1": 280,
+          "x2": 164,
+          "y2": 280,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 74,
+          "y1": 298,
+          "x2": 192,
+          "y2": 298,
+          "tone": "accent"
+        },
+        {
+          "el": "line",
+          "x1": 56,
+          "y1": 316,
+          "x2": 164,
+          "y2": 316,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 66,
+          "y1": 334,
+          "x2": 154,
+          "y2": 334,
+          "tone": "muted"
+        },
+        {
+          "el": "polyline",
+          "points": "184,292 192,298 184,304",
+          "tone": "accent"
+        }
+      ],
+      "labels": [
+        {
+          "x": 30,
+          "y": 84,
+          "text": "wood casing",
+          "anchor": "start",
+          "note": true
+        },
+        {
+          "x": 180,
+          "y": 178,
+          "text": "core: graphite + clay",
+          "anchor": "middle"
+        },
+        {
+          "x": 180,
+          "y": 198,
+          "text": "no lead inside",
+          "anchor": "middle",
+          "note": true
+        },
+        {
+          "x": 206,
+          "y": 262,
+          "text": "graphite, magnified",
+          "anchor": "start"
+        },
+        {
+          "x": 206,
+          "y": 284,
+          "text": "loose carbon sheets",
+          "anchor": "start",
+          "note": true
+        },
+        {
+          "x": 206,
+          "y": 320,
+          "text": "slide over one another",
+          "anchor": "start",
+          "note": true
+        },
+        {
+          "x": 390,
+          "y": 370,
+          "text": "not to scale",
+          "anchor": "end",
+          "note": true
+        }
+      ]
+    },
+    "recall": {
+      "prompt": "What is pencil lead really made of?",
+      "reveal": "Graphite, a form of carbon, mixed with clay. People in the 1500s mistook graphite for lead, and the name stuck."
+    }
+  },
+  {
+    "id": "phantom-jams",
+    "category": "Engineering & Technology",
+    "title": "The traffic jam with nothing in the way",
+    "question": "Why can traffic jam up {with nothing in the way?}",
+    "tease": "Some traffic jams have no accident or bottleneck behind them. In dense traffic, one small disturbance can grow into a jam by itself.",
+    "hook": "Sometimes road traffic jams up with no accident or bottleneck ahead. Researchers have a name for this: a phantom traffic jam.",
+    "core": [
+      "In dense traffic, a small disturbance can grow quickly. A driver who brakes too hard, or gets too close to another car, can start it. The disturbance can become a full, self-sustaining jam.",
+      "A 2008 study tested this on a circular track 230 meters around, at Nakanihon Automotive College. The researchers placed 22 cars around it with almost uniform spacing and asked the drivers to cruise at about 30 kilometers per hour. A jam formed anyway. It moved around the track in the opposite direction to the cars."
+    ],
+    "deep": [
+      "At first the traffic flowed freely. After some time, small changes appeared in the gaps between cars, and they grew. Finally, several cars had to stop completely for a moment.",
+      "Cars inside the jam stopped, while cars outside it moved freely at about 40 kilometers per hour. The jam itself moved backward at roughly 20 kilometers per hour. The study's authors write that a bottleneck is only a trigger, not the real origin of a jam.",
+      "In 2009, a team that included MIT mathematicians reported its findings on these jams in the journal Physical Review E. The team calls them jamitons. The mathematics of jamitons closely resembles the equations for detonation waves produced by explosions. According to the team, jamitons always travel more slowly than the individual vehicles. In one of the team's models, cars brake suddenly on reaching a jamiton, then speed up again as they leave it. In a smoother model, they brake earlier and more gently."
+    ],
+    "sources": [
+      {
+        "label": "MIT News — phantom traffic jams and jamitons (June 9, 2009)",
+        "url": "https://news.mit.edu/2009/traffic-0609"
+      },
+      {
+        "label": "MIT Department of Mathematics — Traffic Modeling: Phantom Traffic Jams and Traveling Jamitons",
+        "url": "https://math.mit.edu/traffic/"
+      },
+      {
+        "label": "Sugiyama et al., New Journal of Physics (2008) — Traffic jams without bottlenecks (Osaka University repository)",
+        "url": "https://ir.library.osaka-u.ac.jp/repo/ouka/all/93262/NewJPhys_10_033001.pdf"
+      }
+    ],
+    "visual": {
+      "type": "plate",
+      "viewBox": "0 0 400 405",
+      "placement": "idea",
+      "alt": "Schematic top view of the circular test track, not to scale. Dots stand for the 22 cars on a ring 230 meters around. Most are spread out around the ring; a few, drawn in the accent colour, are bunched together at the upper left: the jam. An arrow outside the ring shows the direction the cars drive. A second arrow inside the ring, next to the bunched cars, runs the opposite way: the jam moves backward around the track at about 20 kilometers per hour, while cars outside it move freely at about 40 kilometers per hour.",
+      "caption": "The 2008 track test, simplified and not to scale. The cars drive one way round the ring, while the jam itself moves the other way, at about 20 km/h.",
+      "shapes": [
+        {
+          "el": "circle",
+          "cx": 135,
+          "cy": 170,
+          "r": 112,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 135,
+          "cy": 170,
+          "r": 88,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 41,
+          "cy": 135.8,
+          "r": 5,
+          "tone": "accent",
+          "fill": true
+        },
+        {
+          "el": "circle",
+          "cx": 45.5,
+          "cy": 125.4,
+          "r": 5,
+          "tone": "accent",
+          "fill": true
+        },
+        {
+          "el": "circle",
+          "cx": 51.1,
+          "cy": 115.5,
+          "r": 5,
+          "tone": "accent",
+          "fill": true
+        },
+        {
+          "el": "circle",
+          "cx": 57.8,
+          "cy": 106.4,
+          "r": 5,
+          "tone": "accent",
+          "fill": true
+        },
+        {
+          "el": "circle",
+          "cx": 65.5,
+          "cy": 98.1,
+          "r": 5,
+          "tone": "accent",
+          "fill": true
+        },
+        {
+          "el": "circle",
+          "cx": 82.8,
+          "cy": 84.7,
+          "r": 5,
+          "tone": "ink",
+          "fill": true
+        },
+        {
+          "el": "circle",
+          "cx": 102.4,
+          "cy": 75.4,
+          "r": 5,
+          "tone": "ink",
+          "fill": true
+        },
+        {
+          "el": "circle",
+          "cx": 136.2,
+          "cy": 70,
+          "r": 5,
+          "tone": "ink",
+          "fill": true
+        },
+        {
+          "el": "circle",
+          "cx": 169.7,
+          "cy": 76.2,
+          "r": 5,
+          "tone": "ink",
+          "fill": true
+        },
+        {
+          "el": "circle",
+          "cx": 199.3,
+          "cy": 93.4,
+          "r": 5,
+          "tone": "ink",
+          "fill": true
+        },
+        {
+          "el": "circle",
+          "cx": 221.3,
+          "cy": 119.5,
+          "r": 5,
+          "tone": "ink",
+          "fill": true
+        },
+        {
+          "el": "circle",
+          "cx": 233.3,
+          "cy": 151.5,
+          "r": 5,
+          "tone": "ink",
+          "fill": true
+        },
+        {
+          "el": "circle",
+          "cx": 233.8,
+          "cy": 185.6,
+          "r": 5,
+          "tone": "ink",
+          "fill": true
+        },
+        {
+          "el": "circle",
+          "cx": 222.7,
+          "cy": 218,
+          "r": 5,
+          "tone": "ink",
+          "fill": true
+        },
+        {
+          "el": "circle",
+          "cx": 201.5,
+          "cy": 244.7,
+          "r": 5,
+          "tone": "ink",
+          "fill": true
+        },
+        {
+          "el": "circle",
+          "cx": 172.5,
+          "cy": 262.7,
+          "r": 5,
+          "tone": "ink",
+          "fill": true
+        },
+        {
+          "el": "circle",
+          "cx": 139.1,
+          "cy": 269.9,
+          "r": 5,
+          "tone": "ink",
+          "fill": true
+        },
+        {
+          "el": "circle",
+          "cx": 105.2,
+          "cy": 265.5,
+          "r": 5,
+          "tone": "ink",
+          "fill": true
+        },
+        {
+          "el": "circle",
+          "cx": 74.8,
+          "cy": 249.9,
+          "r": 5,
+          "tone": "ink",
+          "fill": true
+        },
+        {
+          "el": "circle",
+          "cx": 51.5,
+          "cy": 225,
+          "r": 5,
+          "tone": "ink",
+          "fill": true
+        },
+        {
+          "el": "circle",
+          "cx": 37.8,
+          "cy": 193.6,
+          "r": 5,
+          "tone": "ink",
+          "fill": true
+        },
+        {
+          "el": "circle",
+          "cx": 35.5,
+          "cy": 159.5,
+          "r": 5,
+          "tone": "ink",
+          "fill": true
+        },
+        {
+          "el": "path",
+          "d": "M 177.4,53.5 A 124 124 0 0 1 251.5,127.6",
+          "tone": "ink"
+        },
+        {
+          "el": "polyline",
+          "points": "254.4,118 251.5,127.6 243.1,122.1",
+          "tone": "ink"
+        },
+        {
+          "el": "path",
+          "d": "M 109.7,100.5 A 74 74 0 0 0 63.5,150.8",
+          "tone": "accent"
+        },
+        {
+          "el": "polyline",
+          "points": "59.8,141.6 63.5,150.8 71.4,144.7",
+          "tone": "accent"
+        }
+      ],
+      "labels": [
+        {
+          "x": 135,
+          "y": 164,
+          "text": "circular track,",
+          "anchor": "middle",
+          "note": true
+        },
+        {
+          "x": 135,
+          "y": 186,
+          "text": "230 m around",
+          "anchor": "middle",
+          "note": true
+        },
+        {
+          "x": 262,
+          "y": 40,
+          "text": "22 cars drive"
+        },
+        {
+          "x": 262,
+          "y": 62,
+          "text": "this way"
+        },
+        {
+          "x": 10,
+          "y": 318,
+          "text": "the jam moves backward,"
+        },
+        {
+          "x": 10,
+          "y": 340,
+          "text": "about 20 km/h"
+        },
+        {
+          "x": 10,
+          "y": 370,
+          "text": "cars outside the jam: about 40 km/h",
+          "note": true
+        },
+        {
+          "x": 390,
+          "y": 394,
+          "text": "not to scale",
+          "anchor": "end",
+          "note": true
+        }
+      ]
+    },
+    "recall": {
+      "prompt": "What can turn dense traffic into a jam with nothing in the way?",
+      "reveal": "A small disturbance, such as one driver braking too hard. In dense traffic it can grow into a self-sustaining jam that travels backward along the road."
+    }
+  },
+  {
+    "id": "mercator-greenland",
+    "category": "History & Society",
+    "title": "Why Greenland looks so big",
+    "question": "Why does Greenland look {as big as Africa} on many maps?",
+    "tease": "The familiar Mercator map was made for sailors. Keeping compass directions straight meant stretching areas, more and more toward the poles.",
+    "hook": "On a Mercator world map, Greenland and Africa look roughly the same size. In reality, Africa is about 14 times larger. The map was designed for navigation, not for comparing sizes.",
+    "core": [
+      "Gerardus Mercator published his world map in 1569. A navigator wants to set one compass bearing and keep it, and a route that does so is called a rhumb line. Mercator's map makes every rhumb line straight, so a straight line on it shows one constant compass direction.",
+      "The US Geological Survey says no flat map can show the whole Earth as truly as a globe, so every flat map distorts something. Mercator's map keeps angles true but distorts area. On his map, the USGS notes, distances and areas are grossly distorted near the poles."
+    ],
+    "deep": [
+      "The stretching grows with latitude. WorldAtlas explains that the map stretches everything at a given latitude by the same factor east to west and north to south, so areas grow by that factor squared. At 45 degrees, areas are inflated about 2 times; at 60 degrees, about 4; at 70 degrees, about 8.6; at 80 degrees, about 33.",
+      "Greenland runs from about 59.8 to about 83.6 degrees north, so its area factor climbs from about 3.9 at its southern tip to about 81.5 at its northern tip. Africa straddles the equator, where the factor is 1, so it is drawn close to its true relative size.",
+      "On a true Mercator projection, the poles would sit at infinity, so they cannot be shown at all. Nature Index notes that the projection was made as a tool for sailors, not as a teaching aid."
+    ],
+    "sources": [
+      {
+        "label": "US Geological Survey — How are different map projections used?",
+        "url": "https://usgs.gov/faqs/how-are-different-map-projections-used"
+      },
+      {
+        "label": "Nature Index (Bec Crew) — This animated map shows the true size of each country",
+        "url": "https://www.nature.com/nature-index/news-blog/data-visualisation-animated-map-mercater-projection-true-size-countries"
+      },
+      {
+        "label": "WorldAtlas (Ryan Barrett) — Why Greenland Looks So Big On Maps",
+        "url": "https://www.worldatlas.com/geography/why-greenland-looks-so-big-on-maps.html"
+      }
+    ],
+    "visual": {
+      "type": "plate",
+      "viewBox": "0 0 400 350",
+      "placement": "idea",
+      "alt": "A simplified Mercator grid. Vertical meridians are evenly spaced. Horizontal lines mark the equator and 45, 60, 70 and 80 degrees north at true Mercator spacing, so each degree of latitude takes up more height toward the top. Circles that would all be the same size on a globe are drawn at the equator, 45, 60 and 70 degrees, and they grow larger toward the top. Labels give the area multiplier: 1 at the equator, 2 at 45 degrees, about 4 at 60 degrees, 8.6 at 70 degrees and 33 at 80 degrees.",
+      "caption": "On a Mercator map the same small circle grows toward the poles; area is inflated by the multiplier shown at each latitude.",
+      "shapes": [
+        {
+          "el": "line",
+          "x1": 30,
+          "y1": 300,
+          "x2": 290,
+          "y2": 300,
+          "tone": "ink"
+        },
+        {
+          "el": "line",
+          "x1": 30,
+          "y1": 211.9,
+          "x2": 290,
+          "y2": 211.9,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 30,
+          "y1": 168.3,
+          "x2": 290,
+          "y2": 168.3,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 30,
+          "y1": 126.5,
+          "x2": 290,
+          "y2": 126.5,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 30,
+          "y1": 56.4,
+          "x2": 290,
+          "y2": 56.4,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 30,
+          "y1": 56.4,
+          "x2": 30,
+          "y2": 300,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 95,
+          "y1": 56.4,
+          "x2": 95,
+          "y2": 300,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 160,
+          "y1": 56.4,
+          "x2": 160,
+          "y2": 300,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 225,
+          "y1": 56.4,
+          "x2": 225,
+          "y2": 300,
+          "tone": "muted"
+        },
+        {
+          "el": "line",
+          "x1": 290,
+          "y1": 56.4,
+          "x2": 290,
+          "y2": 300,
+          "tone": "muted"
+        },
+        {
+          "el": "circle",
+          "cx": 160,
+          "cy": 300,
+          "r": 8,
+          "tone": "accent"
+        },
+        {
+          "el": "circle",
+          "cx": 160,
+          "cy": 211.9,
+          "r": 11.3,
+          "tone": "accent"
+        },
+        {
+          "el": "circle",
+          "cx": 160,
+          "cy": 168.3,
+          "r": 16,
+          "tone": "accent"
+        },
+        {
+          "el": "circle",
+          "cx": 160,
+          "cy": 126.5,
+          "r": 23.4,
+          "tone": "accent"
+        }
+      ],
+      "labels": [
+        {
+          "x": 200,
+          "y": 26,
+          "text": "A Mercator grid",
+          "anchor": "middle"
+        },
+        {
+          "x": 298,
+          "y": 61.4,
+          "text": "80°: area ×33",
+          "anchor": "start",
+          "note": true
+        },
+        {
+          "x": 298,
+          "y": 131.5,
+          "text": "70°: area ×8.6",
+          "anchor": "start",
+          "note": true
+        },
+        {
+          "x": 298,
+          "y": 173.3,
+          "text": "60°: area ×4",
+          "anchor": "start",
+          "note": true
+        },
+        {
+          "x": 298,
+          "y": 216.9,
+          "text": "45°: area ×2",
+          "anchor": "start",
+          "note": true
+        },
+        {
+          "x": 298,
+          "y": 305,
+          "text": "equator: ×1",
+          "anchor": "start",
+          "note": true
+        },
+        {
+          "x": 160,
+          "y": 334,
+          "text": "circles equal in size on the globe",
+          "anchor": "middle",
+          "note": true
+        }
+      ]
+    },
+    "recall": {
+      "prompt": "Why does Greenland look so large on a Mercator map?",
+      "reveal": "The map keeps compass directions straight by stretching areas more and more toward the poles. Greenland lies far north, so it is inflated much more than Africa, which straddles the equator."
     }
   }
 ];
