@@ -163,23 +163,25 @@ var DCENGINE = (function () {
   function shape(d) {
     var tok = String(d).match(/[MLHVCQAZ]|-?\d*\.?\d+(?:e-?\d+)?/gi) || [], i = 0, subs = [], cur = null, x = 0, y = 0, sx = 0, sy = 0, cmd = '';
     var num = function () { return parseFloat(tok[i++]); };
+    // lowercase (relative) commands are offsets from the current point
+    var rel = false, nx = function () { return num() + (rel ? x : 0); }, ny = function () { return num() + (rel ? y : 0); };
     while (i < tok.length) {
-      if (/[A-Za-z]/.test(tok[i])) cmd = tok[i++].toUpperCase();
-      if (cmd === 'M') { x = num(); y = num(); sx = x; sy = y; cur = { pts: [[x, y]], closed: false }; subs.push(cur); cmd = 'L'; }
+      if (/[A-Za-z]/.test(tok[i])) { rel = tok[i] !== tok[i].toUpperCase(); cmd = tok[i++].toUpperCase(); }
+      if (cmd === 'M') { x = nx(); y = ny(); sx = x; sy = y; cur = { pts: [[x, y]], closed: false }; subs.push(cur); cmd = 'L'; }
       else if (!cur) { i++; }
-      else if (cmd === 'L') { x = num(); y = num(); cur.pts.push([x, y]); }
-      else if (cmd === 'H') { x = num(); cur.pts.push([x, y]); }
-      else if (cmd === 'V') { y = num(); cur.pts.push([x, y]); }
+      else if (cmd === 'L') { var lx = nx(), ly = ny(); x = lx; y = ly; cur.pts.push([x, y]); }
+      else if (cmd === 'H') { x = nx(); cur.pts.push([x, y]); }
+      else if (cmd === 'V') { y = ny(); cur.pts.push([x, y]); }
       else if (cmd === 'C') {
-        var x1 = num(), y1 = num(), x2 = num(), y2 = num(), x3 = num(), y3 = num();
+        var x1 = nx(), y1 = ny(), x2 = nx(), y2 = ny(), x3 = nx(), y3 = ny();
         for (var k = 1; k <= 16; k++) { var u = k / 16, v = 1 - u; cur.pts.push([v * v * v * x + 3 * v * v * u * x1 + 3 * v * u * u * x2 + u * u * u * x3, v * v * v * y + 3 * v * v * u * y1 + 3 * v * u * u * y2 + u * u * u * y3]); }
         x = x3; y = y3;
       } else if (cmd === 'Q') {
-        var qx = num(), qy = num(), ex = num(), ey = num();
+        var qx = nx(), qy = ny(), ex = nx(), ey = ny();
         for (var q = 1; q <= 16; q++) { var w = q / 16, z = 1 - w; cur.pts.push([z * z * x + 2 * z * w * qx + w * w * ex, z * z * y + 2 * z * w * qy + w * w * ey]); }
         x = ex; y = ey;
       } else if (cmd === 'A') {
-        var rx = Math.abs(num()), ry = Math.abs(num()), phi = num() * Math.PI / 180, fa = num(), fs = num(), ax = num(), ay = num();
+        var rx = Math.abs(num()), ry = Math.abs(num()), phi = num() * Math.PI / 180, fa = num(), fs = num(), ax = nx(), ay = ny();
         arcPts(cur.pts, x, y, rx, ry, phi, fa, fs, ax, ay); x = ax; y = ay;
       } else if (cmd === 'Z') { cur.pts.push([sx, sy]); cur.closed = true; x = sx; y = sy; cmd = ''; }
       else i++;
@@ -296,7 +298,7 @@ var DCENGINE = (function () {
     PAGES.forEach(function (pg, i) {
       var hasDrawn = typeof scene(pg.key) === 'function';
       var tplDefault = hasDrawn ? 'drawn' : vk ? (i === 0 ? 'visual' : (i % 2 ? 'emblem' : 'phrase')) : (i % 2 ? 'emblem' : 'phrase');
-      var tp = (opts.figs && opts.figs[pg.key]) || tplDefault;
+      var tp = (opts.figs && opts.figs[pg.key]) || (LEAD && LEAD.figs && LEAD.figs[pg.key]) || tplDefault;
       if (tp === 'visual' && !vk) tp = 'phrase';
       if (tp === 'drawn' && !hasDrawn) tp = vk && i === 0 ? 'visual' : (i % 2 ? 'emblem' : 'phrase');
       pg.hasDrawn = hasDrawn;

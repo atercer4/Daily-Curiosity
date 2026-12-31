@@ -24,6 +24,8 @@ The owner's plan (24 Dec 2026): after studying a similar Shorts channel, give ea
 - Every fact comes from the card's own text and sources, but the words are new framing, so the cover line and each hook sentence are on the check list for the two-reviewer gate.
 - Untick "Cover line and new hook" (or `--no-lead` in `tools/render.cjs`) for the plain Short. Other cards don't have one, and their Shorts don't change.
 
+**Batch 2 (30 Dec 2026, drafts waiting on the two-reviewer check):** ten more cards get a cover line and new hook in the same style, rewritten as small obstacle stories after the owner's study of another Shorts channel: sink trap, snow hush, phantom jams, zipper, Greenland, pressure cooker, clockwise, pencil lead, leap years and ampersand. Their leads also set `figs` so the card's approved plate draws in on every page instead of the stock motif and phrase pages, and a few `skip` entries leave out sentences the hook already says or that would end the Short halfway through a point.
+
 ## The deep dive (16:9)
 
 Pick **Deep dive** under Length. The plan (owner, 24 Dec 2026): every card gets a Short, and a deep dive follows only for a card whose Short does well. The deep dive tells the card's story; the sources (and later the book links and related cards) stay on the card's page, so the video ends by pointing there.
