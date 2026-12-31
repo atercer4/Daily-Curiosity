@@ -78,7 +78,13 @@ test('narration: the lines are the question and the captions word for word, and 
   const L = V.lines(id, o), { M, card } = T.build(id, { lead: false });
   assert.deepEqual(L.framing, []);
   assert.equal(L.lines[0].text, card.question.replace(/[{}]/g, ''));
-  assert.deepEqual(L.lines.slice(1).map((l) => l.text), M.TL.beats.map((b) => b.text));
+  assert.deepEqual(L.lines.slice(1, -1).map((l) => l.text), M.TL.beats.map((b) => b.text));
+  // the brand lines: a Short ends on the sign-off, a deep dive opens with the intro before the question
+  assert.deepEqual(L.lines[L.lines.length - 1], { id: 'signoff', text: 'That\u2019s today\u2019s Daily Curiosity.', framing: false, brand: true });
+  const D = V.lines(id, { cut: 'deep', lead: false, question: true });
+  assert.deepEqual(D.lines.slice(0, 2).map((l) => l.id), ['intro', 'question']);
+  assert.ok(!D.lines.some((l) => l.id === 'signoff'));
+  assert.ok(!V.lines(id, Object.assign({}, o, { brand: false })).lines.some((l) => l.brand));
   assert.ok(V.lines(id, { cut: 'long', lead: true, question: true }).framing.length > 0, 'the hook-test hook is flagged as new framing');
   // fake clips: 0.06 s per character of noise, 24 kHz
   const fakeClips = (d, lines) => {
@@ -90,10 +96,13 @@ test('narration: the lines are the question and the captions word for word, and 
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'dc-voice-')), clips = fakeClips(dir, L.lines);
   const r = V.place(id, dir, Object.assign({ out: dir }, o));
   const M2 = T.build(id, { lead: false, starts: r.t.starts, highlight: true }).M;
-  r.t.lines.slice(1).forEach((ln) => { const b = M2.TL.beats.find((x) => x.id === ln.id); assert.ok(Math.abs(b.a - ln.start) < 0.002, ln.id + ' caption ' + b.a + ' vs voice ' + ln.start); });
+  r.t.lines.slice(1, -1).forEach((ln) => { const b = M2.TL.beats.find((x) => x.id === ln.id); assert.ok(Math.abs(b.a - ln.start) < 0.002, ln.id + ' caption ' + b.a + ' vs voice ' + ln.start); });
   for (let k = 1; k < r.t.lines.length; k++) assert.ok(r.t.lines[k].start >= r.t.lines[k - 1].start + r.t.lines[k - 1].seconds + 0.4, 'clips overlap at ' + r.t.lines[k].id);
   // the last caption stays up until its clip has been spoken, even when that runs past its reading time
-  const fin = r.t.lines[r.t.lines.length - 1], finEnd = fin.start + fin.seconds;
+  const so = r.t.lines[r.t.lines.length - 1], fin = r.t.lines[r.t.lines.length - 2], finEnd = fin.start + fin.seconds;
+  assert.equal(so.id, 'signoff');
+  assert.ok(so.start >= finEnd + 0.5, 'the sign-off follows the last caption');
+  assert.equal(r.t.starts.signoff, undefined, 'the sign-off is not a caption');
   assert.ok(Math.abs(r.t.ends[fin.id] - finEnd) < 0.002);
   const M3 = T.build(id, { lead: false, starts: r.t.starts, ends: r.t.ends, highlight: true }).M;
   const lb = M3.TL.beats[M3.TL.beats.length - 1];
@@ -117,7 +126,7 @@ test('narration: the lines are the question and the captions word for word, and 
   const rc = V.place(id, cdir, Object.assign({ out: cdir }, oc));
   assert.equal(rc.t.open, 'cover');
   const Mc = T.build(id, { lead: false, open: 'cover', starts: rc.t.starts, highlight: true }).M;
-  rc.t.lines.slice(1).forEach((ln) => assert.ok(Math.abs(Mc.TL.beats.find((x) => x.id === ln.id).a - ln.start) < 0.002, 'cover ' + ln.id));
+  rc.t.lines.slice(1, -1).forEach((ln) => assert.ok(Math.abs(Mc.TL.beats.find((x) => x.id === ln.id).a - ln.start) < 0.002, 'cover ' + ln.id));
   execFileSync(process.execPath, [tool, id, '--no-lead', '--open', 'cover', '--voice', rc.wav, '--timing', rc.timing, '--no-video', '--out', dir], { stdio: 'pipe' });
   // clips for another Short are refused
   clips[2].text += ' extra';

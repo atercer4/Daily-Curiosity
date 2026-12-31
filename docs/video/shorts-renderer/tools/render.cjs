@@ -48,7 +48,7 @@ function args(argv) {
   }
   o.id = rest[0];
   if (!!o.voice !== !!o.timing) { console.error('--voice and --timing go together (both come from tools/voice.cjs place).'); process.exit(1); }
-  if (o.sfx === null) o.sfx = !!o.voice;
+  if (o.sfx === null) o.sfx = !!o.voice && o.cut !== 'deep' && !(o.id === 'shadow-puppetry' && !o.template);   // paper sounds only exist for template Shorts
   if (o.help || !o.id || !(o.sfxVol >= 0 && o.sfxVol <= 2) || !/^(turns|quiet|full)$/.test(o.sfxMode) || !/^(long|short|deep)$/.test(o.cut) || !/^(phrases|sentences)$/.test(o.captions) || !/^(hot|cover)$/.test(o.open)) {
     console.error(fs.readFileSync(__filename, 'utf8').split('\n').slice(1, 24).join('\n').replace(/^\/\/ ?/gm, ''));
     process.exit(o.help ? 0 : 1);

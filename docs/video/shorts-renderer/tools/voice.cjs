@@ -1,12 +1,16 @@
 #!/usr/bin/env node
 // Narration for a Short, in two steps around tools/narrate.py (Kokoro):
 //
-//   node tools/voice.cjs lines <card-id> [--cut long|short] [--no-lead] [--open hot|cover] [--no-question] > lines.json
+//   node tools/voice.cjs lines <card-id> [--cut long|short|deep] [--no-lead] [--open hot|cover] [--no-question]
+//                             [--no-brand] > lines.json
 //       The words to read: the cover question (without its braces), then every caption sentence of the Short,
-//       in order and word for word. A sentence that isn't in the card's own text (a hook-test hook) is marked
+//       in order and word for word. Brand lines (owner, 31 Dec 2026): a Short opens straight on the question and
+//       ends with the sign-off "That's today's Daily Curiosity." as the page turns to the address card; a deep
+//       dive opens with "This is Daily Curiosity. Today's curiosity is:" before the question. --no-brand leaves
+//       them out. A sentence that isn't in the card's own text (a hook-test hook) is marked
 //       "framing": it is new wording, so it needs the owner's OK and the two-reviewer gate before it is voiced.
-//   python3 tools/narrate.py lines.json clips/ --model ... --voices ... --voice af_heart --speed 1.0
-//   node tools/voice.cjs place <card-id> clips/ [--cut long|short] [--no-lead] [--open hot|cover] [--out DIR]
+//   python3 tools/narrate.py lines.json clips/ --model ... --voices ... [--voice af_heart --speed 0.9]
+//   node tools/voice.cjs place <card-id> clips/ [--cut long|short|deep] [--no-lead] [--open hot|cover] [--no-brand] [--out DIR]
 //       Lays the clips end to end with short pauses (longer where the page turns, so the turn happens between
 //       sentences), pins each caption to the moment its sentence starts, and writes DIR/<id>-voice.wav (one
 //       mono track starting at 0 s) and DIR/<id>-voice-timing.json (the caption starts). Load both into the
@@ -16,16 +20,19 @@ const fs = require('fs');
 const path = require('path');
 const T = require('./lib.cjs');
 
-const PAUSE = 0.45, PAGE_PAUSE = 1.2, AFTER_Q = 0.6, Q_AT = 0.3;
+const PAUSE = 0.45, PAGE_PAUSE = 1.2, AFTER_Q = 0.6, Q_AT = 0.3, AFTER_INTRO = 0.3, SIGNOFF_GAP = 0.6;
+// the owner's brand lines (31 Dec 2026): spoken only, never captioned; they make no claim, so they need no fact check
+const INTRO = 'This is Daily Curiosity. Today\u2019s curiosity is:', SIGNOFF = 'That\u2019s today\u2019s Daily Curiosity.';
 
 function opts(argv) {
-  const o = { cut: 'long', lead: true, open: 'hot', question: true, out: 'out', rest: [] };
+  const o = { cut: 'long', lead: true, open: 'hot', question: true, brand: true, out: 'out', rest: [] };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--cut') o.cut = argv[++i];
     else if (a === '--open') o.open = argv[++i];
     else if (a === '--no-lead') o.lead = false;
     else if (a === '--no-question') o.question = false;
+    else if (a === '--no-brand') o.brand = false;
     else if (a === '--out') o.out = argv[++i];
     else o.rest.push(a);
   }
@@ -45,8 +52,11 @@ function build(id, o, starts, ends) {
 function lines(id, o) {
   const { M, card } = T.build(id, { cut: o.cut, lead: o.lead, open: o.open || 'hot' });
   const all = cardText(card), out = [];
+  const deep = o.cut === 'deep', brand = o.brand !== false;
+  if (brand && deep) out.push({ id: 'intro', text: INTRO, framing: false, brand: true });
   if (o.question && card.question) out.push({ id: 'question', text: String(card.question).replace(/[{}]/g, ''), framing: false });
   M.TL.beats.forEach((b) => out.push({ id: b.id, text: b.text, page: b.scene, framing: all.indexOf(b.text) < 0 }));
+  if (brand && !deep) out.push({ id: 'signoff', text: SIGNOFF, framing: false, brand: true });
   const framing = out.filter((l) => l.framing).map((l) => l.id);
   return { card: id, cut: o.cut, lead: o.lead, framing, lines: out };
 }
@@ -89,9 +99,20 @@ function place(id, dir, o) {
   if (audio.some((a) => a.rate !== rate)) throw new Error('The clips have different sample rates.');
   const starts = {}, placed = [];
   let t = Q_AT, prevScene = 0, k = 0;
-  if (clips[0].id === 'question') { placed.push({ id: 'question', a: Q_AT, d: audio[0].samples.length / rate }); t = Q_AT + placed[0].d + AFTER_Q; k = 1; }
+  const dur = (i) => audio[i].samples.length / rate;
+  // spoken before the first caption: the deep dive's intro, then the question
+  for (; k < clips.length && (clips[k].id === 'intro' || clips[k].id === 'question'); k++) {
+    placed.push({ id: clips[k].id, a: t, d: dur(k) });
+    t += dur(k) + (clips[k].id === 'intro' ? AFTER_INTRO : AFTER_Q);
+  }
   for (; k < clips.length; k++) {
-    const d = audio[k].samples.length / rate, scene = want[k].page;
+    const d = dur(k), scene = want[k].page;
+    if (clips[k].id === 'signoff') {
+      // as the last page turns to the address card, after the last caption has been spoken
+      const last = placed[placed.length - 1];
+      placed.push({ id: 'signoff', a: last.a + last.d + SIGNOFF_GAP, d, brand: true });
+      continue;
+    }
     let a = t + (scene !== prevScene ? PAGE_PAUSE - PAUSE : 0);
     starts[clips[k].id] = +a.toFixed(3);
     // the engine never starts a caption before its page has turned: read back where it really starts
@@ -107,7 +128,8 @@ function place(id, dir, o) {
   const base = path.join(o.out, id + (o.lead ? '' : '-plain') + '-' + o.cut);
   writeWav(base + '-voice.wav', s, rate);
   // the last caption stays up until its own clip has been spoken (engine opts.ends)
-  const fin = placed[placed.length - 1], ends = fin && fin.id !== 'question' ? { [fin.id]: +(fin.a + fin.d).toFixed(3) } : {};
+  const caps = placed.filter((p) => !/^(question|intro|signoff)$/.test(p.id)), fin = caps[caps.length - 1];
+  const ends = fin ? { [fin.id]: +(fin.a + fin.d).toFixed(3) } : {};
   const M = build(id, o, starts, ends);
   const timing = {
     card: id, cut: o.cut, lead: o.lead, open: o.open || 'hot', voice: man.voice, speed: man.speed, voiceStart: 0, voiceSeconds: +(s.length / rate).toFixed(3),
@@ -123,6 +145,6 @@ if (require.main === module) {
   const o = opts(process.argv.slice(3));
   if (cmd === 'lines' && id) process.stdout.write(JSON.stringify(lines(id, o), null, 1) + '\n');
   else if (cmd === 'place' && id && dir) { o.rest.shift(); const r = place(id, dir, o); console.log('voice: ' + r.wav + '\ntiming: ' + r.timing + '\nShort: ' + r.t.shortSeconds.toFixed(1) + ' s'); }
-  else { console.error(fs.readFileSync(__filename, 'utf8').split('\n').slice(1, 15).join('\n').replace(/^\/\/ ?/gm, '')); process.exit(1); }
+  else { console.error(fs.readFileSync(__filename, 'utf8').split('\n').slice(1, 19).join('\n').replace(/^\/\/ ?/gm, '')); process.exit(1); }
 }
 module.exports = { lines, place, readWav, writeWav };
