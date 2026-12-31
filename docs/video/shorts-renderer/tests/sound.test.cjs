@@ -81,9 +81,13 @@ test('narration: the lines are the question and the captions word for word, and 
   assert.deepEqual(L.lines.slice(1).map((l) => l.text), M.TL.beats.map((b) => b.text));
   assert.ok(V.lines(id, { cut: 'long', lead: true, question: true }).framing.length > 0, 'the hook-test hook is flagged as new framing');
   // fake clips: 0.06 s per character of noise, 24 kHz
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'dc-voice-')), clips = [];
-  L.lines.forEach((l, k) => { const s = new Float32Array(Math.round(l.text.length * 0.06 * 24000)).map(() => 0.1); const f = k + '.wav'; V.writeWav(path.join(dir, f), s, 24000); clips.push({ file: f, id: l.id, text: l.text }); });
-  fs.writeFileSync(path.join(dir, 'clips.json'), JSON.stringify({ voice: 'test', speed: 1, clips }));
+  const fakeClips = (d, lines) => {
+    fs.mkdirSync(d, { recursive: true }); const cl = [];
+    lines.forEach((l, k) => { const s = new Float32Array(Math.round(l.text.length * 0.06 * 24000)).map(() => 0.1); const f = k + '.wav'; V.writeWav(path.join(d, f), s, 24000); cl.push({ file: f, id: l.id, text: l.text }); });
+    fs.writeFileSync(path.join(d, 'clips.json'), JSON.stringify({ voice: 'test', speed: 1, clips: cl }));
+    return cl;
+  };
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'dc-voice-')), clips = fakeClips(dir, L.lines);
   const r = V.place(id, dir, Object.assign({ out: dir }, o));
   const M2 = T.build(id, { lead: false, starts: r.t.starts, highlight: true }).M;
   r.t.lines.slice(1).forEach((ln) => { const b = M2.TL.beats.find((x) => x.id === ln.id); assert.ok(Math.abs(b.a - ln.start) < 0.002, ln.id + ' caption ' + b.a + ' vs voice ' + ln.start); });
@@ -103,6 +107,18 @@ test('narration: the lines are the question and the captions word for word, and 
   const back = V.readWav(r.wav);
   assert.equal(back.rate, 24000);
   assert.ok(Math.abs(back.samples.length / 24000 - r.t.voiceSeconds) < 0.01);
+  assert.equal(r.t.open, 'hot');
+  // a timing made for the hot opening is refused for the cover opening, and the cover opening can have its own
+  const { execFileSync } = require('child_process');
+  const tool = path.join(HERE, 'tools', 'render.cjs');
+  assert.throws(() => execFileSync(process.execPath, [tool, id, '--no-lead', '--open', 'cover', '--voice', r.wav, '--timing', r.timing, '--no-video', '--out', dir], { stdio: 'pipe' }), /not this Short/);
+  const oc = Object.assign({}, o, { open: 'cover' }), cdir = path.join(dir, 'cover');
+  fakeClips(cdir, V.lines(id, oc).lines);
+  const rc = V.place(id, cdir, Object.assign({ out: cdir }, oc));
+  assert.equal(rc.t.open, 'cover');
+  const Mc = T.build(id, { lead: false, open: 'cover', starts: rc.t.starts, highlight: true }).M;
+  rc.t.lines.slice(1).forEach((ln) => assert.ok(Math.abs(Mc.TL.beats.find((x) => x.id === ln.id).a - ln.start) < 0.002, 'cover ' + ln.id));
+  execFileSync(process.execPath, [tool, id, '--no-lead', '--open', 'cover', '--voice', rc.wav, '--timing', rc.timing, '--no-video', '--out', dir], { stdio: 'pipe' });
   // clips for another Short are refused
   clips[2].text += ' extra';
   fs.writeFileSync(path.join(dir, 'clips.json'), JSON.stringify({ voice: 'test', speed: 1, clips }));

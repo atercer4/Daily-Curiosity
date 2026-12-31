@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 // Narration for a Short, in two steps around tools/narrate.py (Kokoro):
 //
-//   node tools/voice.cjs lines <card-id> [--cut long|short] [--no-lead] [--no-question] > lines.json
+//   node tools/voice.cjs lines <card-id> [--cut long|short] [--no-lead] [--open hot|cover] [--no-question] > lines.json
 //       The words to read: the cover question (without its braces), then every caption sentence of the Short,
 //       in order and word for word. A sentence that isn't in the card's own text (a hook-test hook) is marked
 //       "framing": it is new wording, so it needs the owner's OK and the two-reviewer gate before it is voiced.
 //   python3 tools/narrate.py lines.json clips/ --model ... --voices ... --voice af_heart --speed 1.0
-//   node tools/voice.cjs place <card-id> clips/ [--cut long|short] [--no-lead] [--out DIR]
+//   node tools/voice.cjs place <card-id> clips/ [--cut long|short] [--no-lead] [--open hot|cover] [--out DIR]
 //       Lays the clips end to end with short pauses (longer where the page turns, so the turn happens between
 //       sentences), pins each caption to the moment its sentence starts, and writes DIR/<id>-voice.wav (one
 //       mono track starting at 0 s) and DIR/<id>-voice-timing.json (the caption starts). Load both into the
@@ -19,10 +19,11 @@ const T = require('./lib.cjs');
 const PAUSE = 0.45, PAGE_PAUSE = 1.2, AFTER_Q = 0.6, Q_AT = 0.3;
 
 function opts(argv) {
-  const o = { cut: 'long', lead: true, question: true, out: 'out', rest: [] };
+  const o = { cut: 'long', lead: true, open: 'hot', question: true, out: 'out', rest: [] };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--cut') o.cut = argv[++i];
+    else if (a === '--open') o.open = argv[++i];
     else if (a === '--no-lead') o.lead = false;
     else if (a === '--no-question') o.question = false;
     else if (a === '--out') o.out = argv[++i];
@@ -38,11 +39,11 @@ function cardText(card) {
 }
 
 function build(id, o, starts, ends) {
-  return T.build(id, { cut: o.cut, lead: o.lead, starts: starts || {}, ends: ends || {}, highlight: true }).M;
+  return T.build(id, { cut: o.cut, lead: o.lead, open: o.open || 'hot', starts: starts || {}, ends: ends || {}, highlight: true }).M;
 }
 
 function lines(id, o) {
-  const { M, card } = T.build(id, { cut: o.cut, lead: o.lead });
+  const { M, card } = T.build(id, { cut: o.cut, lead: o.lead, open: o.open || 'hot' });
   const all = cardText(card), out = [];
   if (o.question && card.question) out.push({ id: 'question', text: String(card.question).replace(/[{}]/g, ''), framing: false });
   M.TL.beats.forEach((b) => out.push({ id: b.id, text: b.text, page: b.scene, framing: all.indexOf(b.text) < 0 }));
@@ -109,7 +110,7 @@ function place(id, dir, o) {
   const fin = placed[placed.length - 1], ends = fin && fin.id !== 'question' ? { [fin.id]: +(fin.a + fin.d).toFixed(3) } : {};
   const M = build(id, o, starts, ends);
   const timing = {
-    card: id, cut: o.cut, lead: o.lead, voice: man.voice, speed: man.speed, voiceStart: 0, voiceSeconds: +(s.length / rate).toFixed(3),
+    card: id, cut: o.cut, lead: o.lead, open: o.open || 'hot', voice: man.voice, speed: man.speed, voiceStart: 0, voiceSeconds: +(s.length / rate).toFixed(3),
     starts, ends, lines: placed.map((p) => ({ id: p.id, start: +p.a.toFixed(3), seconds: +p.d.toFixed(3) })),
     shortSeconds: Math.max(M.TL.duration, Math.ceil((s.length / rate + 1.5) * 30) / 30)
   };
