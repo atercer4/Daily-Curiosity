@@ -177,7 +177,7 @@ ol.renders .msg:empty{display:none}
 
       <div class="panel" id="soundPanel">
         <h2>3. Sound</h2>
-        <p class="note" style="margin-top:0">Optional. With no voiceover and no music the Short is silent, as before. Files you choose stay in this browser; nothing is uploaded.</p>
+        <p class="note" style="margin-top:0">Page-turn sounds are on by default; with them set to None and no voiceover or music, the Short is silent. Files you choose stay in this browser; nothing is uploaded.</p>
         <div class="snd">
           <label for="vFile" class="sl">Voiceover file (mp3, wav or m4a)</label>
           <input id="vFile" class="ctl" type="file" accept="audio/*,.mp3,.wav,.m4a">
@@ -196,8 +196,8 @@ ol.renders .msg:empty{display:none}
           <legend class="sl">Paper sounds</legend>
           <p class="note" style="margin-top:0">Made in this page, so there is nothing to license.</p>
           <div class="opts">
-            <label class="opt"><input class="ctl" type="radio" name="fx" value="none" checked> <span><b>None</b></span></label>
-            <label class="opt"><input class="ctl" type="radio" name="fx" value="turns"> <span><b>Page turns only</b><br>A paper rustle at each page turn and at the end card</span></label>
+            <label class="opt"><input class="ctl" type="radio" name="fx" value="none"> <span><b>None</b></span></label>
+            <label class="opt"><input class="ctl" type="radio" name="fx" value="turns" checked> <span><b>Page turns only</b><br>A paper rustle at each page turn and at the end card (the owner’s pick, 31 Dec 2026)</span></label>
             <label class="opt"><input class="ctl" type="radio" name="fx" value="quiet"> <span><b>Page turns, quiet pencil</b><br>The pencil scratch and label ticks, 12 dB down</span></label>
           </div>
           <div id="fxVolBox" hidden style="margin-top:12px">
@@ -299,7 +299,7 @@ __AUDIO__
   const renders = []; let shown = null, rseq = 0;
   const pins = new Map();               // card|cut -> { beatId: start seconds }
   const endsMap = new Map();            // card|cut -> { beatId: narration end seconds } from a voice timing file
-  const AU = { voice: null, vGain: 1, vStart: 0, music: 'none', mfile: null, mGain: 0.35, fx: 'none', fxGain: 1 };
+  const AU = { voice: null, vGain: 1, vStart: 0, music: 'none', mfile: null, mGain: 0.35, fx: 'turns', fxGain: 1 };
   const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
   let mixCache = { key: null, p: null }, ambCache = { key: null, p: null };
   let actx = null, src = null, sndT0 = 0, sndOff = 0, sndTok = 0;
