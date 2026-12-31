@@ -4,7 +4,7 @@
 //
 //   node tools/render.cjs <card-id> [--cut long|short|deep] [--captions phrases|sentences] [--open hot|cover]
 //                         [--template] [--plain] [--no-lead] [--stills] [--no-video] [--out DIR]
-//                         [--voice WAV --timing JSON] [--sfx | --no-sfx] [--sfx-volume 0-2]
+//                         [--voice WAV --timing JSON] [--sfx | --no-sfx] [--sfx-mode turns|quiet|full] [--sfx-volume 0-2]
 //
 // Writes into DIR (default ./out): <id>-short-<N>s.mp4, and with --stills the cover/thumbnail still and the
 // stills the page puts in its zip (two points on each page and the end card) as PNGs.
@@ -14,8 +14,8 @@
 // --plain leaves out the richer look (paper texture, light, and the detailed opening where a card has one).
 // --no-lead leaves out the cover line and new hook of a card that has one (src/leads.js), for the plain Short.
 // Sound: --voice and --timing add a narration made by tools/voice.cjs (captions pinned to it, the spoken word
-// in gold). Paper and pencil sounds (src/sfx.js) come with a voice, or alone with --sfx; --no-sfx leaves them
-// out. With sound, the track is set to about -14 LUFS and the MP4 carries AAC. The generated music and a music
+// in gold). Paper sounds (src/sfx.js) come with a voice, or alone with --sfx; --no-sfx leaves them out.
+// --sfx-mode: turns (page turns only, the default), quiet (pencil 12 dB down) or full (the first test's level). With sound, the track is set to about -14 LUFS and the MP4 carries AAC. The generated music and a music
 // file are mixed only in the page.
 'use strict';
 const fs = require('fs');
@@ -24,7 +24,7 @@ const { spawn } = require('child_process');
 const T = require('./lib.cjs');
 
 function args(argv) {
-  const o = { cut: 'long', captions: 'phrases', open: 'hot', out: 'out', video: true, stills: false, template: false, look: 'rich', lead: true, sfx: null, sfxVol: 1 };
+  const o = { cut: 'long', captions: 'phrases', open: 'hot', out: 'out', video: true, stills: false, template: false, look: 'rich', lead: true, sfx: null, sfxVol: 1, sfxMode: 'turns' };
   const rest = [];
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
@@ -42,14 +42,15 @@ function args(argv) {
     else if (a === '--sfx') o.sfx = true;
     else if (a === '--no-sfx') o.sfx = false;
     else if (a === '--sfx-volume') o.sfxVol = Number(argv[++i]);
+    else if (a === '--sfx-mode') o.sfxMode = argv[++i];
     else if (a === '-h' || a === '--help') { o.help = true; }
     else rest.push(a);
   }
   o.id = rest[0];
   if (!!o.voice !== !!o.timing) { console.error('--voice and --timing go together (both come from tools/voice.cjs place).'); process.exit(1); }
   if (o.sfx === null) o.sfx = !!o.voice;
-  if (o.help || !o.id || !(o.sfxVol >= 0 && o.sfxVol <= 2) || !/^(long|short|deep)$/.test(o.cut) || !/^(phrases|sentences)$/.test(o.captions) || !/^(hot|cover)$/.test(o.open)) {
-    console.error(fs.readFileSync(__filename, 'utf8').split('\n').slice(1, 21).join('\n').replace(/^\/\/ ?/gm, ''));
+  if (o.help || !o.id || !(o.sfxVol >= 0 && o.sfxVol <= 2) || !/^(turns|quiet|full)$/.test(o.sfxMode) || !/^(long|short|deep)$/.test(o.cut) || !/^(phrases|sentences)$/.test(o.captions) || !/^(hot|cover)$/.test(o.open)) {
+    console.error(fs.readFileSync(__filename, 'utf8').split('\n').slice(1, 24).join('\n').replace(/^\/\/ ?/gm, ''));
     process.exit(o.help ? 0 : 1);
   }
   return o;
@@ -114,8 +115,8 @@ async function main() {
         const raw = execFileSync('ffmpeg', ['-loglevel', 'error', '-i', o.voice, '-f', 'f32le', '-ac', '1', '-ar', String(A.SR), '-'], { maxBuffer: 1 << 30 });
         voice = { L: new Float32Array(raw.buffer, raw.byteOffset, raw.length / 4), start: timing.voiceStart || 0, gain: 1 };
       }
-      const fx = o.sfx ? FX.render(M.sounds(), DUR, card.id) : null;
-      const mixd = A.master({ dur: DUR, voice, sfx: fx ? { L: fx.L, R: fx.R, gain: 0.4 * o.sfxVol } : null });
+      const fx = o.sfx ? FX.render(M.sounds(), DUR, card.id, o.sfxMode) : null;
+      const mixd = A.master({ dur: DUR, voice, sfx: FX.forMaster(fx, 0.4 * o.sfxVol) });
       const raw = Buffer.alloc(mixd.L.length * 8);
       for (let i = 0; i < mixd.L.length; i++) { raw.writeFloatLE(mixd.L[i], i * 8); raw.writeFloatLE(mixd.R[i], i * 8 + 4); }
       const af = path.join(o.out, base + '.audio.f32');

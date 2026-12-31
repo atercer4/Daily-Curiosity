@@ -88,8 +88,8 @@ var DCAUDIO = (function () {
 
   // ---- master: voice, music and paper sounds into the final track (plain JavaScript, used by the page and
   // the headless tools alike). Every input is sample arrays at 48 kHz: voice { L, R (optional), start, gain },
-  // music { L, R, gain }, sfx { L, R, gain }. The music dips under the voice (duck, default -8 dB) and the
-  // paper sounds dip a little. The whole track is then set to about -14 LUFS (YouTube's playback level) with
+  // music { L, R, gain }, sfx { L, R, gain, duck (dB, default -3) } or a list of them (DCSFX.forMaster). The music dips under the voice (duck, default
+  // -8 dB) and the paper sounds dip by their own duck. The whole track is then set to about -14 LUFS (YouTube's playback level) with
   // its peaks held under -1 dBFS by a gentle limiter (target: null keeps the level as mixed). Returns { L, R, lufs, peakDb }.
   function lufs(L, R) {
     // ITU-R BS.1770 at 48 kHz: K-weighting, 400 ms blocks with 75% overlap, -70 LUFS and relative -10 LU gates
@@ -130,8 +130,10 @@ var DCAUDIO = (function () {
         e += (lv - e) * (lv > e ? up : dn); talk[i] = e;
       }
     }
-    var duck = typeof o.duck === 'number' ? o.duck : Math.pow(10, -8 / 20), sduck = Math.pow(10, -3 / 20);
-    [[o.music, duck], [o.sfx, sduck]].forEach(function (pair) {
+    var duck = typeof o.duck === 'number' ? o.duck : Math.pow(10, -8 / 20);
+    var layers = [[o.music, duck]];
+    [].concat(o.sfx || []).forEach(function (l) { layers.push([l, Math.pow(10, (typeof l.duck === 'number' ? l.duck : -3) / 20)]); });
+    layers.forEach(function (pair) {
       var m = pair[0], d = pair[1];
       if (!m || !m.L || !(m.gain > 0)) return;
       var ML = m.L, MR = m.R || m.L, N = Math.min(n, ML.length);

@@ -16,9 +16,10 @@ const SKIP = fs.existsSync(path.join(NM, '@napi-rs/canvas')) ? false : 'needs th
 const SR = A.SR;
 const rms = (a, s, e) => { let q = 0, n = 0; for (let i = Math.floor(s * SR); i < Math.floor(e * SR); i++) { q += a[i] * a[i]; n++; } return Math.sqrt(q / n); };
 
-test('paper and pencil sounds: the same cues always make the same samples, and sound only where cued', () => {
+test('paper sounds: the same cues always make the same samples, sound only where cued, and each mode keeps its pencil level', () => {
   const cues = { turns: [4], strokes: [{ st: 1, en: 2 }, { st: 1.5, en: 2.5 }], labels: [{ t: 6 }] };
-  const a = FX.render(cues, 8, 'petrichor'), b = FX.render(cues, 8, 'petrichor'), c = FX.render(cues, 8, 'meter-survey');
+  const mix = (fx) => { const [t, p] = fx.layers; return { L: t.L.map((x, i) => x + p.L[i]), turns: t, pencil: p }; };
+  const a = mix(FX.render(cues, 8, 'petrichor', 'full')), b = mix(FX.render(cues, 8, 'petrichor', 'full')), c = mix(FX.render(cues, 8, 'meter-survey', 'full'));
   assert.deepEqual(a.L, b.L);
   assert.notDeepEqual(a.L, c.L);
   assert.equal(rms(a.L, 0, 0.9), 0);
@@ -27,7 +28,14 @@ test('paper and pencil sounds: the same cues always make the same samples, and s
   assert.ok(rms(a.L, 4.05, 4.5) > 0.005, 'rustle at the page turn');
   assert.ok(rms(a.L, 6, 6.25) > 0.002, 'tick as the label writes in');
   assert.deepEqual(FX.spans([{ st: 1, en: 2 }, { st: 1.5, en: 2.5 }, { st: 4, en: 5 }]), [{ st: 1, en: 2.5 }, { st: 4, en: 5 }]);
-  let pk = 0; for (const x of a.L) pk = Math.max(pk, Math.abs(x)); assert.ok(pk <= 0.26 && pk > 0.2);
+  let pk = 0; for (const x of a.turns.L) pk = Math.max(pk, Math.abs(x)); assert.ok(pk <= 0.26 && pk > 0.2);
+  // page turns only: no pencil, and the same page turn; quiet: the pencil 12 dB down
+  const t = mix(FX.render(cues, 8, 'petrichor', 'turns')), q = mix(FX.render(cues, 8, 'petrichor', 'quiet')), p = FX.render(cues, 8, 'petrichor', 'quiet');
+  assert.equal(rms(t.L, 1.2, 2.4), 0);
+  assert.deepEqual(t.turns.L, a.turns.L);
+  assert.ok(Math.abs(20 * Math.log10(rms(q.L, 1.2, 2.4) / rms(a.L, 1.2, 2.4)) + 12) < 0.5);
+  assert.equal(p.layers[0].duck, -3);
+  assert.equal(FX.forMaster(p, 0.4)[1].gain, 0.4);
 });
 
 test('master: about -14 LUFS, peaks under -1 dBFS, and music dips under the voice', () => {

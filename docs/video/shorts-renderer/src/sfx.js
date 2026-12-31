@@ -2,7 +2,10 @@
 // nothing to license). A soft pencil scratch while a figure's strokes draw on, a short tick as a label writes in,
 // and a paper rustle at each page turn. The cues come from the Short's own timeline (engine.js sounds()), and the
 // same Short always gets the same sound (seeded by the card id).
-// render(cues, dur, seed) returns { L, R } Float32Arrays at 48 kHz, peaking near -12 dBFS, for DCAUDIO.master.
+// render(cues, dur, seed, mode) returns { layers: [{ L, R, duck }] }, Float32Arrays at 48 kHz for DCAUDIO.master
+// (forMaster adds the gain), where a page turn peaks near -12 dBFS. mode (MODES) picks what plays: the owner found the pencil under the voice distracting
+// (31 Dec 2026), so the pencil is left out or kept 12 dB down. (Keeping it only to the pauses was tried: the
+// figures draw while the voice speaks, so in the rain Short it was heard twice in 75 s.)
 // Plain JavaScript with no Web Audio, so the page and the headless tools make exactly the same samples.
 var DCSFX = (function () {
   var SR = 48000;
@@ -66,17 +69,32 @@ var DCSFX = (function () {
     }
   }
 
-  function render(cues, dur, seed) {
+  // pencil: level of the pencil and label ticks (0 = none); duck: dB the master dips these sounds while the voice speaks
+  var MODES = {
+    turns: { pencil: 0, duck: -3, label: 'Page turns only' },
+    quiet: { pencil: 0.25, duck: -3, label: 'Page turns, and the pencil 12 dB quieter' },
+    full: { pencil: 1, duck: -3, label: 'Page turns and the pencil at full level (the first test)' }
+  };
+  function render(cues, dur, seed, mode) {
+    var M = MODES[mode || 'turns'] || MODES.turns;
     var n = Math.ceil(dur * SR), L = new Float32Array(n), R = new Float32Array(n), R1 = rng(hash(seed || 'dc') ^ 0x5f3759df);
-    if (!cues) return { L: L, R: R };
-    spans(cues.strokes || []).forEach(function (s) { if (s.st < dur) pencil(L, R, s.st, Math.min(s.en, dur - 0.1), R1, 0.45); });
-    (cues.labels || []).forEach(function (x) { if (x.t < dur - 0.4) tick(L, R, x.t, R1, 0.4); });
-    (cues.turns || []).forEach(function (t) { if (t < dur - 0.2) turn(L, R, t, R1, 0.5); });
-    var p = 0; for (var i = 0; i < n; i++) { var v = Math.max(Math.abs(L[i]), Math.abs(R[i])); if (v > p) p = v; }
-    if (p > 0) { var k = 0.25 / p; for (var j = 0; j < n; j++) { L[j] *= k; R[j] *= k; } }   // peak -12 dBFS; the sound slider sets it from there
-    return { L: L, R: R };
+    if (!cues) return { layers: [], mode: mode || 'turns' };
+    // every sound is still drawn from the random stream, so a page turn is the same whatever the mode
+    var PL = M.pencil ? L : new Float32Array(n), PR = M.pencil ? R : new Float32Array(n), pl = 0.45 * (M.pencil || 1);
+    spans(cues.strokes || []).forEach(function (s) { if (s.st < dur) pencil(PL, PR, s.st, Math.min(s.en, dur - 0.1), R1, pl); });
+    (cues.labels || []).forEach(function (x) { if (x.t < dur - 0.4) tick(PL, PR, x.t, R1, 0.4 * (M.pencil || 1)); });
+    var TL = new Float32Array(n), TR = new Float32Array(n);
+    (cues.turns || []).forEach(function (t) { if (t < dur - 0.2) turn(TL, TR, t, R1, 0.5); });
+    // scale by the page turns, so the pencil keeps its level relative to them in every mode
+    var p = 0; for (var i = 0; i < n; i++) { var v = Math.max(Math.abs(TL[i]), Math.abs(TR[i])); if (v > p) p = v; }
+    var k = p > 0 ? 0.25 / p : 1;
+    for (var j = 0; j < n; j++) { L[j] *= k; R[j] *= k; TL[j] *= k; TR[j] *= k; }
+    // two layers for DCAUDIO.master: the page turns (always only a little dipped) and the pencil (dipped by the mode)
+    return { layers: [{ L: TL, R: TR, duck: -3 }, { L: L, R: R, duck: M.duck }], mode: mode || 'turns' };
   }
+  // the layers with a gain, ready for DCAUDIO.master({ sfx: ... })
+  function forMaster(fx, gain) { return fx ? fx.layers.map(function (l) { return { L: l.L, R: l.R, duck: l.duck, gain: gain }; }) : null; }
 
-  return { SR: SR, render: render, spans: spans };
+  return { SR: SR, render: render, forMaster: forMaster, spans: spans, MODES: MODES };
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = DCSFX;

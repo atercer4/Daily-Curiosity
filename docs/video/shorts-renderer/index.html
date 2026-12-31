@@ -193,10 +193,15 @@ ol.renders .msg:empty{display:none}
           </div>
         </div>
         <fieldset class="snd">
-          <legend class="sl">Paper and pencil</legend>
-          <label class="chk" style="margin-top:0"><input id="fxOn" class="ctl" type="checkbox"> A soft pencil scratch while each figure draws, a tick as each label writes in, and a paper rustle at each page turn. Made in this page, so there is nothing to license.</label>
+          <legend class="sl">Paper sounds</legend>
+          <p class="note" style="margin-top:0">Made in this page, so there is nothing to license.</p>
+          <div class="opts">
+            <label class="opt"><input class="ctl" type="radio" name="fx" value="none" checked> <span><b>None</b></span></label>
+            <label class="opt"><input class="ctl" type="radio" name="fx" value="turns"> <span><b>Page turns only</b><br>A paper rustle at each page turn and at the end card</span></label>
+            <label class="opt"><input class="ctl" type="radio" name="fx" value="quiet"> <span><b>Page turns, quiet pencil</b><br>The pencil scratch and label ticks, 12 dB down</span></label>
+          </div>
           <div id="fxVolBox" hidden style="margin-top:12px">
-            <label for="fxVol" class="sl">Paper and pencil volume: <span id="fxVolL">100%</span></label>
+            <label for="fxVol" class="sl">Paper sounds volume: <span id="fxVolL">100%</span></label>
             <input id="fxVol" class="ctl" type="range" min="0" max="200" step="10" value="100">
           </div>
           <p class="note" id="fxNote" hidden>The deep dive and the puppet scenes don’t have these sounds yet.</p>
@@ -8138,8 +8143,8 @@ var DCAUDIO = (function () {
 
   // ---- master: voice, music and paper sounds into the final track (plain JavaScript, used by the page and
   // the headless tools alike). Every input is sample arrays at 48 kHz: voice { L, R (optional), start, gain },
-  // music { L, R, gain }, sfx { L, R, gain }. The music dips under the voice (duck, default -8 dB) and the
-  // paper sounds dip a little. The whole track is then set to about -14 LUFS (YouTube's playback level) with
+  // music { L, R, gain }, sfx { L, R, gain, duck (dB, default -3) } or a list of them (DCSFX.forMaster). The music dips under the voice (duck, default
+  // -8 dB) and the paper sounds dip by their own duck. The whole track is then set to about -14 LUFS (YouTube's playback level) with
   // its peaks held under -1 dBFS by a gentle limiter (target: null keeps the level as mixed). Returns { L, R, lufs, peakDb }.
   function lufs(L, R) {
     // ITU-R BS.1770 at 48 kHz: K-weighting, 400 ms blocks with 75% overlap, -70 LUFS and relative -10 LU gates
@@ -8180,8 +8185,10 @@ var DCAUDIO = (function () {
         e += (lv - e) * (lv > e ? up : dn); talk[i] = e;
       }
     }
-    var duck = typeof o.duck === 'number' ? o.duck : Math.pow(10, -8 / 20), sduck = Math.pow(10, -3 / 20);
-    [[o.music, duck], [o.sfx, sduck]].forEach(function (pair) {
+    var duck = typeof o.duck === 'number' ? o.duck : Math.pow(10, -8 / 20);
+    var layers = [[o.music, duck]];
+    [].concat(o.sfx || []).forEach(function (l) { layers.push([l, Math.pow(10, (typeof l.duck === 'number' ? l.duck : -3) / 20)]); });
+    layers.forEach(function (pair) {
       var m = pair[0], d = pair[1];
       if (!m || !m.L || !(m.gain > 0)) return;
       var ML = m.L, MR = m.R || m.L, N = Math.min(n, ML.length);
@@ -8216,7 +8223,10 @@ if (false && typeof module !== 'undefined' && module.exports) module.exports = D
 // nothing to license). A soft pencil scratch while a figure's strokes draw on, a short tick as a label writes in,
 // and a paper rustle at each page turn. The cues come from the Short's own timeline (engine.js sounds()), and the
 // same Short always gets the same sound (seeded by the card id).
-// render(cues, dur, seed) returns { L, R } Float32Arrays at 48 kHz, peaking near -12 dBFS, for DCAUDIO.master.
+// render(cues, dur, seed, mode) returns { layers: [{ L, R, duck }] }, Float32Arrays at 48 kHz for DCAUDIO.master
+// (forMaster adds the gain), where a page turn peaks near -12 dBFS. mode (MODES) picks what plays: the owner found the pencil under the voice distracting
+// (31 Dec 2026), so the pencil is left out or kept 12 dB down. (Keeping it only to the pauses was tried: the
+// figures draw while the voice speaks, so in the rain Short it was heard twice in 75 s.)
 // Plain JavaScript with no Web Audio, so the page and the headless tools make exactly the same samples.
 var DCSFX = (function () {
   var SR = 48000;
@@ -8280,18 +8290,33 @@ var DCSFX = (function () {
     }
   }
 
-  function render(cues, dur, seed) {
+  // pencil: level of the pencil and label ticks (0 = none); duck: dB the master dips these sounds while the voice speaks
+  var MODES = {
+    turns: { pencil: 0, duck: -3, label: 'Page turns only' },
+    quiet: { pencil: 0.25, duck: -3, label: 'Page turns, and the pencil 12 dB quieter' },
+    full: { pencil: 1, duck: -3, label: 'Page turns and the pencil at full level (the first test)' }
+  };
+  function render(cues, dur, seed, mode) {
+    var M = MODES[mode || 'turns'] || MODES.turns;
     var n = Math.ceil(dur * SR), L = new Float32Array(n), R = new Float32Array(n), R1 = rng(hash(seed || 'dc') ^ 0x5f3759df);
-    if (!cues) return { L: L, R: R };
-    spans(cues.strokes || []).forEach(function (s) { if (s.st < dur) pencil(L, R, s.st, Math.min(s.en, dur - 0.1), R1, 0.45); });
-    (cues.labels || []).forEach(function (x) { if (x.t < dur - 0.4) tick(L, R, x.t, R1, 0.4); });
-    (cues.turns || []).forEach(function (t) { if (t < dur - 0.2) turn(L, R, t, R1, 0.5); });
-    var p = 0; for (var i = 0; i < n; i++) { var v = Math.max(Math.abs(L[i]), Math.abs(R[i])); if (v > p) p = v; }
-    if (p > 0) { var k = 0.25 / p; for (var j = 0; j < n; j++) { L[j] *= k; R[j] *= k; } }   // peak -12 dBFS; the sound slider sets it from there
-    return { L: L, R: R };
+    if (!cues) return { layers: [], mode: mode || 'turns' };
+    // every sound is still drawn from the random stream, so a page turn is the same whatever the mode
+    var PL = M.pencil ? L : new Float32Array(n), PR = M.pencil ? R : new Float32Array(n), pl = 0.45 * (M.pencil || 1);
+    spans(cues.strokes || []).forEach(function (s) { if (s.st < dur) pencil(PL, PR, s.st, Math.min(s.en, dur - 0.1), R1, pl); });
+    (cues.labels || []).forEach(function (x) { if (x.t < dur - 0.4) tick(PL, PR, x.t, R1, 0.4 * (M.pencil || 1)); });
+    var TL = new Float32Array(n), TR = new Float32Array(n);
+    (cues.turns || []).forEach(function (t) { if (t < dur - 0.2) turn(TL, TR, t, R1, 0.5); });
+    // scale by the page turns, so the pencil keeps its level relative to them in every mode
+    var p = 0; for (var i = 0; i < n; i++) { var v = Math.max(Math.abs(TL[i]), Math.abs(TR[i])); if (v > p) p = v; }
+    var k = p > 0 ? 0.25 / p : 1;
+    for (var j = 0; j < n; j++) { L[j] *= k; R[j] *= k; TL[j] *= k; TR[j] *= k; }
+    // two layers for DCAUDIO.master: the page turns (always only a little dipped) and the pencil (dipped by the mode)
+    return { layers: [{ L: TL, R: TR, duck: -3 }, { L: L, R: R, duck: M.duck }], mode: mode || 'turns' };
   }
+  // the layers with a gain, ready for DCAUDIO.master({ sfx: ... })
+  function forMaster(fx, gain) { return fx ? fx.layers.map(function (l) { return { L: l.L, R: l.R, duck: l.duck, gain: gain }; }) : null; }
 
-  return { SR: SR, render: render, spans: spans };
+  return { SR: SR, render: render, forMaster: forMaster, spans: spans, MODES: MODES };
 })();
 if (false && typeof module !== 'undefined' && module.exports) module.exports = DCSFX;
 
@@ -8318,7 +8343,7 @@ if (false && typeof module !== 'undefined' && module.exports) module.exports = D
   let capMode = 'phrases', coverOpen = false, richLook = true, leadOn = true;
   const renders = []; let shown = null, rseq = 0;
   const pins = new Map();               // card|cut -> { beatId: start seconds }
-  const AU = { voice: null, vGain: 1, vStart: 0, music: 'none', mfile: null, mGain: 0.35, fx: false, fxGain: 1 };
+  const AU = { voice: null, vGain: 1, vStart: 0, music: 'none', mfile: null, mGain: 0.35, fx: 'none', fxGain: 1 };
   const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
   let mixCache = { key: null, p: null }, ambCache = { key: null, p: null };
   let actx = null, src = null, sndT0 = 0, sndOff = 0, sndTok = 0;
@@ -8579,7 +8604,7 @@ if (false && typeof module !== 'undefined' && module.exports) module.exports = D
 
   // ---- sound ---------------------------------------------------------------------------
   const fxAvail = () => !!(M && M.sounds && !deep() && !(BESPOKE[cur.card.id] && mode === 'bespoke'));
-  const fxUsed = () => AU.fx && fxAvail();
+  const fxUsed = () => AU.fx !== 'none' && fxAvail();
   const hasSound = () => !!(AU.voice || AU.music === 'gen' || (AU.music === 'file' && AU.mfile) || fxUsed());
   const voiceEnd = () => (AU.voice ? AU.vStart + AU.voice.dur + 1.5 : undefined);
   const soundWanted = () => !!(actx && $('pSound').checked && playing && !busy && hasSound() && OAC);
@@ -8587,7 +8612,7 @@ if (false && typeof module !== 'undefined' && module.exports) module.exports = D
     const p = [];
     if (AU.voice) p.push('voiceover');
     if (AU.music === 'gen') p.push('generated ambient music'); else if (AU.music === 'file' && AU.mfile) p.push('music file');
-    if (fxUsed()) p.push('paper and pencil sounds');
+    if (fxUsed()) p.push(AU.fx === 'turns' ? 'page-turn sounds' : 'page turns and a quiet pencil');
     return p.join(' + ');
   }
   function pageChanges() {
@@ -8607,7 +8632,7 @@ if (false && typeof module !== 'undefined' && module.exports) module.exports = D
   function ensureMix() {
     if (!hasSound() || !OAC) return Promise.resolve(null);
     const cues = fxUsed() ? M.sounds() : null;
-    const k = JSON.stringify([DUR, cur.card.id, cut, mode, AU.voice && AU.voice.id, AU.vGain, AU.vStart, AU.music, AU.music === 'file' && AU.mfile ? AU.mfile.id : 0, AU.mGain, pageChanges().map((x) => +x.toFixed(2)), cues, AU.fxGain]);
+    const k = JSON.stringify([DUR, cur.card.id, cut, mode, AU.voice && AU.voice.id, AU.vGain, AU.vStart, AU.music, AU.music === 'file' && AU.mfile ? AU.mfile.id : 0, AU.mGain, pageChanges().map((x) => +x.toFixed(2)), cues, AU.fx, AU.fxGain]);
     if (mixCache.key !== k) {
       const p = (async () => {
         // the music on its own (faded in and out), then DCAUDIO.master lays the voice and the paper sounds
@@ -8617,12 +8642,12 @@ if (false && typeof module !== 'undefined' && module.exports) module.exports = D
         else if (AU.music === 'file' && AU.mfile) music = { buffer: AU.mfile.buffer, gain: 1, file: true };
         const mb = music ? await DCAUDIO.mix(OAC, { dur: DUR, music }) : null;
         const ch = (b) => [b.getChannelData(0), b.numberOfChannels > 1 ? b.getChannelData(1) : b.getChannelData(0)];
-        const fx = cues ? DCSFX.render(cues, DUR, cur.card.id) : null;
+        const fx = cues ? DCSFX.render(cues, DUR, cur.card.id, AU.fx) : null;
         const vc = AU.voice ? ch(AU.voice.buffer) : null, mc = mb ? ch(mb) : null;
         const out = DCAUDIO.master({ dur: DUR,
           voice: vc ? { L: vc[0], R: vc[1], start: AU.vStart, gain: AU.vGain } : null,
           music: mc ? { L: mc[0], R: mc[1], gain: AU.mGain } : null,
-          sfx: fx ? { L: fx.L, R: fx.R, gain: 0.4 * AU.fxGain } : null });
+          sfx: DCSFX.forMaster(fx, 0.4 * AU.fxGain) });
         const buf = new AudioBuffer({ numberOfChannels: 2, length: out.L.length, sampleRate: DCAUDIO.SR });
         buf.copyToChannel(out.L, 0); buf.copyToChannel(out.R, 1);
         return buf;
@@ -8698,8 +8723,8 @@ if (false && typeof module !== 'undefined' && module.exports) module.exports = D
       return;
     }
     $('vCtl').hidden = !AU.voice;
-    $('fxVolBox').hidden = !AU.fx || !fxAvail();
-    $('fxNote').hidden = !AU.fx || fxAvail();
+    $('fxVolBox').hidden = AU.fx === 'none' || !fxAvail();
+    $('fxNote').hidden = AU.fx === 'none' || fxAvail();
     $('fxVolL').textContent = Math.round(AU.fxGain * 100) + '%';
     $('mFileBox').hidden = AU.music !== 'file';
     $('mVolBox').hidden = AU.music === 'none';
@@ -9014,7 +9039,7 @@ if (false && typeof module !== 'undefined' && module.exports) module.exports = D
   $('clearTimes').addEventListener('click', () => { pins.delete(key()); rebuild(false); });
   $('vFile').addEventListener('change', (e) => { wake(); pickVoice(e.target.files && e.target.files[0]); });
   $('vClear').addEventListener('click', () => { AU.voice = null; $('vFile').value = ''; $('vInfo').className = 'note'; $('vInfo').textContent = 'No voiceover.'; rebuild(false); });
-  $('fxOn').addEventListener('change', (e) => { wake(); AU.fx = e.target.checked; drawSound(); restartSoon(); });
+  document.querySelectorAll('input[name=fx]').forEach((r) => r.addEventListener('change', () => { if (r.checked) { wake(); AU.fx = r.value; drawSound(); restartSoon(); } }));
   $('fxVol').addEventListener('input', (e) => { AU.fxGain = (parseFloat(e.target.value) || 0) / 100; drawSound(); restartSoon(); });
   $('tFile').addEventListener('change', (e) => { loadTiming(e.target.files && e.target.files[0]); });
   $('vVol').addEventListener('input', (e) => { AU.vGain = (parseFloat(e.target.value) || 0) / 100; drawSound(); restartSoon(); });

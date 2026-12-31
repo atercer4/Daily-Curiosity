@@ -13,7 +13,7 @@ Open `index.html` in a desktop Chrome or Edge (it needs WebCodecs). Pick a card,
 - **Captions:** a few words at a time (the default) or whole sentences, in a box from 62% of the height, kept clear of the Shorts buttons on the right. With a voiceover loaded, the word being spoken turns gold.
 - **Figures:** each card's coded visual, or a hand-drawn scene (`src/drawings.js`) for cards without one. A gold retrace keeps something moving at least every 4 seconds.
 - **Sound (optional):** a voiceover file, a music file or a generated ambient bed, and paper and pencil sounds. Caption starts can be pinned to the voiceover by hand, or all at once from a voice timing file (see "Narration" below). The music dips about 8 dB under the voice, and the finished track is set to about −14 LUFS with peaks under −1 dBFS. With sound, the MP4 carries AAC (or Opus where AAC isn't available). Without it, the render is silent.
-- **Paper and pencil (optional):** a soft pencil scratch while each figure's strokes draw on, a light tick as each label writes in, and a paper rustle at each page turn and at the end card (`src/sfx.js`). They are made in code from the Short's own timeline, so there is nothing to license, and the same Short always sounds the same. Not yet for the deep dive or the puppet scenes.
+- **Paper sounds (optional):** a paper rustle at each page turn and at the end card, and, if wanted, a quiet pencil scratch while each figure's strokes draw on with a light tick as each label writes in (`src/sfx.js`). The owner found the pencil at full level distracting under the voice (31 Dec 2026), so the choices are none, page turns only, or page turns with the pencil 12 dB down. They are made in code from the Short's own timeline, so there is nothing to license, and the same Short always sounds the same. Not yet for the deep dive or the puppet scenes.
 - **Output:** the MP4, a zip of still frames, and a list of this session's renders.
 
 ## The hook test: cover lines and new hooks
@@ -36,6 +36,8 @@ python3 tools/narrate.py lines.json clips/ --model kokoro-v1.0.onnx --voices voi
 node tools/voice.cjs place petrichor clips/ --no-lead --out out/        # out/petrichor-plain-long-voice.wav and -voice-timing.json
 node tools/render.cjs petrichor --no-lead --voice out/petrichor-plain-long-voice.wav --timing out/petrichor-plain-long-voice-timing.json
 ```
+
+`narrate.py` says the same words the captions show, and only helps how they are said: years the usual way (1964 "nineteen sixty-four", 1901 "nineteen oh one", 2005 "two thousand five", 2015 "twenty fifteen", the 1830s "the eighteen thirties"), "to" in a range like 60–80% or a ratio like 1:20, "one N-th" for 1/N, degrees Fahrenheit and Celsius for °F and °C, and the pronunciations in `tools/pronounce.json` for words the reader gets wrong (petrichor, geosmin, Fresnel, Seurat, Antikythera…, checked against every card's lines). Add a word there when a new card brings one; `--show` prints how each line will be said without making audio.
 
 `place` lays the sentences end to end (0.45 s between sentences, 1.2 s where the page turns, so the turn falls between them), pins each caption to the moment its sentence starts, and checks the clips are this Short's lines. In the page, load the WAV as the voiceover and the JSON under "Voice timing file"; the captions, the gold spoken word and the Short's length then follow the voice. The af_heart voice speaks about 175 words a minute at speed 1.0 and about 160 at 0.9; with the pauses, the rain Short at 0.9 comes to about 145 overall, inside the 140–150 that `../VIDEO_PROCESS.md` asks for.
 
@@ -70,11 +72,13 @@ Pick **Deep dive** under Length. The plan (owner, 24 Dec 2026): every card gets 
 | `build.py` | Rebuilds `index.html` from the files above (`--check` tells you if the committed copy is out of date). |
 | `tools/render.cjs` | Renders a Short and its stills without a browser (node canvas and ffmpeg). |
 | `tools/voice.cjs` | Narration: the lines to read (`lines`), then the voice track and caption timing from the clips (`place`). |
-| `tools/narrate.py` | Reads the lines with Kokoro, one WAV per line. |
+| `tools/narrate.py` | Reads the lines with Kokoro, one WAV per line, with years and other numbers said the usual way. |
+| `tools/pronounce.json` | How the narration says names and terms that Kokoro's reader gets wrong. |
 | `tools/safe-area-test.cjs` | Makes the phone test clip for the Shorts player's safe area. |
 | `tools/sync-cards.cjs` | Checks the cards against the live text in `SRC/content.js`, and adds a newly approved card. |
 | `tests/renderer.test.cjs` | Card hashes, site match, word-for-word captions, voiceover timing, layout, and the rebuild check. |
-| `tests/sound.test.cjs` | Paper and pencil sounds, the master mix's loudness and music dip, and the narration lines and timing. |
+| `tests/sound.test.cjs` | Paper sounds and their modes, the master mix's loudness and music dip, and the narration lines and timing. |
+| `tests/test_narrate.py` | How years, ranges and listed words are said (`python3 -m unittest`). |
 
 ## Rebuilding and checking
 
@@ -91,7 +95,7 @@ The card, caption and voiceover checks run without the packages; the layout and 
 
 ## Rendering without a browser
 
-`tools/render.cjs` draws the same frames as the page on a node canvas and encodes them with ffmpeg (H.264, 1080×1920 or 1920×1080 for a deep dive, 30 fps). It is silent unless given a voice (`--voice` and `--timing`, which also bring the paper and pencil sounds; `--no-sfx` leaves those out) or `--sfx` alone; music is mixed only in the page. The node canvas draws every Source Sans 3 weight with one face, so body text there looks a little heavier than in Chrome. It needs ffmpeg on the PATH.
+`tools/render.cjs` draws the same frames as the page on a node canvas and encodes them with ffmpeg (H.264, 1080×1920 or 1920×1080 for a deep dive, 30 fps). It is silent unless given a voice (`--voice` and `--timing`, which also bring the page-turn sounds; `--sfx-mode quiet` adds the quiet pencil and `--no-sfx` leaves them out) or `--sfx` alone; music is mixed only in the page. The node canvas draws every Source Sans 3 weight with one face, so body text there looks a little heavier than in Chrome. It needs ffmpeg on the PATH.
 
 ```sh
 node tools/render.cjs heat-pump                       # the long cut, written to out/
