@@ -2,7 +2,7 @@
 
 Usage:
     python3 tools/narrate.py LINES.json OUT_DIR --model kokoro-v1.0.onnx --voices voices-v1.0.bin
-                             [--voice af_heart] [--speed 1.0]
+                             [--voice af_heart] [--speed 0.9]  (the owner's pick, 31 Dec 2026)
 
 LINES.json comes from `node tools/voice.cjs lines <card-id>`. Each line is read exactly as written there (the
 card's own sentences, and the question without its braces), so the voice says what the captions show. Only how
@@ -129,7 +129,7 @@ def main():
     ap.add_argument('--model', required=True)
     ap.add_argument('--voices', required=True)
     ap.add_argument('--voice', default='af_heart')
-    ap.add_argument('--speed', type=float, default=1.0)
+    ap.add_argument('--speed', type=float, default=0.9)  # owner's pick, 31 Dec 2026: af_heart at 0.9
     ap.add_argument('--words', default=os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pronounce.json'))
     ap.add_argument('--show', action='store_true', help='print the spoken words and phonemes, make no audio')
     a = ap.parse_args()
