@@ -55,7 +55,9 @@ Pick **Deep dive** under Length. The plan (owner, 24 Dec 2026): every card gets 
 | `tools/render.cjs` | Renders a Short and its stills without a browser (node canvas and ffmpeg). |
 | `tools/safe-area-test.cjs` | Makes the phone test clip for the Shorts player's safe area. |
 | `tools/sync-cards.cjs` | Checks the cards against the live text in `SRC/content.js`, and adds a newly approved card. |
+| `tools/frame-check.cjs` | Checks every frame of a finished MP4 for dark, blank or still stretches and sudden jumps, plus its specs and loudness. |
 | `tests/renderer.test.cjs` | Card hashes, site match, word-for-word captions, voiceover timing, layout, and the rebuild check. |
+| `tests/frame-check.test.cjs` | The frame check on made-up frames (needs nothing installed). |
 
 ## Rebuilding and checking
 
@@ -84,6 +86,19 @@ node tools/render.cjs shadow-puppetry --template      # the template Short inste
 node tools/render.cjs tree-ring-calendar --cut deep --stills   # the card's 16:9 deep dive, its captions file and stills
 ```
 
+## Checking a finished video
+
+`tools/frame-check.cjs` looks at every frame of a rendered MP4, from either renderer, and needs only ffmpeg and ffprobe. Run it on each Short before it goes up.
+
+```sh
+node tools/frame-check.cjs out/heat-pump-short-70s.mp4                 # one video; exit code 1 if it finds a problem
+node tools/frame-check.cjs out/*.mp4 --out out/checks --sheets         # several, with a report and 2-second contact sheets each
+```
+
+- **Problems:** wrong specs (not H.264, yuv420p, 30 fps, 1080×1920 or 1920×1080), an almost black frame, half a second or more of a flat frame, a Short where nothing moves for 4 seconds or more (the drifting light doesn't count), and a true peak above −1 dBTP.
+- **Worth a look:** a single frame that changes much more than the frames around it outside the caption box, loudness away from −14 LUFS, a Short outside 30–75 s, and long holds in a deep dive (its recall pause and end card hold on purpose). `--planned 200-204` leaves out an intended cut.
+- Caption swaps and page turns are normal and are not reported.
+
 ## A detailed opening for another card
 
 Add an entry to `HEROES` in `src/opening.js`, keyed by the card id: `{ page, end, lastStep, figStart, flag, draw(ctx, t, C, FS, stepEnds) }`, where `page` is the drawn scene it hands over to (usually `core0`), `stepEnds` gives when each step of that scene finishes (keep each part of the opening until the step that replaces it is drawn; `lastStep` is the last such step) and `flag` says what the drawing shows, for the review check list. The engine uses it only when the Short's first page is that drawn scene, so a changed first figure or a cut that starts later keeps the usual opening. `draw` works in the same 540×960 design space as `src/drawings.js` (before the figure layer's 0.86 scale) and should end exactly where the card's first figure begins, so the hand-over is seamless. Keep it between the question and the captions (the tests check y 150–586), draw something on the first frame, and add no words. The texture and the helpers (`washBloom`, `wobbly`, `inkOn`) are shared. Each drawing is roughly 100 lines and is hand work per card; it shows only what the card's approved text and first figure already show.
@@ -96,3 +111,4 @@ Add an entry to `HEROES` in `src/opening.js`, keyed by the card id: `{ page, end
 
 - Playfair Display and Source Sans 3 are under the SIL Open Font License 1.1. The licence texts are in `SRC/fonts/`.
 - mp4-muxer 5.2.2 is MIT licensed, Copyright (c) 2023 Vanilagy. The notice is kept at the top of the inlined copy.
+- `tools/frame-check.cjs` is adapted from `short_qa.py` in [claude-animated-shorts](https://github.com/mromidev/claude-animated-shorts), MIT licensed, Copyright (c) 2026 Mr omi. The notice is kept at the top of the file.
