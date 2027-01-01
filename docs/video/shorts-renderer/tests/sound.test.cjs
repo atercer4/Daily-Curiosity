@@ -133,3 +133,24 @@ test('narration: the lines are the question and the captions word for word, and 
   fs.writeFileSync(path.join(dir, 'clips.json'), JSON.stringify({ voice: 'test', speed: 1, clips }));
   assert.throws(() => V.place(id, dir, Object.assign({ out: dir }, o)), /not this Short/);
 });
+
+test('harp waltz: the same every time, plays only at the start and the end, and sits under the voice', () => {
+  const MU = require(path.join(HERE, 'src', 'music.js'));
+  const o = { dur: 60, first: 3, last: 50 };
+  const a = MU.render(o), b = MU.render(o);
+  assert.equal(a.L.length, Math.ceil(60 * SR));
+  assert.deepEqual(a.L.slice(0, 4800), b.L.slice(0, 4800));
+  assert.ok(rms(a.L, 0.2, 3) > 0.01, 'the opening phrase plays before the first sentence');
+  assert.ok(rms(a.L, 7.2, 49.6) === 0, 'no music between the opening fade (first + 4 s) and the ending');
+  assert.ok(rms(a.L, 50, 54) > 0.01, 'the ending phrase starts just before the last sentence ends');
+  assert.ok(rms(a.L, 59.99, 60) < 0.02, 'the last second fades out');
+  let p = 0; for (let i = 0; i < a.L.length; i++) p = Math.max(p, Math.abs(a.L[i]), Math.abs(a.R[i]));
+  assert.ok(p <= 0.5 + 1e-6, 'peaks stay near -6 dBFS before the mix');
+  // the opening sits 8 LU under a -20 LUFS voice
+  const g = MU.gainFor(-20, A.lufs), op = MU.opening();
+  const scaled = { L: op.L.map((x) => x * g), R: op.R.map((x) => x * g) };
+  assert.ok(Math.abs(A.lufs(scaled.L, scaled.R) - -28) < 0.2);
+  // a short video: the ending never starts before the opening has faded
+  const s = MU.render({ dur: 8, first: 1, last: 2 });
+  assert.ok(rms(s.L, 4.9, 5) > 0 && s.L.length === 8 * SR);
+});

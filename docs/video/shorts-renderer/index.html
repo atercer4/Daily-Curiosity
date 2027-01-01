@@ -209,7 +209,8 @@ ol.renders .msg:empty{display:none}
         <fieldset class="snd">
           <legend class="sl">Music</legend>
           <div class="opts">
-            <label class="opt"><input class="ctl" type="radio" name="music" value="none" checked> <span><b>No music</b></span></label>
+            <label class="opt"><input class="ctl" type="radio" name="music" value="harp" checked> <span><b>Harp waltz</b> (the owner’s pick)<br>An original harp and music-box phrase made in this page: it finishes under the first sentence, then comes back to close the video</span></label>
+            <label class="opt"><input class="ctl" type="radio" name="music" value="none"> <span><b>No music</b></span></label>
             <label class="opt"><input class="ctl" type="radio" name="music" value="gen"> <span><b>Generated ambient</b><br>Soft pads that change at each page turn, made in this page</span></label>
             <label class="opt"><input class="ctl" type="radio" name="music" value="file"> <span><b>My music file</b><br>Played from the start, trimmed and faded out at the end</span></label>
           </div>
@@ -8326,6 +8327,109 @@ var DCSFX = (function () {
 })();
 if (false && typeof module !== 'undefined' && module.exports) module.exports = DCSFX;
 
+// Daily Curiosity Shorts renderer: the built-in music, the harp waltz (owner's pick, 31 Dec 2026).
+// Original music written for this project and made here in code, so it needs no licence: a harp climbing and falling
+// in 3/4 at 132 bpm, a music-box tune over it, D major. It plays only at the edges of a video:
+// - opening: I then V, landing on the home chord, which rings on. Full under the question, then a 4 s fade under
+//   the first spoken sentence, so it sounds finished rather than cut off (owner: "1 and 2 together").
+// - ending: IV, ii, V, landing on the home chord, from just before the last sentence ends, under the sign-off and
+//   the address card, fading over the last second.
+// render({ dur, first, last }) returns { L, R } Float32Arrays at 48 kHz for DCAUDIO.master's music, peaking near
+// -6 dBFS: first is when the first caption starts, last when the last one ends. Plain JavaScript, no Web Audio,
+// so the page and the headless tools make the same samples. The Python sketch it came from is in the project files.
+var DCMUSIC = (function () {
+  var SR = 48000, BEAT = 60 / 132, BAR = 3 * BEAT;
+  var midi = function (m) { return 440 * Math.pow(2, (m - 69) / 12); };
+  var TAU = 2 * Math.PI;
+
+  function lay(L, R, at, gain, pan, n, fn) {
+    var i0 = Math.round(at * SR);
+    for (var i = 0; i < n; i++) {
+      var k = i0 + i; if (k < 0 || k >= L.length) continue;
+      var v = fn(i / SR) * gain;
+      L[k] += v * (1 - pan) * 0.9; R[k] += v * (1 + pan) * 0.9;
+    }
+  }
+  function harp(L, R, at, f, dur, gain, pan) {
+    lay(L, R, at, gain, pan, Math.round(dur * SR), function (t) {
+      var s = 0, b = 1;
+      for (var k = 1; k <= 7; k++) { s += (1 / Math.pow(k, 1.3)) * b * Math.sin(TAU * f * k * (1 + 0.0002 * k * k) * t) * Math.exp(-t * (1.6 + 1.6 * k)); b *= 0.78; }
+      return s * Math.min(1, t / 0.004);
+    });
+  }
+  function bell(L, R, at, f, dur, gain, pan) {
+    lay(L, R, at, gain, pan, Math.round(dur * SR), function (t) {
+      return (Math.sin(TAU * f * t) * Math.exp(-t * 3.5) + 0.3 * Math.sin(TAU * f * 2.76 * t) * Math.exp(-t * 9)
+        + 0.12 * Math.sin(TAU * f * 5.4 * t) * Math.exp(-t * 20)) * Math.min(1, t / 0.002);
+    });
+  }
+  function celesta(L, R, at, f, dur, gain, pan) {
+    lay(L, R, at, gain, pan, Math.round(dur * SR), function (t) {
+      return (Math.sin(TAU * f * t) * Math.exp(-t * 4.5) + 0.22 * Math.sin(TAU * f * 4 * t) * Math.exp(-t * 14)
+        + 0.08 * Math.sin(TAU * f * 6.8 * t) * Math.exp(-t * 30)) * Math.min(1, t / 0.0015);
+    });
+  }
+  function bass(L, R, at, f, dur, gain) {
+    lay(L, R, at, gain, 0, Math.round(dur * SR), function (t) {
+      return (Math.sin(TAU * f * t) + 0.35 * Math.sin(TAU * 2 * f * t) * Math.exp(-t * 6) + 0.1 * Math.sin(TAU * 3 * f * t) * Math.exp(-t * 10))
+        * Math.min(1, t / 0.006) * Math.exp(-t * 2.2);
+    });
+  }
+  function tri(root, kind) { return [root, root + (kind === 'M' ? 4 : 3), root + 7]; }
+
+  // one phrase: harp-waltz bars for each chord, then the home chord (D) rolled and left to ring
+  function phrase(chords, tune) {
+    var len = chords.length * BAR + 5, n = Math.ceil(len * SR), L = new Float32Array(n), R = new Float32Array(n);
+    chords.forEach(function (c, b) {
+      var ct = tri(c[0], c[1]), t0 = b * BAR;
+      bass(L, R, t0, midi(c[0] - 12), BAR * 0.95, 0.28);
+      [ct[0], ct[2], ct[0] + 12, ct[1] + 12, ct[0] + 12, ct[2]].forEach(function (nt, k) {
+        harp(L, R, t0 + k * BEAT / 2, midi(nt + 12), 1.6, k === 0 ? 0.16 : 0.11, -0.3 + 0.12 * k);
+      });
+      tune[b].forEach(function (st, k) { if (st !== null) bell(L, R, t0 + k * BEAT, midi(74 + st), 1.6, 0.075, 0.35); });
+    });
+    var land = chords.length * BAR, h = tri(50, 'M');
+    [h[0], h[2], h[0] + 12, h[1] + 12, h[2] + 12, h[0] + 24].forEach(function (nt, k) {
+      harp(L, R, land + k * 0.045, midi(nt + 12), 4.5, 0.13, -0.35 + 0.14 * k);
+    });
+    bell(L, R, land + 0.3, midi(h[0] + 36), 4.0, 0.08, 0.35);
+    celesta(L, R, land + 0.32, midi(h[2] + 36), 2.5, 0.025, 0.45);
+    bass(L, R, land, midi(50 - 12), 3.5, 0.26);
+    var p = 0; for (var i = 0; i < n; i++) p = Math.max(p, Math.abs(L[i]), Math.abs(R[i]));
+    if (p > 0) for (var j = 0; j < n; j++) { L[j] *= 0.5 / p; R[j] *= 0.5 / p; }
+    return { L: L, R: R, land: land };
+  }
+  var cache = {};
+  function opening() { return cache.o || (cache.o = phrase([[50, 'M'], [45, 'M']], [[4, null, 7], [11, 9, 7]])); }
+  function ending() { return cache.e || (cache.e = phrase([[55, 'M'], [52, 'm'], [45, 'M']], [[7, null, 9], [5, 4, 2], [1, null, null]])); }
+
+  function render(o) {
+    var n = Math.ceil(o.dur * SR), L = new Float32Array(n), R = new Float32Array(n);
+    var op = opening(), en = ending(), first = Math.max(0.5, o.first), fadeEnd = first + 4;
+    for (var i = 0; i < op.L.length && i < n; i++) {
+      var t = i / SR, e = t < first ? 1 : Math.max(0, 1 - (t - first) / 4);
+      if (t > fadeEnd) break;
+      L[i] += op.L[i] * e; R[i] += op.R[i] * e;
+    }
+    var s0 = Math.round(Math.max(fadeEnd, o.last - 0.3) * SR);
+    for (var k = 0; k < en.L.length && s0 + k < n; k++) {
+      var tt = (s0 + k) / SR, g = Math.min(1, k / SR / 0.3), r = o.dur - tt;
+      if (r < 1) g *= Math.max(0, r);
+      L[s0 + k] += en.L[k] * g; R[s0 + k] += en.R[k] * g;
+    }
+    return { L: L, R: R };
+  }
+
+  // the level for DCAUDIO.master: the opening phrase sits 8 LU under the voice (or at -28 LUFS with no voice)
+  function gainFor(voiceLufs, lufs) {
+    var op = opening(), ml = lufs(op.L, op.R), vl = isFinite(voiceLufs) ? voiceLufs : -20;
+    return Math.pow(10, (vl - 8 - ml) / 20);
+  }
+
+  return { SR: SR, render: render, gainFor: gainFor, opening: opening, ending: ending };
+})();
+if (false && typeof module !== 'undefined' && module.exports) module.exports = DCMUSIC;
+
 </script>
 <script>
 {
@@ -8350,7 +8454,7 @@ if (false && typeof module !== 'undefined' && module.exports) module.exports = D
   const renders = []; let shown = null, rseq = 0;
   const pins = new Map();               // card|cut -> { beatId: start seconds }
   const endsMap = new Map();            // card|cut -> { beatId: narration end seconds } from a voice timing file
-  const AU = { voice: null, vGain: 1, vStart: 0, music: 'none', mfile: null, mGain: 0.35, fx: 'turns', fxGain: 1 };
+  const AU = { voice: null, vGain: 1, vStart: 0, music: 'harp', mfile: null, mGain: 0.35, fx: 'turns', fxGain: 1 };
   const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
   let mixCache = { key: null, p: null }, ambCache = { key: null, p: null };
   let actx = null, src = null, sndT0 = 0, sndOff = 0, sndTok = 0;
@@ -8612,13 +8716,13 @@ if (false && typeof module !== 'undefined' && module.exports) module.exports = D
   // ---- sound ---------------------------------------------------------------------------
   const fxAvail = () => !!(M && M.sounds && !deep() && !(BESPOKE[cur.card.id] && mode === 'bespoke'));
   const fxUsed = () => AU.fx !== 'none' && fxAvail();
-  const hasSound = () => !!(AU.voice || AU.music === 'gen' || (AU.music === 'file' && AU.mfile) || fxUsed());
+  const hasSound = () => !!(AU.voice || AU.music === 'harp' || AU.music === 'gen' || (AU.music === 'file' && AU.mfile) || fxUsed());
   const voiceEnd = () => (AU.voice ? AU.vStart + AU.voice.dur + 1.5 : undefined);
   const soundWanted = () => !!(actx && $('pSound').checked && playing && !busy && hasSound() && OAC);
   function soundLabel() {
     const p = [];
     if (AU.voice) p.push('voiceover');
-    if (AU.music === 'gen') p.push('generated ambient music'); else if (AU.music === 'file' && AU.mfile) p.push('music file');
+    if (AU.music === 'harp') p.push('the harp waltz at the start and end'); else if (AU.music === 'gen') p.push('generated ambient music'); else if (AU.music === 'file' && AU.mfile) p.push('music file');
     if (fxUsed()) p.push(AU.fx === 'turns' ? 'page-turn sounds' : 'page turns and a quiet pencil');
     return p.join(' + ');
   }
@@ -8651,9 +8755,16 @@ if (false && typeof module !== 'undefined' && module.exports) module.exports = D
         const ch = (b) => [b.getChannelData(0), b.numberOfChannels > 1 ? b.getChannelData(1) : b.getChannelData(0)];
         const fx = cues ? DCSFX.render(cues, DUR, cur.card.id, AU.fx) : null;
         const vc = AU.voice ? ch(AU.voice.buffer) : null, mc = mb ? ch(mb) : null;
+        // the harp waltz: its opening phrase finishes under the first sentence, its closing phrase follows the last;
+        // it sits 8 LU under the voice, and the volume slider scales it (35%, the slider's default, keeps that level)
+        let hm = null;
+        if (AU.music === 'harp') {
+          const bt = M.TL.beats, mu = DCMUSIC.render({ dur: DUR, first: bt.length ? bt[0].a : 1, last: M.TL.end });
+          hm = { L: mu.L, R: mu.R, gain: DCMUSIC.gainFor(vc ? DCAUDIO.lufs(vc[0], vc[1]) + 20 * Math.log10(Math.max(1e-6, AU.vGain)) : -Infinity, DCAUDIO.lufs) * AU.mGain / 0.35 };
+        }
         const out = DCAUDIO.master({ dur: DUR,
           voice: vc ? { L: vc[0], R: vc[1], start: AU.vStart, gain: AU.vGain } : null,
-          music: mc ? { L: mc[0], R: mc[1], gain: AU.mGain } : null,
+          music: hm || (mc ? { L: mc[0], R: mc[1], gain: AU.mGain } : null),
           sfx: DCSFX.forMaster(fx, 0.4 * AU.fxGain) });
         const buf = new AudioBuffer({ numberOfChannels: 2, length: out.L.length, sampleRate: DCAUDIO.SR });
         buf.copyToChannel(out.L, 0); buf.copyToChannel(out.R, 1);

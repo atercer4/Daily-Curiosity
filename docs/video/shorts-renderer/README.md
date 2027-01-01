@@ -12,7 +12,7 @@ Open `index.html` in a desktop Chrome or Edge (it needs WebCodecs). Pick a card,
 - **Richer look (on by default):** soft paper texture, faint fibres, a slow drifting light and a light vignette on every frame, under the captions. A card with a detailed opening (`src/opening.js`, now only tree rings) draws a richer version of its first figure from the first frame, with an ink wash, then shrinks it into the plain figure at about 3 s; its first figure starts that much later, and captions, timing and length don't change. Cards without one keep the usual opening, and the cover opening never uses it. Untick "Richer look" (or `--plain` in `tools/render.cjs`) for the plain look. The bespoke shadow-puppetry scenes don't use it.
 - **Captions:** a few words at a time (the default) or whole sentences, in a box from 62% of the height, kept clear of the Shorts buttons on the right. With a voiceover loaded, the word being spoken turns gold.
 - **Figures:** each card's coded visual, or a hand-drawn scene (`src/drawings.js`) for cards without one. A gold retrace keeps something moving at least every 4 seconds.
-- **Sound (optional):** a voiceover file, a music file or a generated ambient bed, and paper and pencil sounds. Caption starts can be pinned to the voiceover by hand, or all at once from a voice timing file (see "Narration" below). The music dips about 8 dB under the voice, and the finished track is set to about −14 LUFS with peaks under −1 dBFS. With sound, the MP4 carries AAC (or Opus where AAC isn't available). Without it, the render is silent.
+- **Sound (optional):** a voiceover file; music, by default the built-in harp waltz at the start and end only (the owner's pick, 31 Dec 2026), or a music file or a generated ambient bed; and paper sounds. Caption starts can be pinned to the voiceover by hand, or all at once from a voice timing file (see "Narration" below). The music dips about 8 dB under the voice, and the finished track is set to about −14 LUFS with peaks under −1 dBFS. With sound, the MP4 carries AAC (or Opus where AAC isn't available). Without it, the render is silent.
 - **Paper sounds (optional):** a paper rustle at each page turn and at the end card, and, if wanted, a quiet pencil scratch while each figure's strokes draw on with a light tick as each label writes in (`src/sfx.js`). The owner found the pencil at full level distracting under the voice (31 Dec 2026), so the choices are none, page turns only, or page turns with the pencil 12 dB down. The owner picked page turns only (31 Dec 2026), and the page starts on it. They are made in code from the Short's own timeline, so there is nothing to license, and the same Short always sounds the same. Not yet for the deep dive or the puppet scenes.
 - **Output:** the MP4, a zip of still frames, and a list of this session's renders.
 
@@ -68,6 +68,7 @@ Pick **Deep dive** under Length. The plan (owner, 24 Dec 2026): every card gets 
 | `src/opening.js` | The richer look: paper texture and light for every card, and detailed openings for the cards that have one. |
 | `src/leads.js` | Cover lines and new hooks for the five Shorts in the hook test. |
 | `src/long.js` | The deep dive: the 16:9 notebook spread, its timeline (sentences, recall, end card), thumbnail and captions file. |
+| `src/music.js` | The built-in music, the harp waltz: an original harp and music-box phrase in 3/4 made in code (no licence needed). Its opening plays until the first sentence and then finishes its phrase while it fades over 4 s; its closing phrase starts just before the last sentence ends and lands on the home chord under the sign-off and address card. It sits 8 LU under the voice. |
 | `src/audio.js` | Ambient music, the voice/music mix, and the master: music dipped under the voice, about −14 LUFS, peaks under −1 dBFS. |
 | `src/sfx.js` | Paper and pencil sounds, made in code from the Short's timeline. |
 | `src/scene.js` | Shared drawing helpers and paper grain. |
@@ -82,7 +83,7 @@ Pick **Deep dive** under Length. The plan (owner, 24 Dec 2026): every card gets 
 | `tools/sync-cards.cjs` | Checks the cards against the live text in `SRC/content.js`, and adds a newly approved card. |
 | `tools/frame-check.cjs` | Checks every frame of a finished MP4 for dark, blank or still stretches and sudden jumps, plus its specs and loudness. |
 | `tests/renderer.test.cjs` | Card hashes, site match, word-for-word captions, voiceover timing, layout, and the rebuild check. |
-| `tests/sound.test.cjs` | Paper sounds and their modes, the master mix's loudness and music dip, and the narration lines and timing. |
+| `tests/sound.test.cjs` | The harp waltz (the same every time, silent between its opening and ending, 8 LU under the voice), paper sounds and their modes, the master mix's loudness and music dip, and the narration lines and timing. |
 | `tests/test_narrate.py` | How years, ranges and listed words are said (`python3 -m unittest`). |
 | `tests/frame-check.test.cjs` | The frame check on made-up frames (needs nothing installed). |
 
@@ -101,7 +102,7 @@ The card, caption and voiceover checks run without the packages; the layout and 
 
 ## Rendering without a browser
 
-`tools/render.cjs` draws the same frames as the page on a node canvas and encodes them with ffmpeg (H.264, 1080×1920 or 1920×1080 for a deep dive, 30 fps). It is silent unless given a voice (`--voice` and `--timing`, which also bring the page-turn sounds; `--sfx-mode quiet` adds the quiet pencil and `--no-sfx` leaves them out) or `--sfx` alone; music is mixed only in the page. The node canvas draws every Source Sans 3 weight with one face, so body text there looks a little heavier than in Chrome. It needs ffmpeg on the PATH.
+`tools/render.cjs` draws the same frames as the page on a node canvas and encodes them with ffmpeg (H.264, 1080×1920 or 1920×1080 for a deep dive, 30 fps). It is silent unless given a voice (`--voice` and `--timing`, which also bring the page-turn sounds; `--sfx-mode quiet` adds the quiet pencil and `--no-sfx` leaves them out) or `--sfx` alone. With a voice it also plays the harp waltz (`--music none` leaves it out); the ambient bed and a music file of your own are mixed only in the page. The node canvas draws every Source Sans 3 weight with one face, so body text there looks a little heavier than in Chrome. It needs ffmpeg on the PATH.
 
 ```sh
 node tools/render.cjs heat-pump                       # the long cut, written to out/

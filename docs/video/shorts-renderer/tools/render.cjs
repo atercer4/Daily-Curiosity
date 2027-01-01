@@ -4,7 +4,7 @@
 //
 //   node tools/render.cjs <card-id> [--cut long|short|deep] [--captions phrases|sentences] [--open hot|cover]
 //                         [--template] [--plain] [--no-lead] [--stills] [--no-video] [--out DIR]
-//                         [--voice WAV --timing JSON] [--sfx | --no-sfx] [--sfx-mode turns|quiet|full] [--sfx-volume 0-2]
+//                         [--voice WAV --timing JSON] [--sfx | --no-sfx] [--sfx-mode turns|quiet|full] [--sfx-volume 0-2] [--music harp|none]
 //
 // Writes into DIR (default ./out): <id>-short-<N>s.mp4, and with --stills the cover/thumbnail still and the
 // stills the page puts in its zip (two points on each page and the end card) as PNGs.
@@ -15,8 +15,9 @@
 // --no-lead leaves out the cover line and new hook of a card that has one (src/leads.js), for the plain Short.
 // Sound: --voice and --timing add a narration made by tools/voice.cjs (captions pinned to it, the spoken word
 // in gold). Paper sounds (src/sfx.js) come with a voice, or alone with --sfx; --no-sfx leaves them out.
-// --sfx-mode: turns (page turns only, the default), quiet (pencil 12 dB down) or full (the first test's level). With sound, the track is set to about -14 LUFS and the MP4 carries AAC. The generated music and a music
-// file are mixed only in the page.
+// --sfx-mode: turns (page turns only, the default), quiet (pencil 12 dB down) or full (the first test's level). --music harp (the default with a voice; the owner's pick, 31 Dec 2026) plays the built-in harp waltz (src/music.js) at the start
+// and end only; --music none leaves it out. With sound, the track is set to about -14 LUFS and the MP4 carries AAC.
+// The generated ambient music and a music file of your own are mixed only in the page.
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -24,7 +25,7 @@ const { spawn } = require('child_process');
 const T = require('./lib.cjs');
 
 function args(argv) {
-  const o = { cut: 'long', captions: 'phrases', open: 'hot', out: 'out', video: true, stills: false, template: false, look: 'rich', lead: true, sfx: null, sfxVol: 1, sfxMode: 'turns' };
+  const o = { cut: 'long', captions: 'phrases', open: 'hot', out: 'out', video: true, stills: false, template: false, look: 'rich', lead: true, sfx: null, sfxVol: 1, sfxMode: 'turns', music: null };
   const rest = [];
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
@@ -43,13 +44,14 @@ function args(argv) {
     else if (a === '--no-sfx') o.sfx = false;
     else if (a === '--sfx-volume') o.sfxVol = Number(argv[++i]);
     else if (a === '--sfx-mode') o.sfxMode = argv[++i];
+    else if (a === '--music') o.music = argv[++i];
     else if (a === '-h' || a === '--help') { o.help = true; }
     else rest.push(a);
   }
   o.id = rest[0];
   if (!!o.voice !== !!o.timing) { console.error('--voice and --timing go together (both come from tools/voice.cjs place).'); process.exit(1); }
   if (o.sfx === null) o.sfx = !!o.voice && o.cut !== 'deep' && !(o.id === 'shadow-puppetry' && !o.template);   // paper sounds only exist for template Shorts
-  if (o.help || !o.id || !(o.sfxVol >= 0 && o.sfxVol <= 2) || !/^(turns|quiet|full)$/.test(o.sfxMode) || !/^(long|short|deep)$/.test(o.cut) || !/^(phrases|sentences)$/.test(o.captions) || !/^(hot|cover)$/.test(o.open)) {
+  if (o.help || !o.id || !(o.sfxVol >= 0 && o.sfxVol <= 2) || !/^(turns|quiet|full)$/.test(o.sfxMode) || !(o.music === null || /^(harp|none)$/.test(o.music)) || !/^(long|short|deep)$/.test(o.cut) || !/^(phrases|sentences)$/.test(o.captions) || !/^(hot|cover)$/.test(o.open)) {
     console.error(fs.readFileSync(__filename, 'utf8').split('\n').slice(1, 24).join('\n').replace(/^\/\/ ?/gm, ''));
     process.exit(o.help ? 0 : 1);
   }
@@ -115,7 +117,8 @@ async function main() {
   if (o.video) {
     const file = path.join(o.out, base + (o.voice ? '-voice' : '') + (o.sfx ? '-sfx' : '') + '.mp4');
     let ain = [];
-    if (o.voice || o.sfx) {
+    if (o.music === null) o.music = o.voice ? 'harp' : 'none';   // the owner's pick (31 Dec 2026): the harp waltz at the start and end
+    if (o.voice || o.sfx || o.music === 'harp') {
       if (o.sfx && (bespoke || M.format === 'deep-dive' || !M.sounds)) { console.error('Paper sounds are only made for template Shorts here; use --no-sfx.'); process.exit(1); }
       const A = require(path.join(T.ROOT, 'src', 'audio.js')), FX = require(path.join(T.ROOT, 'src', 'sfx.js'));
       let voice = null;
@@ -125,13 +128,19 @@ async function main() {
         voice = { L: new Float32Array(raw.buffer, raw.byteOffset, raw.length / 4), start: timing.voiceStart || 0, gain: 1 };
       }
       const fx = o.sfx ? FX.render(M.sounds(), DUR, card.id, o.sfxMode) : null;
-      const mixd = A.master({ dur: DUR, voice, sfx: FX.forMaster(fx, 0.4 * o.sfxVol) });
+      let music = null;
+      if (o.music === 'harp') {
+        const MU = require(path.join(T.ROOT, 'src', 'music.js')), bt = M.TL.beats;
+        const mu = MU.render({ dur: DUR, first: bt.length ? bt[0].a : 1, last: M.TL.end });
+        music = { L: mu.L, R: mu.R, gain: MU.gainFor(voice ? A.lufs(voice.L, voice.L) : -Infinity, A.lufs) };
+      }
+      const mixd = A.master({ dur: DUR, voice, music, sfx: FX.forMaster(fx, 0.4 * o.sfxVol) });
       const raw = Buffer.alloc(mixd.L.length * 8);
       for (let i = 0; i < mixd.L.length; i++) { raw.writeFloatLE(mixd.L[i], i * 8); raw.writeFloatLE(mixd.R[i], i * 8 + 4); }
       const af = path.join(o.out, base + '.audio.f32');
       fs.writeFileSync(af, raw);
       ain = ['-f', 'f32le', '-ar', String(A.SR), '-ac', '2', '-i', af];
-      console.log('sound: ' + [o.voice && 'voice', o.sfx && 'paper and pencil'].filter(Boolean).join(' + ') + ', ' + mixd.lufs.toFixed(1) + ' LUFS, peak ' + mixd.peakDb.toFixed(1) + ' dBFS');
+      console.log('sound: ' + [o.voice && 'voice', o.sfx && 'paper sounds', o.music === 'harp' && 'harp waltz at the start and end'].filter(Boolean).join(' + ') + ', ' + mixd.lufs.toFixed(1) + ' LUFS, peak ' + mixd.peakDb.toFixed(1) + ' dBFS');
       process.on('exit', () => { try { fs.unlinkSync(af); } catch (e) {} });
     }
     const aout = ain.length ? ['-map', '0:v', '-map', '1:a', '-c:a', 'aac', '-b:a', '192k', '-t', DUR.toFixed(3)] : [];

@@ -209,7 +209,8 @@ ol.renders .msg:empty{display:none}
         <fieldset class="snd">
           <legend class="sl">Music</legend>
           <div class="opts">
-            <label class="opt"><input class="ctl" type="radio" name="music" value="none" checked> <span><b>No music</b></span></label>
+            <label class="opt"><input class="ctl" type="radio" name="music" value="harp" checked> <span><b>Harp waltz</b> (the owner’s pick)<br>An original harp and music-box phrase made in this page: it finishes under the first sentence, then comes back to close the video</span></label>
+            <label class="opt"><input class="ctl" type="radio" name="music" value="none"> <span><b>No music</b></span></label>
             <label class="opt"><input class="ctl" type="radio" name="music" value="gen"> <span><b>Generated ambient</b><br>Soft pads that change at each page turn, made in this page</span></label>
             <label class="opt"><input class="ctl" type="radio" name="music" value="file"> <span><b>My music file</b><br>Played from the start, trimmed and faded out at the end</span></label>
           </div>
@@ -299,7 +300,7 @@ __AUDIO__
   const renders = []; let shown = null, rseq = 0;
   const pins = new Map();               // card|cut -> { beatId: start seconds }
   const endsMap = new Map();            // card|cut -> { beatId: narration end seconds } from a voice timing file
-  const AU = { voice: null, vGain: 1, vStart: 0, music: 'none', mfile: null, mGain: 0.35, fx: 'turns', fxGain: 1 };
+  const AU = { voice: null, vGain: 1, vStart: 0, music: 'harp', mfile: null, mGain: 0.35, fx: 'turns', fxGain: 1 };
   const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
   let mixCache = { key: null, p: null }, ambCache = { key: null, p: null };
   let actx = null, src = null, sndT0 = 0, sndOff = 0, sndTok = 0;
@@ -561,13 +562,13 @@ __AUDIO__
   // ---- sound ---------------------------------------------------------------------------
   const fxAvail = () => !!(M && M.sounds && !deep() && !(BESPOKE[cur.card.id] && mode === 'bespoke'));
   const fxUsed = () => AU.fx !== 'none' && fxAvail();
-  const hasSound = () => !!(AU.voice || AU.music === 'gen' || (AU.music === 'file' && AU.mfile) || fxUsed());
+  const hasSound = () => !!(AU.voice || AU.music === 'harp' || AU.music === 'gen' || (AU.music === 'file' && AU.mfile) || fxUsed());
   const voiceEnd = () => (AU.voice ? AU.vStart + AU.voice.dur + 1.5 : undefined);
   const soundWanted = () => !!(actx && $('pSound').checked && playing && !busy && hasSound() && OAC);
   function soundLabel() {
     const p = [];
     if (AU.voice) p.push('voiceover');
-    if (AU.music === 'gen') p.push('generated ambient music'); else if (AU.music === 'file' && AU.mfile) p.push('music file');
+    if (AU.music === 'harp') p.push('the harp waltz at the start and end'); else if (AU.music === 'gen') p.push('generated ambient music'); else if (AU.music === 'file' && AU.mfile) p.push('music file');
     if (fxUsed()) p.push(AU.fx === 'turns' ? 'page-turn sounds' : 'page turns and a quiet pencil');
     return p.join(' + ');
   }
@@ -600,9 +601,16 @@ __AUDIO__
         const ch = (b) => [b.getChannelData(0), b.numberOfChannels > 1 ? b.getChannelData(1) : b.getChannelData(0)];
         const fx = cues ? DCSFX.render(cues, DUR, cur.card.id, AU.fx) : null;
         const vc = AU.voice ? ch(AU.voice.buffer) : null, mc = mb ? ch(mb) : null;
+        // the harp waltz: its opening phrase finishes under the first sentence, its closing phrase follows the last;
+        // it sits 8 LU under the voice, and the volume slider scales it (35%, the slider's default, keeps that level)
+        let hm = null;
+        if (AU.music === 'harp') {
+          const bt = M.TL.beats, mu = DCMUSIC.render({ dur: DUR, first: bt.length ? bt[0].a : 1, last: M.TL.end });
+          hm = { L: mu.L, R: mu.R, gain: DCMUSIC.gainFor(vc ? DCAUDIO.lufs(vc[0], vc[1]) + 20 * Math.log10(Math.max(1e-6, AU.vGain)) : -Infinity, DCAUDIO.lufs) * AU.mGain / 0.35 };
+        }
         const out = DCAUDIO.master({ dur: DUR,
           voice: vc ? { L: vc[0], R: vc[1], start: AU.vStart, gain: AU.vGain } : null,
-          music: mc ? { L: mc[0], R: mc[1], gain: AU.mGain } : null,
+          music: hm || (mc ? { L: mc[0], R: mc[1], gain: AU.mGain } : null),
           sfx: DCSFX.forMaster(fx, 0.4 * AU.fxGain) });
         const buf = new AudioBuffer({ numberOfChannels: 2, length: out.L.length, sampleRate: DCAUDIO.SR });
         buf.copyToChannel(out.L, 0); buf.copyToChannel(out.R, 1);
