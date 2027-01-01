@@ -387,7 +387,7 @@ __AUDIO__
     else {
       const k = key();
       if (!sel.has(k)) sel.set(k, E.defaults(cur.card, cut, coverOpen ? 3.9 : undefined, leadFor()));
-      M = E.build(cur.card, Object.assign({ cut, select: sel.get(k), figs: figs.get(cur.card.id) || {}, titles: titles.get(cur.card.id) || {}, starts: pins.get(k) || {}, ends: endsMap.get(k) || {}, minDuration: voiceEnd() }, look()));
+      M = E.build(cur.card, Object.assign({ cut, select: sel.get(k), figs: shortFigs(), titles: titles.get(cur.card.id) || {}, starts: pins.get(k) || {}, ends: endsMap.get(k) || {}, minDuration: voiceEnd() }, look()));
     }
     setSize(M.W || 1080, M.H || 1920);
     M.layout(ctx);
@@ -464,6 +464,13 @@ __AUDIO__
     if (U.problems.length) e.textContent += ' ' + U.problems.join('. ') + '.';
   }
 
+  // figure choices are kept per card for both formats; 'hold' (keep the figure before it) exists only in the deep
+  // dive, so a Short ignores it and keeps its own default for that page
+  function shortFigs() {
+    const f = figs.get(cur.card.id) || {}, out = {};
+    Object.keys(f).forEach((k) => { if (f[k] !== 'hold') out[k] = f[k]; });
+    return out;
+  }
   function drawFigs() {
     if (BESPOKE[cur.card.id] && mode === 'bespoke' && !deep()) return;
     const box = $('figs'); box.replaceChildren();
