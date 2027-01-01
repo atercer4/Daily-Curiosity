@@ -39,6 +39,8 @@ node tools/render.cjs petrichor --no-lead --voice out/petrichor-plain-long-voice
 
 `narrate.py` says the same words the captions show, and only helps how they are said: years the usual way (1964 "nineteen sixty-four", 1901 "nineteen oh one", 2005 "two thousand five", 2015 "twenty fifteen", the 1830s "the eighteen thirties"), "to" in a range like 60–80% or a ratio like 1:20, "one N-th" for 1/N, degrees Fahrenheit and Celsius for °F and °C, and the pronunciations in `tools/pronounce.json` for words the reader gets wrong (petrichor, geosmin, Fresnel, Seurat, Antikythera…, checked against every card's lines). Add a word there when a new card brings one; `--show` prints how each line will be said without making audio.
 
+The puppet Short (shadow-puppetry) has no sentence ids to pin a voice to, so `voice.cjs` refuses it unless you add `--template` to narrate its template Short; pass `--template` to `tools/render.cjs` too, and the timing file records it.
+
 Brand lines (owner, 31 Dec 2026): a Short opens straight on the question, with the "DAILY CURIOSITY" mark already at the top of every page, and the voice ends with the sign-off "That's today's Daily Curiosity." as the last page turns to the address card. A deep dive (`--cut deep`) opens with "This is Daily Curiosity. Today's curiosity is:" before the question. These are spoken only, never captioned, and make no claim; `--no-brand` leaves them out.
 
 A timing is made for one card, cut, hook-test setting and opening: for the 3-second cover opening, pass `--open cover` to both `voice.cjs` steps. `render.cjs` and the page refuse a timing made for a different opening, since every caption would be out of step with the voice.

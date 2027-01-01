@@ -86,6 +86,10 @@ test('narration: the lines are the question and the captions word for word, and 
   assert.ok(!D.lines.some((l) => l.id === 'signoff'));
   assert.ok(!V.lines(id, Object.assign({}, o, { brand: false })).lines.some((l) => l.brand));
   assert.ok(V.lines(id, { cut: 'long', lead: true, question: true }).framing.length > 0, 'the hook-test hook is flagged as new framing');
+  // the puppet Short has no sentence ids, so it is refused unless the template Short is asked for
+  assert.throws(() => V.lines('shadow-puppetry', { cut: 'long', lead: false, question: true }), /--template/);
+  const P = V.lines('shadow-puppetry', { cut: 'long', lead: false, question: true, template: true });
+  assert.ok(P.template && P.lines.every((l) => typeof l.id === 'string' && l.id));
   // fake clips: 0.06 s per character of noise, 24 kHz
   const fakeClips = (d, lines) => {
     fs.mkdirSync(d, { recursive: true }); const cl = [];

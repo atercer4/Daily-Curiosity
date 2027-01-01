@@ -85,8 +85,8 @@ async function main() {
   if (o.timing) {
     timing = JSON.parse(fs.readFileSync(o.timing, 'utf8'));
     // a timing made for the other opening would put every caption out of step with the voice
-    if (timing.card !== o.id || timing.cut !== o.cut || timing.lead !== o.lead || (timing.open || 'hot') !== o.open) {
-      console.error('That timing file is for ' + timing.card + ' (' + timing.cut + (timing.lead ? '' : ', --no-lead') + ', --open ' + (timing.open || 'hot') + '), not this Short.'); process.exit(1);
+    if (timing.card !== o.id || timing.cut !== o.cut || timing.lead !== o.lead || (timing.open || 'hot') !== o.open || !!timing.template !== !!o.template) {
+      console.error('That timing file is for ' + timing.card + ' (' + timing.cut + (timing.lead ? '' : ', --no-lead') + ', --open ' + (timing.open || 'hot') + (timing.template ? ', --template' : '') + '), not this Short.'); process.exit(1);
     }
   }
   const bo = { cut: o.cut, captionMode: o.captions, open: o.open, template: o.template, look: o.look, lead: o.lead };
