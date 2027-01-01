@@ -2,7 +2,7 @@
 // Narration for a Short, in two steps around tools/narrate.py (Kokoro):
 //
 //   node tools/voice.cjs lines <card-id> [--cut long|short|deep] [--no-lead] [--open hot|cover] [--no-question]
-//                             [--no-brand] > lines.json
+//                             [--no-brand] [--template] > lines.json
 //       The words to read: the cover question (without its braces), then every caption sentence of the Short,
 //       in order and word for word. Brand lines (owner, 31 Dec 2026): a Short opens straight on the question and
 //       ends with the sign-off "That's today's Daily Curiosity." as the page turns to the address card; a deep
@@ -10,11 +10,13 @@
 //       them out. A sentence that isn't in the card's own text (a hook-test hook) is marked
 //       "framing": it is new wording, so it needs the owner's OK and the two-reviewer gate before it is voiced.
 //   python3 tools/narrate.py lines.json clips/ --model ... --voices ... [--voice af_heart --speed 0.9]
-//   node tools/voice.cjs place <card-id> clips/ [--cut long|short|deep] [--no-lead] [--open hot|cover] [--no-brand] [--out DIR]
+//   node tools/voice.cjs place <card-id> clips/ [--cut long|short|deep] [--no-lead] [--open hot|cover] [--no-brand] [--template] [--out DIR]
 //       Lays the clips end to end with short pauses (longer where the page turns, so the turn happens between
 //       sentences), pins each caption to the moment its sentence starts, and writes DIR/<id>-voice.wav (one
 //       mono track starting at 0 s) and DIR/<id>-voice-timing.json (the caption starts). Load both into the
 //       page (Voiceover file, then "Load a voice timing file"), or pass them to tools/render.cjs.
+// --template narrates the template Short of a card that also has a bespoke one (shadow-puppetry). The bespoke puppet
+// Short has no sentence ids to pin a voice to, so it is refused without --template.
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -25,7 +27,7 @@ const PAUSE = 0.45, PAGE_PAUSE = 1.2, REVEAL_PAUSE = 2.5, AFTER_Q = 0.6, Q_AT = 
 const INTRO = 'This is Daily Curiosity. Today\u2019s curiosity is:', SIGNOFF = 'That\u2019s today\u2019s Daily Curiosity.';
 
 function opts(argv) {
-  const o = { cut: 'long', lead: true, open: 'hot', question: true, brand: true, out: 'out', rest: [] };
+  const o = { cut: 'long', lead: true, open: 'hot', question: true, brand: true, template: false, out: 'out', rest: [] };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--cut') o.cut = argv[++i];
@@ -33,6 +35,7 @@ function opts(argv) {
     else if (a === '--no-lead') o.lead = false;
     else if (a === '--no-question') o.question = false;
     else if (a === '--no-brand') o.brand = false;
+    else if (a === '--template') o.template = true;
     else if (a === '--out') o.out = argv[++i];
     else o.rest.push(a);
   }
@@ -45,12 +48,17 @@ function cardText(card) {
   return out.join('\n');
 }
 
+function shortFor(id, o, extra) {
+  const r = T.build(id, Object.assign({ cut: o.cut, lead: o.lead, open: o.open || 'hot', template: !!o.template }, extra || {}));
+  if (r.bespoke) throw new Error('The puppet Short for ' + id + ' has no sentence ids to narrate. Add --template to narrate its template Short (and pass --template to tools/render.cjs too).');
+  return r;
+}
 function build(id, o, starts, ends) {
-  return T.build(id, { cut: o.cut, lead: o.lead, open: o.open || 'hot', starts: starts || {}, ends: ends || {}, highlight: true }).M;
+  return shortFor(id, o, { starts: starts || {}, ends: ends || {}, highlight: true }).M;
 }
 
 function lines(id, o) {
-  const { M, card } = T.build(id, { cut: o.cut, lead: o.lead, open: o.open || 'hot' });
+  const { M, card } = shortFor(id, o);
   const all = cardText(card), out = [];
   const deep = o.cut === 'deep', brand = o.brand !== false;
   if (brand && deep) out.push({ id: 'intro', text: INTRO, framing: false, brand: true });
@@ -58,7 +66,7 @@ function lines(id, o) {
   M.TL.beats.forEach((b) => out.push({ id: b.id, text: b.text, page: b.scene, framing: all.indexOf(b.text) < 0 }));
   if (brand && !deep) out.push({ id: 'signoff', text: SIGNOFF, framing: false, brand: true });
   const framing = out.filter((l) => l.framing).map((l) => l.id);
-  return { card: id, cut: o.cut, lead: o.lead, framing, lines: out };
+  return { card: id, cut: o.cut, lead: o.lead, template: !!o.template, framing, lines: out };
 }
 
 function readWav(file) {
@@ -133,7 +141,7 @@ function place(id, dir, o) {
   const ends = fin ? { [fin.id]: +(fin.a + fin.d).toFixed(3) } : {};
   const M = build(id, o, starts, ends);
   const timing = {
-    card: id, cut: o.cut, lead: o.lead, open: o.open || 'hot', voice: man.voice, speed: man.speed, voiceStart: 0, voiceSeconds: +(s.length / rate).toFixed(3),
+    card: id, cut: o.cut, lead: o.lead, open: o.open || 'hot', template: !!o.template, voice: man.voice, speed: man.speed, voiceStart: 0, voiceSeconds: +(s.length / rate).toFixed(3),
     starts, ends, lines: placed.map((p) => ({ id: p.id, start: +p.a.toFixed(3), seconds: +p.d.toFixed(3) })),
     shortSeconds: Math.max(M.TL.duration, Math.ceil((s.length / rate + 1.5) * 30) / 30)
   };
