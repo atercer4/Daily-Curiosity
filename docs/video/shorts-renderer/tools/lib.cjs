@@ -53,7 +53,7 @@ function build(id, o) {
   const cut = o.cut || 'long';
   // the card's deep dive: a 16:9 video of the whole card (src/long.js)
   if (cut === 'deep') {
-    const M = LONG.build(entry.card, { starts: o.starts || {}, highlight: !!o.highlight, minDuration: o.minDuration, rich: o.look !== 'plain', createCanvas: (w, h) => canvas.createCanvas(w, h) });
+    const M = LONG.build(entry.card, { starts: o.starts || {}, ends: o.ends || {}, highlight: !!o.highlight, minDuration: o.minDuration, rich: o.look !== 'plain', createCanvas: (w, h) => canvas.createCanvas(w, h) });
     return { M, card: entry.card, bespoke: false, deep: true };
   }
   const bes = BESPOKE[id];

@@ -382,7 +382,7 @@ __AUDIO__
     if (!cur) return;
     const bes = BESPOKE[cur.card.id];
     if (deep()) {
-      M = DCLONG.build(cur.card, { starts: pins.get(key()) || {}, highlight: !!AU.voice, minDuration: voiceEnd(), figs: figs.get(cur.card.id) || {}, titles: titles.get(cur.card.id) || {}, rich: richLook, createCanvas: mkCanvas });
+      M = DCLONG.build(cur.card, { starts: pins.get(key()) || {}, ends: endsMap.get(key()) || {}, highlight: !!AU.voice, minDuration: voiceEnd(), figs: figs.get(cur.card.id) || {}, titles: titles.get(cur.card.id) || {}, rich: richLook, createCanvas: mkCanvas });
     } else if (mode === 'bespoke' && bes) M = bes[cut];
     else {
       const k = key();
@@ -421,7 +421,7 @@ __AUDIO__
 
   function drawLengths() {
     const bes = BESPOKE[cur.card.id];
-    const dd = DCLONG.build(cur.card, { starts: pins.get(cur.card.id + '|deep') || {}, minDuration: voiceEnd(), rich: richLook, createCanvas: mkCanvas }).TL;
+    const dd = DCLONG.build(cur.card, { starts: pins.get(cur.card.id + '|deep') || {}, ends: endsMap.get(cur.card.id + '|deep') || {}, minDuration: voiceEnd(), rich: richLook, createCanvas: mkCanvas }).TL;
     $('lDeep').textContent = 'Deep dive, ' + mmss(dd.duration).replace(/\.\d$/, '');
     $('lDeepD').textContent = 'The companion to the Short: a 16:9 video (1920×1080) of the card’s story, ' + dd.words + ' words, from the question to the card’s address';
     ['long', 'short'].forEach((c) => {
@@ -661,8 +661,9 @@ __AUDIO__
     try { j = JSON.parse(await f.text()); } catch (e) { return bad('That file isn’t a voice timing file.'); }
     if (!j || typeof j.starts !== 'object' || !j.card) return bad('That file isn’t a voice timing file.');
     if (j.card !== cur.card.id || j.cut !== cut) return bad('That timing is for ' + j.card + ' (' + j.cut + ' cut). Pick that card and cut first.');
-    if (!!(j.lead && DCLEADS.get(j.card)) !== !!leadFor()) return bad('That timing was made ' + (j.lead ? 'with' : 'without') + ' the cover line and new hook. Set that option the same way first.');
-    if ((j.open || 'hot') !== (coverOpen ? 'cover' : 'hot')) return bad('That timing was made ' + ((j.open || 'hot') === 'cover' ? 'with' : 'without') + ' the 3-second cover opening. Set that option the same way first.');
+    // the cover line and the cover opening are Short options; a deep dive has neither
+    if (cut !== 'deep' && !!(j.lead && DCLEADS.get(j.card)) !== !!leadFor()) return bad('That timing was made ' + (j.lead ? 'with' : 'without') + ' the cover line and new hook. Set that option the same way first.');
+    if (cut !== 'deep' && (j.open || 'hot') !== (coverOpen ? 'cover' : 'hot')) return bad('That timing was made ' + ((j.open || 'hot') === 'cover' ? 'with' : 'without') + ' the 3-second cover opening. Set that option the same way first.');
     const m = {};
     Object.keys(j.starts).forEach((id) => { const v = Number(j.starts[id]); if (isFinite(v) && v >= 0) m[id] = Math.round(v * 1000) / 1000; });
     pins.set(key(), m);

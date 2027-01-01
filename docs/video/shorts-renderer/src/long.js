@@ -43,6 +43,9 @@ var DCLONG = (function () {
     var starts = opts.starts || {}, HL = !!opts.highlight;
     var U = E.units(card).list;
     var eStarts = {}; Object.keys(starts).forEach(function (k) { if (!/^recall\./.test(k)) eStarts[k] = starts[k]; });
+    // opts.ends: when the last body sentence's narration ends, so a slow last sentence keeps its page until the
+    // voice finishes it and the recall spread turns only then
+    var eEnds = {}, ends0 = opts.ends || {}; Object.keys(ends0).forEach(function (k) { if (!/^recall\./.test(k)) eEnds[k] = ends0[k]; });
     if (U.length && !(typeof eStarts[U[0].id] === 'number' && isFinite(eStarts[U[0].id]))) eStarts[U[0].id] = INTRO;
     // Figures: a deep dive never shows the Shorts' stand-in box that repeats the cover question or the card's title
     // (the 'phrase' figure; owner, 1 Jan 2027). A page with no drawing of its own keeps the last drawing on screen
@@ -50,7 +53,7 @@ var DCLONG = (function () {
     // a first page with nothing before it shows the category motif.
     var userFigs = opts.figs || {}, engFigs = {};
     Object.keys(userFigs).forEach(function (k) { engFigs[k] = userFigs[k] === 'hold' || userFigs[k] === 'phrase' ? 'emblem' : userFigs[k]; });
-    var eo = { select: U.map(function (u) { return u.id; }), captionMode: 'sentences', open: 'hot', starts: eStarts, extraScenes: true, figs: engFigs, titles: opts.titles || {} };
+    var eo = { select: U.map(function (u) { return u.id; }), captionMode: 'sentences', open: 'hot', starts: eStarts, ends: eEnds, extraScenes: true, figs: engFigs, titles: opts.titles || {} };
     var hero = null;
     if (opts.rich !== false && RICH && RICH.HEROES && Object.prototype.hasOwnProperty.call(RICH.HEROES, card.id)) {
       hero = RICH.HEROES[card.id];
