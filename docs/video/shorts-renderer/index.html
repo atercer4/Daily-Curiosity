@@ -6457,8 +6457,11 @@ var DCLONG = (function () {
     var starts = opts.starts || {}, HL = !!opts.highlight;
     var U = E.units(card).list;
     var eStarts = {}; Object.keys(starts).forEach(function (k) { if (!/^recall\./.test(k)) eStarts[k] = starts[k]; });
+    // opts.ends: when the last body sentence's narration ends, so a slow last sentence keeps its page until the
+    // voice finishes it and the recall spread turns only then
+    var eEnds = {}, ends0 = opts.ends || {}; Object.keys(ends0).forEach(function (k) { if (!/^recall\./.test(k)) eEnds[k] = ends0[k]; });
     if (U.length && !(typeof eStarts[U[0].id] === 'number' && isFinite(eStarts[U[0].id]))) eStarts[U[0].id] = INTRO;
-    var eo = { select: U.map(function (u) { return u.id; }), captionMode: 'sentences', open: 'hot', starts: eStarts, extraScenes: true, figs: opts.figs || {}, titles: opts.titles || {} };
+    var eo = { select: U.map(function (u) { return u.id; }), captionMode: 'sentences', open: 'hot', starts: eStarts, ends: eEnds, extraScenes: true, figs: opts.figs || {}, titles: opts.titles || {} };
     var hero = null;
     if (opts.rich !== false && RICH && RICH.HEROES && Object.prototype.hasOwnProperty.call(RICH.HEROES, card.id)) {
       hero = RICH.HEROES[card.id];
@@ -8536,7 +8539,7 @@ if (false && typeof module !== 'undefined' && module.exports) module.exports = D
     if (!cur) return;
     const bes = BESPOKE[cur.card.id];
     if (deep()) {
-      M = DCLONG.build(cur.card, { starts: pins.get(key()) || {}, highlight: !!AU.voice, minDuration: voiceEnd(), figs: figs.get(cur.card.id) || {}, titles: titles.get(cur.card.id) || {}, rich: richLook, createCanvas: mkCanvas });
+      M = DCLONG.build(cur.card, { starts: pins.get(key()) || {}, ends: endsMap.get(key()) || {}, highlight: !!AU.voice, minDuration: voiceEnd(), figs: figs.get(cur.card.id) || {}, titles: titles.get(cur.card.id) || {}, rich: richLook, createCanvas: mkCanvas });
     } else if (mode === 'bespoke' && bes) M = bes[cut];
     else {
       const k = key();
@@ -8575,7 +8578,7 @@ if (false && typeof module !== 'undefined' && module.exports) module.exports = D
 
   function drawLengths() {
     const bes = BESPOKE[cur.card.id];
-    const dd = DCLONG.build(cur.card, { starts: pins.get(cur.card.id + '|deep') || {}, minDuration: voiceEnd(), rich: richLook, createCanvas: mkCanvas }).TL;
+    const dd = DCLONG.build(cur.card, { starts: pins.get(cur.card.id + '|deep') || {}, ends: endsMap.get(cur.card.id + '|deep') || {}, minDuration: voiceEnd(), rich: richLook, createCanvas: mkCanvas }).TL;
     $('lDeep').textContent = 'Deep dive, ' + mmss(dd.duration).replace(/\.\d$/, '');
     $('lDeepD').textContent = 'The companion to the Short: a 16:9 video (1920×1080) of the card’s story, ' + dd.words + ' words, from the question to the card’s address';
     ['long', 'short'].forEach((c) => {
@@ -8806,8 +8809,9 @@ if (false && typeof module !== 'undefined' && module.exports) module.exports = D
     try { j = JSON.parse(await f.text()); } catch (e) { return bad('That file isn’t a voice timing file.'); }
     if (!j || typeof j.starts !== 'object' || !j.card) return bad('That file isn’t a voice timing file.');
     if (j.card !== cur.card.id || j.cut !== cut) return bad('That timing is for ' + j.card + ' (' + j.cut + ' cut). Pick that card and cut first.');
-    if (!!(j.lead && DCLEADS.get(j.card)) !== !!leadFor()) return bad('That timing was made ' + (j.lead ? 'with' : 'without') + ' the cover line and new hook. Set that option the same way first.');
-    if ((j.open || 'hot') !== (coverOpen ? 'cover' : 'hot')) return bad('That timing was made ' + ((j.open || 'hot') === 'cover' ? 'with' : 'without') + ' the 3-second cover opening. Set that option the same way first.');
+    // the cover line and the cover opening are Short options; a deep dive has neither
+    if (cut !== 'deep' && !!(j.lead && DCLEADS.get(j.card)) !== !!leadFor()) return bad('That timing was made ' + (j.lead ? 'with' : 'without') + ' the cover line and new hook. Set that option the same way first.');
+    if (cut !== 'deep' && (j.open || 'hot') !== (coverOpen ? 'cover' : 'hot')) return bad('That timing was made ' + ((j.open || 'hot') === 'cover' ? 'with' : 'without') + ' the 3-second cover opening. Set that option the same way first.');
     const m = {};
     Object.keys(j.starts).forEach((id) => { const v = Number(j.starts[id]); if (isFinite(v) && v >= 0) m[id] = Math.round(v * 1000) / 1000; });
     pins.set(key(), m);

@@ -139,6 +139,9 @@ function place(id, dir, o) {
   // the last caption stays up until its own clip has been spoken (engine opts.ends)
   const caps = placed.filter((p) => !/^(question|intro|signoff)$/.test(p.id)), fin = caps[caps.length - 1];
   const ends = fin ? { [fin.id]: +(fin.a + fin.d).toFixed(3) } : {};
+  // a deep dive also records when its last body sentence ends, so the recall spread waits for it
+  const body = caps.filter((p) => !/^recall\./.test(p.id)), lastBody = body[body.length - 1];
+  if (o.cut === 'deep' && lastBody && lastBody !== fin) ends[lastBody.id] = +(lastBody.a + lastBody.d).toFixed(3);
   const M = build(id, o, starts, ends);
   const timing = {
     card: id, cut: o.cut, lead: o.lead, open: o.open || 'hot', template: !!o.template, voice: man.voice, speed: man.speed, voiceStart: 0, voiceSeconds: +(s.length / rate).toFixed(3),

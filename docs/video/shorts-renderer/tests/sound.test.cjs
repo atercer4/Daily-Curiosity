@@ -158,3 +158,14 @@ test('harp waltz: the same every time, plays only at the start and the end, and 
   const s = MU.render({ dur: 8, first: 1, last: 2 });
   assert.ok(rms(s.L, 4.9, 5) > 0 && s.L.length === 8 * SR);
 });
+
+test('deep dive: a slow last body sentence keeps its page until its narration ends', () => {
+  require(path.join(HERE, 'src', 'engine.js')); require(path.join(HERE, 'src', 'drawings.js'));
+  const LONG = require(path.join(HERE, 'src', 'long.js'));
+  const lib = JSON.parse(fs.readFileSync(path.join(HERE, 'cards', 'approved-cards.json'), 'utf8'));
+  const card = lib.find((e) => e.card.id === 'petrichor').card;
+  const M0 = LONG.build(card, { rich: false }), last = M0.TL.beats.filter((b) => !/^recall\./.test(b.id)).pop();
+  const late = last.b + 20, M = LONG.build(card, { rich: false, ends: { [last.id]: late } });
+  assert.ok(M.TL.beats.find((b) => b.id === last.id).b >= late - 1e-9);
+  assert.ok(M.spreads().find((s) => s.kind === 'recall').at >= late - 1e-9, 'the recall spread waits for the last body sentence');
+});
