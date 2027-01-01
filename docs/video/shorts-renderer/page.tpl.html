@@ -472,7 +472,9 @@ __AUDIO__
       const d = el('div', 'fig');
       const hd = el('div', 'hd'); hd.append(el('b', '', 'Figure ' + (i + 1)), el('span', 'time', mmss(pg.a) + ' to ' + mmss(pg.b)));
       const sl = document.createElement('select'); sl.className = 'ctl'; sl.setAttribute('aria-label', 'Drawing for figure ' + (i + 1));
-      const opts = (pg.hasDrawn ? [['drawn', 'Drawn scene for this card']] : []).concat(vk ? [['visual', 'The card’s own ' + vk + ' visual']] : [], [['emblem', 'Category motif (decorative)'], ['phrase', 'The question’s key phrase']]);
+      // a deep dive never shows the key-phrase box: a page can keep the figure before it on screen instead
+      const last = deep() ? (i > 0 ? [['hold', 'Keep the figure before it on screen']] : []) : [['phrase', 'The question’s key phrase']];
+      const opts = (pg.hasDrawn ? [['drawn', 'Drawn scene for this card']] : []).concat(vk ? [['visual', 'The card’s own ' + vk + ' visual']] : [], [['emblem', 'Category motif (decorative)']], last);
       opts.forEach(([v, l]) => { const o = el('option', '', l); o.value = v; sl.append(o); });
       sl.value = pg.tpl;
       sl.addEventListener('change', () => { const f = figs.get(cur.card.id) || {}; f[pg.key] = sl.value; figs.set(cur.card.id, f); rebuild(false); });

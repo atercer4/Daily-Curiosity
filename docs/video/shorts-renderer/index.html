@@ -5079,6 +5079,76 @@ if (false && typeof module !== 'undefined' && module.exports) module.exports = D
     }
   });
 
+  // Deep dive only (src/long.js): a figure for the last "Look closer" paragraph, which the Shorts don't reach
+  // (owner, 1 Jan 2027: a real figure in place of the stand-in box). It shows only what the card says: light and
+  // moderate rain released far more aerosols than heavy rain; sandy or clay soils released lots; the most came from
+  // drops neither too fast nor too slow, on a surface neither too wet nor too dry; the study measured aerosols, not smell.
+  if (E.registerExtra) E.registerExtra('petrichor', {
+    deep2: function (H) {
+      var cols = [110, 270, 430];
+      // a curly bracket under the light and moderate columns
+      var br = 'M40 356 Q40 368 60 368 L180 368 Q190 368 190 380 Q190 368 200 368 L330 368 Q350 368 350 356';
+      var scale = function (y) { return 'M60 ' + y + ' L480 ' + y + ' M60 ' + (y - 9) + ' L60 ' + (y + 9) + ' M480 ' + (y - 9) + ' L480 ' + (y + 9); };
+      return {
+        title: 'When drops release the most aerosols',
+        steps: [
+          { sh: 'M190 202 L190 312 M350 202 L350 312', tone: 'muted', lw: 1.5, dash: [6, 8] },
+          { sh: H.rect(40, 312, 460, 34), tone: 'ink', fill: 'wood', lw: 3, at: 0.04 },
+          { sh: br, tone: 'gold', lw: 3, at: 0.16 },
+          { sh: 'M400 368 L460 368', tone: 'gold', lw: 3, at: 0.19 },
+          { sh: scale(482), tone: 'ink', lw: 3, at: 0.3 },
+          { sh: 'M222 482 L318 482', tone: 'gold', lw: 10, at: 0.36 },
+          { sh: scale(566), tone: 'ink', lw: 3, at: 0.4 },
+          { sh: 'M222 566 L318 566', tone: 'gold', lw: 10, at: 0.46 },
+          { sh: 'M270 492 L270 556', tone: 'gold', lw: 2.5, dash: [4, 5], at: 0.48 }
+        ],
+        labels: [
+          { text: 'Light rain', x: cols[0], y: 190, anchor: 'middle', at: 0.02 },
+          { text: 'Moderate', x: cols[1], y: 190, anchor: 'middle', at: 0.04 },
+          { text: 'Heavy rain', x: cols[2], y: 190, anchor: 'middle', at: 0.06 },
+          { text: 'Soil', x: 56, y: 337, tone: 'ink', at: 0.06 },
+          { text: 'sandy or clay soils: lots of aerosols', x: 484, y: 337, anchor: 'end', note: true, at: 0.24 },
+          { text: 'far more aerosols', x: 190, y: 404, anchor: 'middle', tone: 'gold', at: 0.18 },
+          { text: 'fewer', x: cols[2], y: 404, anchor: 'middle', note: true, at: 0.2 },
+          { text: 'Drop speed', x: 40, y: 466, at: 0.3 },
+          { text: 'too slow', x: 60, y: 508, note: true, at: 0.32 },
+          { text: 'too fast', x: 480, y: 508, anchor: 'end', note: true, at: 0.33 },
+          { text: 'Most aerosols', x: 282, y: 530, tone: 'gold', at: 0.5 },
+          { text: 'Surface', x: 40, y: 550, at: 0.4 },
+          { text: 'too dry', x: 60, y: 592, note: true, at: 0.42 },
+          { text: 'too wet', x: 480, y: 592, anchor: 'end', note: true, at: 0.43 },
+          { text: 'the study measured aerosols, not smell', x: 270, y: 632, anchor: 'middle', note: true, at: 0.6 }
+        ],
+        anim: function (ctx, L) {
+          var p = seq(71, 160, 0, 1), dens = [3, 7, 30];
+          // rain in each column: a few drops, more, then heavy rain, all falling at the same speed
+          if (L.f > 0.02) {
+            var on = L.EP(L.t, L.T(0.02), L.T(0.1));
+            ctx.strokeStyle = RAIN; ctx.lineWidth = 2.5; ctx.lineCap = 'round';
+            dens.forEach(function (n, c) {
+              for (var j = 0; j < n; j++) {
+                var u = (L.t * 1.2 + p[j + c * 10]) % 1, x = cols[c] - 64 + p[(j * 11 + c * 29 + 50) % 160] * 128, y = 206 + u * 92;
+                ctx.globalAlpha = 0.65 * on * Math.min(1, (1 - u) * 6); ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - 2, y + 11); ctx.stroke();
+              }
+            });
+          }
+          // aerosols fizzing up off the soil: many under light and moderate rain, a few under heavy rain
+          if (L.f > 0.1) {
+            var k = L.EP(L.t, L.T(0.1), L.T(0.18)), many = [16, 16, 3];
+            ctx.fillStyle = L.C.accent;
+            many.forEach(function (n, c) {
+              for (var m = 0; m < n; m++) {
+                var v = (L.t * 0.3 + p[m + c * 16 + 90]) % 1, x = cols[c] - 56 + p[(m * 7 + c * 13) % 160] * 112, y = 308 - v * 56;
+                ctx.globalAlpha = k * Math.sin(v * Math.PI) * 0.9; ctx.beginPath(); ctx.arc(x + Math.sin(L.t * 2 + m) * 2, y, 2.8, 0, Math.PI * 2); ctx.fill();
+              }
+            });
+          }
+          ctx.globalAlpha = 1;
+        }
+      };
+    }
+  });
+
   // ===================================================================== batch 5
   // ---- true-fresco
   var STONE = '#C9C1B0', WET = '#C7D3D9', OCHRE = '#D49A5A', SIN = '#9A3E24';
@@ -6458,14 +6528,35 @@ var DCLONG = (function () {
     var U = E.units(card).list;
     var eStarts = {}; Object.keys(starts).forEach(function (k) { if (!/^recall\./.test(k)) eStarts[k] = starts[k]; });
     if (U.length && !(typeof eStarts[U[0].id] === 'number' && isFinite(eStarts[U[0].id]))) eStarts[U[0].id] = INTRO;
-    var eo = { select: U.map(function (u) { return u.id; }), captionMode: 'sentences', open: 'hot', starts: eStarts, extraScenes: true, figs: opts.figs || {}, titles: opts.titles || {} };
+    // Figures: a deep dive never shows the Shorts' stand-in box that repeats the cover question or the card's title
+    // (the 'phrase' figure; owner, 1 Jan 2027). A page with no drawing of its own keeps the last drawing on screen
+    // ('hold') rather than a stand-in (the box, or the decorative category motif unless it is picked on the page);
+    // a first page with nothing before it shows the category motif.
+    var userFigs = opts.figs || {}, engFigs = {};
+    Object.keys(userFigs).forEach(function (k) { engFigs[k] = userFigs[k] === 'hold' || userFigs[k] === 'phrase' ? 'emblem' : userFigs[k]; });
+    var eo = { select: U.map(function (u) { return u.id; }), captionMode: 'sentences', open: 'hot', starts: eStarts, extraScenes: true, figs: engFigs, titles: opts.titles || {} };
     var hero = null;
     if (opts.rich !== false && RICH && RICH.HEROES && Object.prototype.hasOwnProperty.call(RICH.HEROES, card.id)) {
       hero = RICH.HEROES[card.id];
       eo.opening = { page: hero.page, tpl: 'drawn', figStart: hero.figStart, flag: hero.flag };
     }
     var M = E.build(card, eo);
+    var isStandIn = function (pg) { var u = userFigs[pg.key]; return u === 'hold' || u === 'phrase' || (!u && (pg.tpl === 'phrase' || pg.tpl === 'emblem')); };
+    if (M.pages.length && isStandIn(M.pages[0]) && M.pages[0].tpl === 'phrase') { eo.figs[M.pages[0].key] = 'emblem'; M = E.build(card, eo); }
     var C = M.C, CARD = M.CARD, PAGES = M.pages, Q = E.parseQuestion(card.question);
+    // HOLD[i]: the page whose figure page i shows (its own unless it would be a stand-in box)
+    var HOLD = PAGES.map(function (pg, i) { return i > 0 && isStandIn(pg) ? -1 : i; });
+    HOLD.forEach(function (h, i) { if (h < 0) HOLD[i] = HOLD[i - 1]; });
+    // figure numbers count drawings, so a kept figure keeps its number and the next drawing takes the next one
+    var figNo = 0;
+    PAGES.forEach(function (pg, i) {
+      var own = !(opts.titles && typeof opts.titles[pg.key] === 'string');
+      pg.holds = HOLD[i] !== i ? HOLD[i] : -1;
+      if (pg.holds >= 0) { pg.tpl = 'hold'; pg.defTitle = PAGES[pg.holds].title; if (own) pg.title = pg.defTitle; return; }
+      figNo++;
+      pg.defTitle = pg.defTitle.replace(/^Fig\. \d+/, 'Fig. ' + figNo);
+      if (own) pg.title = pg.defTitle;
+    });
 
     // ---- timeline: the engine's sentences, then the recall prompt and reveal, then the end card ----
     var beats = M.TL.beats.map(function (b) { var o = {}; for (var k in b) o[k] = b[k]; o.sec = b.id.split('.')[0]; return o; });
@@ -6591,6 +6682,8 @@ var DCLONG = (function () {
       ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
       M.layout(ctx);
       PL = PAGES.map(function (pg, i) { return placeFigure(i); });
+      // a page that keeps the figure before it shows it where that figure settled, with no glide
+      PL = PL.map(function (pl, i) { var j = HOLD[i]; return j === i ? pl : { k: PL[j].k, x: PL[j].x, y: PL[j].y, box: PL[j].box, ev: [] }; });
       L = {};
       // masthead, shrunk to fit
       var fn = 'FIELD NOTES · ' + CARD.category, ms = 13;
@@ -6728,8 +6821,11 @@ var DCLONG = (function () {
       var pg = PAGES[i], fg = L.figs[i], ta = i === 0 ? 0.3 : pg.at + 0.6;
       ST(ctx, S, dx); writeIn(ctx, fg.f, pg.title, 40, 84, EP(t, ta, ta + 0.7), C.ink);
       // the figure, from the Shorts engine, placed on the left page
-      var pl = PL[i], py = figY(pl, t);
-      M.figurePage(ctx, S * pl.k, i, t, S * (pl.x + (dx || 0)), S * py);
+      var pl = PL[i], py = figY(pl, t), fj = HOLD[i];
+      // a held figure is already drawn: its clock carries on from where its own page ended, so any motion in it
+      // (rain, drifting particles) keeps going
+      var ft = fj === i ? t : PAGES[fj].b + 0.5 + Math.max(0, t - pg.at);
+      M.figurePage(ctx, S * pl.k, fj, ft, S * (pl.x + (dx || 0)), S * py);
       if (i === 0 && hero && M.openingOn()) {
         var ly0 = M._L().pageLayouts[0], ends = ly0 && ly0.times ? ly0.times.steps.map(function (s) { return s.en; }) : null;
         var until = hero.end; if (ends && hero.lastStep !== undefined && ends[hero.lastStep] !== undefined) until = Math.max(until, ends[hero.lastStep] + 0.5);
@@ -6860,7 +6956,11 @@ var DCLONG = (function () {
     }
 
     // what on screen isn't the card's approved text, for the two-reviewer gate
-    var flags = M.flags.filter(function (f) { return !/^End card:/.test(f); });
+    var flags = M.flags.filter(function (f) {
+      var m = /^Figure (?:title )?(\d+)\b/.exec(f);
+      return !/^End card:/.test(f) && !(m && PAGES[+m[1] - 1] && PAGES[+m[1] - 1].holds >= 0);
+    });
+    PAGES.forEach(function (pg, i) { if (pg.holds >= 0) flags.push('Figure ' + (i + 1) + ' has no drawing of its own, so Figure ' + (pg.holds + 1) + ' stays on screen with its title.'); });
     flags.unshift('Format: the deep dive, a 16:9 video (1920×1080), laid out as an open notebook: figure on the left page, the card’s sentences on the right page.');
     flags.push('Section headings “THE IDEA”, “LOOK CLOSER” and “REMEMBER THIS?” are the headings the site uses for those parts of a card.');
     if (recall) flags.push('“Remember this?” spread: the card’s recall prompt, a ' + THINK.toFixed(1) + ' s pause, then its reveal (both approved card text).');
@@ -8626,7 +8726,9 @@ if (false && typeof module !== 'undefined' && module.exports) module.exports = D
       const d = el('div', 'fig');
       const hd = el('div', 'hd'); hd.append(el('b', '', 'Figure ' + (i + 1)), el('span', 'time', mmss(pg.a) + ' to ' + mmss(pg.b)));
       const sl = document.createElement('select'); sl.className = 'ctl'; sl.setAttribute('aria-label', 'Drawing for figure ' + (i + 1));
-      const opts = (pg.hasDrawn ? [['drawn', 'Drawn scene for this card']] : []).concat(vk ? [['visual', 'The card’s own ' + vk + ' visual']] : [], [['emblem', 'Category motif (decorative)'], ['phrase', 'The question’s key phrase']]);
+      // a deep dive never shows the key-phrase box: a page can keep the figure before it on screen instead
+      const last = deep() ? (i > 0 ? [['hold', 'Keep the figure before it on screen']] : []) : [['phrase', 'The question’s key phrase']];
+      const opts = (pg.hasDrawn ? [['drawn', 'Drawn scene for this card']] : []).concat(vk ? [['visual', 'The card’s own ' + vk + ' visual']] : [], [['emblem', 'Category motif (decorative)']], last);
       opts.forEach(([v, l]) => { const o = el('option', '', l); o.value = v; sl.append(o); });
       sl.value = pg.tpl;
       sl.addEventListener('change', () => { const f = figs.get(cur.card.id) || {}; f[pg.key] = sl.value; figs.set(cur.card.id, f); rebuild(false); });
