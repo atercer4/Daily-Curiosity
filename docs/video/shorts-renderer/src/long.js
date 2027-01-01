@@ -498,6 +498,10 @@ var DCLONG = (function () {
         out.push(TL.duration - 0.3);
         return out;
       },
+      // paper sounds (src/sfx.js): a page-turn rustle as each spread turns, including the recall spread and the end
+      // card (owner, 1 Jan 2027). No pencil: the deep dive's figures are drawn at the Shorts' pace, and page turns only
+      // is the owner's pick for the Shorts too.
+      sounds: function () { return { turns: SPREADS.slice(1).map(function (s) { return s.at; }).filter(function (x) { return x > 0; }), strokes: [], labels: [] }; },
       figPlace: function (i) { return PL[i]; }, figY: function (i, t) { return figY(PL[i], t); }, BOX: BOX,
       _L: function () { return L; }
     };

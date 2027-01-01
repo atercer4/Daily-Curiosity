@@ -204,7 +204,7 @@ ol.renders .msg:empty{display:none}
             <label for="fxVol" class="sl">Paper sounds volume: <span id="fxVolL">100%</span></label>
             <input id="fxVol" class="ctl" type="range" min="0" max="200" step="10" value="100">
           </div>
-          <p class="note" id="fxNote" hidden>The deep dive and the puppet scenes don’t have these sounds yet.</p>
+          <p class="note" id="fxNote" hidden>The puppet scenes don’t have these sounds yet.</p>
         </fieldset>
         <fieldset class="snd">
           <legend class="sl">Music</legend>
@@ -562,7 +562,7 @@ __AUDIO__
   }
 
   // ---- sound ---------------------------------------------------------------------------
-  const fxAvail = () => !!(M && M.sounds && !deep() && !(BESPOKE[cur.card.id] && mode === 'bespoke'));
+  const fxAvail = () => !!(M && M.sounds && !(BESPOKE[cur.card.id] && mode === 'bespoke' && !deep()));
   const fxUsed = () => AU.fx !== 'none' && fxAvail();
   const hasSound = () => !!(AU.voice || AU.music === 'harp' || AU.music === 'gen' || (AU.music === 'file' && AU.mfile) || fxUsed());
   const voiceEnd = () => (AU.voice ? AU.vStart + AU.voice.dur + 1.5 : undefined);

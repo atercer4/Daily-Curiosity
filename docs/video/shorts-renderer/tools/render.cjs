@@ -50,7 +50,7 @@ function args(argv) {
   }
   o.id = rest[0];
   if (!!o.voice !== !!o.timing) { console.error('--voice and --timing go together (both come from tools/voice.cjs place).'); process.exit(1); }
-  if (o.sfx === null) o.sfx = !!o.voice && o.cut !== 'deep' && !(o.id === 'shadow-puppetry' && !o.template);   // paper sounds only exist for template Shorts
+  if (o.sfx === null) o.sfx = !!o.voice && !(o.id === 'shadow-puppetry' && !o.template && o.cut !== 'deep');   // paper sounds exist for template Shorts and deep dives
   if (o.help || !o.id || !(o.sfxVol >= 0 && o.sfxVol <= 2) || !/^(turns|quiet|full)$/.test(o.sfxMode) || !(o.music === null || /^(harp|none)$/.test(o.music)) || !/^(long|short|deep)$/.test(o.cut) || !/^(phrases|sentences)$/.test(o.captions) || !/^(hot|cover)$/.test(o.open)) {
     console.error(fs.readFileSync(__filename, 'utf8').split('\n').slice(1, 24).join('\n').replace(/^\/\/ ?/gm, ''));
     process.exit(o.help ? 0 : 1);
@@ -119,7 +119,7 @@ async function main() {
     let ain = [];
     if (o.music === null) o.music = o.voice ? 'harp' : 'none';   // the owner's pick (31 Dec 2026): the harp waltz at the start and end
     if (o.voice || o.sfx || o.music === 'harp') {
-      if (o.sfx && (bespoke || M.format === 'deep-dive' || !M.sounds)) { console.error('Paper sounds are only made for template Shorts here; use --no-sfx.'); process.exit(1); }
+      if (o.sfx && (bespoke || !M.sounds)) { console.error('Paper sounds are only made for template Shorts and deep dives here; use --no-sfx.'); process.exit(1); }
       const A = require(path.join(T.ROOT, 'src', 'audio.js')), FX = require(path.join(T.ROOT, 'src', 'sfx.js'));
       let voice = null;
       if (o.voice) {
