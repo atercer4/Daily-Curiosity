@@ -116,7 +116,7 @@ async function main() {
     const file = path.join(o.out, base + (o.voice ? '-voice' : '') + (o.sfx ? '-sfx' : '') + '.mp4');
     let ain = [];
     if (o.voice || o.sfx) {
-      if (bespoke || M.format === 'deep-dive' || !M.sounds) { console.error('Paper and pencil sounds are only made for template Shorts here; use --no-sfx.'); if (o.sfx) process.exit(1); }
+      if (o.sfx && (bespoke || M.format === 'deep-dive' || !M.sounds)) { console.error('Paper sounds are only made for template Shorts here; use --no-sfx.'); process.exit(1); }
       const A = require(path.join(T.ROOT, 'src', 'audio.js')), FX = require(path.join(T.ROOT, 'src', 'sfx.js'));
       let voice = null;
       if (o.voice) {

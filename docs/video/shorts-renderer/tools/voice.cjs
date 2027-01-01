@@ -20,7 +20,7 @@ const fs = require('fs');
 const path = require('path');
 const T = require('./lib.cjs');
 
-const PAUSE = 0.45, PAGE_PAUSE = 1.2, AFTER_Q = 0.6, Q_AT = 0.3, AFTER_INTRO = 0.3, SIGNOFF_GAP = 0.6;
+const PAUSE = 0.45, PAGE_PAUSE = 1.2, REVEAL_PAUSE = 2.5, AFTER_Q = 0.6, Q_AT = 0.3, AFTER_INTRO = 0.3, SIGNOFF_GAP = 0.6;
 // the owner's brand lines (31 Dec 2026): spoken only, never captioned; they make no claim, so they need no fact check
 const INTRO = 'This is Daily Curiosity. Today\u2019s curiosity is:', SIGNOFF = 'That\u2019s today\u2019s Daily Curiosity.';
 
@@ -113,7 +113,8 @@ function place(id, dir, o) {
       placed.push({ id: 'signoff', a: last.a + last.d + SIGNOFF_GAP, d, brand: true });
       continue;
     }
-    let a = t + (scene !== prevScene ? PAGE_PAUSE - PAUSE : 0);
+    // a deep dive's recall: a longer pause after the prompt, time to think before the reveal
+    let a = t + (scene !== prevScene ? PAGE_PAUSE - PAUSE : 0) + (clips[k].id === 'recall.1' ? REVEAL_PAUSE - PAUSE : 0);
     starts[clips[k].id] = +a.toFixed(3);
     // the engine never starts a caption before its page has turned: read back where it really starts
     const beat = build(id, o, starts).TL.beats.find((b) => b.id === clips[k].id);
