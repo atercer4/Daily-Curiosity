@@ -614,7 +614,9 @@ __AUDIO__
         // it sits 8 LU under the voice, and the volume slider scales it (35%, the slider's default, keeps that level)
         let hm = null;
         if (AU.music === 'harp') {
-          const bt = M.TL.beats, mu = DCMUSIC.render({ dur: DUR, first: bt.length ? bt[0].a : 1, last: M.TL.end });
+          // the puppet scenes keep their last caption's end in TL.turns.end
+          const bt = M.TL.beats || [], last = isFinite(M.TL.end) ? M.TL.end : (M.TL.turns && M.TL.turns.end) || DUR - 3;
+          const mu = DCMUSIC.render({ dur: DUR, first: bt.length && isFinite(bt[0].a) ? bt[0].a : 1, last });
           hm = { L: mu.L, R: mu.R, gain: DCMUSIC.gainFor(vc ? DCAUDIO.lufs(vc[0], vc[1]) + 20 * Math.log10(Math.max(1e-6, AU.vGain)) : -Infinity, DCAUDIO.lufs) * AU.mGain / 0.35 };
         }
         const out = DCAUDIO.master({ dur: DUR,
@@ -667,9 +669,18 @@ __AUDIO__
     // the cover line and the cover opening are Short options; a deep dive has neither
     if (cut !== 'deep' && !!(j.lead && DCLEADS.get(j.card)) !== !!leadFor()) return bad('That timing was made ' + (j.lead ? 'with' : 'without') + ' the cover line and new hook. Set that option the same way first.');
     if (cut !== 'deep' && (j.open || 'hot') !== (coverOpen ? 'cover' : 'hot')) return bad('That timing was made ' + ((j.open || 'hot') === 'cover' ? 'with' : 'without') + ' the 3-second cover opening. Set that option the same way first.');
+    // a Short's sentence choice follows the narration: the captions the timing file voices, in its order
+    let narrated = null;
+    if (cut !== 'deep' && Array.isArray(j.lines)) {
+      const ids = j.lines.map((l) => l.id).filter((id) => !/^(question|intro|signoff)$/.test(id));
+      const known = E.units(cur.card, leadFor()).list.map((u) => u.id);
+      if (ids.some((id) => known.indexOf(id) < 0)) return bad('That timing names sentences this card doesn’t have.');
+      narrated = ids;
+    }
     const m = {};
     Object.keys(j.starts).forEach((id) => { const v = Number(j.starts[id]); if (isFinite(v) && v >= 0) m[id] = Math.round(v * 1000) / 1000; });
     pins.set(key(), m);
+    if (narrated && narrated.length) sel.set(key(), narrated);
     // the last caption stays up until its narration ends (older files: start + seconds of the last line)
     const en = {}, ln = Array.isArray(j.lines) ? j.lines[j.lines.length - 1] : null;
     const src = j.ends && typeof j.ends === 'object' ? j.ends : ln && ln.id !== 'question' ? { [ln.id]: Number(ln.start) + Number(ln.seconds) } : {};
