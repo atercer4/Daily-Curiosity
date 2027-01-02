@@ -64,7 +64,7 @@ scene = (noexp(read(SRC, 'scene.js')) + '\nvar DC_GRAIN = DC.makeGrain;\n'
          + noexp(read(SRC, 'long.js')) + '\n'
          + 'var SHORT_LONG = (function () {\n' + noexp(read(SRC, 'short-full.js')) + '\nreturn SHORT;\n})();\n'
          + 'var SHORT_SHORT = (function () {\n' + noexp(read(SRC, 'short.js')) + '\nreturn SHORT;\n})();\n')
-aud = noexp(read(SRC, 'audio.js'))
+aud = noexp(read(SRC, 'audio.js')) + '\n' + noexp(read(SRC, 'sfx.js')) + '\n' + noexp(read(SRC, 'music.js'))
 lib = json.dumps(json.loads(read(HERE, 'cards', 'approved-cards.json')),
                  ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
 for x in (mux, scene, lib, aud):

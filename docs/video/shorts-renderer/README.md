@@ -12,7 +12,8 @@ Open `index.html` in a desktop Chrome or Edge (it needs WebCodecs). Pick a card,
 - **Richer look (on by default):** soft paper texture, faint fibres, a slow drifting light and a light vignette on every frame, under the captions. A card with a detailed opening (`src/opening.js`, now only tree rings) draws a richer version of its first figure from the first frame, with an ink wash, then shrinks it into the plain figure at about 3 s; its first figure starts that much later, and captions, timing and length don't change. Cards without one keep the usual opening, and the cover opening never uses it. Untick "Richer look" (or `--plain` in `tools/render.cjs`) for the plain look. The bespoke shadow-puppetry scenes don't use it.
 - **Captions:** a few words at a time (the default) or whole sentences, in a box from 62% of the height, kept clear of the Shorts buttons on the right. With a voiceover loaded, the word being spoken turns gold.
 - **Figures:** each card's coded visual, or a hand-drawn scene (`src/drawings.js`) for cards without one. A gold retrace keeps something moving at least every 4 seconds.
-- **Sound (optional):** a voiceover file, a music file or a generated ambient bed. Caption starts can be pinned to the voiceover. With sound, the MP4 carries AAC (or Opus where AAC isn't available). Without it, the render is silent.
+- **Sound (optional):** a voiceover file; music, by default the built-in harp waltz at the start and end only (the owner's pick, 31 Dec 2026), or a music file or a generated ambient bed; and paper sounds. Caption starts can be pinned to the voiceover by hand, or all at once from a voice timing file (see "Narration" below). The music dips about 8 dB under the voice, and the finished track is set to about −14 LUFS with peaks under −1 dBFS. With sound, the MP4 carries AAC (or Opus where AAC isn't available). Without it, the render is silent.
+- **Paper sounds (optional):** a paper rustle at each page turn and at the end card, and, if wanted, a quiet pencil scratch while each figure's strokes draw on with a light tick as each label writes in (`src/sfx.js`). The owner found the pencil at full level distracting under the voice (31 Dec 2026), so the choices are none, page turns only, or page turns with the pencil 12 dB down. The owner picked page turns only (31 Dec 2026), and the page starts on it. They are made in code from the Short's own timeline, so there is nothing to license, and the same Short always sounds the same. Not yet for the deep dive or the puppet scenes.
 - **Output:** the MP4, a zip of still frames, and a list of this session's renders.
 
 ## The hook test: cover lines and new hooks
@@ -23,6 +24,28 @@ The owner's plan (24 Dec 2026): after studying a similar Shorts channel, give ea
 - **New hook:** its sentences replace the card's own hook as the first captions (from 1.6 s); the rest is the card's own text, word for word. A lead can also leave out a card sentence that the hook already says (`skip`, used by the rain Short).
 - Every fact comes from the card's own text and sources, but the words are new framing, so the cover line and each hook sentence are on the check list for the two-reviewer gate.
 - Untick "Cover line and new hook" (or `--no-lead` in `tools/render.cjs`) for the plain Short. Other cards don't have one, and their Shorts don't change.
+
+## Narration (Kokoro, free)
+
+The owner's plan (20 Dec 2026): a free voice first, Kokoro-82M through kokoro-onnx, run locally. His pick (31 Dec 2026) is the af_heart voice at speed 0.9, the defaults in `tools/narrate.py`. Kokoro and its voices are under the Apache 2.0 licence, so the audio can be used commercially. The voice reads exactly the Short's own lines: the cover question (without its braces) and then every caption sentence, word for word. A sentence that isn't in the card's own text (a hook-test hook) is marked `framing` by `voice.cjs lines`; per `../VIDEO_PROCESS.md`, nothing new is voiced until both reviewers PASS it.
+
+```sh
+node tools/voice.cjs lines petrichor --no-lead > lines.json            # what to read, and any new framing
+pip install kokoro-onnx soundfile                                       # once; plus kokoro-v1.0.onnx and voices-v1.0.bin
+python3 tools/narrate.py lines.json clips/ --model kokoro-v1.0.onnx --voices voices-v1.0.bin --voice af_heart --speed 0.9
+node tools/voice.cjs place petrichor clips/ --no-lead --out out/        # out/petrichor-plain-long-voice.wav and -voice-timing.json
+node tools/render.cjs petrichor --no-lead --voice out/petrichor-plain-long-voice.wav --timing out/petrichor-plain-long-voice-timing.json
+```
+
+`narrate.py` says the same words the captions show, and only helps how they are said: years the usual way (1964 "nineteen sixty-four", 1901 "nineteen oh one", 2005 "two thousand five", 2015 "twenty fifteen", the 1830s "the eighteen thirties"), "to" in a range like 60–80% or a ratio like 1:20, "one N-th" for 1/N, degrees Fahrenheit and Celsius for °F and °C, and the pronunciations in `tools/pronounce.json` for words the reader gets wrong (petrichor, geosmin, Fresnel, Seurat, Antikythera…, checked against every card's lines). Add a word there when a new card brings one; `--show` prints how each line will be said without making audio.
+
+The puppet Short (shadow-puppetry) has no sentence ids to pin a voice to, so `voice.cjs` refuses it unless you add `--template` to narrate its template Short; pass `--template` to `tools/render.cjs` too, and the timing file records it.
+
+Brand lines (owner, 31 Dec 2026): a Short opens straight on the question, with the "DAILY CURIOSITY" mark already at the top of every page, and the voice ends with the sign-off "That's today's Daily Curiosity." as the last page turns to the address card. A deep dive (`--cut deep`) opens with "This is Daily Curiosity. Today's curiosity is:" before the question. These are spoken only, never captioned, and make no claim; `--no-brand` leaves them out.
+
+A timing is made for one card, cut, hook-test setting and opening: for the 3-second cover opening, pass `--open cover` to both `voice.cjs` steps. `render.cjs` and the page refuse a timing made for a different opening, since every caption would be out of step with the voice.
+
+`place` lays the sentences end to end (0.45 s between sentences, 1.2 s where the page turns, so the turn falls between them, and 2.5 s before a deep dive's recall reveal, time to think), pins each caption to the moment its sentence starts, and checks the clips are this Short's lines. In the page, load the WAV as the voiceover and the JSON under "Voice timing file"; the captions, the gold spoken word and the Short's length then follow the voice. The af_heart voice speaks about 175 words a minute at speed 1.0 and about 160 at 0.9; with the pauses, the rain Short at 0.9 comes to about 145 overall, inside the 140–150 that `../VIDEO_PROCESS.md` asks for.
 
 ## The deep dive (16:9)
 
@@ -47,16 +70,23 @@ Pick **Deep dive** under Length. The plan (owner, 24 Dec 2026): every card gets 
 | `src/opening.js` | The richer look: paper texture and light for every card, and detailed openings for the cards that have one. |
 | `src/leads.js` | Cover lines and new hooks for the five Shorts in the hook test. |
 | `src/long.js` | The deep dive: the 16:9 notebook spread, its timeline (sentences, recall, end card), thumbnail and captions file. |
-| `src/audio.js` | Ambient music and the voice/music mix. |
+| `src/music.js` | The built-in music, the harp waltz: an original harp and music-box phrase in 3/4 made in code (no licence needed). Its opening plays until the first sentence and then finishes its phrase while it fades over 4 s; its closing phrase starts just before the last sentence ends and lands on the home chord under the sign-off and address card. It sits 8 LU under the voice. |
+| `src/audio.js` | Ambient music, the voice/music mix, and the master: music dipped under the voice, about −14 LUFS, peaks under −1 dBFS. |
+| `src/sfx.js` | Paper and pencil sounds, made in code from the Short's timeline. |
 | `src/scene.js` | Shared drawing helpers and paper grain. |
 | `src/short-full.js`, `src/short.js` | The bespoke shadow-puppetry Short, long and short cuts. |
 | `cards/approved-cards.json` | The cards with their Draft Hashes. |
 | `build.py` | Rebuilds `index.html` from the files above (`--check` tells you if the committed copy is out of date). |
 | `tools/render.cjs` | Renders a Short and its stills without a browser (node canvas and ffmpeg). |
+| `tools/voice.cjs` | Narration: the lines to read (`lines`), then the voice track and caption timing from the clips (`place`). |
+| `tools/narrate.py` | Reads the lines with Kokoro, one WAV per line, with years and other numbers said the usual way. |
+| `tools/pronounce.json` | How the narration says names and terms that Kokoro's reader gets wrong. |
 | `tools/safe-area-test.cjs` | Makes the phone test clip for the Shorts player's safe area. |
 | `tools/sync-cards.cjs` | Checks the cards against the live text in `SRC/content.js`, and adds a newly approved card. |
 | `tools/frame-check.cjs` | Checks every frame of a finished MP4 for dark, blank or still stretches and sudden jumps, plus its specs and loudness. |
 | `tests/renderer.test.cjs` | Card hashes, site match, word-for-word captions, voiceover timing, layout, and the rebuild check. |
+| `tests/sound.test.cjs` | The harp waltz (the same every time, silent between its opening and ending, 8 LU under the voice), paper sounds and their modes, the master mix's loudness and music dip, and the narration lines and timing. |
+| `tests/test_narrate.py` | How years, ranges and listed words are said (`python3 -m unittest`). |
 | `tests/frame-check.test.cjs` | The frame check on made-up frames (needs nothing installed). |
 
 ## Rebuilding and checking
@@ -74,7 +104,7 @@ The card, caption and voiceover checks run without the packages; the layout and 
 
 ## Rendering without a browser
 
-`tools/render.cjs` draws the same frames as the page on a node canvas and encodes them with ffmpeg (H.264, 1080×1920 or 1920×1080 for a deep dive, 30 fps, silent; sound is mixed only in the page). The node canvas draws every Source Sans 3 weight with one face, so body text there looks a little heavier than in Chrome. It needs ffmpeg on the PATH.
+`tools/render.cjs` draws the same frames as the page on a node canvas and encodes them with ffmpeg (H.264, 1080×1920 or 1920×1080 for a deep dive, 30 fps). It is silent unless given a voice (`--voice` and `--timing`, which also bring the page-turn sounds; `--sfx-mode quiet` adds the quiet pencil and `--no-sfx` leaves them out) or `--sfx` alone. With a voice it also plays the harp waltz (`--music none` leaves it out); the ambient bed and a music file of your own are mixed only in the page. The node canvas draws every Source Sans 3 weight with one face, so body text there looks a little heavier than in Chrome. It needs ffmpeg on the PATH.
 
 ```sh
 node tools/render.cjs heat-pump                       # the long cut, written to out/
@@ -110,5 +140,7 @@ Add an entry to `HEROES` in `src/opening.js`, keyed by the card id: `{ page, end
 ## Licences
 
 - Playfair Display and Source Sans 3 are under the SIL Open Font License 1.1. The licence texts are in `SRC/fonts/`.
+- The paper and pencil sounds are generated by `src/sfx.js`, written for this project; no recordings are used.
+- Kokoro-82M (the narration voice, run by `tools/narrate.py`) and its voice files are under the Apache License 2.0. kokoro-onnx is MIT licensed. Neither is bundled here.
 - mp4-muxer 5.2.2 is MIT licensed, Copyright (c) 2023 Vanilagy. The notice is kept at the top of the inlined copy.
 - `tools/frame-check.cjs` is adapted from `short_qa.py` in [claude-animated-shorts](https://github.com/mromidev/claude-animated-shorts), MIT licensed, Copyright (c) 2026 Mr omi. The notice is kept at the top of the file.

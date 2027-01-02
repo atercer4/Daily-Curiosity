@@ -86,6 +86,80 @@ var DCAUDIO = (function () {
     });
   }
 
-  return { SR: SR, ambient: ambient, mix: mix, peak: peak };
+  // ---- master: voice, music and paper sounds into the final track (plain JavaScript, used by the page and
+  // the headless tools alike). Every input is sample arrays at 48 kHz: voice { L, R (optional), start, gain },
+  // music { L, R, gain }, sfx { L, R, gain, duck (dB, default -3) } or a list of them (DCSFX.forMaster). The music dips under the voice (duck, default
+  // -8 dB) and the paper sounds dip by their own duck. The whole track is then set to about -14 LUFS (YouTube's playback level) with
+  // its peaks held under -1 dBFS by a gentle limiter (target: null keeps the level as mixed). Returns { L, R, lufs, peakDb }.
+  function lufs(L, R) {
+    // ITU-R BS.1770 at 48 kHz: K-weighting, 400 ms blocks with 75% overlap, -70 LUFS and relative -10 LU gates
+    function kw(x) {
+      var y = new Float64Array(x.length), a1 = -1.69065929318241, a2 = 0.73248077421585, b0 = 1.53512485958697, b1 = -2.69169618940638, b2 = 1.19839281085285;
+      var c1 = -1.99004745483398, c2 = 0.99007225036621, x1 = 0, x2 = 0, y1 = 0, y2 = 0, u1 = 0, u2 = 0, z1 = 0, z2 = 0;
+      for (var i = 0; i < x.length; i++) {
+        var v = b0 * x[i] + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2; x2 = x1; x1 = x[i]; y2 = y1; y1 = v;
+        var w = v - 2 * u1 + u2 - c1 * z1 - c2 * z2; u2 = u1; u1 = v; z2 = z1; z1 = w; y[i] = w;
+      }
+      return y;
+    }
+    var kl = kw(L), kr = kw(R || L), blk = Math.floor(0.4 * SR), hop = Math.floor(0.1 * SR), ms = [];
+    for (var s = 0; s + blk <= kl.length; s += hop) {
+      var sum = 0; for (var i = s; i < s + blk; i++) sum += kl[i] * kl[i] + kr[i] * kr[i];
+      ms.push(sum / blk);
+    }
+    var ld = function (m) { return -0.691 + 10 * Math.log10(m); };
+    var g1 = ms.filter(function (m) { return m > 0 && ld(m) > -70; });
+    if (!g1.length) return -Infinity;
+    var avg = function (a) { return a.reduce(function (x, y) { return x + y; }, 0) / a.length; };
+    var rel = ld(avg(g1)) - 10, g2 = g1.filter(function (m) { return ld(m) > rel; });
+    return ld(avg(g2.length ? g2 : g1));
+  }
+
+  function master(o) {
+    var n = Math.ceil(o.dur * SR), L = new Float32Array(n), R = new Float32Array(n), i;
+    // where the voice is speaking: a smoothed level, fast to rise and slow to fall
+    var vL = new Float32Array(n), vR = new Float32Array(n), talk = new Float32Array(n), hasV = false;
+    if (o.voice && o.voice.L && o.voice.gain > 0) {
+      hasV = true;
+      var v0 = Math.round((o.voice.start || 0) * SR), g = o.voice.gain, VL = o.voice.L, VR = o.voice.R || VL;
+      for (i = 0; i < VL.length && v0 + i < n; i++) if (v0 + i >= 0) { vL[v0 + i] = VL[i] * g; vR[v0 + i] = VR[i] * g; }
+      var e = 0, up = 1 - Math.exp(-1 / (0.03 * SR)), dn = 1 - Math.exp(-1 / (0.45 * SR)), hold = 0;
+      for (i = 0; i < n; i++) {
+        var lv = Math.abs(vL[i]) + Math.abs(vR[i]) > 0.02 ? 1 : 0;
+        if (lv) hold = Math.floor(0.25 * SR); else if (hold > 0) { hold--; lv = 1; }
+        e += (lv - e) * (lv > e ? up : dn); talk[i] = e;
+      }
+    }
+    var duck = typeof o.duck === 'number' ? o.duck : Math.pow(10, -8 / 20);
+    var layers = [[o.music, duck]];
+    [].concat(o.sfx || []).forEach(function (l) { layers.push([l, Math.pow(10, (typeof l.duck === 'number' ? l.duck : -3) / 20)]); });
+    layers.forEach(function (pair) {
+      var m = pair[0], d = pair[1];
+      if (!m || !m.L || !(m.gain > 0)) return;
+      var ML = m.L, MR = m.R || m.L, N = Math.min(n, ML.length);
+      for (var k = 0; k < N; k++) { var gg = m.gain * (1 - (1 - d) * talk[k]); L[k] += ML[k] * gg; R[k] += MR[k] * gg; }
+    });
+    if (hasV) for (i = 0; i < n; i++) { L[i] += vL[i]; R[i] += vR[i]; }
+    var before = lufs(L, R), target = typeof o.target === 'number' ? o.target : -14;
+    if (isFinite(before) && o.target !== null) { var gain = Math.pow(10, (target - before) / 20); for (i = 0; i < n; i++) { L[i] *= gain; R[i] *= gain; } }
+    // limiter: 5 ms look-ahead, 120 ms release, ceiling -1 dBFS
+    var ceil = Math.pow(10, -1 / 20), la = Math.floor(0.005 * SR), rel = 1 - Math.exp(-1 / (0.12 * SR));
+    var need = new Float32Array(n); for (i = 0; i < n; i++) { var pk = Math.max(Math.abs(L[i]), Math.abs(R[i])); need[i] = pk > ceil ? ceil / pk : 1; }
+    var gr = 1, q = [], out = new Float32Array(n);
+    // running minimum of the needed gain over the look-ahead window (a monotonic queue)
+    for (i = 0; i < n + la; i++) {
+      if (i < n) { while (q.length && need[q[q.length - 1]] >= need[i]) q.pop(); q.push(i); }
+      var j = i - la; if (j < 0) continue;
+      while (q.length && q[0] < j) q.shift();
+      var want = q.length ? need[q[0]] : 1;
+      gr = want < gr ? want : gr + (want - gr) * rel;
+      out[j] = gr;
+    }
+    var p = 0; for (i = 0; i < n; i++) { L[i] *= out[i]; R[i] *= out[i]; p = Math.max(p, Math.abs(L[i]), Math.abs(R[i])); }
+    if (p > ceil) { var k2 = ceil / p; for (i = 0; i < n; i++) { L[i] *= k2; R[i] *= k2; } p = ceil; }
+    return { L: L, R: R, lufs: lufs(L, R), peakDb: p > 0 ? 20 * Math.log10(p) : -Infinity };
+  }
+
+  return { SR: SR, ambient: ambient, mix: mix, master: master, lufs: lufs, peak: peak };
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = DCAUDIO;

@@ -177,7 +177,7 @@ ol.renders .msg:empty{display:none}
 
       <div class="panel" id="soundPanel">
         <h2>3. Sound</h2>
-        <p class="note" style="margin-top:0">Optional. With no voiceover and no music the Short is silent, as before. Files you choose stay in this browser; nothing is uploaded.</p>
+        <p class="note" style="margin-top:0">Page-turn sounds are on by default; with them set to None and no voiceover or music, the Short is silent. Files you choose stay in this browser; nothing is uploaded.</p>
         <div class="snd">
           <label for="vFile" class="sl">Voiceover file (mp3, wav or m4a)</label>
           <input id="vFile" class="ctl" type="file" accept="audio/*,.mp3,.wav,.m4a">
@@ -187,12 +187,30 @@ ol.renders .msg:empty{display:none}
             <input id="vVol" class="ctl" type="range" min="0" max="150" step="5" value="100">
             <div class="row"><label for="vStart" class="sl" style="margin:0">Voice starts at</label><input id="vStart" class="ctl num" type="number" min="0" max="600" step="0.1" value="0"><span class="note" style="margin:0">seconds</span></div>
             <div class="row" style="margin-top:10px"><button id="vClear" class="small ctl" type="button">Remove the voiceover</button></div>
+            <label for="tFile" class="sl" style="margin-top:12px">Voice timing file (.json, optional)</label>
+            <input id="tFile" class="ctl" type="file" accept=".json,application/json">
+            <p class="note" id="tInfo">From tools/voice.cjs: it sets every caption to start when its sentence is spoken, and sets the voice start.</p>
           </div>
         </div>
         <fieldset class="snd">
+          <legend class="sl">Paper sounds</legend>
+          <p class="note" style="margin-top:0">Made in this page, so there is nothing to license.</p>
+          <div class="opts">
+            <label class="opt"><input class="ctl" type="radio" name="fx" value="none"> <span><b>None</b></span></label>
+            <label class="opt"><input class="ctl" type="radio" name="fx" value="turns" checked> <span><b>Page turns only</b><br>A paper rustle at each page turn and at the end card (the owner’s pick, 31 Dec 2026)</span></label>
+            <label class="opt"><input class="ctl" type="radio" name="fx" value="quiet"> <span><b>Page turns, quiet pencil</b><br>The pencil scratch and label ticks, 12 dB down</span></label>
+          </div>
+          <div id="fxVolBox" hidden style="margin-top:12px">
+            <label for="fxVol" class="sl">Paper sounds volume: <span id="fxVolL">100%</span></label>
+            <input id="fxVol" class="ctl" type="range" min="0" max="200" step="10" value="100">
+          </div>
+          <p class="note" id="fxNote" hidden>The deep dive and the puppet scenes don’t have these sounds yet.</p>
+        </fieldset>
+        <fieldset class="snd">
           <legend class="sl">Music</legend>
           <div class="opts">
-            <label class="opt"><input class="ctl" type="radio" name="music" value="none" checked> <span><b>No music</b></span></label>
+            <label class="opt"><input class="ctl" type="radio" name="music" value="harp" checked> <span><b>Harp waltz</b> (the owner’s pick)<br>An original harp and music-box phrase made in this page: it finishes under the first sentence, then comes back to close the video</span></label>
+            <label class="opt"><input class="ctl" type="radio" name="music" value="none"> <span><b>No music</b></span></label>
             <label class="opt"><input class="ctl" type="radio" name="music" value="gen"> <span><b>Generated ambient</b><br>Soft pads that change at each page turn, made in this page</span></label>
             <label class="opt"><input class="ctl" type="radio" name="music" value="file"> <span><b>My music file</b><br>Played from the start, trimmed and faded out at the end</span></label>
           </div>
@@ -206,6 +224,7 @@ ol.renders .msg:empty{display:none}
             <input id="mVol" class="ctl" type="range" min="0" max="100" step="5" value="35">
           </div>
         </fieldset>
+        <p class="note">With sound, the music dips under the voice and the whole track is set to about −14 LUFS, YouTube’s playback level, with its peaks under −1 dBFS.</p>
         <label class="chk"><input id="pSound" class="ctl" type="checkbox" checked> Play the sound with the preview</label>
         <p class="note" id="sndSum"></p>
       </div>
@@ -280,7 +299,8 @@ __AUDIO__
   let capMode = 'phrases', coverOpen = false, richLook = true, leadOn = true;
   const renders = []; let shown = null, rseq = 0;
   const pins = new Map();               // card|cut -> { beatId: start seconds }
-  const AU = { voice: null, vGain: 1, vStart: 0, music: 'none', mfile: null, mGain: 0.35 };
+  const endsMap = new Map();            // card|cut -> { beatId: narration end seconds } from a voice timing file
+  const AU = { voice: null, vGain: 1, vStart: 0, music: 'harp', mfile: null, mGain: 0.35, fx: 'turns', fxGain: 1 };
   const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
   let mixCache = { key: null, p: null }, ambCache = { key: null, p: null };
   let actx = null, src = null, sndT0 = 0, sndOff = 0, sndTok = 0;
@@ -362,12 +382,12 @@ __AUDIO__
     if (!cur) return;
     const bes = BESPOKE[cur.card.id];
     if (deep()) {
-      M = DCLONG.build(cur.card, { starts: pins.get(key()) || {}, highlight: !!AU.voice, minDuration: voiceEnd(), figs: figs.get(cur.card.id) || {}, titles: titles.get(cur.card.id) || {}, rich: richLook, createCanvas: mkCanvas });
+      M = DCLONG.build(cur.card, { starts: pins.get(key()) || {}, ends: endsMap.get(key()) || {}, highlight: !!AU.voice, minDuration: voiceEnd(), figs: figs.get(cur.card.id) || {}, titles: titles.get(cur.card.id) || {}, rich: richLook, createCanvas: mkCanvas });
     } else if (mode === 'bespoke' && bes) M = bes[cut];
     else {
       const k = key();
       if (!sel.has(k)) sel.set(k, E.defaults(cur.card, cut, coverOpen ? 3.9 : undefined, leadFor()));
-      M = E.build(cur.card, Object.assign({ cut, select: sel.get(k), figs: figs.get(cur.card.id) || {}, titles: titles.get(cur.card.id) || {}, starts: pins.get(k) || {}, minDuration: voiceEnd() }, look()));
+      M = E.build(cur.card, Object.assign({ cut, select: sel.get(k), figs: figs.get(cur.card.id) || {}, titles: titles.get(cur.card.id) || {}, starts: pins.get(k) || {}, ends: endsMap.get(k) || {}, minDuration: voiceEnd() }, look()));
     }
     setSize(M.W || 1080, M.H || 1920);
     M.layout(ctx);
@@ -401,13 +421,13 @@ __AUDIO__
 
   function drawLengths() {
     const bes = BESPOKE[cur.card.id];
-    const dd = DCLONG.build(cur.card, { starts: pins.get(cur.card.id + '|deep') || {}, minDuration: voiceEnd(), rich: richLook, createCanvas: mkCanvas }).TL;
+    const dd = DCLONG.build(cur.card, { starts: pins.get(cur.card.id + '|deep') || {}, ends: endsMap.get(cur.card.id + '|deep') || {}, minDuration: voiceEnd(), rich: richLook, createCanvas: mkCanvas }).TL;
     $('lDeep').textContent = 'Deep dive, ' + mmss(dd.duration).replace(/\.\d$/, '');
     $('lDeepD').textContent = 'The companion to the Short: a 16:9 video (1920×1080) of the card’s story, ' + dd.words + ' words, from the question to the card’s address';
     ['long', 'short'].forEach((c) => {
       let d;
       if (mode === 'bespoke' && bes) d = bes[c].TL.duration;
-      else { const k = cur.card.id + '|' + c; const s = sel.get(k) || E.defaults(cur.card, c, coverOpen ? 3.9 : undefined, leadFor()); d = E.build(cur.card, Object.assign({ cut: c, select: s, starts: pins.get(k) || {}, minDuration: voiceEnd() }, look())).TL.duration; }
+      else { const k = cur.card.id + '|' + c; const s = sel.get(k) || E.defaults(cur.card, c, coverOpen ? 3.9 : undefined, leadFor()); d = E.build(cur.card, Object.assign({ cut: c, select: s, starts: pins.get(k) || {}, ends: endsMap.get(k) || {}, minDuration: voiceEnd() }, look())).TL.duration; }
       $(c === 'long' ? 'lLong' : 'lShort').textContent = (c === 'long' ? 'Long cut, ' : 'Short cut, ') + Math.round(d) + ' seconds';
       $(c === 'long' ? 'lLongD' : 'lShortD').textContent = mode === 'bespoke' && bes
         ? (c === 'long' ? 'Three puppet figures: the screen, the boundary, the craft' : 'The hook and the first puppet figure only')
@@ -540,13 +560,16 @@ __AUDIO__
   }
 
   // ---- sound ---------------------------------------------------------------------------
-  const hasSound = () => !!(AU.voice || AU.music === 'gen' || (AU.music === 'file' && AU.mfile));
+  const fxAvail = () => !!(M && M.sounds && !deep() && !(BESPOKE[cur.card.id] && mode === 'bespoke'));
+  const fxUsed = () => AU.fx !== 'none' && fxAvail();
+  const hasSound = () => !!(AU.voice || AU.music === 'harp' || AU.music === 'gen' || (AU.music === 'file' && AU.mfile) || fxUsed());
   const voiceEnd = () => (AU.voice ? AU.vStart + AU.voice.dur + 1.5 : undefined);
   const soundWanted = () => !!(actx && $('pSound').checked && playing && !busy && hasSound() && OAC);
   function soundLabel() {
     const p = [];
     if (AU.voice) p.push('voiceover');
-    if (AU.music === 'gen') p.push('generated ambient music'); else if (AU.music === 'file' && AU.mfile) p.push('music file');
+    if (AU.music === 'harp') p.push('the harp waltz at the start and end'); else if (AU.music === 'gen') p.push('generated ambient music'); else if (AU.music === 'file' && AU.mfile) p.push('music file');
+    if (fxUsed()) p.push(AU.fx === 'turns' ? 'page-turn sounds' : 'page turns and a quiet pencil');
     return p.join(' + ');
   }
   function pageChanges() {
@@ -565,13 +588,35 @@ __AUDIO__
   }
   function ensureMix() {
     if (!hasSound() || !OAC) return Promise.resolve(null);
-    const k = JSON.stringify([DUR, cur.card.id, cut, mode, AU.voice && AU.voice.id, AU.vGain, AU.vStart, AU.music, AU.music === 'file' && AU.mfile ? AU.mfile.id : 0, AU.mGain, pageChanges().map((x) => +x.toFixed(2))]);
+    const cues = fxUsed() ? M.sounds() : null;
+    const k = JSON.stringify([DUR, cur.card.id, cut, mode, AU.voice && AU.voice.id, AU.vGain, AU.vStart, AU.music, AU.music === 'file' && AU.mfile ? AU.mfile.id : 0, AU.mGain, pageChanges().map((x) => +x.toFixed(2)), cues, AU.fx, AU.fxGain]);
     if (mixCache.key !== k) {
       const p = (async () => {
+        // the music on its own (faded in and out), then DCAUDIO.master lays the voice and the paper sounds
+        // over it, dips the music under the voice and sets the loudness
         let music = null;
-        if (AU.music === 'gen') music = { buffer: await ambientBuf(), gain: AU.mGain, file: false };
-        else if (AU.music === 'file' && AU.mfile) music = { buffer: AU.mfile.buffer, gain: AU.mGain, file: true };
-        return DCAUDIO.mix(OAC, { dur: DUR, voice: AU.voice ? { buffer: AU.voice.buffer, gain: AU.vGain, start: AU.vStart } : null, music });
+        if (AU.music === 'gen') music = { buffer: await ambientBuf(), gain: 1, file: false };
+        else if (AU.music === 'file' && AU.mfile) music = { buffer: AU.mfile.buffer, gain: 1, file: true };
+        const mb = music ? await DCAUDIO.mix(OAC, { dur: DUR, music }) : null;
+        const ch = (b) => [b.getChannelData(0), b.numberOfChannels > 1 ? b.getChannelData(1) : b.getChannelData(0)];
+        const fx = cues ? DCSFX.render(cues, DUR, cur.card.id, AU.fx) : null;
+        const vc = AU.voice ? ch(AU.voice.buffer) : null, mc = mb ? ch(mb) : null;
+        // the harp waltz: its opening phrase finishes under the first sentence, its closing phrase follows the last;
+        // it sits 8 LU under the voice, and the volume slider scales it (35%, the slider's default, keeps that level)
+        let hm = null;
+        if (AU.music === 'harp') {
+          // the puppet scenes keep their last caption's end in TL.turns.end
+          const bt = M.TL.beats || [], last = isFinite(M.TL.end) ? M.TL.end : (M.TL.turns && M.TL.turns.end) || DUR - 3;
+          const mu = DCMUSIC.render({ dur: DUR, first: bt.length && isFinite(bt[0].a) ? bt[0].a : 1, last });
+          hm = { L: mu.L, R: mu.R, gain: DCMUSIC.gainFor(vc ? DCAUDIO.lufs(vc[0], vc[1]) + 20 * Math.log10(Math.max(1e-6, AU.vGain)) : -Infinity, DCAUDIO.lufs) * AU.mGain / 0.35 };
+        }
+        const out = DCAUDIO.master({ dur: DUR,
+          voice: vc ? { L: vc[0], R: vc[1], start: AU.vStart, gain: AU.vGain } : null,
+          music: hm || (mc ? { L: mc[0], R: mc[1], gain: AU.mGain } : null),
+          sfx: DCSFX.forMaster(fx, 0.4 * AU.fxGain) });
+        const buf = new AudioBuffer({ numberOfChannels: 2, length: out.L.length, sampleRate: DCAUDIO.SR });
+        buf.copyToChannel(out.L, 0); buf.copyToChannel(out.R, 1);
+        return buf;
       })();
       mixCache = { key: k, p };
       p.catch(() => { if (mixCache.p === p) mixCache = { key: null, p: null }; });
@@ -601,6 +646,41 @@ __AUDIO__
     return await c.decodeAudioData(ab);
   }
   let fileSeq = 0;
+  // a voice timing file from tools/voice.cjs: the caption starts for one card, cut and opening
+  async function loadTiming(f) {
+    if (!f) return;
+    const bad = (m) => { $('tInfo').className = 'note bad'; $('tInfo').textContent = m; $('tFile').value = ''; };
+    let j;
+    try { j = JSON.parse(await f.text()); } catch (e) { return bad('That file isn’t a voice timing file.'); }
+    if (!j || typeof j.starts !== 'object' || !j.card) return bad('That file isn’t a voice timing file.');
+    if (j.card !== cur.card.id || j.cut !== cut) return bad('That timing is for ' + j.card + ' (' + j.cut + ' cut). Pick that card and cut first.');
+    // narration for a card with puppet scenes is made for its template Short (voice.cjs --template); the puppet
+    // scenes have fixed scripts and timings, so a voice timing can't be applied to them
+    if (cut !== 'deep' && BESPOKE[j.card] && mode === 'bespoke') return bad('That timing is for the reusable-template Short. Pick “Reusable templates” above first.');
+    // the cover line and the cover opening are Short options; a deep dive has neither
+    if (cut !== 'deep' && !!(j.lead && DCLEADS.get(j.card)) !== !!leadFor()) return bad('That timing was made ' + (j.lead ? 'with' : 'without') + ' the cover line and new hook. Set that option the same way first.');
+    if (cut !== 'deep' && (j.open || 'hot') !== (coverOpen ? 'cover' : 'hot')) return bad('That timing was made ' + ((j.open || 'hot') === 'cover' ? 'with' : 'without') + ' the 3-second cover opening. Set that option the same way first.');
+    // a Short's sentence choice follows the narration: the captions the timing file voices, in its order
+    let narrated = null;
+    if (cut !== 'deep' && Array.isArray(j.lines)) {
+      const ids = j.lines.map((l) => l.id).filter((id) => !/^(question|intro|signoff)$/.test(id));
+      const known = E.units(cur.card, leadFor()).list.map((u) => u.id);
+      if (ids.some((id) => known.indexOf(id) < 0)) return bad('That timing names sentences this card doesn’t have.');
+      narrated = ids;
+    }
+    const m = {};
+    Object.keys(j.starts).forEach((id) => { const v = Number(j.starts[id]); if (isFinite(v) && v >= 0) m[id] = Math.round(v * 1000) / 1000; });
+    pins.set(key(), m);
+    if (narrated && narrated.length) sel.set(key(), narrated);
+    // the last caption stays up until its narration ends (older files: start + seconds of the last line)
+    const en = {}, ln = Array.isArray(j.lines) ? j.lines[j.lines.length - 1] : null;
+    const src = j.ends && typeof j.ends === 'object' ? j.ends : ln && ln.id !== 'question' ? { [ln.id]: Number(ln.start) + Number(ln.seconds) } : {};
+    Object.keys(src).forEach((id) => { const v = Number(src[id]); if (isFinite(v) && v >= 0) en[id] = Math.round(v * 1000) / 1000; });
+    endsMap.set(key(), en);
+    AU.vStart = isFinite(Number(j.voiceStart)) ? Math.max(0, Number(j.voiceStart)) : 0; $('vStart').value = AU.vStart;
+    $('tInfo').className = 'note'; $('tInfo').textContent = f.name + ': ' + Object.keys(m).length + ' caption starts set' + (j.voice ? ', for the ' + j.voice + ' voice at speed ' + j.speed : '') + '.';
+    rebuild(false);
+  }
   async function pickVoice(f) {
     if (!f) return;
     $('vInfo').className = 'note'; $('vInfo').textContent = 'Reading ' + f.name + '…';
@@ -628,6 +708,9 @@ __AUDIO__
       return;
     }
     $('vCtl').hidden = !AU.voice;
+    $('fxVolBox').hidden = AU.fx === 'none' || !fxAvail();
+    $('fxNote').hidden = AU.fx === 'none' || fxAvail();
+    $('fxVolL').textContent = Math.round(AU.fxGain * 100) + '%';
     $('mFileBox').hidden = AU.music !== 'file';
     $('mVolBox').hidden = AU.music === 'none';
     $('vVolL').textContent = Math.round(AU.vGain * 100) + '%';
@@ -938,9 +1021,12 @@ __AUDIO__
   });
   $('pasteGo').addEventListener('click', () => { pasteLoad().catch((e) => { $('pasteNote').className = 'note bad'; $('pasteNote').textContent = 'Could not load it: ' + (e && e.message ? e.message : String(e)); }); });
   $('play').addEventListener('click', () => { wake(); setPlay(!playing); });
-  $('clearTimes').addEventListener('click', () => { pins.delete(key()); rebuild(false); });
+  $('clearTimes').addEventListener('click', () => { pins.delete(key()); endsMap.delete(key()); rebuild(false); });
   $('vFile').addEventListener('change', (e) => { wake(); pickVoice(e.target.files && e.target.files[0]); });
   $('vClear').addEventListener('click', () => { AU.voice = null; $('vFile').value = ''; $('vInfo').className = 'note'; $('vInfo').textContent = 'No voiceover.'; rebuild(false); });
+  document.querySelectorAll('input[name=fx]').forEach((r) => r.addEventListener('change', () => { if (r.checked) { wake(); AU.fx = r.value; drawSound(); restartSoon(); } }));
+  $('fxVol').addEventListener('input', (e) => { AU.fxGain = (parseFloat(e.target.value) || 0) / 100; drawSound(); restartSoon(); });
+  $('tFile').addEventListener('change', (e) => { loadTiming(e.target.files && e.target.files[0]); });
   $('vVol').addEventListener('input', (e) => { AU.vGain = (parseFloat(e.target.value) || 0) / 100; drawSound(); restartSoon(); });
   $('vStart').addEventListener('change', (e) => { const v = parseFloat(e.target.value); AU.vStart = isFinite(v) ? Math.max(0, Math.min(600, v)) : 0; e.target.value = AU.vStart; rebuild(false); });
   document.querySelectorAll('input[name=music]').forEach((r) => r.addEventListener('change', () => { if (r.checked) { wake(); AU.music = r.value; drawSound(); restartSoon(); } }));
