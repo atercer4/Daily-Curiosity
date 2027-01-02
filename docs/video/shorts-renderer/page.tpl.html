@@ -652,6 +652,9 @@ __AUDIO__
     try { j = JSON.parse(await f.text()); } catch (e) { return bad('That file isn’t a voice timing file.'); }
     if (!j || typeof j.starts !== 'object' || !j.card) return bad('That file isn’t a voice timing file.');
     if (j.card !== cur.card.id || j.cut !== cut) return bad('That timing is for ' + j.card + ' (' + j.cut + ' cut). Pick that card and cut first.');
+    // narration for a card with puppet scenes is made for its template Short (voice.cjs --template); the puppet
+    // scenes have fixed scripts and timings, so a voice timing can't be applied to them
+    if (cut !== 'deep' && BESPOKE[j.card] && mode === 'bespoke') return bad('That timing is for the reusable-template Short. Pick “Reusable templates” above first.');
     // the cover line and the cover opening are Short options; a deep dive has neither
     if (cut !== 'deep' && !!(j.lead && DCLEADS.get(j.card)) !== !!leadFor()) return bad('That timing was made ' + (j.lead ? 'with' : 'without') + ' the cover line and new hook. Set that option the same way first.');
     if (cut !== 'deep' && (j.open || 'hot') !== (coverOpen ? 'cover' : 'hot')) return bad('That timing was made ' + ((j.open || 'hot') === 'cover' ? 'with' : 'without') + ' the 3-second cover opening. Set that option the same way first.');
