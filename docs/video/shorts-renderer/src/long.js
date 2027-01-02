@@ -479,7 +479,13 @@ var DCLONG = (function () {
       var m = /^Figure (?:title )?(\d+)\b/.exec(f);
       return !/^End card:/.test(f) && !(m && PAGES[+m[1] - 1] && PAGES[+m[1] - 1].holds >= 0);
     });
-    PAGES.forEach(function (pg, i) { if (pg.holds >= 0) flags.push('Figure ' + (i + 1) + ' has no drawing of its own, so Figure ' + (pg.holds + 1) + ' stays on screen with its title.'); });
+    PAGES.forEach(function (pg, i) {
+      if (pg.holds < 0) return;
+      // a title typed on the page for a kept figure is new wording on screen, so it stays on the review list
+      var custom = opts.titles && typeof opts.titles[pg.key] === 'string' && pg.title !== PAGES[pg.holds].title;
+      if (custom) flags.push('Figure title ' + (i + 1) + ': “' + pg.title + '” (new framing words).');
+      flags.push('Figure ' + (i + 1) + ' has no drawing of its own, so Figure ' + (pg.holds + 1) + '’s drawing stays on screen' + (custom ? ' under the title above.' : ' with its title.'));
+    });
     flags.unshift('Format: the deep dive, a 16:9 video (1920×1080), laid out as an open notebook: figure on the left page, the card’s sentences on the right page.');
     flags.push('Section headings “THE IDEA”, “LOOK CLOSER” and “REMEMBER THIS?” are the headings the site uses for those parts of a card.');
     if (recall) flags.push('“Remember this?” spread: the card’s recall prompt, a ' + THINK.toFixed(1) + ' s pause, then its reveal (both approved card text).');

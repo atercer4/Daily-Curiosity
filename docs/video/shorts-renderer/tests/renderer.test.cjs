@@ -232,6 +232,11 @@ test('deep dive: no card shows the stand-in box; a page with no drawing keeps th
   const rain = LIB.find((e) => e.card.id === 'petrichor').card, R = LONG.build(rain, { rich: false });
   assert.deepEqual(R.pages.map((p) => p.tpl), ['drawn', 'drawn', 'drawn', 'hold', 'drawn']);
   assert.equal(R.pages[4].title, 'Fig. 4 — When drops release the most aerosols');
+  // a title typed for a kept figure is new wording, so it stays on the review list
+  const T2 = LONG.build(rain, { rich: false, titles: { deep1: 'An entirely new claim' } });
+  assert.equal(T2.pages[3].title, 'An entirely new claim');
+  assert.ok(T2.flags.some((f) => f.includes('“An entirely new claim”')), 'custom title on a kept figure is flagged');
+  assert.ok(!R.flags.some((f) => /^Figure title 4:/.test(f)), 'a reused title is not flagged again');
   // a figure picked on the page still wins, and the Shorts keep their own figures
   const P = LONG.build(rain, { rich: false, figs: { deep1: 'emblem' } });
   assert.equal(P.pages[3].tpl, 'emblem');
