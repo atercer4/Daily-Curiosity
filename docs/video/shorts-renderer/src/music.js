@@ -76,13 +76,14 @@ var DCMUSIC = (function () {
 
   function render(o) {
     var n = Math.ceil(o.dur * SR), L = new Float32Array(n), R = new Float32Array(n);
-    var op = opening(), en = ending(), first = Math.max(0.5, o.first), fadeEnd = first + 4;
+    var op = opening(), en = ending(), first = Math.max(0.5, isFinite(o.first) ? o.first : 1), fadeEnd = first + 4;
+    var last = isFinite(o.last) ? o.last : o.dur - 3;   // a missing end still gets its closing phrase
     for (var i = 0; i < op.L.length && i < n; i++) {
       var t = i / SR, e = t < first ? 1 : Math.max(0, 1 - (t - first) / 4);
       if (t > fadeEnd) break;
       L[i] += op.L[i] * e; R[i] += op.R[i] * e;
     }
-    var s0 = Math.round(Math.max(fadeEnd, o.last - 0.3) * SR);
+    var s0 = Math.round(Math.max(fadeEnd, last - 0.3) * SR);
     for (var k = 0; k < en.L.length && s0 + k < n; k++) {
       var tt = (s0 + k) / SR, g = Math.min(1, k / SR / 0.3), r = o.dur - tt;
       if (r < 1) g *= Math.max(0, r);

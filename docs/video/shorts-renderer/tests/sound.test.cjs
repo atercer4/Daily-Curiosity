@@ -154,6 +154,9 @@ test('harp waltz: the same every time, plays only at the start and the end, and 
   const g = MU.gainFor(-20, A.lufs), op = MU.opening();
   const scaled = { L: op.L.map((x) => x * g), R: op.R.map((x) => x * g) };
   assert.ok(Math.abs(A.lufs(scaled.L, scaled.R) - -28) < 0.2);
+  // with no known end (the puppet scenes keep theirs elsewhere), the closing phrase still plays before the end
+  const u = MU.render({ dur: 60, first: 3, last: undefined });
+  assert.ok(rms(u.L, 57.5, 59) > 0.01);
   // a short video: the ending never starts before the opening has faded
   const s = MU.render({ dur: 8, first: 1, last: 2 });
   assert.ok(rms(s.L, 4.9, 5) > 0 && s.L.length === 8 * SR);

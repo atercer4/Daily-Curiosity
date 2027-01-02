@@ -131,7 +131,9 @@ async function main() {
       let music = null;
       if (o.music === 'harp') {
         const MU = require(path.join(T.ROOT, 'src', 'music.js')), bt = M.TL.beats;
-        const mu = MU.render({ dur: DUR, first: bt.length ? bt[0].a : 1, last: M.TL.end });
+        // the puppet scenes keep their last caption's end in TL.turns.end
+        const last = isFinite(M.TL.end) ? M.TL.end : (M.TL.turns && M.TL.turns.end) || DUR - 3;
+        const mu = MU.render({ dur: DUR, first: bt && bt.length && isFinite(bt[0].a) ? bt[0].a : 1, last });
         music = { L: mu.L, R: mu.R, gain: MU.gainFor(voice ? A.lufs(voice.L, voice.L) : -Infinity, A.lufs) };
       }
       const mixd = A.master({ dur: DUR, voice, music, sfx: FX.forMaster(fx, 0.4 * o.sfxVol) });
