@@ -1553,6 +1553,76 @@
     }
   });
 
+  // Deep dive only (src/long.js): a figure for the last "Look closer" paragraph, which the Shorts don't reach
+  // (owner, 1 Jan 2027: a real figure in place of the stand-in box). It shows only what the card says: light and
+  // moderate rain released far more aerosols than heavy rain; sandy or clay soils released lots; the most came from
+  // drops neither too fast nor too slow, on a surface neither too wet nor too dry; the study measured aerosols, not smell.
+  if (E.registerExtra) E.registerExtra('petrichor', {
+    deep2: function (H) {
+      var cols = [110, 270, 430];
+      // a curly bracket under the light and moderate columns
+      var br = 'M40 356 Q40 368 60 368 L180 368 Q190 368 190 380 Q190 368 200 368 L330 368 Q350 368 350 356';
+      var scale = function (y) { return 'M60 ' + y + ' L480 ' + y + ' M60 ' + (y - 9) + ' L60 ' + (y + 9) + ' M480 ' + (y - 9) + ' L480 ' + (y + 9); };
+      return {
+        title: 'When drops release the most aerosols',
+        steps: [
+          { sh: 'M190 202 L190 312 M350 202 L350 312', tone: 'muted', lw: 1.5, dash: [6, 8] },
+          { sh: H.rect(40, 312, 460, 34), tone: 'ink', fill: 'wood', lw: 3, at: 0.04 },
+          { sh: br, tone: 'gold', lw: 3, at: 0.16 },
+          { sh: 'M400 368 L460 368', tone: 'gold', lw: 3, at: 0.19 },
+          { sh: scale(482), tone: 'ink', lw: 3, at: 0.3 },
+          { sh: 'M222 482 L318 482', tone: 'gold', lw: 10, at: 0.36 },
+          { sh: scale(566), tone: 'ink', lw: 3, at: 0.4 },
+          { sh: 'M222 566 L318 566', tone: 'gold', lw: 10, at: 0.46 },
+          { sh: 'M270 492 L270 556', tone: 'gold', lw: 2.5, dash: [4, 5], at: 0.48 }
+        ],
+        labels: [
+          { text: 'Light rain', x: cols[0], y: 190, anchor: 'middle', at: 0.02 },
+          { text: 'Moderate', x: cols[1], y: 190, anchor: 'middle', at: 0.04 },
+          { text: 'Heavy rain', x: cols[2], y: 190, anchor: 'middle', at: 0.06 },
+          { text: 'Soil', x: 56, y: 337, tone: 'ink', at: 0.06 },
+          { text: 'sandy or clay soils: lots of aerosols', x: 484, y: 337, anchor: 'end', note: true, at: 0.24 },
+          { text: 'far more aerosols', x: 190, y: 404, anchor: 'middle', tone: 'gold', at: 0.18 },
+          { text: 'fewer', x: cols[2], y: 404, anchor: 'middle', note: true, at: 0.2 },
+          { text: 'Drop speed', x: 40, y: 466, at: 0.3 },
+          { text: 'too slow', x: 60, y: 508, note: true, at: 0.32 },
+          { text: 'too fast', x: 480, y: 508, anchor: 'end', note: true, at: 0.33 },
+          { text: 'Most aerosols', x: 282, y: 530, tone: 'gold', at: 0.5 },
+          { text: 'Surface', x: 40, y: 550, at: 0.4 },
+          { text: 'too dry', x: 60, y: 592, note: true, at: 0.42 },
+          { text: 'too wet', x: 480, y: 592, anchor: 'end', note: true, at: 0.43 },
+          { text: 'the study measured aerosols, not smell', x: 270, y: 632, anchor: 'middle', note: true, at: 0.6 }
+        ],
+        anim: function (ctx, L) {
+          var p = seq(71, 160, 0, 1), dens = [3, 7, 30];
+          // rain in each column: a few drops, more, then heavy rain, all falling at the same speed
+          if (L.f > 0.02) {
+            var on = L.EP(L.t, L.T(0.02), L.T(0.1));
+            ctx.strokeStyle = RAIN; ctx.lineWidth = 2.5; ctx.lineCap = 'round';
+            dens.forEach(function (n, c) {
+              for (var j = 0; j < n; j++) {
+                var u = (L.t * 1.2 + p[j + c * 10]) % 1, x = cols[c] - 64 + p[(j * 11 + c * 29 + 50) % 160] * 128, y = 206 + u * 92;
+                ctx.globalAlpha = 0.65 * on * Math.min(1, (1 - u) * 6); ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - 2, y + 11); ctx.stroke();
+              }
+            });
+          }
+          // aerosols fizzing up off the soil: many under light and moderate rain, a few under heavy rain
+          if (L.f > 0.1) {
+            var k = L.EP(L.t, L.T(0.1), L.T(0.18)), many = [16, 16, 3];
+            ctx.fillStyle = L.C.accent;
+            many.forEach(function (n, c) {
+              for (var m = 0; m < n; m++) {
+                var v = (L.t * 0.3 + p[m + c * 16 + 90]) % 1, x = cols[c] - 56 + p[(m * 7 + c * 13) % 160] * 112, y = 308 - v * 56;
+                ctx.globalAlpha = k * Math.sin(v * Math.PI) * 0.9; ctx.beginPath(); ctx.arc(x + Math.sin(L.t * 2 + m) * 2, y, 2.8, 0, Math.PI * 2); ctx.fill();
+              }
+            });
+          }
+          ctx.globalAlpha = 1;
+        }
+      };
+    }
+  });
+
   // ===================================================================== batch 5
   // ---- true-fresco
   var STONE = '#C9C1B0', WET = '#C7D3D9', OCHRE = '#D49A5A', SIN = '#9A3E24';

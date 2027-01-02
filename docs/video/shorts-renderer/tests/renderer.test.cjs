@@ -213,6 +213,36 @@ test('deep-dive extra scenes never change a Short', () => {
   assert.deepEqual(D.pages.map((p) => p.tpl), ['drawn', 'drawn', 'drawn', 'drawn', 'drawn']);
 });
 
+test('deep dive: no card shows the stand-in box; a page with no drawing keeps the one before it, and figure numbers count drawings', () => {
+  for (const { card } of LIB) {
+    const M = LONG.build(card, { rich: false });
+    let n = 0;
+    M.pages.forEach((pg, i) => {
+      assert.notEqual(pg.tpl, 'phrase', card.id + ' page ' + (i + 1));
+      if (pg.tpl === 'hold') {
+        assert.ok(i > 0 && pg.holds < i && M.pages[pg.holds].tpl !== 'hold', card.id + ' page ' + (i + 1) + ' keeps an earlier drawing');
+        assert.equal(pg.title, M.pages[pg.holds].title, card.id + ' kept figure keeps its title');
+      } else {
+        n++;
+        assert.match(pg.title, new RegExp('^Fig\\. ' + n + ' — '), card.id + ' page ' + (i + 1));
+      }
+    });
+  }
+  // the rain card: figure 3 stays for the fourth paragraph, then its own figure for the last one
+  const rain = LIB.find((e) => e.card.id === 'petrichor').card, R = LONG.build(rain, { rich: false });
+  assert.deepEqual(R.pages.map((p) => p.tpl), ['drawn', 'drawn', 'drawn', 'hold', 'drawn']);
+  assert.equal(R.pages[4].title, 'Fig. 4 — When drops release the most aerosols');
+  // a title typed for a kept figure is new wording, so it stays on the review list
+  const T2 = LONG.build(rain, { rich: false, titles: { deep1: 'An entirely new claim' } });
+  assert.equal(T2.pages[3].title, 'An entirely new claim');
+  assert.ok(T2.flags.some((f) => f.includes('“An entirely new claim”')), 'custom title on a kept figure is flagged');
+  assert.ok(!R.flags.some((f) => /^Figure title 4:/.test(f)), 'a reused title is not flagged again');
+  // a figure picked on the page still wins, and the Shorts keep their own figures
+  const P = LONG.build(rain, { rich: false, figs: { deep1: 'emblem' } });
+  assert.equal(P.pages[3].tpl, 'emblem');
+  for (const cut of ['long', 'short']) E.build(rain, opts(rain, cut)).pages.forEach((pg) => assert.ok(E.drawnFor('petrichor')[pg.key] || pg.tpl !== 'drawn', cut + ' ' + pg.key));
+});
+
 test('deep dive draws every frame for every card, and its figure labels stay on the left page', { skip: SKIP }, () => {
   const T = require(path.join(HERE, 'tools', 'lib.cjs'));
   for (const { card } of LIB) {

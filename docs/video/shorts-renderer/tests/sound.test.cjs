@@ -162,6 +162,20 @@ test('harp waltz: the same every time, plays only at the start and the end, and 
   assert.ok(rms(s.L, 4.9, 5) > 0 && s.L.length === 8 * SR);
 });
 
+test('deep dive: a page-turn rustle as each spread turns (recall and end card included), and no pencil', () => {
+  const E = require(path.join(HERE, 'src', 'engine.js')); require(path.join(HERE, 'src', 'drawings.js'));
+  const LONG = require(path.join(HERE, 'src', 'long.js'));
+  const lib = JSON.parse(fs.readFileSync(path.join(HERE, 'cards', 'approved-cards.json'), 'utf8'));
+  const card = lib.find((e) => e.card.id === 'petrichor').card, M = LONG.build(card, { rich: false });
+  const cues = M.sounds(), sp = M.spreads();
+  assert.deepEqual(cues.turns, sp.slice(1).map((s) => s.at));
+  assert.equal(cues.turns.length, M.pages.length - 1 + 2);
+  assert.deepEqual(cues.strokes, []); assert.deepEqual(cues.labels, []);
+  const fx = FX.render(cues, M.TL.duration, card.id, 'turns');
+  const t = cues.turns[0], layer = fx.layers[0];
+  assert.ok(rms(layer.L, t, t + 0.6) > 0 && rms(layer.L, t - 1.5, t - 0.5) === 0);
+});
+
 test('deep dive: a slow last body sentence keeps its page until its narration ends', () => {
   require(path.join(HERE, 'src', 'engine.js')); require(path.join(HERE, 'src', 'drawings.js'));
   const LONG = require(path.join(HERE, 'src', 'long.js'));

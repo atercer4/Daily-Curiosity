@@ -204,7 +204,7 @@ ol.renders .msg:empty{display:none}
             <label for="fxVol" class="sl">Paper sounds volume: <span id="fxVolL">100%</span></label>
             <input id="fxVol" class="ctl" type="range" min="0" max="200" step="10" value="100">
           </div>
-          <p class="note" id="fxNote" hidden>The deep dive and the puppet scenes don’t have these sounds yet.</p>
+          <p class="note" id="fxNote" hidden>The puppet scenes don’t have these sounds yet.</p>
         </fieldset>
         <fieldset class="snd">
           <legend class="sl">Music</legend>
@@ -387,7 +387,7 @@ __AUDIO__
     else {
       const k = key();
       if (!sel.has(k)) sel.set(k, E.defaults(cur.card, cut, coverOpen ? 3.9 : undefined, leadFor()));
-      M = E.build(cur.card, Object.assign({ cut, select: sel.get(k), figs: figs.get(cur.card.id) || {}, titles: titles.get(cur.card.id) || {}, starts: pins.get(k) || {}, ends: endsMap.get(k) || {}, minDuration: voiceEnd() }, look()));
+      M = E.build(cur.card, Object.assign({ cut, select: sel.get(k), figs: shortFigs(), titles: titles.get(cur.card.id) || {}, starts: pins.get(k) || {}, ends: endsMap.get(k) || {}, minDuration: voiceEnd() }, look()));
     }
     setSize(M.W || 1080, M.H || 1920);
     M.layout(ctx);
@@ -464,6 +464,13 @@ __AUDIO__
     if (U.problems.length) e.textContent += ' ' + U.problems.join('. ') + '.';
   }
 
+  // figure choices are kept per card for both formats; 'hold' (keep the figure before it) exists only in the deep
+  // dive, so a Short ignores it and keeps its own default for that page
+  function shortFigs() {
+    const f = figs.get(cur.card.id) || {}, out = {};
+    Object.keys(f).forEach((k) => { if (f[k] !== 'hold') out[k] = f[k]; });
+    return out;
+  }
   function drawFigs() {
     if (BESPOKE[cur.card.id] && mode === 'bespoke' && !deep()) return;
     const box = $('figs'); box.replaceChildren();
@@ -472,7 +479,9 @@ __AUDIO__
       const d = el('div', 'fig');
       const hd = el('div', 'hd'); hd.append(el('b', '', 'Figure ' + (i + 1)), el('span', 'time', mmss(pg.a) + ' to ' + mmss(pg.b)));
       const sl = document.createElement('select'); sl.className = 'ctl'; sl.setAttribute('aria-label', 'Drawing for figure ' + (i + 1));
-      const opts = (pg.hasDrawn ? [['drawn', 'Drawn scene for this card']] : []).concat(vk ? [['visual', 'The card’s own ' + vk + ' visual']] : [], [['emblem', 'Category motif (decorative)'], ['phrase', 'The question’s key phrase']]);
+      // a deep dive never shows the key-phrase box: a page can keep the figure before it on screen instead
+      const last = deep() ? (i > 0 ? [['hold', 'Keep the figure before it on screen']] : []) : [['phrase', 'The question’s key phrase']];
+      const opts = (pg.hasDrawn ? [['drawn', 'Drawn scene for this card']] : []).concat(vk ? [['visual', 'The card’s own ' + vk + ' visual']] : [], [['emblem', 'Category motif (decorative)']], last);
       opts.forEach(([v, l]) => { const o = el('option', '', l); o.value = v; sl.append(o); });
       sl.value = pg.tpl;
       sl.addEventListener('change', () => { const f = figs.get(cur.card.id) || {}; f[pg.key] = sl.value; figs.set(cur.card.id, f); rebuild(false); });
@@ -560,7 +569,7 @@ __AUDIO__
   }
 
   // ---- sound ---------------------------------------------------------------------------
-  const fxAvail = () => !!(M && M.sounds && !deep() && !(BESPOKE[cur.card.id] && mode === 'bespoke'));
+  const fxAvail = () => !!(M && M.sounds && !(BESPOKE[cur.card.id] && mode === 'bespoke' && !deep()));
   const fxUsed = () => AU.fx !== 'none' && fxAvail();
   const hasSound = () => !!(AU.voice || AU.music === 'harp' || AU.music === 'gen' || (AU.music === 'file' && AU.mfile) || fxUsed());
   const voiceEnd = () => (AU.voice ? AU.vStart + AU.voice.dur + 1.5 : undefined);

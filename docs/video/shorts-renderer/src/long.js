@@ -47,14 +47,35 @@ var DCLONG = (function () {
     // voice finishes it and the recall spread turns only then
     var eEnds = {}, ends0 = opts.ends || {}; Object.keys(ends0).forEach(function (k) { if (!/^recall\./.test(k)) eEnds[k] = ends0[k]; });
     if (U.length && !(typeof eStarts[U[0].id] === 'number' && isFinite(eStarts[U[0].id]))) eStarts[U[0].id] = INTRO;
-    var eo = { select: U.map(function (u) { return u.id; }), captionMode: 'sentences', open: 'hot', starts: eStarts, ends: eEnds, extraScenes: true, figs: opts.figs || {}, titles: opts.titles || {} };
+    // Figures: a deep dive never shows the Shorts' stand-in box that repeats the cover question or the card's title
+    // (the 'phrase' figure; owner, 1 Jan 2027). A page with no drawing of its own keeps the last drawing on screen
+    // ('hold') rather than a stand-in (the box, or the decorative category motif unless it is picked on the page);
+    // a first page with nothing before it shows the category motif.
+    var userFigs = opts.figs || {}, engFigs = {};
+    Object.keys(userFigs).forEach(function (k) { engFigs[k] = userFigs[k] === 'hold' || userFigs[k] === 'phrase' ? 'emblem' : userFigs[k]; });
+    var eo = { select: U.map(function (u) { return u.id; }), captionMode: 'sentences', open: 'hot', starts: eStarts, ends: eEnds, extraScenes: true, figs: engFigs, titles: opts.titles || {} };
     var hero = null;
     if (opts.rich !== false && RICH && RICH.HEROES && Object.prototype.hasOwnProperty.call(RICH.HEROES, card.id)) {
       hero = RICH.HEROES[card.id];
       eo.opening = { page: hero.page, tpl: 'drawn', figStart: hero.figStart, flag: hero.flag };
     }
     var M = E.build(card, eo);
+    var isStandIn = function (pg) { var u = userFigs[pg.key]; return u === 'hold' || u === 'phrase' || (!u && (pg.tpl === 'phrase' || pg.tpl === 'emblem')); };
+    if (M.pages.length && isStandIn(M.pages[0]) && M.pages[0].tpl === 'phrase') { eo.figs[M.pages[0].key] = 'emblem'; M = E.build(card, eo); }
     var C = M.C, CARD = M.CARD, PAGES = M.pages, Q = E.parseQuestion(card.question);
+    // HOLD[i]: the page whose figure page i shows (its own unless it would be a stand-in box)
+    var HOLD = PAGES.map(function (pg, i) { return i > 0 && isStandIn(pg) ? -1 : i; });
+    HOLD.forEach(function (h, i) { if (h < 0) HOLD[i] = HOLD[i - 1]; });
+    // figure numbers count drawings, so a kept figure keeps its number and the next drawing takes the next one
+    var figNo = 0;
+    PAGES.forEach(function (pg, i) {
+      var own = !(opts.titles && typeof opts.titles[pg.key] === 'string');
+      pg.holds = HOLD[i] !== i ? HOLD[i] : -1;
+      if (pg.holds >= 0) { pg.tpl = 'hold'; pg.defTitle = PAGES[pg.holds].title; if (own) pg.title = pg.defTitle; return; }
+      figNo++;
+      pg.defTitle = pg.defTitle.replace(/^Fig\. \d+/, 'Fig. ' + figNo);
+      if (own) pg.title = pg.defTitle;
+    });
 
     // ---- timeline: the engine's sentences, then the recall prompt and reveal, then the end card ----
     var beats = M.TL.beats.map(function (b) { var o = {}; for (var k in b) o[k] = b[k]; o.sec = b.id.split('.')[0]; return o; });
@@ -180,6 +201,8 @@ var DCLONG = (function () {
       ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
       M.layout(ctx);
       PL = PAGES.map(function (pg, i) { return placeFigure(i); });
+      // a page that keeps the figure before it shows it where that figure settled, with no glide
+      PL = PL.map(function (pl, i) { var j = HOLD[i]; return j === i ? pl : { k: PL[j].k, x: PL[j].x, y: PL[j].y, box: PL[j].box, ev: [] }; });
       L = {};
       // masthead, shrunk to fit
       var fn = 'FIELD NOTES · ' + CARD.category, ms = 13;
@@ -317,8 +340,11 @@ var DCLONG = (function () {
       var pg = PAGES[i], fg = L.figs[i], ta = i === 0 ? 0.3 : pg.at + 0.6;
       ST(ctx, S, dx); writeIn(ctx, fg.f, pg.title, 40, 84, EP(t, ta, ta + 0.7), C.ink);
       // the figure, from the Shorts engine, placed on the left page
-      var pl = PL[i], py = figY(pl, t);
-      M.figurePage(ctx, S * pl.k, i, t, S * (pl.x + (dx || 0)), S * py);
+      var pl = PL[i], py = figY(pl, t), fj = HOLD[i];
+      // a held figure is already drawn: its clock carries on from where its own page ended, so any motion in it
+      // (rain, drifting particles) keeps going
+      var ft = fj === i ? t : PAGES[fj].b + 0.5 + Math.max(0, t - pg.at);
+      M.figurePage(ctx, S * pl.k, fj, ft, S * (pl.x + (dx || 0)), S * py);
       if (i === 0 && hero && M.openingOn()) {
         var ly0 = M._L().pageLayouts[0], ends = ly0 && ly0.times ? ly0.times.steps.map(function (s) { return s.en; }) : null;
         var until = hero.end; if (ends && hero.lastStep !== undefined && ends[hero.lastStep] !== undefined) until = Math.max(until, ends[hero.lastStep] + 0.5);
@@ -449,7 +475,17 @@ var DCLONG = (function () {
     }
 
     // what on screen isn't the card's approved text, for the two-reviewer gate
-    var flags = M.flags.filter(function (f) { return !/^End card:/.test(f); });
+    var flags = M.flags.filter(function (f) {
+      var m = /^Figure (?:title )?(\d+)\b/.exec(f);
+      return !/^End card:/.test(f) && !(m && PAGES[+m[1] - 1] && PAGES[+m[1] - 1].holds >= 0);
+    });
+    PAGES.forEach(function (pg, i) {
+      if (pg.holds < 0) return;
+      // a title typed on the page for a kept figure is new wording on screen, so it stays on the review list
+      var custom = opts.titles && typeof opts.titles[pg.key] === 'string' && pg.title !== PAGES[pg.holds].title;
+      if (custom) flags.push('Figure title ' + (i + 1) + ': “' + pg.title + '” (new framing words).');
+      flags.push('Figure ' + (i + 1) + ' has no drawing of its own, so Figure ' + (pg.holds + 1) + '’s drawing stays on screen' + (custom ? ' under the title above.' : ' with its title.'));
+    });
     flags.unshift('Format: the deep dive, a 16:9 video (1920×1080), laid out as an open notebook: figure on the left page, the card’s sentences on the right page.');
     flags.push('Section headings “THE IDEA”, “LOOK CLOSER” and “REMEMBER THIS?” are the headings the site uses for those parts of a card.');
     if (recall) flags.push('“Remember this?” spread: the card’s recall prompt, a ' + THINK.toFixed(1) + ' s pause, then its reveal (both approved card text).');
@@ -471,6 +507,10 @@ var DCLONG = (function () {
         out.push(TL.duration - 0.3);
         return out;
       },
+      // paper sounds (src/sfx.js): a page-turn rustle as each spread turns, including the recall spread and the end
+      // card (owner, 1 Jan 2027). No pencil: the deep dive's figures are drawn at the Shorts' pace, and page turns only
+      // is the owner's pick for the Shorts too.
+      sounds: function () { return { turns: SPREADS.slice(1).map(function (s) { return s.at; }).filter(function (x) { return x > 0; }), strokes: [], labels: [] }; },
       figPlace: function (i) { return PL[i]; }, figY: function (i, t) { return figY(PL[i], t); }, BOX: BOX,
       _L: function () { return L; }
     };
